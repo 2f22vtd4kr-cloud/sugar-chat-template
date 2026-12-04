@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { FlutedGlass } from "@/components/age-gate/FlutedGlass";
+import { useState, type PointerEvent } from "react";
+import ageGateScene from "@/assets/age-gate-scene.svg";
+import "./NsfwModal.css";
 
 interface NsfwModalProps {
   onConfirm: () => Promise<void>;
@@ -9,9 +9,9 @@ interface NsfwModalProps {
 
 export function NsfwModal({ onConfirm }: NsfwModalProps) {
   const [loading, setLoading] = useState(false);
-  const [glAvailable, setGlAvailable] = useState(true);
 
   const handleConfirm = async () => {
+    if (loading) return;
     setLoading(true);
     try {
       await onConfirm();
@@ -20,58 +20,58 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
     }
   };
 
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty("--depth-x", `${x * 5}px`);
+    event.currentTarget.style.setProperty("--depth-y", `${y * 5}px`);
+  };
+
+  const resetDepth = (event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty("--depth-x", "0px");
+    event.currentTarget.style.setProperty("--depth-y", "0px");
+  };
+
   return (
-    <div
-      className="fixed inset-0 z-[9999] overflow-hidden"
-      style={{ background: "#120205", ["--px" as string]: 0, ["--py" as string]: 0 }}
+    <main
+      className="age-gate-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Age confirmation"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetDepth}
     >
-      {glAvailable ? (
-        <FlutedGlass className="absolute inset-0 w-full h-full" onUnsupported={() => setGlAvailable(false)} />
-      ) : (
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "repeating-linear-gradient(90deg, rgba(0,0,0,0.35) 0 2px, rgba(255,120,110,0.06) 6px, rgba(0,0,0,0) 14px, rgba(0,0,0,0.3) 20px), radial-gradient(ellipse at 55% 50%, #8a1414 0%, #3a0509 55%, #120205 100%)",
-          }}
-        />
-      )}
+      <svg className="age-gate-filter-defs" aria-hidden="true" focusable="false">
+        <filter id="age-gate-liquid" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="13" result="liquidNoise">
+            <animate attributeName="baseFrequency" values="0.006 0.018;0.008 0.022;0.006 0.018" dur="18s" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
 
-      <div
-        className="relative h-full flex flex-col items-center justify-between px-8 pt-[30vh] pb-16 text-center"
-        style={{ transform: "translate3d(calc(var(--px) * -8px), calc(var(--py) * 6px), 0)" }}
+      <img className="age-gate-scene" src={ageGateScene} alt="" aria-hidden="true" draggable="false" />
+      <div className="age-gate-glass" aria-hidden="true" />
+      <div className="age-gate-vignette" aria-hidden="true" />
+
+      <h1 className="age-gate-heading">
+        <span>ARE</span>
+        <span>YOU</span>
+        <strong>18+?</strong>
+      </h1>
+
+      <button
+        className="age-gate-confirm"
+        type="button"
+        onClick={handleConfirm}
+        disabled={loading}
+        aria-busy={loading}
+        aria-label="Yes, I am 18 or older"
       >
-        <motion.h1
-          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-          className="font-black uppercase leading-[0.85] text-[#fdf3ef]"
-          style={{ textShadow: "0 12px 40px rgba(0,0,0,0.45)" }}
-        >
-          <span className="block text-6xl tracking-tight">Are you</span>
-          <span className="block text-[7.5rem] tracking-tighter">18+?</span>
-        </motion.h1>
-
-        <motion.button
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.7 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={handleConfirm}
-          disabled={loading}
-          className="w-full max-w-sm h-16 rounded-[1.4rem] text-xl font-black tracking-[0.18em] uppercase text-white disabled:opacity-70"
-          style={{
-            background: "linear-gradient(180deg, rgba(255,140,130,0.28), rgba(120,10,20,0.35))",
-            backdropFilter: "blur(18px) saturate(160%)",
-            WebkitBackdropFilter: "blur(18px) saturate(160%)",
-            border: "1px solid rgba(255,190,180,0.35)",
-            boxShadow:
-              "inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -10px 24px rgba(60,0,8,0.45), 0 18px 40px rgba(0,0,0,0.45)",
-          }}
-        >
-          {loading ? "…" : "Yes"}
-        </motion.button>
-      </div>
-    </div>
+        Yes
+      </button>
+    </main>
   );
 }

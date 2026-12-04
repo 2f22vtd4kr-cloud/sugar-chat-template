@@ -274,10 +274,8 @@
 .sugar-gate__glass { z-index:-1; background:linear-gradient(115deg,rgba(255,255,255,.025),transparent 24%,rgba(255,255,255,.035) 52%,transparent 73%); backdrop-filter:blur(1.2px) saturate(.9); -webkit-backdrop-filter:blur(1.2px) saturate(.9); }
 .sugar-gate__grain { z-index:0; opacity:.09; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); }
 .sugar-gate__top { min-height:62px; }
-.sugar-gate__wordmark { color:rgba(255,255,255,.92); font-family:'Outfit','Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:.22em; }
 .sugar-gate__age { color:rgba(255,255,255,.8); font-family:'Outfit','Inter',sans-serif; font-size:11px; letter-spacing:.12em; border:1px solid rgba(255,255,255,.42); padding:6px 9px; border-radius:2px; }
 .sugar-gate__copy { width:min(100%,620px); margin-top:-2vh; text-shadow:0 2px 24px rgba(20,0,3,.3); }
-.sugar-gate__eyebrow { margin:0 0 clamp(16px,3vh,28px); color:rgba(255,255,255,.78); font-size:10px; font-weight:500; letter-spacing:.34em; }
 .sugar-gate__title { display:flex; flex-direction:column; align-items:center; margin:0; color:#fffaf6; font-family:'Outfit','Inter',sans-serif; font-size:clamp(68px,17vw,150px); font-weight:600; line-height:.78; letter-spacing:-.075em; }
 .sugar-gate__title span { margin-left:.08em; }
 .sugar-gate__legal { max-width:390px; margin:clamp(26px,5vh,42px) auto 0; color:rgba(255,248,244,.82); font-size:13px; font-weight:400; line-height:1.65; text-wrap:balance; }
@@ -289,7 +287,6 @@
 .sugar-gate__spinner { width:17px; height:17px; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:sugar-gate-spin .8s linear infinite; }
 .sugar-gate__leave { padding:8px 16px; color:rgba(255,255,255,.74); font-size:13px; background:transparent; border:0; }
 .sugar-gate__leave:hover { color:#fff; }
-.sugar-gate__footer { color:rgba(255,255,255,.58); font-size:9px; letter-spacing:.16em; }
 @keyframes sugar-gate-spin { to { transform:rotate(360deg); } }
 @media(max-width:420px) { .sugar-gate__video { object-position:54% center; } .sugar-gate__title { font-size:clamp(66px,18vw,96px); } .sugar-gate__legal { max-width:310px; font-size:12px; } .sugar-gate__enter { height:62px; } }
 @media(prefers-reduced-motion:reduce) { .sugar-gate__spinner { animation-duration:1.8s; } .sugar-gate__enter { transition:none!important; } }

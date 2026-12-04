@@ -38,7 +38,7 @@ export function NsfwModal({ onConfirm, onDecline }: NsfwModalProps) {
         loop
         playsInline
         preload="metadata"
-        poster="https://images.pexels.com/videos/7571605/free-video-7571605.jpg?auto=compress&cs=tinysrgb&w=1200"
+        poster="https://images.pexels.com/videos/7571605/pexels-photo-7571605.jpeg?auto=compress&dpr=1&h=750&w=1260"
         aria-hidden="true"
       >
         <source src="https://videos.pexels.com/video-files/7571605/7571605-hd_1080_1920_25fps.mp4" type="video/mp4" />

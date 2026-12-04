@@ -1,0 +1,10 @@
+# Netlify build settings for the companion app (a static Vite SPA).
+# Paths are relative to the repository root.
+[build]
+  publish = "artifacts/companion-app/dist/public"
+
+# Serve index.html for client-side routes (wouter).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

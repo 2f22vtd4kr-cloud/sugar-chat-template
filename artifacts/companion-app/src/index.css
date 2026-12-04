@@ -265,7 +265,7 @@
 .scrollbar-none { scrollbar-width: none; }
 
 
-/* Sugar Chat — Crimson Cinema age gate */
+/* Sugar Chat — Crimson Cinema age gate. Direction informed by unslop by @heydamir: https://github.com/heydamir/unslop (CC BY 4.0). */
 .sugar-gate { --gate-red:#c52b1d; --gate-hot:#ed472b; background:#7f1015; isolation:isolate; }
 .sugar-gate__fallback,.sugar-gate__video,.sugar-gate__grade,.sugar-gate__glass,.sugar-gate__grain { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .sugar-gate__fallback { z-index:-4; background:radial-gradient(ellipse at 68% 38%,rgba(238,69,38,.55),transparent 48%),linear-gradient(145deg,#a51b1d 0%,#d83a22 46%,#570b12 100%); }

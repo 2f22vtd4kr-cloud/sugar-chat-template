@@ -263,3 +263,33 @@
 ::-webkit-scrollbar-thumb:hover { background: rgba(225,29,72,0.58); }
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
+
+
+/* Sugar Chat — Crimson Cinema age gate */
+.sugar-gate { --gate-red:#c52b1d; --gate-hot:#ed472b; background:#7f1015; isolation:isolate; }
+.sugar-gate__fallback,.sugar-gate__video,.sugar-gate__grade,.sugar-gate__glass,.sugar-gate__grain { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.sugar-gate__fallback { z-index:-4; background:radial-gradient(ellipse at 68% 38%,rgba(238,69,38,.55),transparent 48%),linear-gradient(145deg,#a51b1d 0%,#d83a22 46%,#570b12 100%); }
+.sugar-gate__video { z-index:-3; object-fit:cover; object-position:center 38%; filter:saturate(.86) contrast(1.08) brightness(.78); transform:scale(1.015); }
+.sugar-gate__grade { z-index:-2; background:linear-gradient(180deg,rgba(112,8,15,.28) 0%,rgba(165,24,23,.14) 36%,rgba(30,3,8,.74) 100%),linear-gradient(90deg,rgba(155,18,20,.28),rgba(218,49,29,.24) 48%,rgba(82,5,13,.3)); mix-blend-mode:multiply; }
+.sugar-gate__glass { z-index:-1; background:linear-gradient(115deg,rgba(255,255,255,.025),transparent 24%,rgba(255,255,255,.035) 52%,transparent 73%); backdrop-filter:blur(1.2px) saturate(.9); -webkit-backdrop-filter:blur(1.2px) saturate(.9); }
+.sugar-gate__grain { z-index:0; opacity:.09; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); }
+.sugar-gate__top { min-height:62px; }
+.sugar-gate__wordmark { color:rgba(255,255,255,.92); font-family:'Outfit','Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:.22em; }
+.sugar-gate__age { color:rgba(255,255,255,.8); font-family:'Outfit','Inter',sans-serif; font-size:11px; letter-spacing:.12em; border:1px solid rgba(255,255,255,.42); padding:6px 9px; border-radius:2px; }
+.sugar-gate__copy { width:min(100%,620px); margin-top:-2vh; text-shadow:0 2px 24px rgba(20,0,3,.3); }
+.sugar-gate__eyebrow { margin:0 0 clamp(16px,3vh,28px); color:rgba(255,255,255,.78); font-size:10px; font-weight:500; letter-spacing:.34em; }
+.sugar-gate__title { display:flex; flex-direction:column; align-items:center; margin:0; color:#fffaf6; font-family:'Outfit','Inter',sans-serif; font-size:clamp(68px,17vw,150px); font-weight:600; line-height:.78; letter-spacing:-.075em; }
+.sugar-gate__title span { margin-left:.08em; }
+.sugar-gate__legal { max-width:390px; margin:clamp(26px,5vh,42px) auto 0; color:rgba(255,248,244,.82); font-size:13px; font-weight:400; line-height:1.65; text-wrap:balance; }
+.sugar-gate__actions { display:flex; width:min(100%,350px); flex-direction:column; align-items:center; gap:15px; margin-top:clamp(34px,7vh,64px); }
+.sugar-gate__enter { width:100%; height:68px; border:1px solid rgba(255,255,255,.72)!important; border-radius:12px!important; background:rgba(255,255,255,.13)!important; color:#fff!important; font-family:'Outfit','Inter',sans-serif; font-size:20px!important; font-weight:600!important; letter-spacing:.12em; box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 38px rgba(25,0,4,.2)!important; backdrop-filter:blur(18px) saturate(1.15); -webkit-backdrop-filter:blur(18px) saturate(1.15); transition:background-color .2s ease,border-color .2s ease,transform .2s ease!important; }
+.sugar-gate__enter:hover { background:rgba(255,255,255,.22)!important; border-color:rgba(255,255,255,.92)!important; }
+.sugar-gate__enter:active { transform:translateY(1px); }
+.sugar-gate__enter:focus-visible,.sugar-gate__leave:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+.sugar-gate__spinner { width:17px; height:17px; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:sugar-gate-spin .8s linear infinite; }
+.sugar-gate__leave { padding:8px 16px; color:rgba(255,255,255,.74); font-size:13px; background:transparent; border:0; }
+.sugar-gate__leave:hover { color:#fff; }
+.sugar-gate__footer { color:rgba(255,255,255,.58); font-size:9px; letter-spacing:.16em; }
+@keyframes sugar-gate-spin { to { transform:rotate(360deg); } }
+@media(max-width:420px) { .sugar-gate__video { object-position:54% center; } .sugar-gate__title { font-size:clamp(66px,18vw,96px); } .sugar-gate__legal { max-width:310px; font-size:12px; } .sugar-gate__enter { height:62px; } }
+@media(prefers-reduced-motion:reduce) { .sugar-gate__spinner { animation-duration:1.8s; } .sugar-gate__enter { transition:none!important; } }

@@ -47,8 +47,7 @@ export function NsfwModal({ onConfirm, onDecline }: NsfwModalProps) {
       <div className="sugar-gate__glass" aria-hidden="true" />
       <div className="sugar-gate__grain" aria-hidden="true" />
 
-      <header className="sugar-gate__top relative z-10 flex items-center justify-between px-6 pt-[max(26px,env(safe-area-inset-top))] sm:px-10">
-        <span className="sugar-gate__wordmark">SUGAR CHAT</span>
+      <header className="sugar-gate__top relative z-10 flex items-center justify-end px-6 pt-[max(26px,env(safe-area-inset-top))] sm:px-10">
         <span className="sugar-gate__age">18+</span>
       </header>
 
@@ -59,7 +58,6 @@ export function NsfwModal({ onConfirm, onDecline }: NsfwModalProps) {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
           className="sugar-gate__copy"
         >
-          <p className="sugar-gate__eyebrow">A PRIVATE WORLD</p>
           <h1 id="sugar-gate-title" className="sugar-gate__title">SUGAR<span>CHAT</span></h1>
           <p className="sugar-gate__legal">{t("nsfw.body")}</p>
         </motion.div>
@@ -77,9 +75,6 @@ export function NsfwModal({ onConfirm, onDecline }: NsfwModalProps) {
         </motion.div>
       </section>
 
-      <footer className="sugar-gate__footer relative z-10 px-6 pb-[max(22px,env(safe-area-inset-bottom))] text-center">
-        <span>BY CONTINUING, YOU CONFIRM YOU ARE 18 OR OLDER</span>
-      </footer>
     </motion.main>
   );
 }

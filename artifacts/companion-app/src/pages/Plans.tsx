@@ -75,7 +75,7 @@ export default function Plans() {
 
   return (
     <AppLayout>
-      <div className="p-4 pt-8 space-y-6 pb-8">
+      <div className="page-plans p-4 pt-8 space-y-6 pb-8">
         <motion.header
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}

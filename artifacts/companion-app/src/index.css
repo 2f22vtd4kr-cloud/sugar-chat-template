@@ -548,3 +548,86 @@ html.light .tarot-page .text-muted-foreground { color: hsl(345 10% 43%); }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Unslop refinement: keep the Sugar crimson as the signature, quiet the chrome. */
+:root {
+  --lg-bg: rgba(255,255,255,.035);
+  --lg-border: 1px solid rgba(255,255,255,.075);
+  --lg-shadow: 0 8px 24px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.045);
+  --glow-red: 0 5px 18px rgba(0,0,0,.18);
+  --glow-red-lg: 0 8px 26px rgba(0,0,0,.20);
+}
+.app-shell .glow-red, .app-shell .glow-red-lg {
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+.app-shell .text-gradient-red {
+  background: none;
+  color: hsl(348 83% 65%);
+  -webkit-text-fill-color: currentColor;
+}
+html.light .app-shell .text-gradient-red {
+  color: hsl(348 72% 42%);
+}
+.app-shell .glass-card {
+  box-shadow: var(--lg-shadow);
+}
+.app-shell .glass-card-deep {
+  box-shadow: 0 12px 28px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.app-shell .glass-nav {
+  border-top-color: rgba(255,255,255,.075);
+  box-shadow: 0 -8px 24px rgba(0,0,0,.22);
+}
+html.light .app-shell .glass-nav {
+  border-top-color: rgba(130,35,65,.10);
+  box-shadow: 0 -6px 22px rgba(92,18,43,.055);
+}
+.app-shell .nav-active-glass {
+  background: rgba(225,29,72,.10);
+  border-color: rgba(225,29,72,.15);
+  box-shadow: none;
+}
+html.light .app-shell .nav-active-glass {
+  background: rgba(225,29,72,.075);
+  border-color: rgba(225,29,72,.12);
+  box-shadow: none;
+}
+.sugar-home > header .text-primary,
+.sugar-home section > div > div > .text-primary {
+  color: hsl(348 83% 65%);
+}
+.sugar-home .credit-chip {
+  box-shadow: 0 4px 14px rgba(0,0,0,.12);
+}
+.sugar-home .feature-tile {
+  box-shadow: 0 8px 22px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.sugar-home .feature-tile::after { opacity: .55; }
+.sugar-home .feature-tile:active { transform: scale(.985); }
+.sugar-home .companion-tile {
+  box-shadow: 0 10px 22px rgba(0,0,0,.18);
+}
+.sugar-home .text-\[10px\].uppercase {
+  letter-spacing: .12em;
+}
+html.light .sugar-home .feature-tile {
+  box-shadow: 0 8px 20px rgba(92,18,43,.055), inset 0 1px 0 rgba(255,255,255,.9);
+}
+html.light .sugar-home .credit-chip {
+  box-shadow: 0 4px 14px rgba(92,18,43,.055);
+}
+/* One red focal point per page; all surrounding surfaces stay neutral. */
+.sugar-home > section[style*="linear-gradient(125deg"] {
+  background: #a91537 !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.18) !important;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.shop-page .kinky-card {
+  border-color: rgba(225,29,72,.18) !important;
+}
+.shop-page button[style*="168,85,247"],
+.shop-page [style*="168,85,247"] {
+  color: hsl(348 68% 62%) !important;
+  border-color: rgba(225,29,72,.22) !important;
+}

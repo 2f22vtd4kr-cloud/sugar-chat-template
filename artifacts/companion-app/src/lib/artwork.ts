@@ -18,9 +18,9 @@ export function companionPortraitUrl(companionId: string, fallbackUrl?: string |
 
 const shopArtwork = new Set([
   "bondage_rope", "control_ball", "diamond_ring", "lace_lingerie",
-  "rose_bouquet", "silk_pajamas", "vip_pass", "wine_bottle",
+  "rose_bouquet", "silk_pajamas", "vip_pass", "wine_bottle", "plane_ticket",\n  "piercing_set", "body_lotion", "cat_ears", "dildo", "anal_plug", "lubricant",
 ]);
 
 export function shopArtworkUrl(itemId: string): string | null {
-  return shopArtwork.has(itemId) ? withBase(`shop/${itemId}.png`) : null;
+  return shopArtwork.has(itemId) ? withBase(`shop/${itemId}.${["plane_ticket", "piercing_set", "body_lotion", "cat_ears", "dildo", "anal_plug", "lubricant"].includes(itemId) ? "svg" : "png"}`) : null;
 }

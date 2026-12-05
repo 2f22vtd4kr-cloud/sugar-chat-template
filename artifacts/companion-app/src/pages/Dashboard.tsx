@@ -1,7 +1,11 @@
 import { useGetMe, getGetMeQueryKey, useListCompanions, getListCompanionsQueryKey } from "@workspace/api-client-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { StreakBanner } from "@/components/StreakBanner";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { StreakClaimModal } from "@/components/StreakClaimModal";
+import { SurpriseOfferModal } from "@/components/SurpriseOfferModal";
+import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
 import { ArrowUpRight, Coins, Heart, MessageCircle, MoonStar, Sparkles, ShoppingBag, Crown } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
@@ -15,9 +19,40 @@ export default function Dashboard() {
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const { data: companions, isLoading: companionsLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
   const displayName = user?.firstName || user?.username || "there";
+  const { data: streak } = useQuery<{ canClaimToday: boolean }>({
+    queryKey: ["streak"],
+    queryFn: () => fetch(import.meta.env.BASE_URL + "api/users/me/streak").then((r) => r.json()),
+    staleTime: 60_000,
+  });
+  const [modal, setModal] = useState<"none" | "streak" | "surprise">("none");
+
+  useEffect(() => {
+    if (!streak?.canClaimToday) return;
+    const today = new Date().toISOString().split("T")[0];
+    if (sessionStorage.getItem("streak_modal_shown") === today) return;
+    sessionStorage.setItem("streak_modal_shown", today);
+    const timer = window.setTimeout(() => setModal("streak"), 800);
+    return () => window.clearTimeout(timer);
+  }, [streak?.canClaimToday]);
+
+  const handleStreakClaimed = (data: { isWeeklyBonus: boolean; streakReset: boolean; streakDays: number }) => {
+    setModal("none");
+    if (data.isWeeklyBonus || data.streakReset) {
+      const now = Date.now();
+      const last = Number(localStorage.getItem("last_surprise_offer") ?? 0);
+      if (now - last > 48 * 60 * 60 * 1000) {
+        localStorage.setItem("last_surprise_offer", String(now));
+        window.setTimeout(() => setModal("surprise"), 600);
+      }
+    }
+  };
 
   return (
     <AppLayout>
+      <AnimatePresence>
+        {modal === "streak" && <StreakClaimModal key="streak-modal" onClose={() => setModal("none")} onClaimed={handleStreakClaimed} />}
+        {modal === "surprise" && <SurpriseOfferModal key="surprise-modal" trigger="streak_milestone" streakDays={7} onClose={() => setModal("none")} />}
+      </AnimatePresence>
       <div className="sugar-home px-4 pt-7 pb-8 space-y-7">
         <motion.header initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -115,7 +150,7 @@ export default function Dashboard() {
             <div><p className="text-[10px] uppercase tracking-[0.25em] text-primary font-semibold">A daily moment</p><h2 className="font-serif text-xl mt-1">Keep the spark alive</h2></div>
             <Sparkles className="w-5 h-5 text-primary" />
           </div>
-          <div className="cursor-pointer" onClick={() => haptic("light")}><StreakBanner /></div>
+          <div className={streak?.canClaimToday ? "cursor-pointer" : ""} onClick={() => { if (streak?.canClaimToday) setModal("streak"); }}><StreakBanner /></div>
         </section>
 
         <Link href="/plans" className="flex items-center justify-between rounded-2xl border border-primary/20 bg-primary/[0.07] p-4">

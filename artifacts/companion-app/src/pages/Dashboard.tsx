@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { Link, useLocation } from "wouter";
+import { companionPortraitUrl } from "@/lib/artwork";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -111,7 +112,7 @@ export default function Dashboard() {
                   whileTap={{ scale: 0.975 }} onClick={() => { haptic("medium"); navigate(`/conversations/${companion.id}`); }}
                   className="companion-tile group relative overflow-hidden rounded-[22px] text-left cursor-pointer" role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); navigate(`/conversations/${companion.id}`); } }}>
                   <div className="aspect-[.78] relative">
-                    <img src={companion.avatarUrl} alt={companion.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading={i > 3 ? "lazy" : "eager"} />
+                    <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading={i > 3 ? "lazy" : "eager"} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
                     <div className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/25 backdrop-blur-md px-2 py-1 text-[9px] text-white/90">{companion.creditCostText} / msg</div>
                     <div className="absolute bottom-0 inset-x-0 p-3">

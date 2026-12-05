@@ -1,4 +1,4 @@
-import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react";
+import { Component, useEffect, useLayoutEffect, useState, type ErrorInfo, type ReactNode } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -175,6 +175,13 @@ function Router() {
 
 // ── Root ──────────────────────────────────────────────────────────────────────
 function App() {
+  // Apply the saved appearance before any route (including immersive Tarot) paints.
+  useLayoutEffect(() => {
+    try {
+      document.documentElement.classList.toggle("light", localStorage.getItem("sugar_theme") === "light");
+    } catch { /* storage unavailable; keep the dark default */ }
+  }, []);
+
   return (
     <AppErrorBoundary>
       <QueryClientProvider client={queryClient}>

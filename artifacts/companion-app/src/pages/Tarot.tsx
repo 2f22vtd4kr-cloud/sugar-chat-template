@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Sparkles, RotateCcw, ChevronRight } from "lucide-react";
+import { ArrowLeft, Sparkles, RotateCcw, ChevronRight, Sun, Moon } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTelegram } from "@/context/TelegramContext";
 import { TAROT_TOPICS } from "@/tarot/cards";
@@ -62,18 +62,18 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
     <div className="w-full h-full rounded-2xl overflow-hidden relative"
       style={{
         background: card.reversed
-          ? "linear-gradient(135deg, #1c0a1a 0%, #2d0a2d 60%, #0d0217 100%)"
+          ? "linear-gradient(135deg, #210812 0%, #3a0b1b 60%, #100308 100%)"
           : "linear-gradient(135deg, #1a0510 0%, #2d0714 60%, #170308 100%)",
-        border: `1px solid ${card.reversed ? "rgba(168,85,247,0.35)" : "rgba(225,29,72,0.35)"}`,
+        border: `1px solid ${card.reversed ? "rgba(225,29,72,0.35)" : "rgba(225,29,72,0.35)"}`,
         boxShadow: card.reversed
-          ? "0 0 30px rgba(168,85,247,0.15), inset 0 1px 0 rgba(255,255,255,0.06)"
+          ? "0 0 24px rgba(225,29,72,0.12), inset 0 1px 0 rgba(255,255,255,0.05)"
           : "0 0 30px rgba(225,29,72,0.15), inset 0 1px 0 rgba(255,255,255,0.06)",
         opacity: visible ? 1 : 0,
       }}>
       <div className="absolute inset-0 p-3 flex flex-col">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[9px] uppercase tracking-[0.3em] font-bold"
-            style={{ color: card.reversed ? "rgba(168,85,247,0.7)" : "rgba(225,29,72,0.7)" }}>
+            style={{ color: card.reversed ? "rgba(225,29,72,0.75)" : "rgba(225,29,72,0.7)" }}>
             {card.position}
           </span>
           <span className="text-base">{suitSymbol}</span>
@@ -81,7 +81,7 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
 
         <h3 className="font-serif font-bold text-white text-[13px] leading-tight mb-1.5">
           {card.name}
-          {card.reversed && <span className="text-purple-400 text-[10px] ml-1.5">↑↓</span>}
+          {card.reversed && <span className="text-rose-300 text-[10px] ml-1.5">↑↓</span>}
         </h3>
 
         <div className="flex flex-wrap gap-1 mb-2">
@@ -97,7 +97,7 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
 
         <div className="mt-auto pt-2 border-t border-white/5">
           <p className="text-[10px] leading-snug italic"
-            style={{ color: card.reversed ? "rgba(216,180,254,0.75)" : "rgba(253,164,175,0.75)" }}>
+            style={{ color: card.reversed ? "rgba(253,164,175,0.78)" : "rgba(253,164,175,0.75)" }}>
             {card.romanticFlavor}
           </p>
         </div>
@@ -109,9 +109,11 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
 function FlipCard({ card, delay, onFlipComplete }: { card: DrawnCard; delay: number; onFlipComplete?: () => void }) {
   const [flipped, setFlipped] = useState(false);
   const [faceVisible, setFaceVisible] = useState(false);
+  const [scratchProgress, setScratchProgress] = useState(0);
+  const scratching = useRef(false);
   const { haptic } = useTelegram();
 
-  const handleFlip = () => {
+  const reveal = () => {
     if (flipped) return;
     haptic("medium");
     setFlipped(true);
@@ -121,14 +123,38 @@ function FlipCard({ card, delay, onFlipComplete }: { card: DrawnCard; delay: num
     }, 300);
   };
 
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (flipped) return;
+    scratching.current = true;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    haptic("light");
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!scratching.current || flipped) return;
+    setScratchProgress((current) => Math.min(1, current + 0.075));
+  };
+
+  const handlePointerUp = () => {
+    scratching.current = false;
+    if (scratchProgress >= 0.48) reveal();
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
-      className="relative cursor-pointer"
-      style={{ perspective: "800px" }}
-      onClick={handleFlip}
+      className="relative cursor-crosshair select-none"
+      style={{ perspective: "800px", touchAction: "none" }}
+      role="button"
+      tabIndex={0}
+      aria-label={flipped ? `Revealed card: ${card.name}` : "Scratch this tarot card to reveal it"}
+      onKeyDown={(event) => { if (!flipped && (event.key === "Enter" || event.key === " ")) reveal(); }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => { scratching.current = false; }}
     >
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
@@ -137,20 +163,30 @@ function FlipCard({ card, delay, onFlipComplete }: { card: DrawnCard; delay: num
       >
         <div className="absolute inset-0" style={{ backfaceVisibility: "hidden" }}>
           <CardBack />
+          {!flipped && (
+            <motion.div
+              className="absolute inset-0 rounded-2xl flex flex-col items-center justify-center gap-2 overflow-hidden"
+              animate={{ opacity: 1 - scratchProgress * 1.7 }}
+              style={{ background: "linear-gradient(135deg, rgba(210,24,69,.92), rgba(82,8,31,.94))", border: "1px solid rgba(255,255,255,.18)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.24)" }}
+            >
+              <div className="absolute inset-0 opacity-35" style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(255,255,255,.22) 0px, rgba(255,255,255,.22) 1px, transparent 1px, transparent 7px)" }} />
+              <span className="relative text-3xl drop-shadow-lg">✦</span>
+              <span className="relative text-[9px] font-bold tracking-[.28em] uppercase text-white/90">Reveal your card</span>
+              <span className="relative text-[10px] text-white/70">Scratch to uncover</span>
+              <div className="relative w-24 h-1 rounded-full bg-black/25 overflow-hidden">
+                <motion.div className="h-full rounded-full bg-white" animate={{ width: `${scratchProgress * 100}%` }} />
+              </div>
+            </motion.div>
+          )}
         </div>
         <div className="absolute inset-0" style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
           <CardFace card={card} visible={faceVisible} />
         </div>
       </motion.div>
-
       {!flipped && (
-        <motion.div
-          animate={{ opacity: [0.4, 1, 0.4] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-2 left-0 right-0 text-center"
-        >
-          <span className="text-[9px] text-white/40 uppercase tracking-widest">Tap to reveal</span>
-        </motion.div>
+        <div className="absolute -bottom-5 left-0 right-0 text-center pointer-events-none">
+          <span className="text-[9px] text-muted-foreground uppercase tracking-widest">Scratch to reveal · or press enter</span>
+        </div>
       )}
     </motion.div>
   );
@@ -170,6 +206,13 @@ export default function TarotPage({ companionId }: TarotPageProps) {
   const [result, setResult] = useState<TarotReadingResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [flippedCount, setFlippedCount] = useState(0);
+  const [lightMode, setLightMode] = useState(() => document.documentElement.classList.contains("light"));
+  const toggleTheme = () => {
+    const next = !lightMode;
+    setLightMode(next);
+    document.documentElement.classList.toggle("light", next);
+    try { localStorage.setItem("sugar_theme", next ? "light" : "dark"); } catch { /* storage unavailable */ }
+  };
 
   const handleTopicSelect = async (topicId: TarotTopicId) => {
     haptic("medium");
@@ -207,7 +250,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
   const allFlipped = result ? flippedCount >= result.cards.length : false;
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
+    <div className="tarot-page min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
       {/* Mystical ambient background */}
       <div className="fixed inset-0 pointer-events-none -z-10" aria-hidden>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[300px] opacity-[0.08]"
@@ -227,7 +270,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
           <h1 className="font-serif font-semibold text-sm text-gradient-red">Tarot Reading</h1>
           <p className="text-[10px] text-muted-foreground">A mystical companion-led spread</p>
         </div>
-        <span className="text-xl">🔮</span>
+        <div className="flex items-center gap-2"><button type="button" onClick={toggleTheme} aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} className="w-8 h-8 rounded-full glass-card grid place-items-center text-foreground">{lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}</button><span className="text-xl">🔮</span></div>
       </header>
 
       <main className="flex-1 overflow-y-auto px-4 py-5 pb-8">

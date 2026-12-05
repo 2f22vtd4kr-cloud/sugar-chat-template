@@ -263,3 +263,371 @@
 ::-webkit-scrollbar-thumb:hover { background: rgba(225,29,72,0.58); }
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
+
+
+/* ── Sugar companion-first product polish ─────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --lg-bg: rgba(255,255,255,0.045);
+  --lg-blur: blur(26px) saturate(175%);
+  --lg-border: 1px solid rgba(255,255,255,0.105);
+  --lg-shadow: 0 12px 34px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.075);
+}
+html.light {
+  color-scheme: light;
+  --background: 350 28% 97%;
+  --foreground: 345 24% 13%;
+  --border: 345 18% 87%;
+  --input: 345 18% 87%;
+  --ring: 348 83% 51%;
+  --card: 0 0% 100%;
+  --card-foreground: 345 24% 13%;
+  --card-border: 345 18% 88%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 345 24% 13%;
+  --sidebar-border: 345 18% 88%;
+  --sidebar-primary: 348 83% 51%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 350 25% 94%;
+  --sidebar-accent-foreground: 345 24% 13%;
+  --sidebar-ring: 348 83% 51%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 345 24% 13%;
+  --popover-border: 345 18% 88%;
+  --primary: 348 83% 48%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 350 22% 93%;
+  --secondary-foreground: 345 24% 18%;
+  --muted: 350 22% 93%;
+  --muted-foreground: 345 10% 43%;
+  --accent: 351 88% 57%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --button-outline: rgba(40,10,20,.12);
+  --badge-outline: rgba(40,10,20,.08);
+  --elevate-1: rgba(20,0,10,.025);
+  --elevate-2: rgba(20,0,10,.055);
+  --lg-bg: rgba(255,255,255,.72);
+  --lg-border: 1px solid rgba(130,35,65,.11);
+  --lg-shadow: 0 10px 30px rgba(92,18,43,.07), inset 0 1px 0 rgba(255,255,255,.9);
+}
+html.light body { background: hsl(350 28% 97%); }
+html.light .glass {
+  background: rgba(255,255,255,.68);
+  border-color: rgba(130,35,65,.12);
+}
+html.light .glass-card,
+html.light .glass-card-deep {
+  background: rgba(255,255,255,.76);
+  border: 1px solid rgba(130,35,65,.11);
+  box-shadow: 0 10px 28px rgba(92,18,43,.07), inset 0 1px 0 rgba(255,255,255,.9);
+}
+html.light .glass-nav {
+  background: rgba(255,250,251,.84);
+  border-top: 1px solid rgba(130,35,65,.12);
+  box-shadow: 0 -8px 30px rgba(92,18,43,.07);
+}
+html.light .glass-header {
+  background: rgba(255,250,251,.88);
+  border-bottom-color: rgba(130,35,65,.12);
+}
+html.light .text-white\/60 { color: rgba(40,20,28,.62); }
+html.light .text-white\/50 { color: rgba(40,20,28,.55); }
+html.light .text-white\/40 { color: rgba(40,20,28,.45); }
+html.light .theme-toggle { color: hsl(345 24% 18%); }
+.app-shell { isolation: isolate; }
+.theme-toggle { backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); }
+.nav-active-glass {
+  background: rgba(225,29,72,.15);
+  border: 1px solid rgba(225,29,72,.20);
+  box-shadow: 0 0 18px rgba(225,29,72,.12), inset 0 1px 0 rgba(255,255,255,.12);
+}
+html.light .nav-active-glass {
+  background: rgba(225,29,72,.09);
+  border-color: rgba(225,29,72,.16);
+  box-shadow: 0 4px 14px rgba(225,29,72,.08), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.sugar-home { animation: sugarHomeIn .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sugarHomeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.companion-tile {
+  background: #1a0a10;
+  border: 1px solid rgba(255,255,255,.11);
+  box-shadow: 0 12px 30px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.08);
+  transform: translateZ(0);
+}
+.companion-tile:focus-visible, .feature-tile:focus-visible, .theme-toggle:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.feature-tile {
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.feature-tile::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  right: -55px;
+  top: -55px;
+  border-radius: 50%;
+  background: rgba(225,29,72,.12);
+  filter: blur(22px);
+  pointer-events: none;
+}
+.feature-tile:active { transform: scale(.975); }
+.credit-chip { border-color: rgba(225,29,72,.18); }
+html.light .credit-chip { background: rgba(255,255,255,.82); }
+@media (prefers-reduced-motion: reduce) {
+  .sugar-home { animation: none; }
+  .feature-tile { transition: none; }
+}
+
+
+/* Light-mode polish for the shop and immersive tarot surfaces */
+html.light .shop-page [style*="rgba(255,255,255,0.04)"], html.light .shop-page [style*="rgba(255,255,255,0.05)"], html.light .shop-page [style*="rgba(255,255,255,0.06)"] { background: rgba(255,255,255,.84) !important; border-color: rgba(130,35,65,.13) !important; }
+html.light .shop-page .glass-header { background: rgba(255,250,251,.92) !important; }
+html.light .tarot-page > header { background: rgba(255,250,251,.92) !important; border-bottom-color: rgba(130,35,65,.13) !important; }
+html.light .tarot-page > header h1 { color: hsl(345 24% 18%); }
+html.light .tarot-page > header p { color: hsl(345 10% 43%); }
+html.light .tarot-page .glass-card { background: rgba(255,255,255,.82); border-color: rgba(130,35,65,.13) !important; }
+
+
+/* ── Complete page system: responsive rhythm, glass depth and light mode ── */
+.page-companions, .page-conversations, .page-credits, .page-plans, .page-settings,
+.page-inventory, .shop-page, .tarot-page, .conversation-page {
+  width: 100%;
+  max-width: 100%;
+}
+.page-companions > header, .page-conversations > header,
+.page-credits > header, .page-plans > header, .page-settings > header {
+  padding-bottom: .25rem;
+}
+.page-companions h1, .page-conversations h1, .page-credits h1,
+.page-plans h1, .page-settings h1 {
+  letter-spacing: -.035em;
+}
+.page-companions .glass-card, .page-conversations .glass-card,
+.page-credits .glass-card, .page-plans .glass-card,
+.page-settings .glass-card, .page-inventory .glass-card {
+  border-radius: 1.25rem;
+}
+.page-companions [role="button"]:focus-visible,
+.page-conversations [role="button"]:focus-visible,
+.page-inventory button:focus-visible,
+.shop-page button:focus-visible,
+.tarot-page button:focus-visible,
+.conversation-page button:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.page-conversations [role="button"] { min-height: 76px; }
+.page-inventory header, .shop-page header {
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+.page-credits .glass-card, .page-plans .glass-card,
+.page-settings .glass-card { box-shadow: var(--lg-shadow); }
+.appearance-card { min-height: 76px; }
+.conversation-page > header {
+  background: rgba(12,3,6,.88) !important;
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+}
+.conversation-page > main { scroll-behavior: smooth; }
+.conversation-page > main > div[style*="rgba(255,255,255,0.04)"] {
+  border-radius: 999px;
+}
+@media (min-width: 600px) {
+  .page-companions, .page-conversations, .page-credits,
+  .page-plans, .page-settings, .page-inventory, .shop-page,
+  .tarot-page, .conversation-page {
+    max-width: 448px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 360px) {
+  .page-companions, .page-conversations, .page-credits,
+  .page-plans, .page-settings { padding-inline: .875rem; }
+  .page-companions .grid, .page-inventory .grid { gap: .625rem; }
+  .conversation-page > header { gap: .5rem; padding-inline: .75rem; }
+  .conversation-page > header button { flex-shrink: 0; }
+}
+
+/* Light surfaces stay soft and readable without flattening the crimson identity. */
+html.light .page-companions .glass-card,
+html.light .page-conversations .glass-card,
+html.light .page-credits .glass-card,
+html.light .page-plans .glass-card,
+html.light .page-settings .glass-card,
+html.light .page-inventory [style*="rgba(255,255,255,0.04)"],
+html.light .page-inventory [style*="rgba(255,255,255,0.03)"] {
+  background: rgba(255,255,255,.82) !important;
+  border-color: rgba(130,35,65,.12) !important;
+  box-shadow: 0 10px 26px rgba(92,18,43,.055), inset 0 1px 0 rgba(255,255,255,.9);
+}
+html.light .page-companions .text-muted-foreground,
+html.light .page-conversations .text-muted-foreground,
+html.light .page-credits .text-muted-foreground,
+html.light .page-plans .text-muted-foreground,
+html.light .page-settings .text-muted-foreground,
+html.light .page-inventory .text-muted-foreground {
+  color: hsl(345 10% 43%);
+}
+html.light .page-conversations [style*="rgba(255,255,255,0.06)"],
+html.light .page-credits [style*="rgba(255,255,255,0.05)"],
+html.light .page-inventory [style*="rgba(255,255,255,0.05)"] {
+  background: rgba(80,25,42,.055) !important;
+}
+html.light .page-settings .bg-white\/5,
+html.light .page-settings .hover\:bg-white\/10:hover {
+  background: rgba(80,25,42,.055);
+}
+html.light .page-inventory header,
+html.light .shop-page header {
+  background: rgba(255,250,251,.92) !important;
+  border-color: rgba(130,35,65,.13) !important;
+}
+html.light .conversation-page > header {
+  background: rgba(255,250,251,.92) !important;
+  border-bottom-color: rgba(130,35,65,.13) !important;
+}
+html.light .conversation-page > header .text-foreground {
+  color: hsl(345 24% 18%);
+}
+html.light .conversation-page > main .text-muted-foreground {
+  color: hsl(345 10% 43%);
+}
+html.light .conversation-page > main [style*="rgba(255,255,255,0.07)"] {
+  background: rgba(255,255,255,.88) !important;
+  border-color: rgba(130,35,65,.12) !important;
+}
+html.light .conversation-page > main [style*="rgba(255,255,255,0.04)"] {
+  background: rgba(80,25,42,.06) !important;
+}
+html.light .conversation-page > div[style*="linear-gradient(to top"] {
+  background: linear-gradient(to top, rgba(255,250,251,1) 55%, rgba(255,250,251,0)) !important;
+}
+html.light .conversation-page .text-foreground { color: hsl(345 24% 18%); }
+html.light .page-credits .bg-card\/30,
+html.light .page-credits .bg-card\/50 { background: rgba(255,255,255,.8); }
+html.light .page-plans .text-foreground\/80 { color: hsl(345 18% 25%); }
+html.light .page-settings .border-red-900\/30 { border-color: rgba(185,28,65,.18); }
+html.light .page-settings .bg-red-950\/40 { background: rgba(225,29,72,.08); }
+html.light .page-settings .text-red-400 { color: hsl(348 68% 42%); }
+html.light .page-settings .bg-white\/10 { background: rgba(80,25,42,.09); }
+html.light .shop-page [style*="rgba(255,255,255,0.04)"],
+html.light .shop-page [style*="rgba(255,255,255,0.05)"],
+html.light .shop-page [style*="rgba(255,255,255,0.06)"] {
+  background: rgba(255,255,255,.84) !important;
+  border-color: rgba(130,35,65,.13) !important;
+}
+html.light .shop-page .text-foreground { color: hsl(345 24% 18%); }
+html.light .shop-page .text-muted-foreground { color: hsl(345 10% 43%); }
+html.light .tarot-page > header {
+  background: rgba(255,250,251,.94) !important;
+  border-bottom-color: rgba(130,35,65,.13) !important;
+}
+html.light .tarot-page > header h1 { color: hsl(345 24% 18%); }
+html.light .tarot-page > header p { color: hsl(345 10% 43%); }
+html.light .tarot-page .glass-card {
+  background: rgba(255,255,255,.84);
+  border-color: rgba(130,35,65,.13) !important;
+}
+html.light .tarot-page .text-foreground { color: hsl(345 24% 18%); }
+html.light .tarot-page .text-muted-foreground { color: hsl(345 10% 43%); }
+
+/* Motion should remain deliberate, and never block accessibility preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Unslop refinement: keep the Sugar crimson as the signature, quiet the chrome. */
+:root {
+  --lg-bg: rgba(255,255,255,.035);
+  --lg-border: 1px solid rgba(255,255,255,.075);
+  --lg-shadow: 0 8px 24px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.045);
+  --glow-red: 0 5px 18px rgba(0,0,0,.18);
+  --glow-red-lg: 0 8px 26px rgba(0,0,0,.20);
+}
+.app-shell .glow-red, .app-shell .glow-red-lg {
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+.app-shell .text-gradient-red {
+  background: none;
+  color: hsl(348 83% 65%);
+  -webkit-text-fill-color: currentColor;
+}
+html.light .app-shell .text-gradient-red {
+  color: hsl(348 72% 42%);
+}
+.app-shell .glass-card {
+  box-shadow: var(--lg-shadow);
+}
+.app-shell .glass-card-deep {
+  box-shadow: 0 12px 28px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.app-shell .glass-nav {
+  border-top-color: rgba(255,255,255,.075);
+  box-shadow: 0 -8px 24px rgba(0,0,0,.22);
+}
+html.light .app-shell .glass-nav {
+  border-top-color: rgba(130,35,65,.10);
+  box-shadow: 0 -6px 22px rgba(92,18,43,.055);
+}
+.app-shell .nav-active-glass {
+  background: rgba(225,29,72,.10);
+  border-color: rgba(225,29,72,.15);
+  box-shadow: none;
+}
+html.light .app-shell .nav-active-glass {
+  background: rgba(225,29,72,.075);
+  border-color: rgba(225,29,72,.12);
+  box-shadow: none;
+}
+.sugar-home > header .text-primary,
+.sugar-home section > div > div > .text-primary {
+  color: hsl(348 83% 65%);
+}
+.sugar-home .credit-chip {
+  box-shadow: 0 4px 14px rgba(0,0,0,.12);
+}
+.sugar-home .feature-tile {
+  box-shadow: 0 8px 22px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.sugar-home .feature-tile::after { opacity: .55; }
+.sugar-home .feature-tile:active { transform: scale(.985); }
+.sugar-home .companion-tile {
+  box-shadow: 0 10px 22px rgba(0,0,0,.18);
+}
+.sugar-home .text-\[10px\].uppercase {
+  letter-spacing: .12em;
+}
+html.light .sugar-home .feature-tile {
+  box-shadow: 0 8px 20px rgba(92,18,43,.055), inset 0 1px 0 rgba(255,255,255,.9);
+}
+html.light .sugar-home .credit-chip {
+  box-shadow: 0 4px 14px rgba(92,18,43,.055);
+}
+/* One red focal point per page; all surrounding surfaces stay neutral. */
+.sugar-home > section[style*="linear-gradient(125deg"] {
+  background: #a91537 !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.18) !important;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.shop-page .kinky-card {
+  border-color: rgba(225,29,72,.18) !important;
+}
+.shop-page button[style*="168,85,247"],
+.shop-page [style*="168,85,247"] {
+  color: hsl(348 68% 62%) !important;
+  border-color: rgba(225,29,72,.22) !important;
+}

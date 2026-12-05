@@ -6,7 +6,7 @@ import { useTelegram } from "@/context/TelegramContext";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
-import { Coins, Package, Zap, Flame } from "lucide-react";
+import { Coins, Package, Zap, Flame, LayoutGrid, Heart, Sparkles, Crown, Smile } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -66,12 +66,12 @@ function FlashBadge({ pct }: { pct: number }) {
 
 // ── Category tabs ─────────────────────────────────────────────────────────────
 const TABS = [
-  { id: "all",      label: "All",     icon: "✦" },
-  { id: "romantic", label: "Romantic",icon: "🌹" },
-  { id: "spicy",    label: "Spicy",   icon: "🌶️" },
-  { id: "kinky",    label: "Kinky",   icon: "🔮" },
-  { id: "luxury",   label: "Luxury",  icon: "👑" },
-  { id: "playful",  label: "Playful", icon: "🐱" },
+  { id: "all",      label: "All",      icon: LayoutGrid },
+  { id: "romantic", label: "Romantic", icon: Heart },
+  { id: "spicy",    label: "Spicy",    icon: Flame },
+  { id: "kinky",    label: "Kinky",    icon: Sparkles },
+  { id: "luxury",   label: "Luxury",   icon: Crown },
+  { id: "playful",  label: "Playful",  icon: Smile },
 ] as const;
 type Tab = typeof TABS[number]["id"];
 
@@ -85,10 +85,13 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
       initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }}
       whileTap={{ scale: 0.96 }}
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick(); } }}
       className={`relative rounded-2xl overflow-hidden cursor-pointer active:opacity-90 ${isKinky ? "kinky-card" : ""}`}
       style={{
         background: "rgba(255,255,255,0.04)",
-        border: `1px solid ${isKinky ? "rgba(168,85,247,0.22)" : "rgba(255,255,255,0.08)"}`,
+        border: `1px solid ${isKinky ? "rgba(225,29,72,0.22)" : "rgba(255,255,255,0.075)"}`,
       }}
     >
       {/* Color band */}
@@ -317,7 +320,7 @@ export default function ShopPage() {
 
   return (
     <AppLayout>
-      <div className="min-h-[100dvh] flex flex-col">
+      <div className="shop-page min-h-[100dvh] flex flex-col">
 
         {/* Header */}
         <header
@@ -368,7 +371,7 @@ export default function ShopPage() {
 
           {/* Category tabs */}
           <div ref={tabsRef} className="flex gap-2 pb-3 overflow-x-auto scrollbar-none">
-            {TABS.map(({ id, label, icon }) => {
+            {TABS.map(({ id, label, icon: Icon }) => {
               const active  = tab === id;
               const isKinky = id === "kinky";
               return (
@@ -378,12 +381,12 @@ export default function ShopPage() {
                   whileTap={{ scale: 0.93 }}
                   className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
                   style={{
-                    background: active ? (isKinky ? "rgba(168,85,247,0.24)" : "rgba(225,29,72,0.21)") : "rgba(255,255,255,0.05)",
-                    border: active ? `1px solid ${isKinky ? "rgba(168,85,247,0.50)" : "rgba(225,29,72,0.42)"}` : "1px solid rgba(255,255,255,0.08)",
-                    color: active ? (isKinky ? "#d8b4fe" : "hsl(348 76% 72%)") : "hsl(var(--muted-foreground))",
+                    background: active ? "rgba(225,29,72,0.16)" : "rgba(255,255,255,0.035)",
+                    border: active ? "1px solid rgba(225,29,72,0.28)" : "1px solid rgba(255,255,255,0.075)",
+                    color: active ? "hsl(348 76% 72%)" : "hsl(var(--muted-foreground))",
                   }}
                 >
-                  <span>{icon}</span>{label}
+                  <Icon className="w-3.5 h-3.5" strokeWidth={1.8} />{label}
                 </motion.button>
               );
             })}

@@ -75,7 +75,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
 const ADULT_KEY = "sugar_adult_confirmed";
 
 function NsfwGate({ children }: { children: ReactNode }) {
-  const { data: user, isLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
+  const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const qc = useQueryClient();
   const [localConfirmed, setLocalConfirmed] = useState(() => {
     try { return localStorage.getItem(ADULT_KEY) === "1"; } catch { return false; }

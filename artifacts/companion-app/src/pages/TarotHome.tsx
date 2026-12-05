@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, Compass, Sparkles, WandSparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, WandSparkles } from "lucide-react";
 import { useListCompanions, getListCompanionsQueryKey } from "@workspace/api-client-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { companionsForPreview } from "@/lib/demo-data";
+import { TarotArtwork } from "@/components/TarotArtwork";
+import { TAROT_CARDS } from "@workspace/tarot";
 import { useLocation } from "wouter";
 
-const riderWaiteArtwork = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_6079-Fb8t1duUFjqSgnnyhz12QHFWiHFOND.jpeg";
+const featuredCards = [TAROT_CARDS.find((card) => card.name === "The Fool")!, TAROT_CARDS.find((card) => card.name === "The Lovers")!, TAROT_CARDS.find((card) => card.name === "The Star")!];
 
 export default function TarotHome() {
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
@@ -27,26 +29,28 @@ export default function TarotHome() {
         </motion.header>
 
         <motion.section initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .06 }} className="tarot-intro glass-card">
-          <img src={riderWaiteArtwork} alt="A small archive of Rider–Waite–Smith tarot cards, including the Magician, Two of Swords, Queen of Pentacles and Ace of Cups" className="tarot-intro-art" />
+          <div className="tarot-intro-gallery" aria-hidden="true">
+            {featuredCards.map((card, index) => <div key={card.name} className={`tarot-hero-card tarot-hero-card-${index}`}><TarotArtwork card={card} className="tarot-hero-art" /></div>)}
+          </div>
           <div className="tarot-intro-shade" />
           <div className="tarot-intro-copy">
-            <p className="tarot-eyebrow">78 cards · your own interpretation</p>
-            <h2 className="font-serif text-2xl leading-tight sm:text-3xl">The cards aren&apos;t answers.<br />They&apos;re better questions.</h2>
-            <p className="max-w-sm text-sm leading-relaxed text-white/70">A thoughtful, companion-led pause. Explore the classic illustrated tradition or a contemporary color study, then open the symbolism only as far as you want to go.</p>
+            <p className="tarot-eyebrow">78 cards · 78 original illustrations</p>
+            <h2 className="font-serif text-2xl leading-tight sm:text-3xl">A little less fortune.<br />A little more feeling.</h2>
+            <p className="max-w-sm text-sm leading-relaxed text-white/70">Find the image that stays with you. Start there.</p>
           </div>
-          <div className="tarot-intro-foot"><span>MAJOR ARCANA</span><span>MINOR ARCANA</span><span>REFLECTION, NOT FORTUNE</span></div>
+          <div className="tarot-intro-foot"><span>22 MAJOR</span><span>56 MINOR</span><span>DRAW YOUR OWN MEANING</span></div>
         </motion.section>
 
         <section className="mt-7" aria-label="Choose a deck">
           <div className="mb-3 flex items-end justify-between"><div><p className="tarot-eyebrow">Choose your atmosphere</p><h2 className="font-serif text-2xl">Two ways in</h2></div><button className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Card guide</button></div>
           <div className="tarot-deck-choices">
             <button className={`tarot-deck-option ${deck === "classic" ? "is-selected" : ""}`} onClick={() => setDeck("classic")} aria-pressed={deck === "classic"}>
-              <span className="tarot-deck-preview tarot-deck-preview-classic"><span>XVII</span><Sparkles size={23} /><small>THE STAR</small></span>
-              <span className="tarot-deck-option-copy"><strong>The classic</strong><small>Rider–Waite–Smith · 1909</small></span><span className="tarot-radio" />
+              <span className="tarot-deck-preview tarot-deck-preview-classic"><TarotArtwork card={featuredCards[2]} className="tarot-deck-art-preview" /></span>
+              <span className="tarot-deck-option-copy"><strong>Classic symbolism</strong><small>Original illustrated deck</small></span><span className="tarot-radio" />
             </button>
             <button className={`tarot-deck-option ${deck === "modern" ? "is-selected" : ""}`} onClick={() => setDeck("modern")} aria-pressed={deck === "modern"}>
-              <span className="tarot-deck-preview tarot-deck-preview-modern"><span>XVII</span><Sparkles size={23} /><small>THE STAR</small></span>
-              <span className="tarot-deck-option-copy"><strong>Afterglow</strong><small>Contemporary color study</small></span><span className="tarot-radio" />
+              <span className="tarot-deck-preview tarot-deck-preview-modern"><TarotArtwork card={featuredCards[2]} deck="modern" className="tarot-deck-art-preview" /></span>
+              <span className="tarot-deck-option-copy"><strong>Afterglow</strong><small>Rose and violet palette</small></span><span className="tarot-radio" />
             </button>
           </div>
         </section>

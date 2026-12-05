@@ -1,10 +1,12 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, BookOpen, ChevronRight, Compass, RotateCcw, Sparkles, Circle, WandSparkles, Eye, Sprout, Crown, Scale, Heart, Infinity as InfinityMark, RotateCw, Landmark, Moon, MoonStar, CloudLightning, Rainbow, Flame, Waves, Sun, Globe2, Star, Orbit, Bird, Hand, BriefcaseBusiness, GitBranch, Flower2, Clock3, House, type LucideIcon } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronRight, Compass, RotateCcw, Sparkles, Heart, MoonStar, Flame, Waves, BriefcaseBusiness, GitBranch, Flower2, Clock3, House, type LucideIcon } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTelegram } from "@/context/TelegramContext";
 import { TAROT_TOPICS, drawCards, type TarotCard, type TarotTopicId } from "@workspace/tarot";
 import { getCardLongRead, TAROT_SOURCE } from "@/tarot/lore";
+import { AppLayout } from "@/components/layout/AppLayout";
+import { TarotArtwork } from "@/components/TarotArtwork";
 
 type Phase = "topic" | "loading" | "reveal";
 type RevealMode = "turn" | "scratch";
@@ -120,35 +122,15 @@ function CardBack({ mode, progress, onProgress, onScratchComplete, revealed }: {
 }
 
 const topicMarks: LucideIcon[] = [Heart, Flame, BriefcaseBusiness, Compass, GitBranch, Flower2, Waves, Clock3, MoonStar, House];
-const classicArtwork = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_6079-Fb8t1duUFjqSgnnyhz12QHFWiHFOND.jpeg";
-const classicArtworkCells: Record<string, [number, number]> = {
-  "The Magician": [0, 0], "Two of Swords": [1, 0], "Queen of Pentacles": [2, 0], "Ace of Cups": [3, 0],
-  "The Hanged Man": [0, 1], "Three of Wands": [1, 1], "The Lovers": [2, 1], "Ten of Cups": [3, 1],
-};
-const majorMarks: Record<string, LucideIcon> = {
-  "The Fool": Bird, "The Magician": WandSparkles, "The High Priestess": MoonStar, "The Empress": Sprout,
-  "The Emperor": Crown, "The Hierophant": Landmark, "The Lovers": Heart, "The Chariot": Compass,
-  Strength: Hand, "The Hermit": Eye, "Wheel of Fortune": RotateCw, Justice: Scale,
-  "The Hanged Man": Circle, Death: InfinityMark, Temperance: Waves, "The Devil": Flame,
-  "The Tower": CloudLightning, "The Star": Star, "The Moon": Moon, "The Sun": Sun,
-  Judgement: Rainbow, "The World": Globe2,
-};
-
 function CardFace({ card, deck }: { card: DrawnCard; deck: DeckStyle }) {
   const meaning = card.reversed ? card.meaningReversed : card.meaningUpright;
   const symbolism = getCardLongRead(card);
-  const classicCell = classicArtworkCells[card.name];
-  const MajorMark = majorMarks[card.name] ?? Sparkles;
-  const courtMark = ({ 11: "P", 12: "N", 13: "Q", 14: "K" } as Record<number, string>)[card.number ?? 0];
   return (
     <div className={`tarot-card-face tarot-card-face-${deck} suit-${card.suit ?? "major"}`}>
       <div className="tarot-card-face-rule" />
       <div className="tarot-card-face-header"><span>{card.arcana === "major" ? String(card.number ?? 0).padStart(2, "0") : card.suit}</span><span>{card.position}</span></div>
-      <div className={`tarot-card-illustration ${classicCell && deck === "classic" ? "has-rws-art" : ""}`}>
-        {classicCell && deck === "classic" ? <span role="img" aria-label={`Rider–Waite–Smith ${card.name} illustration`} className="tarot-classic-art" style={{ backgroundImage: `url(${classicArtwork})`, backgroundPosition: `${classicCell[0] * 100 / 3}% ${classicCell[1] * 100}%` }} />
-          : card.arcana === "major" ? <><span className="tarot-illustration-halo" /><MajorMark className="tarot-major-mark" size={32} strokeWidth={1.1} /><span className="tarot-illustration-rule" /></>
-          : courtMark ? <span className="tarot-court-mark">{courtMark}</span>
-          : <span className="tarot-card-pips" aria-hidden="true">{Array.from({ length: Math.min(card.number ?? 1, 10) }, (_, index) => <span key={index} />)}</span>}
+      <div className="tarot-card-illustration">
+        <TarotArtwork card={card} deck={deck} className="tarot-card-art" />
         <small>{(card.keywords[0] ?? "INSIGHT").toUpperCase()}</small>
       </div>
       <h3>{card.name}{card.reversed ? <span className="tarot-reversed-label"> · reversed</span> : null}</h3>
@@ -229,8 +211,8 @@ export default function TarotPage({ companionId }: { companionId: string }) {
   };
 
   return (
-    <div className={`tarot-page tarot-experience tarot-deck-${deck} min-h-[100dvh] flex flex-col bg-background mx-auto relative overflow-hidden`}>
-      <div className="tarot-ambient" aria-hidden="true"><span /><span /><span /></div>
+    <AppLayout>
+    <div className={`tarot-page tarot-experience tarot-deck-${deck} min-h-[100dvh] flex flex-col mx-auto relative overflow-hidden`}>
       <header className="tarot-experience-header">
         <button type="button" onClick={() => { haptic("light"); navigate(`/conversations/${companionId}`); }} className="tarot-icon-button" aria-label="Back to chat"><ArrowLeft size={18} /></button>
         <div className="min-w-0 flex-1"><p className="tarot-eyebrow">A quiet moment with {formatName(companionId)}</p><h1 className="font-serif text-lg">The reading room</h1></div>
@@ -257,7 +239,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
           {phase === "loading" && <motion.section key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="tarot-loading"><motion.span animate={{ rotate: 360 }} transition={{ duration: 9, repeat: Infinity, ease: "linear" }} className="tarot-loading-orbit"><Sparkles size={28} /></motion.span><p className="tarot-eyebrow">Shuffling with intention</p><h2 className="font-serif text-2xl">Making room for the question.</h2><p>The cards are finding their places. No answer is decided before you turn them.</p></motion.section>}
 
           {phase === "reveal" && result && <motion.section key="reveal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="tarot-stage tarot-reading-stage">
-            <div className="tarot-reading-title"><div><p className="tarot-eyebrow">{deck === "classic" ? "Rider–Waite–Smith" : "Afterglow · contemporary color study"}</p><h2 className="font-serif text-3xl">{result.topicLabel}</h2><p>{companionName} laid the cards with you. Turn each when it feels right.</p></div><button className="tarot-back-link" onClick={() => setPhase("topic")}><ArrowLeft size={15} /> Change question</button></div>
+            <div className="tarot-reading-title"><div><p className="tarot-eyebrow">{deck === "classic" ? "Classic symbolism · original art" : "Afterglow · contemporary color study"}</p><h2 className="font-serif text-3xl">{result.topicLabel}</h2><p>{companionName} laid the cards with you. Turn each when it feels right.</p></div><button className="tarot-back-link" onClick={() => setPhase("topic")}><ArrowLeft size={15} /> Change question</button></div>
             {previewReading && <p className="tarot-preview-note" role="status">Local preview reading · no AI or account connection required</p>}
             <div className={`tarot-card-spread ${result.cards.length === 5 ? "is-five" : "is-three"}`}>
               {result.cards.map((card, index) => <FlipCard key={`${card.name}-${index}`} card={card} delay={index * .12} mode={revealMode} deck={deck} onFlipComplete={() => setFlippedCount((count) => Math.min(result.cards.length, count + 1))} />)}
@@ -273,5 +255,6 @@ export default function TarotPage({ companionId }: { companionId: string }) {
         </AnimatePresence>
       </main>
     </div>
+    </AppLayout>
   );
 }

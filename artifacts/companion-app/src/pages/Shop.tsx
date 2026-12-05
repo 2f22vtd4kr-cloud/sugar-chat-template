@@ -85,6 +85,9 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
       initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }}
       whileTap={{ scale: 0.96 }}
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick(); } }}
       className={`relative rounded-2xl overflow-hidden cursor-pointer active:opacity-90 ${isKinky ? "kinky-card" : ""}`}
       style={{
         background: "rgba(255,255,255,0.04)",

@@ -112,22 +112,17 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
         border: `1px solid ${isKinky ? "rgba(225,29,72,0.22)" : "rgba(255,255,255,0.075)"}`,
       }}
     >
-      {/* Color band */}
-      
-
+      <ItemArt itemId={item.id} emoji={item.emoji} gradient={item.gradient} />
       {isDiscounted && item.flashDiscountPct && (
-        <div className="absolute top-2.5 right-2.5 z-10">
+        <div className="absolute top-3 right-3 z-10">
           <FlashBadge pct={item.flashDiscountPct} />
         </div>
       )}
 
-      <div className="p-4 flex flex-col gap-3">
-        <div className="flex items-start gap-3">
-          <ItemArt itemId={item.id} emoji={item.emoji} />
-          <div className="flex-1 min-w-0 pt-0.5">
-            <p className="font-semibold text-sm leading-tight">{item.name}</p>
-            <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug line-clamp-2">{item.description}</p>
-          </div>
+      <div className="px-3.5 pt-3 pb-3.5 flex flex-col gap-3">
+        <div className="min-w-0">
+          <p className="font-serif font-semibold text-[15px] leading-tight">{item.name}</p>
+          <p className="text-[10px] text-muted-foreground mt-1 leading-snug line-clamp-2">{item.description}</p>
         </div>
 
         <div className="flex items-center justify-between">
@@ -186,7 +181,7 @@ function PurchaseModal({
               className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
               style={{ background: `linear-gradient(${item.gradient})`, opacity: 0.9 }}
             >
-              <ItemArt itemId={item.id} emoji={item.emoji} />
+              <ItemArt itemId={item.id} emoji={item.emoji} gradient={item.gradient} compact />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-serif font-bold text-lg leading-tight">{item.name}</h3>

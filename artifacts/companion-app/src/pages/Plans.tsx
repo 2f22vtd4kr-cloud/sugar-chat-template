@@ -123,7 +123,7 @@ export default function Plans() {
                     style={{ border: "1px solid " + accentColor + "55", background: isMonthly ? "linear-gradient(145deg, rgba(113,82,151,.18), rgba(255,255,255,.025))" : "linear-gradient(145deg, rgba(70,139,132,.16), rgba(255,255,255,.025))", boxShadow: "0 16px 34px rgba(0,0,0,.16)" }}>
                     {isMonthly && (
                       <div className="absolute top-3 right-3 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full"
-                        style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>
+                        style={{ background: "linear-gradient(135deg, #8063aa, #c08bb0)" }}>
                         <Sparkles className="w-3 h-3" /> {t("plans.most_popular")}
                       </div>
                     )}
@@ -151,10 +151,7 @@ export default function Plans() {
                         onClick={() => handleSubscribe(plan.id)}
                         disabled={loading !== null || isActive}
                         className="w-full h-11 rounded-xl font-semibold text-base gap-2"
-                        style={isMonthly
-                          ? { background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 20px rgba(225,29,72,0.3)" }
-                          : { background: "rgba(225,29,72,0.15)", color: "hsl(348 76% 65%)", border: "1px solid rgba(225,29,72,0.3)" }
-                        }
+                        style={{ background: isMonthly ? "linear-gradient(135deg, #8063aa, #c08bb0)" : "rgba(90,160,150,.15)", color: isMonthly ? "#fff" : "#9de0d2", border: "1px solid " + accentColor + "66", boxShadow: isMonthly ? "0 12px 24px rgba(128,99,170,.18)" : "none" }}
                       >
                         {loading === plan.id ? (
                           <span className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />

@@ -175,6 +175,13 @@ function Router() {
 
 // ── Root ──────────────────────────────────────────────────────────────────────
 function App() {
+  // Apply the saved appearance before any route (including immersive Tarot) paints.
+  useEffect(() => {
+    try {
+      document.documentElement.classList.toggle("light", localStorage.getItem("sugar_theme") === "light");
+    } catch { /* storage unavailable; keep the dark default */ }
+  }, []);
+
   return (
     <AppErrorBoundary>
       <QueryClientProvider client={queryClient}>

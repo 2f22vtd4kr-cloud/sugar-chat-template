@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Sparkles, RotateCcw, ChevronRight, Sun, Moon } from "lucide-react";
 import { useLocation } from "wouter";
@@ -123,7 +123,7 @@ function FlipCard({ card, delay, onFlipComplete }: { card: DrawnCard; delay: num
     }, 300);
   };
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (flipped) return;
     scratching.current = true;
     event.currentTarget.setPointerCapture(event.pointerId);

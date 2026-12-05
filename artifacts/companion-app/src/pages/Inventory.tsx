@@ -83,7 +83,7 @@ export default function InventoryPage() {
 
   return (
     <AppLayout>
-      <div className="min-h-[100dvh] flex flex-col">
+      <div className="page-inventory min-h-[100dvh] flex flex-col">
         {/* Header */}
         <header
           className="sticky top-0 z-40 flex items-center gap-3 px-4 py-3 border-b glass-header"

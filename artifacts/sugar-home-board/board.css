@@ -1,12 +1,19 @@
 /* Sugar — Home after the gate · design board 01 */
 
 :root {
-  /* five colours, nothing else */
+  /* ground, ink and one key carry the layout; the iris ramp and grain live in light and art, never under text */
   --ground: #090506;   /* velvet onyx, same as the gate backdrop */
   --surface: #160b0e;
   --ink: #f4ecec;
   --ink-muted: #9a8488;
   --key: #e8264f;      /* crimson — headlines, numbers, the one action */
+
+  --iris-lilac: #8b7cf6;
+  --iris-rose: #ff7ab6;
+  --iris-sun: #ffd36b;
+  --iris-mint: #9ff7c9;
+  --iris: linear-gradient(120deg, var(--iris-lilac) 0%, var(--iris-rose) 35%, var(--iris-sun) 60%, var(--iris-mint) 100%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --hair: rgba(244, 236, 236, 0.08);
   --hair-strong: rgba(244, 236, 236, 0.14);
@@ -309,6 +316,16 @@ button { font: inherit; color: inherit; }
     inset 0 0 0 1px rgba(255, 246, 243, 0.10),
     inset 0 1px 0 rgba(255, 246, 243, 0.14),
     0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--grain);
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 .credits-pill {
   height: 36px;

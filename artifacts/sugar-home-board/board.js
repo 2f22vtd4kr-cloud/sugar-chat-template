@@ -8,7 +8,8 @@
   new ResizeObserver(() => wrap.style.setProperty("--s", Math.min(1, wrap.clientWidth / 390))).observe(wrap);
 
   /* ── The pane: the age gate's fluted glass shader, ported 1:1
-        plus one uniform (uSettle) so it can live on as the home band ── */
+        plus one uniform (uSettle) so it can live on as the home band,
+        and the edge glow cycles the iris ramp per flute ── */
   const VERT = "attribute vec2 aPos;void main(){gl_Position=vec4(aPos,0.0,1.0);}";
   const FRAG = `
 precision highp float;
@@ -20,6 +21,8 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
  return mix(mix(hash2(i),hash2(i+vec2(1.0,0.0)),f.x),mix(hash2(i+vec2(0.0,1.0)),hash2(i+vec2(1.0,1.0)),f.x),f.y);}
 vec2 coverUv(vec2 uv){float a=uRes.x/uRes.y;vec2 s=a>uTexAspect?vec2(1.0,uTexAspect/a):vec2(a/uTexAspect,1.0);return (uv-0.5)*s+0.5;}
 vec3 scene(vec2 uv){return texture2D(uTex,clamp(coverUv(uv),0.002,0.998)).rgb;}
+vec3 iris(float k){float s=fract(k)*4.0;vec3 lilac=vec3(0.55,0.49,0.96);vec3 rose=vec3(1.0,0.48,0.71);vec3 sun=vec3(1.0,0.83,0.42);vec3 mint=vec3(0.62,0.97,0.79);
+ return s<1.0?mix(rose,sun,s):s<2.0?mix(sun,mint,s-1.0):s<3.0?mix(mint,lilac,s-2.0):mix(lilac,rose,s-3.0);}
 void main(){
  vec2 uv=gl_FragCoord.xy/uRes;uv.y=1.0-uv.y;float aspect=uRes.x/uRes.y;float t=uTime;
  vec2 d=uv-uPointer;d.y/=aspect;float r=length(d);float lens=1.0-smoothstep(0.0,0.46,r);lens*=lens*uLens;
@@ -44,16 +47,16 @@ void main(){
  float edge=exp(-pow((fx-0.085)*26.0,2.0))+0.6*exp(-pow((fx-0.925)*30.0,2.0));
  float streak=0.55+0.45*noise(vec2(id*3.7,guv.y*5.0-t*0.05));
  float flow=noise(vec2(id*9.1,guv.y*2.6-t*(0.10+0.14*h2)));flow=smoothstep(0.52,0.92,flow);
- vec3 hot=vec3(1.0,0.30,0.20);
+ vec3 hot=iris(h2*0.8+id*0.13);
  col+=hot*edge*streak*(0.10+0.95*lum*lum+0.30*lightFall)*(0.45+0.75*h2);
  col+=hot*rib*(0.035+0.30*lightFall)*(0.35+lum);
- col+=vec3(1.0,0.42,0.32)*flow*edge*0.30*(0.25+lum);col+=vec3(0.55,0.05,0.04)*flow*0.05;
+ col+=hot*flow*edge*0.30*(0.25+lum);col+=vec3(0.55,0.05,0.04)*flow*0.05;
  float glint=exp(-pow((fx-0.085)*60.0,2.0));col+=vec3(1.0,0.78,0.68)*glint*streak*(0.55*lum*lum*lum+0.22*lightFall*lum);
  vec2 vq=uv-vec2(0.5,mix(0.5,0.16,uSettle));col*=1.0-dot(vq,vq)*mix(0.95,1.6,uSettle);
  col*=mix(0.80,1.0,smoothstep(0.0,0.16,uv.y));col*=0.985+0.03*sin(t*0.8);
  col*=mix(0.0,1.0,smoothstep(0.0,0.75,uReveal));col*=mix(1.0,0.74,uSettle);
  col+=vec3(1.0,0.16,0.12)*uExit*uExit*(0.55+0.9*edge+0.5*lum);
- col+=(hash2(gl_FragCoord.xy+fract(t)*91.0)-0.5)*0.028;
+ col+=(hash2(gl_FragCoord.xy+fract(t)*91.0)-0.5)*0.05;
  gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);
 }`;
 

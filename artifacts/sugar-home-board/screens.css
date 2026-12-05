@@ -279,9 +279,9 @@
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--hair);
 }
-.tile-art.g1 { background: radial-gradient(120% 90% at 85% 10%, #ffd9d2 0%, rgba(255, 217, 210, 0) 45%), radial-gradient(100% 80% at 10% 100%, #e8264f 0%, rgba(232, 38, 79, 0) 60%), #160b0e; }
-.tile-art.g2 { background: radial-gradient(ellipse at 50% 120%, #e8264f 0%, rgba(232, 38, 79, 0) 55%), linear-gradient(200deg, #2b0710 0%, #090506 100%); }
-.tile-art.g3 { background: linear-gradient(160deg, #4a0a18 0%, #e8264f 45%, #ffd9d2 62%, #7a1030 84%, #090506 100%); }
+.tile-art.g1 { background: radial-gradient(120% 90% at 85% 10%, #ffd36b 0%, rgba(255, 211, 107, 0) 45%), radial-gradient(100% 80% at 10% 100%, #ff7ab6 0%, rgba(255, 122, 182, 0) 60%), #160b0e; }
+.tile-art.g2 { background: radial-gradient(ellipse at 50% 120%, #9ff7c9 0%, rgba(159, 247, 201, 0) 55%), radial-gradient(90% 70% at 15% 0%, #8b7cf6 0%, rgba(139, 124, 246, 0) 60%), #090506; }
+.tile-art.g3 { background: linear-gradient(160deg, #8b7cf6 0%, #ff7ab6 40%, #ffd36b 60%, #9ff7c9 82%, #090506 100%); }
 .tile-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile-art.tile-num,
 .tile-art.tile-word {
@@ -373,6 +373,33 @@
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
+}
+
+/* grain and iris light: the Wrapped texture, held to cards, art and the recap */
+.offer, .gift, .stat, .tile-art { position: relative; }
+.offer, .gift, .stat, .tile-art, .recap-card { isolation: isolate; overflow: hidden; }
+.offer::after, .gift::after, .stat::after, .tile-art::after, .recap-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--grain);
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.offer:not(.is-quiet)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -20%;
+  right: -20%;
+  top: -55%;
+  height: 100%;
+  background: var(--iris);
+  filter: blur(34px);
+  opacity: 0.32;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

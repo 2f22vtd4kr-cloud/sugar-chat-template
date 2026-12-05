@@ -18,7 +18,8 @@ export default function Dashboard() {
   const { isPremium, haptic } = useTelegram();
   const [, navigate] = useLocation();
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
-  const { data: companions, isLoading: companionsLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const { data: companionData, isLoading: companionsLoading, isError: companionsError } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companions = Array.isArray(companionData) ? companionData : [];
   const displayName = user?.firstName || user?.username || "there";
   const { data: streak } = useQuery<{ canClaimToday: boolean }>({
     queryKey: ["streak"],
@@ -132,7 +133,7 @@ export default function Dashboard() {
           ) : (
             <div className="glass-card rounded-2xl p-6 text-center">
               <Heart className="w-7 h-7 text-primary mx-auto mb-2" />
-              <p className="text-sm text-muted-foreground">Your next connection is just around the corner.</p>
+              <p className="text-sm text-muted-foreground">{companionsError || (companionData != null && !Array.isArray(companionData)) ? "Companions are unavailable in this frontend-only preview." : "Your next connection is just around the corner."}</p>
               <Link href="/companions" className="inline-flex mt-3 text-sm font-semibold text-primary">Explore companions</Link>
             </div>
           )}

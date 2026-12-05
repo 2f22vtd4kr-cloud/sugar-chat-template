@@ -41,7 +41,8 @@ export default function Companions() {
   const { t } = useTranslation();
   const { haptic } = useTelegram();
   const [, navigate] = useLocation();
-  const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const { data: companionData, isLoading, isError } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companions = Array.isArray(companionData) ? companionData : [];
 
   const openConversation = (companionId: string) => {
     haptic("medium");
@@ -67,8 +68,10 @@ export default function Companions() {
                 </div>
               </div>
             ))
+          ) : isError || (companionData != null && !Array.isArray(companionData)) ? (
+            <p className="col-span-2 glass-card rounded-2xl p-6 text-center text-sm text-muted-foreground">Companions are unavailable in this frontend-only preview.</p>
           ) : (
-            companions?.map((companion, i) => (
+            companions.map((companion, i) => (
               <motion.div
                 key={companion.id}
                 initial={{ opacity: 0, scale: 0.93 }}

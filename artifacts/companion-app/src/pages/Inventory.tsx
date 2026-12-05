@@ -199,6 +199,7 @@ export default function InventoryPage() {
                             <Gift className="w-3 h-3" />
                             {t("inventory.send_gift")}
                           </button>
+                          </div>
                         </div>
                       </motion.div>
                     ))}

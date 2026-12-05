@@ -683,12 +683,12 @@ html.light .sugar-home .credit-chip {
   background: rgba(12,9,14,.86);
   border-bottom-color: rgba(255,255,255,.10) !important;
 }
-.page-companions > header h1 { color: #f2a9bc; }
-.page-conversations > header h1 { color: #9bd6cf; }
-.page-credits > header h1 { color: #f0cb85; }
-.page-plans > header h1 { color: #d5c2f5; }
-.page-settings > header h1 { color: #f0dce2; }
-.tarot-page > header h1 { color: #c8b7ef; }
+.app-shell .page-companions > header h1 { color: #f2a9bc; }
+.app-shell .page-conversations > header h1 { color: #9bd6cf; }
+.app-shell .page-credits > header h1 { color: #f0cb85; }
+.app-shell .page-plans > header h1 { color: #d5c2f5; }
+.app-shell .page-settings > header h1 { color: #f0dce2; }
+.app-shell .tarot-page > header h1 { color: #c8b7ef; }
 .page-companions .glass-card {
   background: rgba(255,255,255,.025);
   border-color: rgba(255,255,255,.12);
@@ -725,12 +725,12 @@ html.light .page-conversations .glass-card {
   background: rgba(255,255,255,.88);
   border-color: rgba(80,35,55,.12);
 }
-html.light .page-companions > header h1 { color: #b74769; }
-html.light .page-conversations > header h1 { color: #287d75; }
-html.light .page-credits > header h1 { color: #9b6b1e; }
-html.light .page-plans > header h1 { color: #7656a5; }
-html.light .page-settings > header h1 { color: #6e4856; }
-html.light .tarot-page > header h1 { color: #7158a5; }
+html.light .app-shell .page-companions > header h1 { color: #b74769; }
+html.light .app-shell .page-conversations > header h1 { color: #287d75; }
+html.light .app-shell .page-credits > header h1 { color: #9b6b1e; }
+html.light .app-shell .page-plans > header h1 { color: #7656a5; }
+html.light .app-shell .page-settings > header h1 { color: #6e4856; }
+html.light .app-shell .tarot-page > header h1 { color: #7158a5; }
 @media (max-width: 360px) {
   .shop-page .grid { gap: .625rem; }
   .shop-page .grid [role="button"] > div:first-child { min-height: 7.5rem; }

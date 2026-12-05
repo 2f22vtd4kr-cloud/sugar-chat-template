@@ -81,37 +81,34 @@ function NsfwGate({ children }: { children: ReactNode }) {
     try { return localStorage.getItem(ADULT_KEY) === "1"; } catch { return false; }
   });
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div
-          className="w-8 h-8 border-2 rounded-full animate-spin"
-          style={{ borderColor: "hsl(348 76% 49%)", borderTopColor: "transparent" }}
-        />
-      </div>
-    );
-  }
-
-  // The server is the source of truth; the local flag only covers sessions
-  // where the profile could not be loaded, so the gate is still the first screen.
-  const confirmed = user ? user.adultConfirmed : localConfirmed;
+  // Keep the age gate as the first screen while the profile is loading.
+  // A local confirmation is a UI fallback; protected APIs must still enforce
+  // any server-side age policy independently.
+  const confirmed = Boolean(user?.adultConfirmed || localConfirmed);
 
   if (!confirmed) {
     return (
       <NsfwModal
         onConfirm={async () => {
           try {
-            await fetch(`${import.meta.env.BASE_URL}api/users/me`, {
+            const response = await fetch(`${import.meta.env.BASE_URL}api/users/me`, {
               method: "PATCH",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ adultConfirmed: true }),
             });
+            if (!response.ok) {
+              console.warn("[NsfwGate] server did not persist confirmation", response.status);
+            }
           } catch (err) {
             console.warn("[NsfwGate] could not persist confirmation", err);
           }
+
+          // The user has explicitly confirmed. Keep the UI usable if the
+          // profile API is temporarily unavailable, and retry server sync
+          // through the normal query lifecycle.
           try { localStorage.setItem(ADULT_KEY, "1"); } catch { /* storage unavailable */ }
-          await qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
           setLocalConfirmed(true);
+          await qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
         }}
       />
     );

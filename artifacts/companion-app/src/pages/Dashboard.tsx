@@ -78,7 +78,7 @@ export default function Dashboard() {
           <div className="absolute -right-8 -top-16 w-56 h-56 rounded-full border border-white/15" />
           <div className="absolute right-8 -bottom-20 w-48 h-48 rounded-full border border-white/10" />
           <div className="relative z-10 flex items-center justify-between">
-            <span className="text-[10px] font-bold tracking-[0.28em] text-white/65 uppercase">Start a conversation</span>
+            <span className="rounded-full border border-white/25 bg-black/25 px-3 py-1.5 text-[9px] font-bold tracking-[0.24em] text-white/85 uppercase backdrop-blur-md">Your private world</span>
             {isPremium && <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2 py-1 text-[9px] font-bold text-white"><Crown className="w-3 h-3" /> PREMIUM</span>}
           </div>
           <div className="relative z-10 flex items-end justify-between gap-4">

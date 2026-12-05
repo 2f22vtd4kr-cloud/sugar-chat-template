@@ -176,10 +176,6 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           <ArrowLeft className="w-4 h-4 text-foreground" />
         </button>
 
-        <button type="button" onClick={() => { const next = !lightMode; setLightMode(next); document.documentElement.classList.toggle("light", next); try { localStorage.setItem("sugar_theme", next ? "light" : "dark"); } catch { /* storage unavailable */ } }}
-          aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} className="w-8 h-8 rounded-full glass-card grid place-items-center text-foreground">
-          {lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-        </button>
         {isLoading ? (
           <>
             <Skeleton className="w-9 h-9 rounded-full bg-white/5" />
@@ -213,6 +209,10 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             </div>
           </>
         )}
+        <button type="button" onClick={() => { const next = !lightMode; setLightMode(next); document.documentElement.classList.toggle("light", next); try { localStorage.setItem("sugar_theme", next ? "light" : "dark"); } catch { /* storage unavailable */ } }}
+          aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} className="w-8 h-8 rounded-full glass-card grid place-items-center text-foreground">
+          {lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+        </button>
       </header>
 
       {/* Messages */}

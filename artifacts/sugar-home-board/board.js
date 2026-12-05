@@ -63,6 +63,19 @@ void main(){
   const fallback = $("#pane .pane-fallback");
   fallback.style.backgroundImage = `url(${window.SILHOUETTE})`;
 
+  /* The gate and Home share one pane but not one picture: Home gets its own velvet stage. */
+  const PANE_SRC = { gate: window.SILHOUETTE, home: "./img/home-band.png" };
+  const paneImages = {};
+  let uploadPane = () => {};
+  const showPaneImage = (key) => {
+    fallback.style.backgroundImage = `url(${PANE_SRC[key]})`;
+    const img = paneImages[key];
+    if (img?.complete && img.naturalWidth) uploadPane(img);
+  };
+  const homeImg = new Image();
+  homeImg.onload = () => { paneImages.home = homeImg; };
+  homeImg.src = PANE_SRC.home;
+
   const state = { exit: 0, exitT: 0, settle: 0, settleT: 0, reveal: reduced ? 1 : 0 };
   const target = { x: 0.5, y: 0.42, lens: 0 };
   const cur = { x: 0.5, y: 0.42, lens: 0, lx: 0.62, ly: 0.3 };
@@ -151,15 +164,19 @@ void main(){
       if (visible) raf = requestAnimationFrame(frame);
     };
 
+    uploadPane = (image) => {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+      gl.uniform1f(U.uTexAspect, image.naturalWidth / image.naturalHeight);
+    };
     const img = new Image();
     img.onload = () => {
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-      gl.uniform1f(U.uTexAspect, img.naturalWidth / img.naturalHeight);
+      paneImages.gate = img;
+      uploadPane(img);
       pane.classList.add("is-live");
       raf = requestAnimationFrame(frame);
     };
-    img.src = window.SILHOUETTE;
+    img.src = PANE_SRC.gate;
   })();
 
   /* ── Liquid glass (Glisse-style refraction via SVG displacement) ── */
@@ -273,6 +290,7 @@ void main(){
       state.exitT = 0;
       state.settleT = 1;
       applyGlass();
+      showPaneImage("home");
     });
     at(T + 40, () => markStep(2));
     at(T + 380, () => markStep(3));
@@ -290,6 +308,7 @@ void main(){
     screen.classList.remove("is-home", "is-leaving", "is-instant", "is-scrolled");
     home.scrollTop = 0;
     pane.style.transform = "";
+    showPaneImage("gate");
     state.exitT = 0; state.exit = 0; state.settleT = 0; state.settle = 0; state.reveal = reduced ? 1 : 0;
     void screen.offsetWidth;
   }
@@ -299,6 +318,7 @@ void main(){
     screen.classList.add("is-instant", "is-home");
     state.settleT = 1; state.settle = 1; state.reveal = 1;
     applyGlass();
+    showPaneImage("home");
   }
 
   $(".yes").addEventListener("click", confirmAge);

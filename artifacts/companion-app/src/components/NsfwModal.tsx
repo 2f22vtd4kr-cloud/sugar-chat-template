@@ -107,7 +107,7 @@ void main() {
   col += vec3(0.50, 0.10, 0.035) * pow(lum, 2.6);      // ember bloom in the lit glass
 
   // ── glass body ────────────────────────────────────────────────
-  float seam = smoothstep(0.0, 0.085, fx) * smoothstep(1.0, 0.93, fx);
+  float seam = smoothstep(0.0, 0.085, fx) * (1.0 - smoothstep(0.93, 1.0, fx));
   col *= mix(0.30, 1.0, seam);                          // groove between flutes
   col *= 0.80 + 0.34 * h * (0.5 + lum);                // uneven pane density
   col *= 1.0 - 0.34 * smoothstep(0.05, 0.5, abs(n)) * (1.0 - lum);
@@ -221,6 +221,7 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
     let start = 0;
     let prev = 0;
     let flutes = 46;
+    let renderFrame: ((now: number) => void) | null = null;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -230,6 +231,7 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       // ~46 flutes on a phone, never fatter than 22px on wide screens
       flutes = Math.round(Math.max(46, w / 22));
+      if (reduced && renderFrame) renderFrame(performance.now());
     };
     const ro = new ResizeObserver(resize);
     ro.observe(root);
@@ -293,6 +295,8 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
       if (!reduced) raf = requestAnimationFrame(frame);
     };
 
+    renderFrame = frame;
+
     const img = new Image();
     img.onload = () => {
       if (disposed) return;
@@ -301,7 +305,8 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.uniform1f(U.texAspect, img.naturalWidth / img.naturalHeight);
       setGlReady(true);
-      raf = requestAnimationFrame(frame);
+      if (reduced) frame(performance.now());
+      else raf = requestAnimationFrame(frame);
     };
     img.src = SILHOUETTE_URL;
 

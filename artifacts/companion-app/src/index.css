@@ -384,3 +384,12 @@ html.light .credit-chip { background: rgba(255,255,255,.82); }
   .sugar-home { animation: none; }
   .feature-tile { transition: none; }
 }
+
+
+/* Light-mode polish for the shop and immersive tarot surfaces */
+html.light .shop-page [style*="rgba(255,255,255,0.04)"], html.light .shop-page [style*="rgba(255,255,255,0.05)"], html.light .shop-page [style*="rgba(255,255,255,0.06)"] { background: rgba(255,255,255,.84) !important; border-color: rgba(130,35,65,.13) !important; }
+html.light .shop-page .glass-header { background: rgba(255,250,251,.92) !important; }
+html.light .tarot-page > header { background: rgba(255,250,251,.92) !important; border-bottom-color: rgba(130,35,65,.13) !important; }
+html.light .tarot-page > header h1 { color: hsl(345 24% 18%); }
+html.light .tarot-page > header p { color: hsl(345 10% 43%); }
+html.light .tarot-page .glass-card { background: rgba(255,255,255,.82); border-color: rgba(130,35,65,.13) !important; }

@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { useState } from "react";
+import { companionPortraitUrl } from "@/lib/artwork";
 
 function CompanionAvatar({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -84,7 +85,7 @@ export default function Companions() {
                   }}
                 >
                   <div className="relative aspect-square">
-                    <CompanionAvatar src={companion.avatarUrl} name={companion.name} />
+                    <CompanionAvatar src={companionPortraitUrl(companion.id, companion.avatarUrl)} name={companion.name} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: "radial-gradient(ellipse at bottom, rgba(225,29,72,0.22) 0%, transparent 70%)" }} />

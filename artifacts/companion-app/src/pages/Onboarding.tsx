@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useListCompanions, getListCompanionsQueryKey } from "@workspace/api-client-react";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
-import { Zap, ChevronRight, MessageCircle, Sparkles } from "lucide-react";
+import { Zap, ChevronRight, MessageCircle, Sparkles, Sun, Moon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 interface OnboardingProps {
@@ -124,6 +124,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
   const { t } = useTranslation();
   const { photoUrl, haptic } = useTelegram();
   const [step, setStep] = useState<"welcome" | "pick">("welcome");
+  const [lightMode, setLightMode] = useState(() => document.documentElement.classList.contains("light"));
   const [, navigate] = useLocation();
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
 
@@ -134,7 +135,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
   };
 
   return (
-    <div className="min-h-[100dvh] bg-background text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
+    <div className="onboarding-page min-h-[100dvh] bg-background text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
       {/* Ambient glows */}
       <div className="fixed inset-0 pointer-events-none -z-10" aria-hidden>
         <div
@@ -147,6 +148,14 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
         />
       </div>
 
+      <button type="button" onClick={() => {
+        const next = !lightMode; setLightMode(next);
+        document.documentElement.classList.toggle("light", next);
+        try { localStorage.setItem("sugar_theme", next ? "light" : "dark"); } catch { /* storage unavailable */ }
+      }} aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"}
+        className="absolute top-4 right-4 z-50 w-9 h-9 rounded-full glass-card grid place-items-center text-foreground">
+        {lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+      </button>
       <AnimatePresence mode="wait">
 
         {/* ── Step 1: Welcome ─────────────────────────────────────────── */}
@@ -170,16 +179,11 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
                 className="w-24 h-24 rounded-full overflow-hidden"
                 style={{
                   border: "2px solid rgba(225,29,72,0.6)",
-                  boxShadow: "0 0 32px rgba(225,29,72,0.4), 0 0 64px rgba(225,29,72,0.15)",
+                  boxShadow: "0 6px 20px rgba(0,0,0,0.22)",
                 }}
               >
                 <UserAvatar photoUrl={photoUrl} firstName={firstName} />
               </div>
-              {/* Pulse ring */}
-              <div
-                className="absolute inset-[-4px] rounded-full animate-ping opacity-20"
-                style={{ border: "2px solid hsl(348 76% 49%)" }}
-              />
             </motion.div>
 
             {/* Greeting */}
@@ -206,7 +210,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
               style={{
                 background: "rgba(225,29,72,0.12)",
                 border: "1px solid rgba(225,29,72,0.3)",
-                boxShadow: "0 0 16px rgba(225,29,72,0.15)",
+                boxShadow: "0 4px 14px rgba(0,0,0,0.14)",
               }}
             >
               <Zap className="w-4 h-4 text-yellow-400" fill="currentColor" />
@@ -221,7 +225,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-xs text-white/35 tracking-widest uppercase"
+              className="text-xs text-white/50"
             >
               {t("onboarding.companions_waiting", { count: companions?.length ?? 12 })}
             </motion.p>

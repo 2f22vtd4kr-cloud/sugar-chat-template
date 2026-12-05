@@ -109,7 +109,7 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
       className="group relative rounded-[22px] overflow-hidden cursor-pointer active:opacity-90 transition-transform duration-300 hover:-translate-y-1"
       style={{
         background: "rgba(255,255,255,0.04)",
-        border: `1px solid ${isKinky ? "rgba(225,29,72,0.22)" : "rgba(255,255,255,0.075)"}`,
+        border: `1px solid ${categoryAccent}44`,
       }}
     >
       <ItemArt itemId={item.id} emoji={item.emoji} gradient={item.gradient} />

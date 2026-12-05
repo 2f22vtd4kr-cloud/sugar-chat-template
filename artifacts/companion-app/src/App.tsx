@@ -72,9 +72,14 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
 }
 
 // ── NSFW Gate ────────────────────────────────────────────────────────────────
+const ADULT_KEY = "sugar_adult_confirmed";
+
 function NsfwGate({ children }: { children: ReactNode }) {
   const { data: user, isLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const qc = useQueryClient();
+  const [localOk, setLocalOk] = useState(() => {
+    try { return localStorage.getItem(ADULT_KEY) === "1"; } catch { return false; }
+  });
 
   if (isLoading) {
     return (
@@ -87,16 +92,24 @@ function NsfwGate({ children }: { children: ReactNode }) {
     );
   }
 
-  if (user && !user.adultConfirmed) {
+  // Server confirmation wins; when the API is unreachable (e.g. opened outside
+  // Telegram) fall back to a local confirmation so the gate still opens first.
+  const confirmed = user ? user.adultConfirmed : localOk;
+
+  if (!confirmed) {
     return (
       <NsfwModal
         onConfirm={async () => {
-          await fetch(`${import.meta.env.BASE_URL}api/users/me`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ adultConfirmed: true }),
-          });
-          await qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
+          try { localStorage.setItem(ADULT_KEY, "1"); } catch { /* storage unavailable */ }
+          if (user) {
+            await fetch(`${import.meta.env.BASE_URL}api/users/me`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ adultConfirmed: true }),
+            }).catch(() => undefined);
+            await qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
+          }
+          setLocalOk(true);
         }}
         onDecline={() => {
           (window as any).Telegram?.WebApp?.close();

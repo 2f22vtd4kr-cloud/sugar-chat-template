@@ -393,3 +393,158 @@ html.light .tarot-page > header { background: rgba(255,250,251,.92) !important; 
 html.light .tarot-page > header h1 { color: hsl(345 24% 18%); }
 html.light .tarot-page > header p { color: hsl(345 10% 43%); }
 html.light .tarot-page .glass-card { background: rgba(255,255,255,.82); border-color: rgba(130,35,65,.13) !important; }
+
+
+/* ── Complete page system: responsive rhythm, glass depth and light mode ── */
+.page-companions, .page-conversations, .page-credits, .page-plans, .page-settings,
+.page-inventory, .shop-page, .tarot-page, .conversation-page {
+  width: 100%;
+  max-width: 100%;
+}
+.page-companions > header, .page-conversations > header,
+.page-credits > header, .page-plans > header, .page-settings > header {
+  padding-bottom: .25rem;
+}
+.page-companions h1, .page-conversations h1, .page-credits h1,
+.page-plans h1, .page-settings h1 {
+  letter-spacing: -.035em;
+}
+.page-companions .glass-card, .page-conversations .glass-card,
+.page-credits .glass-card, .page-plans .glass-card,
+.page-settings .glass-card, .page-inventory .glass-card {
+  border-radius: 1.25rem;
+}
+.page-companions [role="button"]:focus-visible,
+.page-conversations [role="button"]:focus-visible,
+.page-inventory button:focus-visible,
+.shop-page button:focus-visible,
+.tarot-page button:focus-visible,
+.conversation-page button:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.page-conversations [role="button"] { min-height: 76px; }
+.page-inventory header, .shop-page header {
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+.page-credits .glass-card, .page-plans .glass-card,
+.page-settings .glass-card { box-shadow: var(--lg-shadow); }
+.appearance-card { min-height: 76px; }
+.conversation-page > header {
+  background: rgba(12,3,6,.88) !important;
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+}
+.conversation-page > main { scroll-behavior: smooth; }
+.conversation-page > main > div[style*="rgba(255,255,255,0.04)"] {
+  border-radius: 999px;
+}
+@media (min-width: 600px) {
+  .page-companions, .page-conversations, .page-credits,
+  .page-plans, .page-settings, .page-inventory, .shop-page,
+  .tarot-page, .conversation-page {
+    max-width: 448px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 360px) {
+  .page-companions, .page-conversations, .page-credits,
+  .page-plans, .page-settings { padding-inline: .875rem; }
+  .page-companions .grid, .page-inventory .grid { gap: .625rem; }
+  .conversation-page > header { gap: .5rem; padding-inline: .75rem; }
+  .conversation-page > header button { flex-shrink: 0; }
+}
+
+/* Light surfaces stay soft and readable without flattening the crimson identity. */
+html.light .page-companions .glass-card,
+html.light .page-conversations .glass-card,
+html.light .page-credits .glass-card,
+html.light .page-plans .glass-card,
+html.light .page-settings .glass-card,
+html.light .page-inventory [style*="rgba(255,255,255,0.04)"],
+html.light .page-inventory [style*="rgba(255,255,255,0.03)"] {
+  background: rgba(255,255,255,.82) !important;
+  border-color: rgba(130,35,65,.12) !important;
+  box-shadow: 0 10px 26px rgba(92,18,43,.055), inset 0 1px 0 rgba(255,255,255,.9);
+}
+html.light .page-companions .text-muted-foreground,
+html.light .page-conversations .text-muted-foreground,
+html.light .page-credits .text-muted-foreground,
+html.light .page-plans .text-muted-foreground,
+html.light .page-settings .text-muted-foreground,
+html.light .page-inventory .text-muted-foreground {
+  color: hsl(345 10% 43%);
+}
+html.light .page-conversations [style*="rgba(255,255,255,0.06)"],
+html.light .page-credits [style*="rgba(255,255,255,0.05)"],
+html.light .page-inventory [style*="rgba(255,255,255,0.05)"] {
+  background: rgba(80,25,42,.055) !important;
+}
+html.light .page-settings .bg-white\/5,
+html.light .page-settings .hover\:bg-white\/10:hover {
+  background: rgba(80,25,42,.055);
+}
+html.light .page-inventory header,
+html.light .shop-page header {
+  background: rgba(255,250,251,.92) !important;
+  border-color: rgba(130,35,65,.13) !important;
+}
+html.light .conversation-page > header {
+  background: rgba(255,250,251,.92) !important;
+  border-bottom-color: rgba(130,35,65,.13) !important;
+}
+html.light .conversation-page > header .text-foreground {
+  color: hsl(345 24% 18%);
+}
+html.light .conversation-page > main .text-muted-foreground {
+  color: hsl(345 10% 43%);
+}
+html.light .conversation-page > main [style*="rgba(255,255,255,0.07)"] {
+  background: rgba(255,255,255,.88) !important;
+  border-color: rgba(130,35,65,.12) !important;
+}
+html.light .conversation-page > main [style*="rgba(255,255,255,0.04)"] {
+  background: rgba(80,25,42,.06) !important;
+}
+html.light .conversation-page > div[style*="linear-gradient(to top"] {
+  background: linear-gradient(to top, rgba(255,250,251,1) 55%, rgba(255,250,251,0)) !important;
+}
+html.light .conversation-page .text-foreground { color: hsl(345 24% 18%); }
+html.light .page-credits .bg-card\/30,
+html.light .page-credits .bg-card\/50 { background: rgba(255,255,255,.8); }
+html.light .page-plans .text-foreground\/80 { color: hsl(345 18% 25%); }
+html.light .page-settings .border-red-900\/30 { border-color: rgba(185,28,65,.18); }
+html.light .page-settings .bg-red-950\/40 { background: rgba(225,29,72,.08); }
+html.light .page-settings .text-red-400 { color: hsl(348 68% 42%); }
+html.light .page-settings .bg-white\/10 { background: rgba(80,25,42,.09); }
+html.light .shop-page [style*="rgba(255,255,255,0.04)"],
+html.light .shop-page [style*="rgba(255,255,255,0.05)"],
+html.light .shop-page [style*="rgba(255,255,255,0.06)"] {
+  background: rgba(255,255,255,.84) !important;
+  border-color: rgba(130,35,65,.13) !important;
+}
+html.light .shop-page .text-foreground { color: hsl(345 24% 18%); }
+html.light .shop-page .text-muted-foreground { color: hsl(345 10% 43%); }
+html.light .tarot-page > header {
+  background: rgba(255,250,251,.94) !important;
+  border-bottom-color: rgba(130,35,65,.13) !important;
+}
+html.light .tarot-page > header h1 { color: hsl(345 24% 18%); }
+html.light .tarot-page > header p { color: hsl(345 10% 43%); }
+html.light .tarot-page .glass-card {
+  background: rgba(255,255,255,.84);
+  border-color: rgba(130,35,65,.13) !important;
+}
+html.light .tarot-page .text-foreground { color: hsl(345 24% 18%); }
+html.light .tarot-page .text-muted-foreground { color: hsl(345 10% 43%); }
+
+/* Motion should remain deliberate, and never block accessibility preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

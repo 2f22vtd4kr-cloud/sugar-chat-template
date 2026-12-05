@@ -7,6 +7,7 @@ import { formatDistanceToNow } from "date-fns";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "wouter";
 import { useTelegram } from "@/context/TelegramContext";
+import { companionPortraitUrl } from "@/lib/artwork";
 
 export default function Conversations() {
   const { t } = useTranslation();
@@ -63,7 +64,7 @@ export default function Conversations() {
                     style={{ background: "linear-gradient(135deg, rgba(225,29,72,0.05), transparent)" }} />
 
                   <div className="relative flex-shrink-0">
-                    <img src={conv.companion.avatarUrl} alt={conv.companion.name}
+                    <img src={companionPortraitUrl(conv.companionId, conv.companion.avatarUrl)} alt={conv.companion.name}
                       className="w-13 h-13 w-[52px] h-[52px] rounded-full object-cover border-2"
                       style={{ borderColor: "rgba(225,29,72,0.3)" }} />
                     <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full flex items-center justify-center"

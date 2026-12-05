@@ -3,7 +3,7 @@ import type { Message } from "@workspace/api-client-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Heart, MessageSquare, ExternalLink, Image as ImageIcon, Sparkles } from "lucide-react";
+import { ArrowLeft, Heart, MessageSquare, ExternalLink, Image as ImageIcon, Sparkles, Sun, Moon } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
@@ -142,6 +142,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   // User credits from conversation data isn't available here, use a fallback
   // We'll re-fetch via the Me query key we already have
   const [userCredits, setUserCredits] = useState(99);
+  const [lightMode, setLightMode] = useState(() => { try { return localStorage.getItem("sugar_theme") === "light"; } catch { return false; } });
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}api/users/me`)
       .then((r) => r.json())
@@ -150,7 +151,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   }, []);
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
+    <div className="conversation-page min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
       {/* Milestone celebration overlay */}
       {celebratingMilestone !== null && conversation && (
         <MilestoneCelebration
@@ -175,6 +176,10 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           <ArrowLeft className="w-4 h-4 text-foreground" />
         </button>
 
+        <button type="button" onClick={() => { const next = !lightMode; setLightMode(next); document.documentElement.classList.toggle("light", next); try { localStorage.setItem("sugar_theme", next ? "light" : "dark"); } catch { /* storage unavailable */ } }}
+          aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} className="w-8 h-8 rounded-full glass-card grid place-items-center text-foreground">
+          {lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+        </button>
         {isLoading ? (
           <>
             <Skeleton className="w-9 h-9 rounded-full bg-white/5" />

@@ -5,6 +5,7 @@ import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { Zap, ChevronRight, MessageCircle, Sparkles, Sun, Moon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { companionPortraitUrl } from "@/lib/artwork";
 
 interface OnboardingProps {
   firstName: string;
@@ -63,7 +64,7 @@ function CompanionCard({
       className="w-full text-left group focus:outline-none"
     >
       <div
-        className="rounded-2xl overflow-hidden relative"
+        className="rounded-[22px] overflow-hidden relative transition-transform duration-300 group-hover:-translate-y-1"
         style={{
           background: "rgba(255,255,255,0.04)",
           border: "1px solid rgba(255,255,255,0.08)",
@@ -78,7 +79,7 @@ function CompanionCard({
             </div>
           ) : (
             <img
-              src={companion.avatarUrl}
+              src={companionPortraitUrl(companion.id, companion.avatarUrl)}
               alt={companion.name}
               className="w-full h-full object-cover transition-transform duration-500 group-active:scale-[1.02]"
               onError={() => setImgFailed(true)}

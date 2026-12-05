@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { useState } from "react";
+import { companionPortraitUrl } from "@/lib/artwork";
 
 function CompanionAvatar({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -75,7 +76,7 @@ export default function Companions() {
                 transition={{ delay: 0.1 + i * 0.08, type: "spring", stiffness: 300, damping: 25 }}
               >
                 <div
-                  className="glass-card rounded-2xl overflow-hidden group cursor-pointer"
+                  className="glass-card rounded-[22px] overflow-hidden group cursor-pointer transition-transform duration-300 hover:-translate-y-1"
                   onClick={() => openConversation(companion.id)}
                   role="button"
                   tabIndex={0}
@@ -83,17 +84,17 @@ export default function Companions() {
                     if (event.key === "Enter" || event.key === " ") openConversation(companion.id);
                   }}
                 >
-                  <div className="relative aspect-square">
-                    <CompanionAvatar src={companion.avatarUrl} name={companion.name} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="relative aspect-[.76]">
+                    <CompanionAvatar src={companionPortraitUrl(companion.id, companion.avatarUrl)} name={companion.name} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: "radial-gradient(ellipse at bottom, rgba(225,29,72,0.22) 0%, transparent 70%)" }} />
-                    <div className="absolute bottom-2 left-2 right-2">
-                      <h3 className="font-serif font-semibold text-white text-sm drop-shadow-sm">{companion.name}</h3>
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <h3 className="font-serif font-semibold text-white text-[17px] leading-tight drop-shadow-sm">{companion.name}</h3>
                       <p className="text-[10px] text-white/60 line-clamp-1 mt-0.5">{companion.personality}</p>
                     </div>
                   </div>
-                  <div className="p-2.5 flex items-center justify-between">
+                  <div className="p-3 flex items-center justify-between bg-white/[0.025]">
                     <div className="flex items-center gap-1 text-muted-foreground">
                       <Coins className="w-3 h-3" />
                       <span className="text-[10px] font-medium">{companion.creditCostText} {t("companions.cost_per_msg")}</span>

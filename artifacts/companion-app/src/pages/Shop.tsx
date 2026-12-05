@@ -8,6 +8,7 @@ import { useLocation } from "wouter";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
 import { Coins, Package, Zap, Flame, LayoutGrid, Heart, Sparkles, Crown, Smile } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { shopArtworkUrl } from "@/lib/artwork";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface ShopItem {
@@ -33,20 +34,37 @@ interface PurchaseResult {
   discountPct: number;
 }
 
-// ── Item Art — real product photos with emoji fallback ─────────────────────
-function ItemArt({ itemId, emoji }: { itemId: string; emoji: string }) {
+// ── Item Art — editorial product photography with a designed fallback ───────
+function ItemArt({ itemId, emoji, gradient, compact = false }: { itemId: string; emoji: string; gradient: string; compact?: boolean }) {
   const [failed, setFailed] = useState(false);
-  if (failed) {
-    return <span className="text-4xl select-none flex-shrink-0">{emoji}</span>;
-  }
+  const artwork = shopArtworkUrl(itemId);
+  const showPhoto = Boolean(artwork) && !failed;
   return (
-    <div className="flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-white/5">
-      <img
-        src={`/shop/${itemId}.png`}
-        alt={itemId}
-        className="w-full h-full object-cover"
-        onError={() => setFailed(true)}
-      />
+    <div
+      className={`relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-[22px]"}`}
+      style={{ background: `linear-gradient(${gradient})` }}
+    >
+      {showPhoto ? (
+        <img
+          src={artwork!}
+          alt={itemId.replace(/_/g, " ")}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <>
+          <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-white/25" />
+          <div className="absolute -bottom-16 -left-5 h-36 w-36 rounded-full border border-white/20" />
+          <span className={`absolute inset-0 grid place-items-center select-none drop-shadow-xl ${compact ? "text-3xl" : "text-6xl"}`} aria-hidden="true">{emoji}</span>
+        </>
+      )}
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/35 via-transparent to-white/10" />
+      {!compact && (
+        <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.18em] text-white/90 backdrop-blur-md">
+          Sugar boutique
+        </span>
+      )}
     </div>
   );
 }
@@ -75,10 +93,15 @@ const TABS = [
 ] as const;
 type Tab = typeof TABS[number]["id"];
 
+const CATEGORY_ACCENTS: Record<Exclude<Tab, "all">, string> = {
+  romantic: "#f08b9c", spicy: "#c78bdf", kinky: "#e3a16c", luxury: "#e8c477", playful: "#7dcbb8",
+};
+const TAB_ACCENTS: Record<Tab, string> = { all: "#f1e8ea", ...CATEGORY_ACCENTS };
+
 // ── Item card ─────────────────────────────────────────────────────────────────
 function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
   const isDiscounted = item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
-  const isKinky      = item.category === "kinky";
+  const categoryAccent = CATEGORY_ACCENTS[item.category];
 
   return (
     <motion.div
@@ -88,28 +111,23 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
       role="button"
       tabIndex={0}
       onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick(); } }}
-      className={`relative rounded-2xl overflow-hidden cursor-pointer active:opacity-90 ${isKinky ? "kinky-card" : ""}`}
+      className="group relative rounded-[22px] overflow-hidden cursor-pointer active:opacity-90 transition-transform duration-300 hover:-translate-y-1"
       style={{
         background: "rgba(255,255,255,0.04)",
-        border: `1px solid ${isKinky ? "rgba(225,29,72,0.22)" : "rgba(255,255,255,0.075)"}`,
+        border: `1px solid ${categoryAccent}44`,
       }}
     >
-      {/* Color band */}
-      <div className="h-1.5 w-full" style={{ background: `linear-gradient(${item.gradient})` }} />
-
+      <ItemArt itemId={item.id} emoji={item.emoji} gradient={item.gradient} />
       {isDiscounted && item.flashDiscountPct && (
-        <div className="absolute top-2.5 right-2.5 z-10">
+        <div className="absolute top-3 right-3 z-10">
           <FlashBadge pct={item.flashDiscountPct} />
         </div>
       )}
 
-      <div className="p-4 flex flex-col gap-3">
-        <div className="flex items-start gap-3">
-          <ItemArt itemId={item.id} emoji={item.emoji} />
-          <div className="flex-1 min-w-0 pt-0.5">
-            <p className="font-semibold text-sm leading-tight">{item.name}</p>
-            <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug line-clamp-2">{item.description}</p>
-          </div>
+      <div className="px-3.5 pt-3 pb-3.5 flex flex-col gap-3">
+        <div className="min-w-0">
+          <p className="font-serif font-semibold text-[15px] leading-tight">{item.name}</p>
+          <p className="text-[10px] text-muted-foreground mt-1 leading-snug line-clamp-2">{item.description}</p>
         </div>
 
         <div className="flex items-center justify-between">
@@ -118,15 +136,15 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
               <span className="text-[10px] text-muted-foreground/50 line-through">{item.baseCreditsCost}</span>
             )}
             <div className="flex items-center gap-1">
-              <Coins className="w-3 h-3" style={{ color: isDiscounted ? "#fbbf24" : "hsl(348 76% 65%)" }} />
-              <span className="font-bold text-sm" style={{ color: isDiscounted ? "#fcd34d" : "hsl(348 76% 65%)" }}>
+              <Coins className="w-3 h-3" style={{ color: isDiscounted ? "#fbbf24" : categoryAccent }} />
+              <span className="font-bold text-sm" style={{ color: isDiscounted ? "#fcd34d" : categoryAccent }}>
                 {item.creditsCost}
               </span>
             </div>
           </div>
           <span
             className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full"
-            style={{ background: "rgba(225,29,72,0.09)", border: "1px solid rgba(225,29,72,0.18)", color: "hsl(348 76% 65%)" }}
+            style={{ background: `${categoryAccent}18`, border: `1px solid ${categoryAccent}44`, color: categoryAccent }}
           >
             +{item.affinityGain} bond
           </span>
@@ -168,7 +186,7 @@ function PurchaseModal({
               className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
               style={{ background: `linear-gradient(${item.gradient})`, opacity: 0.9 }}
             >
-              <ItemArt itemId={item.id} emoji={item.emoji} />
+              <ItemArt itemId={item.id} emoji={item.emoji} gradient={item.gradient} compact />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-serif font-bold text-lg leading-tight">{item.name}</h3>
@@ -373,7 +391,7 @@ export default function ShopPage() {
           <div ref={tabsRef} className="flex gap-2 pb-3 overflow-x-auto scrollbar-none">
             {TABS.map(({ id, label, icon: Icon }) => {
               const active  = tab === id;
-              const isKinky = id === "kinky";
+              const accent = TAB_ACCENTS[id];
               return (
                 <motion.button
                   key={id}
@@ -381,9 +399,9 @@ export default function ShopPage() {
                   whileTap={{ scale: 0.93 }}
                   className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
                   style={{
-                    background: active ? "rgba(225,29,72,0.16)" : "rgba(255,255,255,0.035)",
-                    border: active ? "1px solid rgba(225,29,72,0.28)" : "1px solid rgba(255,255,255,0.075)",
-                    color: active ? "hsl(348 76% 72%)" : "hsl(var(--muted-foreground))",
+                    background: active ? `${accent}20` : "rgba(255,255,255,0.035)",
+                    border: active ? `1px solid ${accent}66` : "1px solid rgba(255,255,255,0.075)",
+                    color: active ? accent : "hsl(var(--muted-foreground))",
                   }}
                 >
                   <Icon className="w-3.5 h-3.5" strokeWidth={1.8} />{label}
@@ -395,6 +413,19 @@ export default function ShopPage() {
 
         {/* Grid */}
         <div className="flex-1 px-4 pt-4 pb-28">
+          <div className="relative isolate overflow-hidden rounded-[26px] mb-5 min-h-[122px] p-4 flex flex-col justify-between border border-white/15"
+            style={{ background: "linear-gradient(118deg, #263d5c 0%, #63415f 52%, #b75c6d 100%)", boxShadow: "0 18px 38px rgba(0,0,0,.18)" }}>
+            <div className="absolute -right-7 -top-16 h-48 w-48 rounded-full border border-white/20" />
+            <div className="absolute right-12 -bottom-20 h-40 w-40 rounded-full border border-white/15" />
+            <div className="relative z-10 flex items-center gap-2 text-white/80">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span className="text-[9px] font-bold uppercase tracking-[.24em]">Objects of affection</span>
+            </div>
+            <div className="relative z-10">
+              <h2 className="font-serif text-[24px] leading-none text-white">Little things. Lasting chemistry.</h2>
+              <p className="mt-2 text-[11px] text-white/75">Choose a gesture that says a little more.</p>
+            </div>
+          </div>
           {isLoading ? (
             <div className="grid grid-cols-2 gap-3">
               {Array(8).fill(0).map((_, i) => (

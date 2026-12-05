@@ -12,6 +12,7 @@ import { format } from "date-fns";
 import { useQueryClient } from "@tanstack/react-query";
 import { GiftPanel, type GiftResult } from "@/components/GiftPanel";
 import { MilestoneCelebration } from "@/components/MilestoneCelebration";
+import { companionPortraitUrl } from "@/lib/artwork";
 
 interface ConversationDetailProps {
   companionId: string;
@@ -157,7 +158,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         <MilestoneCelebration
           milestone={celebratingMilestone}
           companionName={conversation.companion.name}
-          companionAvatar={conversation.companion.avatarUrl}
+          companionAvatar={companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl)}
           rewardCredits={milestoneRewardCredits}
           onClose={handleMilestoneClose}
         />
@@ -184,7 +185,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         ) : (
           <>
             <div className="relative">
-              <img src={conversation?.companion.avatarUrl} alt={conversation?.companion.name}
+              <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt={conversation?.companion.name}
                 className="w-9 h-9 rounded-full object-cover border-2" style={{ borderColor: "rgba(225,29,72,0.4)" }} />
               <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center"
                 style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>
@@ -238,7 +239,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
                 {shouldShowTimestamp(i) && (
                   <div className="py-2"><MessageTimestamp createdAt={msg.createdAt} /></div>
                 )}
-                <ChatBubble message={msg} avatarUrl={conversation?.companion.avatarUrl ?? ""} />
+                <ChatBubble message={msg} avatarUrl={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} />
               </div>
             ))}
           </AnimatePresence>

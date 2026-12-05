@@ -77,18 +77,18 @@ export default function Credits() {
     <AppLayout>
       <div className="page-credits p-4 pt-8 space-y-8">
         {/* Balance header */}
-        <header className="space-y-2 text-center">
+        <header className="relative overflow-hidden rounded-[28px] border border-white/15 p-6 space-y-2 text-center bg-gradient-to-br from-slate-800 via-violet-900/60 to-rose-900/60">
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="w-16 h-16 bg-primary/20 rounded-full mx-auto flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(255,105,180,0.3)]"
+            className="w-16 h-16 bg-white/15 border border-white/25 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg"
           >
-            <Coins className="w-8 h-8 text-primary" />
+            <Coins className="w-8 h-8 text-amber-200" />
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent"
+            className="text-5xl font-serif font-bold text-white tracking-tight"
           >
             {userLoading ? <Skeleton className="h-10 w-24 mx-auto" /> : user?.credits}
           </motion.h1>
@@ -96,7 +96,7 @@ export default function Credits() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.1 }}
-            className="text-muted-foreground text-sm uppercase tracking-widest"
+            className="text-white/75 text-[10px] font-semibold uppercase tracking-[.24em]"
           >
             Available Credits
           </motion.p>
@@ -122,8 +122,10 @@ export default function Credits() {
                 <Card
                   className={`relative overflow-hidden ${
                     pkg.popular
-                      ? "border-yellow-400/40 bg-yellow-400/5"
-                      : "border-white/5 bg-card/50"
+                      ? "border-yellow-300/40 bg-gradient-to-r from-amber-300/15 to-orange-400/5"
+                      : pkg.id === "premium"
+                        ? "border-violet-300/25 bg-gradient-to-r from-violet-400/15 to-fuchsia-400/5"
+                        : "border-teal-300/25 bg-gradient-to-r from-teal-400/10 to-sky-400/5"
                   }`}
                 >
                   {pkg.popular && (

@@ -96,7 +96,7 @@ export default function Settings() {
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>
+                  style={{ background: "linear-gradient(135deg, #456c82, #77609d)" }}>
                   <User className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -116,7 +116,7 @@ export default function Settings() {
                   </p>
                 </div>
               </div>
-              <div className="h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(225,29,72,0.2), transparent)" }} />
+              <div className="h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(138,111,183,0.35), transparent)" }} />
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{t("settings.premium")}</span>
                 <span className={isPremium ? "text-yellow-400 font-medium" : "text-muted-foreground"}>
@@ -144,10 +144,10 @@ export default function Settings() {
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground">
-                  <span className="rounded-xl border border-red-500/20 bg-red-500/10 px-2.5 py-2">
+                  <span className="rounded-xl border border-teal-400/20 bg-teal-400/10 px-2.5 py-2">
                     {t("settings.bonus_energy", { count: bonuses.extraEnergyPerDay })}
                   </span>
-                  <span className="rounded-xl border border-red-500/20 bg-red-500/10 px-2.5 py-2">
+                  <span className="rounded-xl border border-violet-400/20 bg-violet-400/10 px-2.5 py-2">
                     {t("settings.bonus_images", { count: bonuses.dailyImageCredits })}
                   </span>
                 </div>

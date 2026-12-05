@@ -1,3 +1,24 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+  <defs>
+    <linearGradient id="bg" x1="18" y1="8" x2="162" y2="172" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#263D5C"/>
+      <stop offset=".52" stop-color="#4B2348"/>
+      <stop offset="1" stop-color="#B64F70"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="50" y1="35" x2="131" y2="146" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF5F4"/>
+      <stop offset=".55" stop-color="#FFD8E4"/>
+      <stop offset="1" stop-color="#F0B7CF"/>
+    </linearGradient>
+    <filter id="shadow" x="20" y="18" width="140" height="148" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <rect width="180" height="180" rx="42" fill="url(#bg)"/>
+  <circle cx="140" cy="34" r="54" fill="#F8C9D8" fill-opacity=".12"/>
+  <circle cx="40" cy="148" r="56" fill="#9EDBD1" fill-opacity=".10"/>
+  <path d="M90 143C70 128 43 108 43 78C43 57 58 43 77 43C87 43 95 48 101 57C108 46 117 41 129 43C148 47 158 64 153 83C147 107 117 129 90 143Z" fill="#F5B6CE" fill-opacity=".18" filter="url(#shadow)"/>
+  <path d="M90 138C69 122 49 104 49 80C49 62 62 49 79 49C89 49 97 54 102 64C108 54 117 49 128 50C144 52 153 66 149 83C144 103 116 124 90 138Z" stroke="url(#mark)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 87C76 78 87 74 98 77C109 80 114 89 109 98C104 107 88 109 78 115C69 121 69 132 78 137" stroke="url(#mark)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M129 28L133 39L144 43L133 47L129 58L125 47L114 43L125 39L129 28Z" fill="#FFE4A7"/>
 </svg>

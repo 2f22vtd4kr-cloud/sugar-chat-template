@@ -87,8 +87,8 @@
   --destructive:  0 80% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --app-font-sans: 'Outfit', 'Inter', sans-serif;
-  --app-font-serif: Georgia, serif;
+  --app-font-sans: 'Figtree', 'Inter', sans-serif;
+  --app-font-serif: 'Archivo', 'Inter', sans-serif;
   --app-font-mono: Menlo, monospace;
   --radius: 1rem;
 
@@ -630,4 +630,109 @@ html.light .sugar-home .credit-chip {
 .shop-page [style*="168,85,247"] {
   color: hsl(348 68% 62%) !important;
   border-color: rgba(225,29,72,.22) !important;
+}
+
+
+/* ── Visual finish: let the artwork carry the emotion, not a single accent ── */
+.app-shell {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(132,54,86,.16), transparent 42%),
+    hsl(var(--background));
+}
+.app-shell .glass-card {
+  background: rgba(255,255,255,.035);
+  border-color: rgba(255,255,255,.09);
+}
+.app-shell .glass-nav {
+  background: rgba(12,10,16,.78);
+  backdrop-filter: blur(34px) saturate(175%);
+  -webkit-backdrop-filter: blur(34px) saturate(175%);
+}
+.sugar-home .companion-tile img,
+.page-companions .glass-card img {
+  backface-visibility: hidden;
+}
+.sugar-home .companion-tile {
+  border-color: rgba(255,255,255,.14);
+}
+.sugar-home .companion-tile:focus-visible,
+.page-companions [role="button"]:focus-visible {
+  outline-offset: 4px;
+}
+.shop-page {
+  background:
+    radial-gradient(ellipse at 8% 22%, rgba(199,139,223,.07), transparent 34%),
+    radial-gradient(ellipse at 95% 42%, rgba(125,203,184,.06), transparent 34%);
+}
+.shop-page .grid > div { min-width: 0; }
+.shop-page .grid [role="button"] {
+  min-width: 0;
+  min-height: 100%;
+  background: rgba(255,255,255,.045) !important;
+}
+.shop-page .grid [role="button"] > div:first-child {
+  min-height: 8.25rem;
+}
+.shop-page .grid [role="button"] img {
+  transform: scale(1.001);
+}
+.shop-page .grid [role="button"]:focus-visible {
+  outline-offset: 4px;
+}
+.shop-page .glass-header {
+  background: rgba(12,9,14,.86);
+  border-bottom-color: rgba(255,255,255,.10) !important;
+}
+.app-shell .page-companions > header h1 { color: #f2a9bc; }
+.app-shell .page-conversations > header h1 { color: #9bd6cf; }
+.app-shell .page-credits > header h1 { color: #f0cb85; }
+.app-shell .page-plans > header h1 { color: #d5c2f5; }
+.app-shell .page-settings > header h1 { color: #f0dce2; }
+.app-shell .tarot-page > header h1 { color: #c8b7ef; }
+.page-companions .glass-card {
+  background: rgba(255,255,255,.025);
+  border-color: rgba(255,255,255,.12);
+}
+.page-conversations .glass-card {
+  background: linear-gradient(125deg, rgba(89,160,154,.055), rgba(255,255,255,.025));
+}
+.feature-tile:nth-child(1) {
+  background: linear-gradient(145deg, rgba(225,29,72,.13), rgba(255,255,255,.025));
+}
+.feature-tile:nth-child(2) {
+  background: linear-gradient(145deg, rgba(132,96,190,.16), rgba(255,255,255,.025));
+}
+html.light .app-shell {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(225,29,72,.055), transparent 36%),
+    hsl(var(--background));
+}
+html.light .app-shell .glass-nav {
+  background: rgba(255,252,252,.82);
+}
+html.light .shop-page {
+  background:
+    radial-gradient(ellipse at 8% 22%, rgba(199,139,223,.09), transparent 34%),
+    radial-gradient(ellipse at 95% 42%, rgba(125,203,184,.08), transparent 34%);
+}
+html.light .shop-page .grid [role="button"] {
+  background: rgba(255,255,255,.92) !important;
+  border-color: rgba(80,35,55,.12) !important;
+  box-shadow: 0 12px 26px rgba(75,30,48,.08);
+}
+html.light .page-companions .glass-card,
+html.light .page-conversations .glass-card {
+  background: rgba(255,255,255,.88);
+  border-color: rgba(80,35,55,.12);
+}
+html.light .app-shell .page-companions > header h1 { color: #b74769; }
+html.light .app-shell .page-conversations > header h1 { color: #287d75; }
+html.light .app-shell .page-credits > header h1 { color: #9b6b1e; }
+html.light .app-shell .page-plans > header h1 { color: #7656a5; }
+html.light .app-shell .page-settings > header h1 { color: #6e4856; }
+html.light .app-shell .tarot-page > header h1 { color: #7158a5; }
+@media (max-width: 360px) {
+  .shop-page .grid { gap: .625rem; }
+  .shop-page .grid [role="button"] > div:first-child { min-height: 7.5rem; }
+  .shop-page .grid [role="button"] .font-serif { font-size: .9rem; }
 }

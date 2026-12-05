@@ -14,6 +14,7 @@ import { GiftPanel, type GiftResult } from "@/components/GiftPanel";
 import { MilestoneCelebration } from "@/components/MilestoneCelebration";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { conversationForPreview } from "@/lib/demo-data";
+import { AppLayout } from "@/components/layout/AppLayout";
 
 interface ConversationDetailProps {
   companionId: string;
@@ -161,7 +162,8 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   }, []);
 
   return (
-    <div className="conversation-page min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
+    <AppLayout showNavigation={false}>
+    <div className="conversation-page min-h-[100dvh] flex flex-col max-w-md mx-auto relative overflow-hidden">
       {/* Milestone celebration overlay */}
       {celebratingMilestone !== null && conversation && (
         <MilestoneCelebration
@@ -298,5 +300,6 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         )}
       </div>
     </div>
+    </AppLayout>
   );
 }

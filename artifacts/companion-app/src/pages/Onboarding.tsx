@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { AppLayout } from "@/components/layout/AppLayout";
 import { useListCompanions, getListCompanionsQueryKey } from "@workspace/api-client-react";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
@@ -138,7 +139,8 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
   };
 
   return (
-    <div className="onboarding-page min-h-[100dvh] bg-background text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
+    <AppLayout showNavigation={false}>
+    <div className="onboarding-page min-h-[100dvh] text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
       {/* Ambient glows */}
       <div className="fixed inset-0 pointer-events-none -z-10" aria-hidden>
         <div
@@ -327,5 +329,6 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
 
       </AnimatePresence>
     </div>
+    </AppLayout>
   );
 }

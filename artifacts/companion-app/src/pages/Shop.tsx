@@ -6,7 +6,7 @@ import { useTelegram } from "@/context/TelegramContext";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
-import { Coins, Package, Zap, Flame, LayoutGrid, Heart, Sparkles, Crown, Smile } from "lucide-react";
+import { Coins, Package, Zap, Flame, LayoutGrid, Heart, Sparkles, Crown, Smile, ShoppingBag } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { shopArtworkUrl } from "@/lib/artwork";
 
@@ -348,7 +348,6 @@ export default function ShopPage() {
           <div className="flex items-center justify-between pb-3">
             <div>
               <h1 className="font-serif font-bold text-lg">{t("shop.title")}</h1>
-              <p className="text-[10px] text-muted-foreground">{t("shop.subtitle")}</p>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -415,15 +414,13 @@ export default function ShopPage() {
         <div className="flex-1 px-4 pt-4 pb-28">
           <div className="relative isolate overflow-hidden rounded-[26px] mb-5 min-h-[122px] p-4 flex flex-col justify-between border border-white/15"
             style={{ background: "linear-gradient(118deg, #263d5c 0%, #63415f 52%, #b75c6d 100%)", boxShadow: "0 18px 38px rgba(0,0,0,.18)" }}>
-            <div className="absolute -right-7 -top-16 h-48 w-48 rounded-full border border-white/20" />
-            <div className="absolute right-12 -bottom-20 h-40 w-40 rounded-full border border-white/15" />
             <div className="relative z-10 flex items-center gap-2 text-white/80">
               <Sparkles className="h-3.5 w-3.5" />
               <span className="text-[9px] font-bold uppercase tracking-[.24em]">Objects of affection</span>
             </div>
             <div className="relative z-10">
               <h2 className="font-serif text-[24px] leading-none text-white">Little things. Lasting chemistry.</h2>
-              <p className="mt-2 text-[11px] text-white/75">Choose a gesture that says a little more.</p>
+              <p className="mt-2 text-[11px] text-white/75">Small gestures. Big feelings.</p>
             </div>
           </div>
           {isLoading ? (
@@ -434,7 +431,7 @@ export default function ShopPage() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-16 text-muted-foreground">
-              <span className="text-4xl">🛍️</span>
+              <ShoppingBag className="h-8 w-8 text-muted-foreground/50" aria-hidden="true" />
               <p className="text-sm">{t("shop.empty_category")}</p>
             </div>
           ) : (

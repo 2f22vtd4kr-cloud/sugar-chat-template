@@ -1,100 +1,360 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useTranslation } from "react-i18next";
-import { ShieldAlert } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import "./NsfwModal.css";
 
 interface NsfwModalProps {
   onConfirm: () => Promise<void>;
-  onDecline: () => void;
+  onDecline?: () => void;
 }
 
-export function NsfwModal({ onConfirm, onDecline }: NsfwModalProps) {
-  const { t } = useTranslation();
-  const [loading, setLoading] = useState(false);
+const SILHOUETTE_URL = `${import.meta.env.BASE_URL}age-gate/silhouette.jpg`;
+
+const VERT = `
+attribute vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+
+/**
+ * Fluted liquid glass.
+ * The silhouette lives behind a pane of ribbed glass: every flute is a
+ * cylindrical lens that refracts the scene, catches a moving key light on its
+ * shoulder and carries a slow film of liquid running down it. A soft liquid
+ * lens follows the pointer and bends the flutes around it.
+ */
+const FRAG = `
+precision highp float;
+uniform sampler2D uTex;
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec2 uPointer;   // 0..1, y down
+uniform vec2 uLight;     // 0..1, y down
+uniform float uLens;     // 0..1 pointer lens strength
+uniform float uReveal;   // 0..1 intro
+uniform float uExit;     // 0..1 confirm transition
+uniform float uFlutes;   // flute count across the width
+uniform float uTexAspect;
+
+float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+float hash2(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x),
+             mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+// "cover" fit of the silhouette, anchored so the figure stays centred
+vec2 coverUv(vec2 uv) {
+  float a = uRes.x / uRes.y;
+  vec2 s = a > uTexAspect ? vec2(1.0, uTexAspect / a) : vec2(a / uTexAspect, 1.0);
+  return (uv - 0.5) * s + 0.5;
+}
+
+vec3 scene(vec2 uv) {
+  return texture2D(uTex, clamp(coverUv(uv), 0.002, 0.998)).rgb;
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  uv.y = 1.0 - uv.y;
+  float aspect = uRes.x / uRes.y;
+  float t = uTime;
+
+  // ── liquid lens under the pointer ─────────────────────────────
+  vec2 d = uv - uPointer;
+  d.x *= aspect;
+  float r = length(d);
+  float lensR = 0.30;
+  float lens = smoothstep(lensR, 0.0, r) * uLens;
+  vec2 guv = uv - (uv - uPointer) * lens * 0.22;     // bends the flutes themselves
+
+  // ── flute geometry ────────────────────────────────────────────
+  float fxp = guv.x * uFlutes;
+  float id = floor(fxp);
+  float fx = fract(fxp);
+  float h = hash(id + 3.0);
+  float h2 = hash(id * 1.7 + 11.0);
+  float n = fx - 0.5;                                  // -0.5..0.5 across one flute
+  float curve = n * (1.0 + 1.6 * n * n);               // steeper towards the shoulders
+
+  // ── what is behind the glass ──────────────────────────────────
+  vec2 par = (uPointer - 0.5) * vec2(-0.030, -0.018);  // depth parallax
+  vec2 sway = vec2(
+    sin(guv.y * 3.1 + t * 0.42) * 0.0050 + sin(guv.y * 7.3 - t * 0.31) * 0.0022,
+    sin(guv.x * 2.3 + t * 0.27) * 0.0040
+  );
+  float breathe = 1.0 + sin(t * 0.55) * 0.006;
+  float frost = mix(3.4, 1.0, uReveal) + uExit * 2.5;
+  float refr = (1.55 + h * 1.5) * frost / uFlutes;     // each flute smears the scene sideways
+  vec2 base = vec2((id + 0.5) / uFlutes, guv.y);
+  base = (base - 0.5) / breathe + 0.5 + par + sway;
+  base.y += (h2 - 0.5) * 0.010 + lens * 0.012;
+
+  vec3 col = vec3(0.0);
+  float wsum = 0.0;
+  for (int i = -3; i <= 3; i++) {
+    float o = float(i) / 3.0;
+    float w = 1.0 - 0.45 * abs(o);
+    vec2 p = base + vec2(curve * refr + o * refr * 0.42, o * 0.004 * frost);
+    col += scene(p) * w;
+    wsum += w;
+  }
+  col /= wsum;
+  float lum = dot(col, vec3(0.60, 0.30, 0.10));
+
+  // ── grade: deeper blacks, hotter reds ─────────────────────────
+  col = pow(col, vec3(1.22, 1.50, 1.50));
+  col *= vec3(1.42, 1.05, 1.05);
+  col += vec3(0.50, 0.10, 0.035) * pow(lum, 2.6);      // ember bloom in the lit glass
+
+  // ── glass body ────────────────────────────────────────────────
+  float seam = smoothstep(0.0, 0.085, fx) * smoothstep(1.0, 0.93, fx);
+  col *= mix(0.30, 1.0, seam);                          // groove between flutes
+  col *= 0.80 + 0.34 * h * (0.5 + lum);                // uneven pane density
+  col *= 1.0 - 0.34 * smoothstep(0.05, 0.5, abs(n)) * (1.0 - lum);
+
+  // key light travelling over the ribs
+  vec2 ld = (uv - uLight) * vec2(aspect, 1.0);
+  float lightFall = exp(-dot(ld, ld) * 2.4);
+  float side = clamp((uLight.x - uv.x) * 2.2, -0.42, 0.42);
+  float rib = exp(-pow((n - side) * 6.5, 2.0));
+  float edge = exp(-pow((fx - 0.085) * 26.0, 2.0)) + 0.6 * exp(-pow((fx - 0.925) * 30.0, 2.0));
+  float streak = 0.55 + 0.45 * noise(vec2(id * 3.7, guv.y * 5.0 - t * 0.05));
+
+  // film of liquid sliding down each flute
+  float flow = noise(vec2(id * 9.1, guv.y * 2.6 - t * (0.10 + 0.14 * h2)));
+  flow = smoothstep(0.52, 0.92, flow);
+
+  vec3 hot = vec3(1.0, 0.30, 0.20);
+  col += hot * edge * streak * (0.10 + 0.95 * lum * lum + 0.30 * lightFall) * (0.45 + 0.75 * h2);
+  col += hot * rib * (0.035 + 0.30 * lightFall) * (0.35 + lum);
+  col += vec3(1.0, 0.42, 0.32) * flow * edge * 0.30 * (0.25 + lum);
+  col += vec3(0.55, 0.05, 0.04) * flow * 0.05;
+
+  // lens: fresnel rim + inner lift, like a drop of glass on the pane
+  float rim = smoothstep(lensR * 0.55, lensR * 0.98, r) * smoothstep(lensR * 1.04, lensR * 0.98, r);
+  col += vec3(1.0, 0.36, 0.28) * rim * uLens * 0.16 * (0.4 + seam);
+  col *= 1.0 + lens * 0.26;
+
+  // ── finish ────────────────────────────────────────────────────
+  vec2 vq = uv - 0.5;
+  col *= 1.0 - dot(vq, vq) * 0.95;                      // vignette
+  col *= mix(0.80, 1.0, smoothstep(0.0, 0.16, uv.y));   // settle the top edge
+  col *= 0.985 + 0.03 * sin(t * 0.8);                   // slow pulse
+  col *= mix(0.0, 1.0, smoothstep(0.0, 0.75, uReveal));
+  col += vec3(1.0, 0.16, 0.12) * uExit * uExit * (0.55 + 0.9 * edge + 0.5 * lum);
+  col += (hash2(gl_FragCoord.xy + fract(t) * 91.0) - 0.5) * 0.028; // film grain
+
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;
+
+function compile(gl: WebGLRenderingContext, type: number, src: string) {
+  const s = gl.createShader(type)!;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(s);
+    gl.deleteShader(s);
+    throw new Error(log ?? "shader compile failed");
+  }
+  return s;
+}
+
+export function NsfwModal({ onConfirm }: NsfwModalProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const exitRef = useRef(false);
+  const [leaving, setLeaving] = useState(false);
+  const [glReady, setGlReady] = useState(false);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const canvas = canvasRef.current;
+    if (!root || !canvas) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" });
+    if (!gl) return; // CSS fallback stays visible
+
+    let raf = 0;
+    let disposed = false;
+    let program: WebGLProgram;
+    try {
+      program = gl.createProgram()!;
+      gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERT));
+      gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("link failed");
+    } catch (err) {
+      console.warn("[AgeGate] WebGL unavailable, using static glass", err);
+      return;
+    }
+    gl.useProgram(program);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(program, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const u = (name: string) => gl.getUniformLocation(program, name);
+    const U = {
+      res: u("uRes"), time: u("uTime"), pointer: u("uPointer"), light: u("uLight"),
+      lens: u("uLens"), reveal: u("uReveal"), exit: u("uExit"), flutes: u("uFlutes"),
+      texAspect: u("uTexAspect"),
+    };
+
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    // pointer state — target vs eased
+    const target = { x: 0.5, y: 0.42, lens: 0 };
+    const cur = { x: 0.5, y: 0.42, lens: 0, lx: 0.62, ly: 0.3 };
+    let lastInput = -1e9;
+    let reveal = reduced ? 1 : 0;
+    let exit = 0;
+    let start = 0;
+    let prev = 0;
+    let flutes = 46;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = root.clientWidth, h = root.clientHeight;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      // ~46 flutes on a phone, never fatter than 22px on wide screens
+      flutes = Math.round(Math.max(46, w / 22));
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(root);
+    resize();
+
+    const onMove = (e: PointerEvent) => {
+      const r = root.getBoundingClientRect();
+      target.x = (e.clientX - r.left) / r.width;
+      target.y = (e.clientY - r.top) / r.height;
+      target.lens = 1;
+      lastInput = performance.now();
+      root.style.setProperty("--px", (target.x - 0.5).toFixed(4));
+      root.style.setProperty("--py", (target.y - 0.5).toFixed(4));
+    };
+    const onLeave = () => {
+      target.lens = 0;
+      root.style.setProperty("--px", "0");
+      root.style.setProperty("--py", "0");
+    };
+    root.addEventListener("pointermove", onMove);
+    root.addEventListener("pointerdown", onMove);
+    root.addEventListener("pointerup", onLeave);
+    root.addEventListener("pointercancel", onLeave);
+    root.addEventListener("pointerleave", onLeave);
+
+    const frame = (now: number) => {
+      if (disposed) return;
+      if (!start) { start = now; prev = now; }
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      const t = (now - start) / 1000;
+
+      // idle: the light and the lens drift on their own
+      const idle = now - lastInput > 2600;
+      const ix = 0.5 + Math.sin(t * 0.33) * 0.30;
+      const iy = 0.40 + Math.sin(t * 0.21 + 1.3) * 0.24;
+      const tx = idle ? ix : target.x;
+      const ty = idle ? iy : target.y;
+      const tl = idle ? 0.55 : Math.max(target.lens, 0.55);
+
+      const k = 1 - Math.exp(-dt * (idle ? 1.6 : 7));
+      cur.x += (tx - cur.x) * k;
+      cur.y += (ty - cur.y) * k;
+      cur.lens += (tl - cur.lens) * (1 - Math.exp(-dt * 4));
+      const kl = 1 - Math.exp(-dt * 2.2);          // light trails the finger
+      cur.lx += (tx - cur.lx) * kl;
+      cur.ly += (ty - 0.08 - cur.ly) * kl;
+
+      reveal += (1 - reveal) * (1 - Math.exp(-dt * 1.5));
+      if (exitRef.current) exit += (1 - exit) * (1 - Math.exp(-dt * 3.2));
+
+      gl.uniform2f(U.res, canvas.width, canvas.height);
+      gl.uniform1f(U.time, reduced ? 0 : t);
+      gl.uniform2f(U.pointer, cur.x, cur.y);
+      gl.uniform2f(U.light, cur.lx, cur.ly);
+      gl.uniform1f(U.lens, reduced ? 0 : cur.lens);
+      gl.uniform1f(U.reveal, reveal);
+      gl.uniform1f(U.exit, exit);
+      gl.uniform1f(U.flutes, flutes);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      raf = requestAnimationFrame(frame);
+    };
+
+    const img = new Image();
+    img.onload = () => {
+      if (disposed) return;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.uniform1f(U.texAspect, img.naturalWidth / img.naturalHeight);
+      setGlReady(true);
+      raf = requestAnimationFrame(frame);
+    };
+    img.src = SILHOUETTE_URL;
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      root.removeEventListener("pointermove", onMove);
+      root.removeEventListener("pointerdown", onMove);
+      root.removeEventListener("pointerup", onLeave);
+      root.removeEventListener("pointercancel", onLeave);
+      root.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
 
   const handleConfirm = async () => {
-    setLoading(true);
+    if (leaving) return;
+    setLeaving(true);
+    exitRef.current = true;
     try {
-      await onConfirm();
+      (window as any).Telegram?.WebApp?.HapticFeedback?.impactOccurred?.("medium");
+    } catch { /* haptics are optional */ }
+    const minShow = new Promise((r) => setTimeout(r, 650));
+    try {
+      await Promise.all([onConfirm(), minShow]);
     } finally {
-      setLoading(false);
+      // if the gate is still mounted the confirmation did not go through
+      exitRef.current = false;
+      setLeaving(false);
     }
   };
 
   return (
-    <AnimatePresence>
-      <motion.div
-        key="nsfw-overlay"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[9999] flex items-center justify-center p-6"
-        style={{ background: "rgba(8,2,4,0.92)" }}
-      >
-        {/* Ambient glow blobs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full opacity-20"
-            style={{ background: "radial-gradient(circle, hsl(348 76% 49%) 0%, transparent 70%)", filter: "blur(60px)" }} />
-          <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full opacity-10"
-            style={{ background: "radial-gradient(circle, hsl(351 88% 62%) 0%, transparent 70%)", filter: "blur(40px)" }} />
-        </div>
+    <div
+      ref={rootRef}
+      className={`age-gate${glReady ? " is-live" : ""}${leaving ? " is-leaving" : ""}`}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="age-gate-title"
+    >
+      <div className="age-gate__fallback" style={{ backgroundImage: `url(${SILHOUETTE_URL})` }} aria-hidden="true" />
+      <canvas ref={canvasRef} className="age-gate__canvas" aria-hidden="true" />
 
-        <motion.div
-          initial={{ scale: 0.88, y: 20, opacity: 0 }}
-          animate={{ scale: 1, y: 0, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 300, damping: 25, delay: 0.1 }}
-          className="glass-card rounded-3xl p-8 max-w-sm w-full text-center space-y-6 relative"
-        >
-          {/* Icon */}
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 400, damping: 20, delay: 0.25 }}
-            className="w-20 h-20 mx-auto rounded-full flex items-center justify-center glow-red"
-            style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}
-          >
-            <ShieldAlert className="w-9 h-9 text-white" />
-          </motion.div>
-
-          {/* Text */}
-          <div className="space-y-3">
-            <h2 className="text-2xl font-serif font-bold text-gradient-red">
-              {t("nsfw.title")}
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("nsfw.body")}
-            </p>
-          </div>
-
-          {/* Divider */}
-          <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, rgba(225,29,72,0.3), transparent)" }} />
-
-          {/* Buttons */}
-          <div className="space-y-3">
-            <Button
-              onClick={handleConfirm}
-              disabled={loading}
-              className="w-full h-12 text-base font-semibold rounded-2xl glow-red"
-              style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}
-            >
-              {loading ? (
-                <span className="flex items-center gap-2">
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  {t("nsfw.confirm")}
-                </span>
-              ) : t("nsfw.confirm")}
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={onDecline}
-              className="w-full h-10 text-sm text-muted-foreground hover:text-foreground"
-            >
-              {t("nsfw.decline")}
-            </Button>
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+      <div className="age-gate__stage">
+        <h1 id="age-gate-title" className="age-gate__title">
+          <span className="age-gate__line age-gate__line--sm">ARE</span>
+          <span className="age-gate__line age-gate__line--sm">YOU</span>
+          <span className="age-gate__line age-gate__line--lg">18+?</span>
+        </h1>
+        <button type="button" className="age-gate__yes" onClick={handleConfirm} disabled={leaving}>
+          YES
+        </button>
+      </div>
+    </div>
   );
 }

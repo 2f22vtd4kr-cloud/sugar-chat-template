@@ -72,9 +72,14 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
 }
 
 // ── NSFW Gate ────────────────────────────────────────────────────────────────
+const ADULT_KEY = "sugar_adult_confirmed";
+
 function NsfwGate({ children }: { children: ReactNode }) {
   const { data: user, isLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const qc = useQueryClient();
+  const [localConfirmed, setLocalConfirmed] = useState(() => {
+    try { return localStorage.getItem(ADULT_KEY) === "1"; } catch { return false; }
+  });
 
   if (isLoading) {
     return (
@@ -87,19 +92,26 @@ function NsfwGate({ children }: { children: ReactNode }) {
     );
   }
 
-  if (user && !user.adultConfirmed) {
+  // The server is the source of truth; the local flag only covers sessions
+  // where the profile could not be loaded, so the gate is still the first screen.
+  const confirmed = user ? user.adultConfirmed : localConfirmed;
+
+  if (!confirmed) {
     return (
       <NsfwModal
         onConfirm={async () => {
-          await fetch(`${import.meta.env.BASE_URL}api/users/me`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ adultConfirmed: true }),
-          });
+          try {
+            await fetch(`${import.meta.env.BASE_URL}api/users/me`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ adultConfirmed: true }),
+            });
+          } catch (err) {
+            console.warn("[NsfwGate] could not persist confirmation", err);
+          }
+          try { localStorage.setItem(ADULT_KEY, "1"); } catch { /* storage unavailable */ }
           await qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
-        }}
-        onDecline={() => {
-          (window as any).Telegram?.WebApp?.close();
+          setLocalConfirmed(true);
         }}
       />
     );

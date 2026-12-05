@@ -91,12 +91,12 @@ const TABS = [
   { id: "luxury",   label: "Luxury",   icon: Crown },
   { id: "playful",  label: "Playful",  icon: Smile },
 ] as const;
-type Tab = typeof TABS[number]["id"];
+type Tab = typeof TABS[number]["id"];\n\nconst CATEGORY_ACCENTS: Record<Exclude<Tab, "all">, string> = {\n  romantic: "#f08b9c", spicy: "#c78bdf", kinky: "#e3a16c", luxury: "#e8c477", playful: "#7dcbb8",\n};\nconst TAB_ACCENTS: Record<Tab, string> = { all: "#f1e8ea", ...CATEGORY_ACCENTS };
 
 // ── Item card ─────────────────────────────────────────────────────────────────
 function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
   const isDiscounted = item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
-  const isKinky      = item.category === "kinky";
+  const categoryAccent = CATEGORY_ACCENTS[item.category];
 
   return (
     <motion.div
@@ -106,7 +106,7 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
       role="button"
       tabIndex={0}
       onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick(); } }}
-      className={`group relative rounded-[22px] overflow-hidden cursor-pointer active:opacity-90 transition-transform duration-300 hover:-translate-y-1 ${isKinky ? "kinky-card" : ""}`}
+      className="group relative rounded-[22px] overflow-hidden cursor-pointer active:opacity-90 transition-transform duration-300 hover:-translate-y-1"
       style={{
         background: "rgba(255,255,255,0.04)",
         border: `1px solid ${isKinky ? "rgba(225,29,72,0.22)" : "rgba(255,255,255,0.075)"}`,
@@ -131,15 +131,15 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
               <span className="text-[10px] text-muted-foreground/50 line-through">{item.baseCreditsCost}</span>
             )}
             <div className="flex items-center gap-1">
-              <Coins className="w-3 h-3" style={{ color: isDiscounted ? "#fbbf24" : "hsl(348 76% 65%)" }} />
-              <span className="font-bold text-sm" style={{ color: isDiscounted ? "#fcd34d" : "hsl(348 76% 65%)" }}>
+              <Coins className="w-3 h-3" style={{ color: isDiscounted ? "#fbbf24" : categoryAccent }} />
+              <span className="font-bold text-sm" style={{ color: isDiscounted ? "#fcd34d" : categoryAccent }}>
                 {item.creditsCost}
               </span>
             </div>
           </div>
           <span
             className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full"
-            style={{ background: "rgba(225,29,72,0.09)", border: "1px solid rgba(225,29,72,0.18)", color: "hsl(348 76% 65%)" }}
+            style={{ background: `${categoryAccent}18`, border: `1px solid ${categoryAccent}44`, color: categoryAccent }}
           >
             +{item.affinityGain} bond
           </span>

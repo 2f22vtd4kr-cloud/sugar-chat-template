@@ -44,11 +44,11 @@ const CARD_SUITS_SYMBOL: Record<string, string> = {
 function CardBack() {
   return (
     <div className="w-full h-full rounded-2xl flex items-center justify-center relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #1a0510 0%, #2d0a1a 50%, #0d0208 100%)", border: "1px solid rgba(225,29,72,0.3)" }}>
-      <div className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(45deg, rgba(225,29,72,0.04) 0px, rgba(225,29,72,0.04) 1px, transparent 1px, transparent 8px)" }} />
+      style={{ background: "linear-gradient(135deg, #17233e 0%, #35234f 48%, #111827 100%)", border: "1px solid rgba(220,190,128,0.38)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.12), 0 18px 36px rgba(0,0,0,.24)" }}>
+      <div className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(45deg, rgba(228,198,142,0.10) 0px, rgba(228,198,142,0.10) 1px, transparent 1px, transparent 9px)" }} />
       <div className="w-16 h-16 rounded-full flex items-center justify-center"
-        style={{ border: "2px solid rgba(225,29,72,0.4)", boxShadow: "0 0 24px rgba(225,29,72,0.2)" }}>
-        <span className="text-3xl">🔮</span>
+        style={{ border: "2px solid rgba(228,198,142,0.65)", boxShadow: "0 0 28px rgba(164,132,211,0.28), inset 0 0 18px rgba(228,198,142,0.08)" }}>
+        <span className="text-3xl">✧</span>
       </div>
     </div>
   );
@@ -57,23 +57,28 @@ function CardBack() {
 function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
   const meaning = card.reversed ? card.meaningReversed : card.meaningUpright;
   const suitSymbol = card.suit ? CARD_SUITS_SYMBOL[card.suit] ?? "✦" : "✦";
+  const palette = card.suit === "cups"
+    ? { top: "#123b47", mid: "#1c5961", bottom: "#102a39", edge: "#78c7c3", glow: "rgba(75,190,190,.20)" }
+    : card.suit === "wands"
+      ? { top: "#482415", mid: "#75401e", bottom: "#25140f", edge: "#e6b36b", glow: "rgba(226,160,80,.20)" }
+      : card.suit === "swords"
+        ? { top: "#1b3151", mid: "#344f78", bottom: "#111d32", edge: "#a8c5e8", glow: "rgba(105,160,220,.20)" }
+        : card.suit === "pentacles"
+          ? { top: "#263c2b", mid: "#4c663e", bottom: "#15261d", edge: "#c5d28b", glow: "rgba(150,190,110,.20)" }
+          : { top: "#45203a", mid: "#71324f", bottom: "#211326", edge: "#e5a0bd", glow: "rgba(220,120,170,.20)" };
 
   return (
     <div className="w-full h-full rounded-2xl overflow-hidden relative"
       style={{
-        background: card.reversed
-          ? "linear-gradient(135deg, #210812 0%, #3a0b1b 60%, #100308 100%)"
-          : "linear-gradient(135deg, #1a0510 0%, #2d0714 60%, #170308 100%)",
-        border: `1px solid ${card.reversed ? "rgba(225,29,72,0.35)" : "rgba(225,29,72,0.35)"}`,
-        boxShadow: card.reversed
-          ? "0 0 24px rgba(225,29,72,0.12), inset 0 1px 0 rgba(255,255,255,0.05)"
-          : "0 0 30px rgba(225,29,72,0.15), inset 0 1px 0 rgba(255,255,255,0.06)",
+        background: "linear-gradient(145deg, " + palette.top + " 0%, " + palette.mid + " 58%, " + palette.bottom + " 100%)",
+        border: "1px solid " + palette.edge + "88",
+        boxShadow: "0 16px 32px rgba(0,0,0,.24), 0 0 28px " + palette.glow + ", inset 0 1px 0 rgba(255,255,255,.10)",
         opacity: visible ? 1 : 0,
       }}>
       <div className="absolute inset-0 p-3 flex flex-col">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[9px] uppercase tracking-[0.3em] font-bold"
-            style={{ color: card.reversed ? "rgba(225,29,72,0.75)" : "rgba(225,29,72,0.7)" }}>
+            style={{ color: palette.edge }}>
             {card.position}
           </span>
           <span className="text-base">{suitSymbol}</span>
@@ -97,7 +102,7 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
 
         <div className="mt-auto pt-2 border-t border-white/5">
           <p className="text-[10px] leading-snug italic"
-            style={{ color: card.reversed ? "rgba(253,164,175,0.78)" : "rgba(253,164,175,0.75)" }}>
+            style={{ color: card.reversed ? "#f4c4d4" : "#f7e3bd" }}>
             {card.romanticFlavor}
           </p>
         </div>

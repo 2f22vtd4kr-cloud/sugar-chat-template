@@ -87,8 +87,8 @@
   --destructive:  0 80% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --app-font-sans: 'Outfit', 'Inter', sans-serif;
-  --app-font-serif: Georgia, serif;
+  --app-font-sans: 'Figtree', 'Inter', sans-serif;
+  --app-font-serif: 'Archivo', 'Inter', sans-serif;
   --app-font-mono: Menlo, monospace;
   --radius: 1rem;
 

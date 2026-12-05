@@ -201,7 +201,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .age-gate__canvas { transition: none; }
   .age-gate__stage { transform: none; transition: opacity 0.3s ease; }
   .age-gate__line,
   .age-gate__yes { animation: age-gate-fade 0.4s ease forwards; }
+  .age-gate__yes { transition: none; }
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Sparkles, RotateCcw, ChevronRight } from "lucide-react";
+import { ArrowLeft, Sparkles, RotateCcw, ChevronRight, Sun, Moon } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTelegram } from "@/context/TelegramContext";
 import { TAROT_TOPICS } from "@/tarot/cards";
@@ -170,6 +170,13 @@ export default function TarotPage({ companionId }: TarotPageProps) {
   const [result, setResult] = useState<TarotReadingResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [flippedCount, setFlippedCount] = useState(0);
+  const [lightMode, setLightMode] = useState(() => document.documentElement.classList.contains("light"));
+  const toggleTheme = () => {
+    const next = !lightMode;
+    setLightMode(next);
+    document.documentElement.classList.toggle("light", next);
+    try { localStorage.setItem("sugar_theme", next ? "light" : "dark"); } catch { /* storage unavailable */ }
+  };
 
   const handleTopicSelect = async (topicId: TarotTopicId) => {
     haptic("medium");
@@ -207,7 +214,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
   const allFlipped = result ? flippedCount >= result.cards.length : false;
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
+    <div className="tarot-page min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
       {/* Mystical ambient background */}
       <div className="fixed inset-0 pointer-events-none -z-10" aria-hidden>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[300px] opacity-[0.08]"
@@ -227,7 +234,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
           <h1 className="font-serif font-semibold text-sm text-gradient-red">Tarot Reading</h1>
           <p className="text-[10px] text-muted-foreground">A mystical companion-led spread</p>
         </div>
-        <span className="text-xl">🔮</span>
+        <div className="flex items-center gap-2"><button type="button" onClick={toggleTheme} aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} className="w-8 h-8 rounded-full glass-card grid place-items-center text-foreground">{lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}</button><span className="text-xl">🔮</span></div>
       </header>
 
       <main className="flex-1 overflow-y-auto px-4 py-5 pb-8">

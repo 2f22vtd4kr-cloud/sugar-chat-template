@@ -1,0 +1,217 @@
+/* ── Age gate — fluted liquid glass ─────────────────────────────────────── */
+
+.age-gate {
+  --px: 0;
+  --py: 0;
+  /* one unit = 1% of a phone-shaped stage, so type scales like the artwork */
+  --u: min(1vw, 0.4615vh);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: hsl(340 30% 4%); /* the app's own backdrop, so the exit melts into it */
+  color: #fff6f3;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@supports (height: 1dvh) {
+  .age-gate { --u: min(1vw, 0.4615dvh); }
+}
+
+.age-gate__canvas,
+.age-gate__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Static glass, shown until (or instead of) the WebGL pane */
+.age-gate__fallback {
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.25) contrast(1.15) brightness(0.9);
+}
+.age-gate__fallback::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.6) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.55) 0,
+      rgba(255, 70, 50, 0.22) 1.5px,
+      rgba(0, 0, 0, 0) 4px,
+      rgba(0, 0, 0, 0.22) calc(100vw / 46 - 1px),
+      rgba(0, 0, 0, 0.55) calc(100vw / 46)
+    );
+}
+
+.age-gate__canvas {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.age-gate.is-live .age-gate__canvas { opacity: 1; }
+
+/* ── Type ───────────────────────────────────────────────────────────────── */
+
+.age-gate__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* floats a touch above the glass: moves against the scene for depth */
+  transform: translate3d(calc(var(--px) * 1.6 * var(--u)), calc(var(--py) * 1.2 * var(--u)), 0);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, filter 0.6s ease;
+}
+
+.age-gate__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 49.2%;
+  margin: 0;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Archivo", "Inter", system-ui, sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125, "wght" 900;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 0.86;
+  letter-spacing: 0;
+}
+
+.age-gate__line {
+  display: block;
+  white-space: nowrap;
+  /* liquid-glass lettering: milky white body with a slow specular sweep */
+  background-image:
+    linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0) 38%,
+      rgba(255, 255, 255, 0.95) 49%,
+      rgba(255, 214, 204, 0.5) 53%,
+      rgba(255, 255, 255, 0) 62%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #fff3ef 55%, #f6dcd6 100%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 130% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 calc(1.1 * var(--u)) rgba(255, 60, 40, 0.38))
+    drop-shadow(0 calc(0.5 * var(--u)) calc(1.6 * var(--u)) rgba(30, 0, 4, 0.55));
+  opacity: 0;
+  animation:
+    age-gate-rise 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    age-gate-sheen 7s cubic-bezier(0.6, 0, 0.3, 1) 2.4s infinite;
+}
+
+.age-gate__line--sm { font-size: calc(10.6 * var(--u)); }
+.age-gate__line--lg {
+  font-size: calc(22.6 * var(--u));
+  margin-top: calc(1.2 * var(--u));
+  line-height: 0.9;
+}
+.age-gate__line:nth-child(1) { animation-delay: 0.45s, 2.4s; }
+.age-gate__line:nth-child(2) { animation-delay: 0.58s, 2.5s; }
+.age-gate__line:nth-child(3) { animation-delay: 0.74s, 2.6s; }
+
+/* ── YES ────────────────────────────────────────────────────────────────── */
+
+.age-gate__yes {
+  all: unset;
+  position: absolute;
+  left: 50%;
+  top: 76%;
+  transform: translate(-50%, -50%);
+  padding: calc(4 * var(--u)) calc(9 * var(--u));
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: "Archivo", "Inter", system-ui, sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125, "wght" 900;
+  font-size: calc(5 * var(--u));
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #fff6f3;
+  text-shadow:
+    0 0 calc(1.2 * var(--u)) rgba(255, 190, 175, 0.75),
+    0 0 calc(3.2 * var(--u)) rgba(255, 50, 35, 0.7);
+  opacity: 0;
+  animation:
+    age-gate-fade 1.1s ease 1.25s forwards,
+    age-gate-pulse 3.2s ease-in-out 2.4s infinite;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.35s ease;
+}
+.age-gate__yes:hover,
+.age-gate__yes:focus-visible {
+  transform: translate(-50%, -50%) scale(1.07);
+  letter-spacing: 0.1em;
+}
+.age-gate__yes:active { transform: translate(-50%, -50%) scale(0.94); }
+
+/* ── Leaving: the glass floods and the type dissolves into it ───────────── */
+
+.age-gate.is-leaving .age-gate__stage {
+  opacity: 0;
+  filter: blur(calc(2.4 * var(--u)));
+  transform: scale(1.06);
+}
+
+.age-gate.is-leaving .age-gate__canvas,
+.age-gate.is-leaving .age-gate__fallback {
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+}
+
+@keyframes age-gate-rise {
+  from { opacity: 0; transform: translate3d(0, calc(3.2 * var(--u)), 0) scale(0.965); filter: blur(calc(2 * var(--u))); }
+  to {
+    opacity: 1;
+    transform: none;
+    filter:
+      drop-shadow(0 0 calc(1.1 * var(--u)) rgba(255, 60, 40, 0.38))
+      drop-shadow(0 calc(0.5 * var(--u)) calc(1.6 * var(--u)) rgba(30, 0, 4, 0.55));
+  }
+}
+@keyframes age-gate-sheen {
+  0%, 55% { background-position: 130% 0, 0 0; }
+  100% { background-position: -40% 0, 0 0; }
+}
+@keyframes age-gate-fade {
+  to { opacity: 1; }
+}
+@keyframes age-gate-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 calc(1.2 * var(--u)) rgba(255, 190, 175, 0.75),
+      0 0 calc(3.2 * var(--u)) rgba(255, 50, 35, 0.7);
+  }
+  50% {
+    text-shadow:
+      0 0 calc(1.8 * var(--u)) rgba(255, 215, 205, 0.95),
+      0 0 calc(5.5 * var(--u)) rgba(255, 60, 40, 0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .age-gate__canvas { transition: none; }
+  .age-gate.is-leaving .age-gate__canvas,
+  .age-gate.is-leaving .age-gate__fallback { transition: opacity 0.3s ease; }
+  .age-gate__stage { transform: none; transition: opacity 0.3s ease; }
+  .age-gate__line,
+  .age-gate__yes { animation: age-gate-fade 0.4s ease forwards; }
+  .age-gate__yes { transition: none; }
+}

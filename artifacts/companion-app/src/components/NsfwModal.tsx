@@ -64,7 +64,7 @@ void main() {
   d.x *= aspect;
   float r = length(d);
   float lensR = 0.30;
-  float lens = smoothstep(lensR, 0.0, r) * uLens;
+  float lens = (1.0 - smoothstep(0.0, lensR, r)) * uLens;
   vec2 guv = uv - (uv - uPointer) * lens * 0.22;     // bends the flutes themselves
 
   // ── flute geometry ────────────────────────────────────────────
@@ -131,7 +131,7 @@ void main() {
   col += vec3(0.55, 0.05, 0.04) * flow * 0.05;
 
   // lens: fresnel rim + inner lift, like a drop of glass on the pane
-  float rim = smoothstep(lensR * 0.55, lensR * 0.98, r) * smoothstep(lensR * 1.04, lensR * 0.98, r);
+  float rim = smoothstep(lensR * 0.55, lensR * 0.98, r) * (1.0 - smoothstep(lensR * 0.98, lensR * 1.04, r));
   col += vec3(1.0, 0.36, 0.28) * rim * uLens * 0.16 * (0.4 + seam);
   col *= 1.0 + lens * 0.26;
 
@@ -264,11 +264,11 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
 
       // idle: the light and the lens drift on their own
       const idle = now - lastInput > 2600;
-      const ix = 0.5 + Math.sin(t * 0.33) * 0.30;
-      const iy = 0.40 + Math.sin(t * 0.21 + 1.3) * 0.24;
-      const tx = idle ? ix : target.x;
-      const ty = idle ? iy : target.y;
-      const tl = idle ? 0.55 : Math.max(target.lens, 0.55);
+      const ix = reduced ? 0.62 : 0.5 + Math.sin(t * 0.33) * 0.30;
+      const iy = reduced ? 0.30 : 0.40 + Math.sin(t * 0.21 + 1.3) * 0.24;
+      const tx = reduced ? ix : idle ? ix : target.x;
+      const ty = reduced ? iy : idle ? iy : target.y;
+      const tl = reduced ? 0 : idle ? 0.55 : Math.max(target.lens, 0.55);
 
       const k = 1 - Math.exp(-dt * (idle ? 1.6 : 7));
       cur.x += (tx - cur.x) * k;
@@ -290,7 +290,7 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
       gl.uniform1f(U.exit, exit);
       gl.uniform1f(U.flutes, flutes);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      raf = requestAnimationFrame(frame);
+      if (!reduced) raf = requestAnimationFrame(frame);
     };
 
     const img = new Image();

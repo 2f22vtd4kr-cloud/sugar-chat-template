@@ -73,18 +73,20 @@ export default function Dashboard() {
         </motion.header>
 
         <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
-          className="relative overflow-hidden rounded-[28px] p-5 min-h-[154px] flex flex-col justify-between"
-          style={{ background: "linear-gradient(125deg, #8f102e 0%, #d91e49 48%, #641027 100%)", boxShadow: "0 18px 46px rgba(180,18,58,.22)" }}>
-          <div className="absolute -right-8 -top-16 w-56 h-56 rounded-full border border-white/15" />
-          <div className="absolute right-8 -bottom-20 w-48 h-48 rounded-full border border-white/10" />
+          className="relative overflow-hidden rounded-[28px] p-5 min-h-[218px] flex flex-col justify-between border border-white/15"
+          style={{ background: "linear-gradient(125deg, #29101c 0%, #10131e 100%)", boxShadow: "0 22px 48px rgba(0,0,0,.28)" }}>
+          {companions?.[0] && <img src={companionPortraitUrl(companions[0].id, companions[0].avatarUrl)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-55" />}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#16060d]/95 via-[#210913]/70 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
+          <div className="absolute -right-10 -top-14 h-56 w-56 rounded-full border border-white/20" />
           <div className="relative z-10 flex items-center justify-between">
             <span className="rounded-full border border-white/25 bg-black/25 px-3 py-1.5 text-[9px] font-bold tracking-[0.24em] text-white/85 uppercase backdrop-blur-md">Your private world</span>
             {isPremium && <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2 py-1 text-[9px] font-bold text-white"><Crown className="w-3 h-3" /> PREMIUM</span>}
           </div>
           <div className="relative z-10 flex items-end justify-between gap-4">
             <div className="max-w-[235px]">
-              <h2 className="font-serif text-[27px] leading-[1.02] text-white">Your next conversation<br/>starts here</h2>
-              <p className="text-xs text-white/70 mt-2">Choose a companion and say hello.</p>
+              <h2 className="font-serif text-[30px] leading-[.98] tracking-tight text-white">{companions?.[0] ? `Meet ${companions[0].name}` : "A little closer, a little more you."}</h2>
+              <p className="text-xs text-white/80 mt-2 max-w-[210px]">Find the voice, mood and company you are craving today.</p>
             </div>
             <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic("light"); navigate("/companions"); }}
               className="shrink-0 w-11 h-11 rounded-full bg-white text-[#a91438] grid place-items-center shadow-lg" aria-label="Explore companions">

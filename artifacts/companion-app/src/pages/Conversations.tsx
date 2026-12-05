@@ -54,6 +54,9 @@ export default function Conversations() {
                 <div
                   className="glass-card rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:brightness-110 transition-all duration-200 group relative overflow-hidden"
                   onClick={() => openConversation(conv.companionId)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openConversation(conv.companionId); } }}
                 >
                   {/* hover glow */}
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"

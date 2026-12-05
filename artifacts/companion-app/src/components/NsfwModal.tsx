@@ -63,10 +63,10 @@ void main() {
   vec2 d = uv - uPointer;
   d.y /= aspect;                                       // measured in screen widths
   float r = length(d);
-  float lensR = 0.36;
+  float lensR = 0.46;
   float lens = 1.0 - smoothstep(0.0, lensR, r);
-  lens *= lens * uLens;                                // soft dome, no hard edge
-  vec2 guv = uv - (uv - uPointer) * lens * 0.13;       // bends the flutes themselves
+  lens *= lens * uLens;                                // broad, soft refraction with no visible lens boundary
+  vec2 guv = uv - (uv - uPointer) * lens * 0.10;       // bends the flutes themselves
 
   // ── flute geometry ────────────────────────────────────────────
   float fxp = guv.x * uFlutes;
@@ -88,7 +88,7 @@ void main() {
   float refr = (1.1 + h * 1.0) * frost / uFlutes;     // each flute smears the scene sideways
   vec2 base = vec2((id + 0.5) / uFlutes, guv.y);
   base = (base - 0.5) / breathe + 0.5 + par + sway;
-  base.y += (h2 - 0.5) * 0.010 + lens * 0.012;
+  base.y += (h2 - 0.5) * 0.010;
 
   vec3 col = vec3(0.0);
   float wsum = 0.0;
@@ -134,11 +134,8 @@ void main() {
   float glint = exp(-pow((fx - 0.085) * 60.0, 2.0));
   col += vec3(1.0, 0.78, 0.68) * glint * streak * (0.55 * lum * lum * lum + 0.22 * lightFall * lum);
 
-  // lens: fresnel rim + inner lift, like a drop of glass on the pane
-  float rim = smoothstep(lensR * 0.50, lensR * 0.92, r) * (1.0 - smoothstep(lensR * 0.92, lensR * 1.0, r));
-  float catchLight = 0.35 + 0.65 * clamp(dot(normalize(d + 1e-4), normalize(vec2(-0.5, -0.86))), 0.0, 1.0);
-  col += vec3(1.0, 0.40, 0.30) * rim * catchLight * uLens * 0.22 * (0.35 + seam);
-  col *= 1.0 + lens * 0.34;
+  // The lens only refracts the flutes. No rim, highlight, bloom or circular
+  // brightness lift: the moving orb itself must remain completely invisible.
 
   // ── finish ────────────────────────────────────────────────────
   vec2 vq = uv - 0.5;
@@ -225,7 +222,7 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
     let exit = 0;
     let start = 0;
     let prev = 0;
-    let flutes = 46;
+    let flutes = 40;
     let renderFrame: ((now: number) => void) | null = null;
 
     const resize = () => {
@@ -234,8 +231,8 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
-      // ~46 flutes on a phone, never fatter than 22px on wide screens
-      flutes = Math.round(Math.max(46, w / 22));
+      // 15% wider flutes than the previous 46 / 22px treatment.
+      flutes = Math.round(Math.max(40, w / 25.3));
       if (reduced && renderFrame) renderFrame(performance.now());
     };
     const ro = new ResizeObserver(resize);

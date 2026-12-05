@@ -122,8 +122,10 @@ export default function Credits() {
                 <Card
                   className={`relative overflow-hidden ${
                     pkg.popular
-                      ? "border-yellow-400/40 bg-yellow-400/5"
-                      : "border-white/5 bg-card/50"
+                      ? "border-yellow-300/40 bg-gradient-to-r from-amber-300/15 to-orange-400/5"
+                      : pkg.id === "premium"
+                        ? "border-violet-300/25 bg-gradient-to-r from-violet-400/15 to-fuchsia-400/5"
+                        : "border-teal-300/25 bg-gradient-to-r from-teal-400/10 to-sky-400/5"
                   }`}
                 >
                   {pkg.popular && (

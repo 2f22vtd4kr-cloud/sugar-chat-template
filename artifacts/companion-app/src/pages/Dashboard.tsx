@@ -109,7 +109,7 @@ export default function Dashboard() {
                 <motion.article key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.08 + i * 0.055, type: "spring", stiffness: 260, damping: 24 }}
                   whileTap={{ scale: 0.975 }} onClick={() => { haptic("medium"); navigate(`/conversations/${companion.id}`); }}
-                  className="companion-tile group relative overflow-hidden rounded-[22px] text-left cursor-pointer" role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") navigate(`/conversations/${companion.id}`); }}>
+                  className="companion-tile group relative overflow-hidden rounded-[22px] text-left cursor-pointer" role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); navigate(`/conversations/${companion.id}`); } }}>
                   <div className="aspect-[.78] relative">
                     <img src={companion.avatarUrl} alt={companion.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading={i > 3 ? "lazy" : "eager"} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />

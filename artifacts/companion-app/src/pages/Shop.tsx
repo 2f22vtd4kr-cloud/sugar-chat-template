@@ -91,7 +91,12 @@ const TABS = [
   { id: "luxury",   label: "Luxury",   icon: Crown },
   { id: "playful",  label: "Playful",  icon: Smile },
 ] as const;
-type Tab = typeof TABS[number]["id"];\n\nconst CATEGORY_ACCENTS: Record<Exclude<Tab, "all">, string> = {\n  romantic: "#f08b9c", spicy: "#c78bdf", kinky: "#e3a16c", luxury: "#e8c477", playful: "#7dcbb8",\n};\nconst TAB_ACCENTS: Record<Tab, string> = { all: "#f1e8ea", ...CATEGORY_ACCENTS };
+type Tab = typeof TABS[number]["id"];
+
+const CATEGORY_ACCENTS: Record<Exclude<Tab, "all">, string> = {
+  romantic: "#f08b9c", spicy: "#c78bdf", kinky: "#e3a16c", luxury: "#e8c477", playful: "#7dcbb8",
+};
+const TAB_ACCENTS: Record<Tab, string> = { all: "#f1e8ea", ...CATEGORY_ACCENTS };
 
 // ── Item card ─────────────────────────────────────────────────────────────────
 function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
@@ -386,7 +391,7 @@ export default function ShopPage() {
           <div ref={tabsRef} className="flex gap-2 pb-3 overflow-x-auto scrollbar-none">
             {TABS.map(({ id, label, icon: Icon }) => {
               const active  = tab === id;
-              const isKinky = id === "kinky";
+              const accent = TAB_ACCENTS[id];
               return (
                 <motion.button
                   key={id}
@@ -394,9 +399,9 @@ export default function ShopPage() {
                   whileTap={{ scale: 0.93 }}
                   className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
                   style={{
-                    background: active ? "rgba(225,29,72,0.16)" : "rgba(255,255,255,0.035)",
-                    border: active ? "1px solid rgba(225,29,72,0.28)" : "1px solid rgba(255,255,255,0.075)",
-                    color: active ? "hsl(348 76% 72%)" : "hsl(var(--muted-foreground))",
+                    background: active ? `${accent}20` : "rgba(255,255,255,0.035)",
+                    border: active ? `1px solid ${accent}66` : "1px solid rgba(255,255,255,0.075)",
+                    color: active ? accent : "hsl(var(--muted-foreground))",
                   }}
                 >
                   <Icon className="w-3.5 h-3.5" strokeWidth={1.8} />{label}

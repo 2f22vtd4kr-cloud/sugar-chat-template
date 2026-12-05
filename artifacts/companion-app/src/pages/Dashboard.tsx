@@ -25,6 +25,7 @@ export default function Dashboard() {
     staleTime: 60_000,
   });
   const [modal, setModal] = useState<"none" | "streak" | "surprise">("none");
+  const [surprise, setSurprise] = useState<{ trigger: "streak_milestone" | "streak_reset"; streakDays: number }>({ trigger: "streak_milestone", streakDays: 7 });
 
   useEffect(() => {
     if (!streak?.canClaimToday) return;
@@ -35,13 +36,14 @@ export default function Dashboard() {
     return () => window.clearTimeout(timer);
   }, [streak?.canClaimToday]);
 
-  const handleStreakClaimed = (data: { isWeeklyBonus: boolean; streakReset: boolean; streakDays: number }) => {
+  const handleStreakClaimed = (data: { rewardCredits: number; streakDays: number; isWeeklyBonus: boolean; isMonthlyBonus: boolean; milestoneGift: { itemName: string; emoji: string } | null; streakReset: boolean }) => {
     setModal("none");
     if (data.isWeeklyBonus || data.streakReset) {
       const now = Date.now();
       const last = Number(localStorage.getItem("last_surprise_offer") ?? 0);
       if (now - last > 48 * 60 * 60 * 1000) {
         localStorage.setItem("last_surprise_offer", String(now));
+        setSurprise({ trigger: data.streakReset ? "streak_reset" : "streak_milestone", streakDays: data.streakDays });
         window.setTimeout(() => setModal("surprise"), 600);
       }
     }
@@ -51,7 +53,7 @@ export default function Dashboard() {
     <AppLayout>
       <AnimatePresence>
         {modal === "streak" && <StreakClaimModal key="streak-modal" onClose={() => setModal("none")} onClaimed={handleStreakClaimed} />}
-        {modal === "surprise" && <SurpriseOfferModal key="surprise-modal" trigger="streak_milestone" streakDays={7} onClose={() => setModal("none")} />}
+        {modal === "surprise" && <SurpriseOfferModal key="surprise-modal" trigger={surprise.trigger} streakDays={surprise.streakDays} onClose={() => setModal("none")} />}
       </AnimatePresence>
       <div className="sugar-home px-4 pt-7 pb-8 space-y-7">
         <motion.header initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex items-start justify-between gap-3">

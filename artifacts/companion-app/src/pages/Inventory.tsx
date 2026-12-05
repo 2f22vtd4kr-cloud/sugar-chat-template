@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { ArrowLeft, Package, Gift, CheckCircle2, Inbox } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { shopArtworkUrl, companionPortraitUrl } from "@/lib/artwork";
 
 interface InventoryItem {
   id: string;
@@ -31,6 +32,23 @@ const ITEM_EMOJIS: Record<string, string> = {
   body_lotion: "🧴", cat_ears: "🐱", lace_lingerie: "👙", bondage_rope: "🪢",
   dildo: "💜", anal_plug: "💎", lubricant: "🫧",
 };
+
+function ItemVisual({ itemId, compact = false }: { itemId: string; compact?: boolean }) {
+  const artwork = shopArtworkUrl(itemId);
+  return (
+    <div className={"relative isolate overflow-hidden " + (compact ? "w-12 h-12 rounded-xl" : "w-full h-32 rounded-t-[22px]")}
+      style={{ background: "linear-gradient(135deg, #283a52, #76516e)" }}>
+      {artwork ? (
+        <img src={artwork} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+      ) : (
+        <span className={"absolute inset-0 grid place-items-center " + (compact ? "text-2xl" : "text-5xl")} aria-hidden="true">
+          {ITEM_EMOJIS[itemId] ?? "🎁"}
+        </span>
+      )}
+      {!compact && <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />}
+    </div>
+  );
+}
 
 export default function InventoryPage() {
   const { t } = useTranslation();
@@ -162,8 +180,9 @@ export default function InventoryPage() {
                           border: "1px solid rgba(255,255,255,0.08)",
                         }}
                       >
-                        <div className="p-4 flex flex-col gap-2">
-                          <div className="text-3xl select-none">{ITEM_EMOJIS[item.itemId] ?? "🎁"}</div>
+                        <div className="flex flex-col gap-3">
+                          <ItemVisual itemId={item.itemId} />
+                          <div className="px-3.5 pb-3.5 flex flex-col gap-2">
                           <div>
                             <p className="font-semibold text-sm text-foreground leading-tight">{item.itemName}</p>
                             <p className="text-[10px] text-muted-foreground mt-0.5">{item.creditsCost} cr</p>
@@ -200,7 +219,7 @@ export default function InventoryPage() {
                         className="flex items-center gap-3 px-4 py-3 rounded-2xl"
                         style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)" }}
                       >
-                        <span className="text-2xl select-none">{ITEM_EMOJIS[item.itemId] ?? "🎁"}</span>
+                        <ItemVisual itemId={item.itemId} compact />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-foreground truncate">{item.itemName}</p>
                           {item.giftedAt && (
@@ -243,7 +262,7 @@ export default function InventoryPage() {
 
                 <div className="px-5 pb-6">
                   <div className="flex items-center gap-3 mb-5">
-                    <span className="text-3xl">{ITEM_EMOJIS[giftingItem.itemId] ?? "🎁"}</span>
+                    <ItemVisual itemId={giftingItem.itemId} compact />
                     <div>
                       <h3 className="font-serif font-bold text-base">{t("inventory.choose_companion")}</h3>
                       <p className="text-xs text-muted-foreground">{giftingItem.itemName}</p>
@@ -269,7 +288,7 @@ export default function InventoryPage() {
                           }}
                         >
                           <img
-                            src={conv.companion.avatarUrl}
+                            src={companionPortraitUrl(conv.companion.id, conv.companion.avatarUrl)}
                             alt={conv.companion.name}
                             className="w-9 h-9 rounded-full object-cover border-2"
                             style={{ borderColor: selectedCompanion === conv.companionId ? "rgba(225,29,72,0.5)" : "rgba(255,255,255,0.1)" }}

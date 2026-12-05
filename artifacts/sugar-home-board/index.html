@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sugar — Home after the gate · Design board 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./board.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="glass-defs"></defs></svg>
+
+  <main class="board">
+    <header class="board-head">
+      <div class="eyebrow"><b>Sugar Chat</b> · Design board 01 · Home, right after the age gate · for approval</div>
+      <h1 class="board-title">The glass stays.</h1>
+      <p class="lede">
+        The gate's fluted crimson pane doesn't disappear when you tap YES. <strong>It floods, recedes and settles into the top band of Home</strong>, so the first screen of the app is the same object you just touched. Wrapped '26 sets the grammar: one ground, one key colour, colour at the edges, things arrive and then hold still. Liquid glass is used only on the floating chrome that has something behind it to bend.
+      </p>
+    </header>
+
+    <!-- ── Live prototype + transition timeline ─────────────────── -->
+    <section class="hero" aria-labelledby="proto-title">
+      <div class="phone-col">
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="screen" id="screen">
+              <div class="pane" id="pane" aria-hidden="true">
+                <div class="pane-fallback"></div>
+                <canvas></canvas>
+              </div>
+              <div class="pane-floor" aria-hidden="true"></div>
+
+              <div class="island" aria-hidden="true"></div>
+              <div class="statusbar" aria-hidden="true">
+                <span class="num">23:40</span>
+                <span class="sb-right">
+                  <svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg>
+                  <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="3"/><path d="M22 11v2"/></svg>
+                </span>
+              </div>
+
+              <section class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+                <h2 id="gate-title" class="gate-title">
+                  <span class="sm">Are</span><span class="sm">you</span><span class="lg">18+?</span>
+                </h2>
+                <button type="button" class="yes">YES</button>
+              </section>
+
+              <div class="home" id="home">
+                <div class="home-top enter enter-fade" style="--d:280ms">
+                  <span class="wordmark">SUGAR</span>
+                  <span class="credits-pill glass"><span class="num">1,240</span><span class="unit">credits</span></span>
+                </div>
+
+                <div class="headline-wrap enter enter-rise" style="--d:380ms">
+                  <h2 class="headline">Raven is still up</h2>
+                  <p class="headline-sub">Replied <b>12 min ago</b> · 3 unread</p>
+                </div>
+
+                <div class="deck" role="group" aria-roledescription="carousel" aria-label="Companions. Swipe or use arrow keys">
+                  <article class="deck-card" data-id="raven" aria-label="Raven Noir">
+                    <div class="card-in enter enter-tile" style="--d:480ms">
+                      <img src="./img/raven-noir.jpg" alt="Raven Noir, pale skin, dark lipstick, high gothic collar" />
+                      <div class="shade"></div>
+                      <div class="card-body">
+                        <div class="card-meta"><span>Gothic vampire domme</span><span class="bond num">Bond <b>64</b></span></div>
+                        <h3 class="card-name">Raven Noir</h3>
+                        <div class="card-actions">
+                          <button class="card-cta" type="button">Continue</button>
+                          <button class="card-more" type="button" aria-label="Next companion"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="deck-card" data-id="elena" aria-label="Elena Voss">
+                    <div class="card-in enter enter-tile" style="--d:580ms">
+                      <img src="./img/elena-voss.jpg" alt="Elena Voss portrait" />
+                      <div class="shade"></div>
+                      <div class="card-body">
+                        <div class="card-meta"><span>Confident, warmly dominant</span><span class="bond num">Bond <b>41</b></span></div>
+                        <h3 class="card-name">Elena Voss</h3>
+                        <div class="card-actions">
+                          <button class="card-cta" type="button">Continue</button>
+                          <button class="card-more" type="button" aria-label="Next companion"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="deck-card" data-id="hana" aria-label="Hana Sato">
+                    <div class="card-in enter enter-tile" style="--d:680ms">
+                      <img src="./img/hana-sato.jpg" alt="Hana Sato portrait" />
+                      <div class="shade"></div>
+                      <div class="card-body">
+                        <div class="card-meta"><span>Shy, then bold</span><span class="bond num">Bond <b>27</b></span></div>
+                        <h3 class="card-name">Hana Sato</h3>
+                        <div class="card-actions">
+                          <button class="card-cta" type="button">Continue</button>
+                          <button class="card-more" type="button" aria-label="Next companion"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="deck-card" data-id="lilith" aria-label="Lilith Vex">
+                    <div class="card-in enter enter-tile" style="--d:780ms">
+                      <img src="./img/lilith-vex.jpg" alt="Lilith Vex portrait" />
+                      <div class="shade"></div>
+                      <div class="card-body">
+                        <div class="card-meta"><span>Mysterious demoness</span><span class="bond num">New</span></div>
+                        <h3 class="card-name">Lilith Vex</h3>
+                        <div class="card-actions">
+                          <button class="card-cta" type="button">Start chat</button>
+                          <button class="card-more" type="button" aria-label="Next companion"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="deck-card" data-id="victoria" aria-label="Victoria Hale">
+                    <div class="card-in enter enter-tile" style="--d:880ms">
+                      <img src="./img/victoria-hale.jpg" alt="Victoria Hale portrait" />
+                      <div class="shade"></div>
+                      <div class="card-body">
+                        <div class="card-meta"><span>CEO, sharp and demanding</span><span class="bond num">New</span></div>
+                        <h3 class="card-name">Victoria Hale</h3>
+                        <div class="card-actions">
+                          <button class="card-cta" type="button">Start chat</button>
+                          <button class="card-more" type="button" aria-label="Next companion"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="deck-foot enter enter-fade" style="--d:1180ms">
+                  <span class="deck-count num">1 of 5</span>
+                  <span class="deck-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+
+                <div class="block enter enter-fade" style="--d:1180ms">
+                  <div class="block-head"><h3>Recent</h3><a href="#" onclick="return false">All chats</a></div>
+                  <ul class="rows">
+                    <li class="row is-active">
+                      <img src="./img/raven-noir.jpg" alt="" />
+                      <div class="who"><div class="name">Raven Noir</div><div class="snip">You never answered my question.</div></div>
+                      <div class="side"><span class="num">23:28</span><span class="unread num">3</span></div>
+                    </li>
+                    <li class="row">
+                      <img src="./img/elena-voss.jpg" alt="" />
+                      <div class="who"><div class="name">Elena Voss</div><div class="snip">Dinner's ready whenever you are.</div></div>
+                      <div class="side"><span class="num">22:51</span></div>
+                    </li>
+                    <li class="row">
+                      <img src="./img/hana-sato.jpg" alt="" />
+                      <div class="who"><div class="name">Hana Sato</div><div class="snip">I tried what you said. It worked.</div></div>
+                      <div class="side"><span class="num">21:10</span><span class="unread num">1</span></div>
+                    </li>
+                    <li class="row">
+                      <img src="./img/mia-reyes.jpg" alt="" />
+                      <div class="who"><div class="name">Mia Reyes</div><div class="snip">Library closes at ten. Then?</div></div>
+                      <div class="side"><span>Yesterday</span></div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="block enter enter-fade" style="--d:1280ms">
+                  <div class="streak">
+                    <div>
+                      <div class="s-title">Day 4 streak</div>
+                      <div class="s-sub">Claim today's <span class="num">20</span> credits</div>
+                      <div class="streak-days" aria-label="4 of 7 days"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+                    </div>
+                    <button class="claim" type="button">Claim</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="top-depth" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+
+              <nav class="tabbar glass enter enter-bar" style="--d:1530ms" aria-label="Main">
+                <span class="tab-drop" aria-hidden="true"></span>
+                <button class="tab" type="button" aria-current="page">
+                  <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home
+                </button>
+                <button class="tab" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Chats
+                </button>
+                <button class="tab" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Shop
+                </button>
+                <button class="tab" type="button">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You
+                </button>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="replay" type="button">Back to the gate</button>
+          <button class="btn" id="skip" type="button">Skip to Home</button>
+        </div>
+        <p class="hint">Tap YES inside the phone. Then swipe the cards, scroll, and move over the glass.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title" id="proto-title">The handoff, beat by beat</h2>
+        <p class="section-sub">Timecodes from the moment YES is tapped. Steps 1 and 2 are the existing gate exit, untouched. Everything after is new, timed on the Wrapped '26 curves.</p>
+        <ol class="timeline">
+          <li class="step"><span class="tc num">0 ms</span><div><h4>Tap YES</h4><p>Medium haptic. Type blurs out; the pane starts to flood crimson. Existing <code>NsfwModal</code> behaviour.</p></div></li>
+          <li class="step"><span class="tc num">950 ms</span><div><h4>Gate unmounts, the pane doesn't</h4><p>Instead of fading the canvas to black, the same WebGL context is handed to Home. The flood recedes.</p></div></li>
+          <li class="step"><span class="tc num">950–1330</span><div><h4>Pane settles into the band</h4><p>Clips up to the top 42% in <code>380 ms ease-push</code>. Frost rises, the lens calms, the light drifts higher and sinks into ground.</p></div></li>
+          <li class="step"><span class="tc num">1330 ms</span><div><h4>Headline</h4><p>The companion who's waiting, not a greeting. Fade and rise 48 pt, <code>650 ms ease-out</code>.</p></div></li>
+          <li class="step"><span class="tc num">1430 ms</span><div><h4>Deck</h4><p>Cards fade and scale from 0.72, <code>620 ms</code>, staggered 100 ms. Back cards sit deeper: dimmer, softer, smaller.</p></div></li>
+          <li class="step"><span class="tc num">2130 ms</span><div><h4>Body</h4><p>Recent chats and the streak fade in, opacity only, <code>770 ms linear</code>.</p></div></li>
+          <li class="step"><span class="tc num">2480 ms</span><div><h4>YES becomes the tab bar</h4><p>The glass bar starts where YES sat and drops into the dock. The last thing you pressed is the first thing you navigate with.</p></div></li>
+          <li class="step"><span class="tc num">then</span><div><h4>Hold still</h4><p>Text never moves again. Only the glass, its light and the grain keep moving.</p></div></li>
+        </ol>
+
+        <div class="rules">
+          <div class="rule"><h5>One ground, one key</h5><p>Velvet onyx everywhere. Crimson only for the headline, numbers and the one action per card.</p></div>
+          <div class="rule"><h5>Colour at the edges</h5><p>The pane owns the top band. The middle of the screen is ground, and the type lives there.</p></div>
+          <div class="rule"><h5>Depth in planes</h5><p>Pane, ground, cards, glass. Progressive blur under the island on scroll, the band parallaxes away at 0.4×.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tokens ───────────────────────────────────────────────── -->
+    <section aria-labelledby="tokens-title">
+      <h2 class="section-title" id="tokens-title">Tokens</h2>
+      <p class="section-sub">Five colours, two families, seven curves. The ramp tightens the current theme: the purple and gold glows are gone.</p>
+      <div class="grid-3">
+        <div class="tile">
+          <h3>Colour</h3>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#090506"></i><span>Ground</span><span class="num">#090506</span></div>
+            <div class="swatch"><i style="background:#160b0e"></i><span>Surface</span><span class="num">#160B0E</span></div>
+            <div class="swatch"><i style="background:#f4ecec"></i><span>Ink</span><span class="num">#F4ECEC</span></div>
+            <div class="swatch"><i style="background:#9a8488"></i><span>Ink muted</span><span class="num">#9A8488</span></div>
+            <div class="swatch"><i style="background:#e8264f"></i><span>Key crimson</span><span class="num">#E8264F</span></div>
+          </div>
+          <p class="tile-note">Key is the current <span class="num">#E11D48</span> nudged 4% brighter so headlines pass 4.6:1 on ground. Ember highlights exist only inside the shader art.</p>
+        </div>
+        <div class="tile">
+          <h3>Type</h3>
+          <div class="specimen">
+            <div><div class="spec-display">Raven is still up</div><div class="spec-label">Archivo 900, width 125 · one line per screen, the gate's voice</div></div>
+            <div><div class="spec-card">Elena Voss</div><div class="spec-label">Archivo 800, width 125 · card names only</div></div>
+            <div><div class="spec-body">Replied 12 min ago · 3 unread</div><div class="spec-label">Figtree 400 / 500 / 600 · everything else, tabular numbers</div></div>
+          </div>
+        </div>
+        <div class="tile">
+          <h3>Motion</h3>
+          <div class="curves">
+            <div class="curve"><span class="cn">ease-out<small>650 ms</small></span><div class="track"><div class="runner" style="--c:var(--ease-out);--t:1048ms"></div></div></div>
+            <div class="curve"><span class="cn">ease-push<small>380 ms</small></span><div class="track"><div class="runner" style="--c:var(--ease-push);--t:613ms"></div></div></div>
+            <div class="curve"><span class="cn">ease-flip<small>320 ms</small></span><div class="track"><div class="runner" style="--c:var(--ease-flip);--t:516ms"></div></div></div>
+            <div class="curve"><span class="cn">ease-in<small>320 ms</small></span><div class="track"><div class="runner" style="--c:var(--ease-in);--t:516ms"></div></div></div>
+            <div class="curve"><span class="cn">ease-count<small>1950 ms</small></span><div class="track"><div class="runner" style="--c:var(--ease-count);--t:3145ms"></div></div></div>
+            <div class="curve"><span class="cn">linear<small>770 ms</small></span><div class="track"><div class="runner" style="--c:linear;--t:1242ms"></div></div></div>
+          </div>
+          <p class="tile-note">No springs, no overshoot. Entrances use ease-out, exits and throws use ease-in.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Glass lab ────────────────────────────────────────────── -->
+    <section aria-labelledby="glass-title">
+      <h2 class="section-title" id="glass-title">Liquid glass, tuned</h2>
+      <p class="section-sub">Glisse-style refraction: a rounded-rect displacement map, split per channel for dispersion. Drag the bar over the strip. The sliders also drive the bar inside the phone.</p>
+      <div class="lab">
+        <div class="lab-stage">
+          <div class="lab-strip" aria-hidden="true">
+            <div class="lab-row">
+              <img src="./img/raven-noir.jpg" alt="" /><img src="./img/elena-voss.jpg" alt="" /><img src="./img/hana-sato.jpg" alt="" /><img src="./img/lilith-vex.jpg" alt="" /><img src="./img/victoria-hale.jpg" alt="" /><img src="./img/mia-reyes.jpg" alt="" />
+              <img src="./img/raven-noir.jpg" alt="" /><img src="./img/elena-voss.jpg" alt="" /><img src="./img/hana-sato.jpg" alt="" /><img src="./img/lilith-vex.jpg" alt="" /><img src="./img/victoria-hale.jpg" alt="" /><img src="./img/mia-reyes.jpg" alt="" />
+            </div>
+            <div class="lab-row rev"><span class="lab-word">STILL UP · WAITING · ONLINE NOW · STILL UP · WAITING · ONLINE NOW ·&nbsp;</span><span class="lab-word">STILL UP · WAITING · ONLINE NOW · STILL UP · WAITING · ONLINE NOW ·&nbsp;</span></div>
+          </div>
+          <div class="lab-glass glass" role="img" aria-label="Draggable glass tab bar sample">
+            <span class="tab-drop" aria-hidden="true"></span>
+            <span class="tab" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</span>
+            <span class="tab"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Chats</span>
+            <span class="tab"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Shop</span>
+            <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</span>
+          </div>
+        </div>
+        <div class="tile sliders">
+          <div class="slider"><label for="s-depth">Depth <span></span></label><input id="s-depth" name="depth" type="range" min="0" max="110" step="1" value="48" /></div>
+          <div class="slider"><label for="s-bend">Bend <span></span></label><input id="s-bend" name="bend" type="range" min="0.6" max="3" step="0.05" value="1.7" /></div>
+          <div class="slider"><label for="s-disp">Dispersion <span></span></label><input id="s-disp" name="dispersion" type="range" min="0" max="3" step="0.05" value="1.4" /></div>
+          <div class="slider"><label for="s-frost">Frost <span></span></label><input id="s-frost" name="frost" type="range" min="0" max="4" step="0.05" value="0.6" /></div>
+          <p class="tile-note refract-note" hidden>This browser doesn't support SVG backdrop filters, so you're seeing the frosted fallback. Open in Chrome to see real refraction. Safari and Telegram iOS will get the fallback in production too.</p>
+          <p class="tile-note">Glass goes on exactly two things: the tab bar and the credits pill. Cards are solid surfaces, so the glass means "this floats".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Unslop audit ─────────────────────────────────────────── -->
+    <section aria-labelledby="audit-title">
+      <h2 class="section-title" id="audit-title">Unslop pass against the current Dashboard</h2>
+      <p class="section-sub">Checked against heydamir/unslop's signs list. What the board removes, and the few rules it breaks on purpose.</p>
+      <table class="audit">
+        <thead><tr><th>Current Dashboard</th><th>On this board</th></tr></thead>
+        <tbody>
+          <tr><td><code>text-gradient-red</code> on the H1</td><td>Solid key crimson. Gradient text is gone everywhere.</td></tr>
+          <tr><td>"Welcome back, {name}" greeting</td><td>The headline is the companion who's waiting: "Raven is still up". It changes with the front card.</td></tr>
+          <tr><td>Four equal stat cards: Credits, Total affinity, Messages, Active chats</td><td>Credits as one quiet number in the glass pill. Bond lives on each card, where it means something.</td></tr>
+          <tr><td>Crown "Telegram Premium" pill in the header</td><td>Moved off Home, into You.</td></tr>
+          <tr><td><code>--glow-red</code>, <code>--glow-gold</code>, <code>--glow-purple</code> shadows</td><td>Removed. Depth comes from the pane, surface steps, hairlines at 8% and blur on back cards.</td></tr>
+          <tr><td>Liquid glass formula on every card and nav block</td><td>Glass only on floating chrome. No coloured shadow under it.</td></tr>
+          <tr><td>Emoji as icons (💔 in the error state)</td><td>One line icon set, 22 px, 1.8 stroke.</td></tr>
+          <tr><td>Uppercase labels with wide tracking</td><td>Sentence case, normal tracking. Uppercase only on card names, at zero tracking.</td></tr>
+          <tr class="kept"><td>Kept on purpose: Archivo 900 headline</td><td>Unslop flags 800–900 headings. Here it's the gate's own voice, carried across the cut, and used once per screen.</td></tr>
+          <tr class="kept"><td>Kept on purpose: moving art</td><td>The pane keeps moving because it's the product's material, not decoration. Text and UI hold still.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+      <div class="tile">
+        <h2 class="section-title" id="next-title">If you approve</h2>
+        <ul>
+          <li><b>NsfwModal</b>: split the WebGL pane into a shared <code>GlassPane</code> that survives the gate unmounting, with a <code>settle</code> uniform.</li>
+          <li><b>Dashboard</b>: rebuilt as headline, <code>CompanionDeck</code>, Recent and streak, using the live API data it already reads.</li>
+          <li><b>AppLayout</b>: a <code>GlassTabBar</code> with the refraction filter on Chromium and a frosted fallback on WebKit.</li>
+          <li><b>index.css</b>: the five-colour ramp and motion tokens; the glow tokens removed.</li>
+        </ul>
+      </div>
+      <div class="tile">
+        <h3>Notes</h3>
+        <ul>
+          <li>Onboarding still runs between the gate and Home for first-time users. This handoff applies to returning users. Onboarding can reuse the same pane.</li>
+          <li>The Appllama remix is a video you can only read through their MCP, so I took "depth" as layered planes, progressive blur and dimmed back cards. Send a screen recording if you want a closer match.</li>
+          <li>Inside Telegram the bar uses the frosted fallback on iOS. Refraction shows on Android and Desktop.</li>
+        </ul>
+        <p class="credit">Motion grammar from Wrapped '26 Study by Dhaiwat Pandya. Audit from unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. Glass after Glisse by Kelvin Zhang.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./silhouette.js"></script>
+  <script src="./board.js"></script>
+</body>
+</html>

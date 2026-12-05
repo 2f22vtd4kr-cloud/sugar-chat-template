@@ -62,18 +62,18 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
     <div className="w-full h-full rounded-2xl overflow-hidden relative"
       style={{
         background: card.reversed
-          ? "linear-gradient(135deg, #1c0a1a 0%, #2d0a2d 60%, #0d0217 100%)"
+          ? "linear-gradient(135deg, #210812 0%, #3a0b1b 60%, #100308 100%)"
           : "linear-gradient(135deg, #1a0510 0%, #2d0714 60%, #170308 100%)",
-        border: `1px solid ${card.reversed ? "rgba(168,85,247,0.35)" : "rgba(225,29,72,0.35)"}`,
+        border: `1px solid ${card.reversed ? "rgba(225,29,72,0.35)" : "rgba(225,29,72,0.35)"}`,
         boxShadow: card.reversed
-          ? "0 0 30px rgba(168,85,247,0.15), inset 0 1px 0 rgba(255,255,255,0.06)"
+          ? "0 0 24px rgba(225,29,72,0.12), inset 0 1px 0 rgba(255,255,255,0.05)"
           : "0 0 30px rgba(225,29,72,0.15), inset 0 1px 0 rgba(255,255,255,0.06)",
         opacity: visible ? 1 : 0,
       }}>
       <div className="absolute inset-0 p-3 flex flex-col">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[9px] uppercase tracking-[0.3em] font-bold"
-            style={{ color: card.reversed ? "rgba(168,85,247,0.7)" : "rgba(225,29,72,0.7)" }}>
+            style={{ color: card.reversed ? "rgba(225,29,72,0.75)" : "rgba(225,29,72,0.7)" }}>
             {card.position}
           </span>
           <span className="text-base">{suitSymbol}</span>
@@ -81,7 +81,7 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
 
         <h3 className="font-serif font-bold text-white text-[13px] leading-tight mb-1.5">
           {card.name}
-          {card.reversed && <span className="text-purple-400 text-[10px] ml-1.5">↑↓</span>}
+          {card.reversed && <span className="text-rose-300 text-[10px] ml-1.5">↑↓</span>}
         </h3>
 
         <div className="flex flex-wrap gap-1 mb-2">
@@ -97,7 +97,7 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
 
         <div className="mt-auto pt-2 border-t border-white/5">
           <p className="text-[10px] leading-snug italic"
-            style={{ color: card.reversed ? "rgba(216,180,254,0.75)" : "rgba(253,164,175,0.75)" }}>
+            style={{ color: card.reversed ? "rgba(253,164,175,0.78)" : "rgba(253,164,175,0.75)" }}>
             {card.romanticFlavor}
           </p>
         </div>

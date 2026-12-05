@@ -212,7 +212,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
 
   return (
     <AppLayout>
-    <div className={`tarot-page tarot-experience tarot-deck-${deck} min-h-[100dvh] flex flex-col mx-auto relative overflow-hidden`}>
+    <div className={`tarot-page tarot-experience tarot-deck-${deck} min-h-[100dvh] flex flex-col mx-auto relative`}>
       <header className="tarot-experience-header">
         <button type="button" onClick={() => { haptic("light"); navigate(`/conversations/${companionId}`); }} className="tarot-icon-button" aria-label="Back to chat"><ArrowLeft size={18} /></button>
         <div className="min-w-0 flex-1"><p className="tarot-eyebrow">A quiet moment with {formatName(companionId)}</p><h1 className="font-serif text-lg">The reading room</h1></div>

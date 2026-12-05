@@ -8,6 +8,7 @@ import { useLocation } from "wouter";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
 import { Coins, Package, Zap, Flame, LayoutGrid, Heart, Sparkles, Crown, Smile } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { shopArtworkUrl } from "@/lib/artwork";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface ShopItem {
@@ -33,20 +34,37 @@ interface PurchaseResult {
   discountPct: number;
 }
 
-// ── Item Art — real product photos with emoji fallback ─────────────────────
-function ItemArt({ itemId, emoji }: { itemId: string; emoji: string }) {
+// ── Item Art — editorial product photography with a designed fallback ───────
+function ItemArt({ itemId, emoji, gradient, compact = false }: { itemId: string; emoji: string; gradient: string; compact?: boolean }) {
   const [failed, setFailed] = useState(false);
-  if (failed) {
-    return <span className="text-4xl select-none flex-shrink-0">{emoji}</span>;
-  }
+  const artwork = shopArtworkUrl(itemId);
+  const showPhoto = Boolean(artwork) && !failed;
   return (
-    <div className="flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-white/5">
-      <img
-        src={`/shop/${itemId}.png`}
-        alt={itemId}
-        className="w-full h-full object-cover"
-        onError={() => setFailed(true)}
-      />
+    <div
+      className={`relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-[22px]"}`}
+      style={{ background: `linear-gradient(${gradient})` }}
+    >
+      {showPhoto ? (
+        <img
+          src={artwork!}
+          alt={itemId.replace(/_/g, " ")}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <>
+          <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-white/25" />
+          <div className="absolute -bottom-16 -left-5 h-36 w-36 rounded-full border border-white/20" />
+          <span className={`absolute inset-0 grid place-items-center select-none drop-shadow-xl ${compact ? "text-3xl" : "text-6xl"}`} aria-hidden="true">{emoji}</span>
+        </>
+      )}
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/35 via-transparent to-white/10" />
+      {!compact && (
+        <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.18em] text-white/90 backdrop-blur-md">
+          Sugar boutique
+        </span>
+      )}
     </div>
   );
 }
@@ -88,14 +106,14 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
       role="button"
       tabIndex={0}
       onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick(); } }}
-      className={`relative rounded-2xl overflow-hidden cursor-pointer active:opacity-90 ${isKinky ? "kinky-card" : ""}`}
+      className={`group relative rounded-[22px] overflow-hidden cursor-pointer active:opacity-90 transition-transform duration-300 hover:-translate-y-1 ${isKinky ? "kinky-card" : ""}`}
       style={{
         background: "rgba(255,255,255,0.04)",
         border: `1px solid ${isKinky ? "rgba(225,29,72,0.22)" : "rgba(255,255,255,0.075)"}`,
       }}
     >
       {/* Color band */}
-      <div className="h-1.5 w-full" style={{ background: `linear-gradient(${item.gradient})` }} />
+      
 
       {isDiscounted && item.flashDiscountPct && (
         <div className="absolute top-2.5 right-2.5 z-10">

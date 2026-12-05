@@ -81,8 +81,8 @@ export default function Plans() {
           animate={{ opacity: 1, y: 0 }}
           className="space-y-1 text-center"
         >
-          <div className="w-14 h-14 rounded-full mx-auto flex items-center justify-center mb-3 glow-red"
-            style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>
+          <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-3 shadow-xl border border-white/20"
+            style={{ background: "linear-gradient(135deg, #7861a8, #d3a16d)" }}>
             <Crown className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-3xl font-serif text-gradient-red">{t("plans.title")}</h1>
@@ -93,7 +93,7 @@ export default function Plans() {
         {!subLoading && activeSub && (
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }}>
             <div className="rounded-2xl p-4 text-center space-y-1"
-              style={{ background: "linear-gradient(135deg, rgba(225,29,72,0.15), rgba(244,63,94,0.1))", border: "1px solid rgba(225,29,72,0.3)" }}>
+              style={{ background: "linear-gradient(125deg, rgba(108,150,155,.18), rgba(116,85,153,.16), rgba(215,177,112,.12))", border: "1px solid rgba(190,170,220,.25)" }}>
               <p className="text-xs text-primary uppercase tracking-widest font-medium">{t("plans.active_plan")}</p>
               <p className="font-serif text-xl font-bold text-foreground">{activeSub.plan?.label}</p>
               <p className="text-xs text-muted-foreground">
@@ -111,6 +111,7 @@ export default function Plans() {
             plans?.map((plan, i) => {
               const isMonthly = plan.id === "monthly";
               const isActive = activeSub?.planId === plan.id;
+              const accentColor = isMonthly ? "#d7b5ef" : "#8fd6c7";
               return (
                 <motion.div
                   key={plan.id}
@@ -119,7 +120,7 @@ export default function Plans() {
                   transition={{ delay: 0.15 + i * 0.1 }}
                 >
                   <Card className="glass-card rounded-2xl overflow-hidden border-0 relative"
-                    style={isMonthly ? { borderColor: "rgba(225,29,72,0.35)", boxShadow: "0 0 30px rgba(225,29,72,0.12)" } : {}}>
+                    style={{ border: "1px solid " + accentColor + "55", background: isMonthly ? "linear-gradient(145deg, rgba(113,82,151,.18), rgba(255,255,255,.025))" : "linear-gradient(145deg, rgba(70,139,132,.16), rgba(255,255,255,.025))", boxShadow: "0 16px 34px rgba(0,0,0,.16)" }}>
                     {isMonthly && (
                       <div className="absolute top-3 right-3 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full"
                         style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>
@@ -141,7 +142,7 @@ export default function Plans() {
                       <div className="space-y-1.5">
                         {plan.benefits.map((b) => (
                           <div key={b} className="flex items-center gap-2 text-sm">
-                            <Check className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                            <Check className="w-3.5 h-3.5 flex-shrink-0" style={{ color: accentColor }} />
                             <span className="text-foreground/80">{benefitLabel[b] ?? b}</span>
                           </div>
                         ))}

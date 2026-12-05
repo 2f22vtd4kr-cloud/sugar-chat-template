@@ -317,7 +317,7 @@ export default function ShopPage() {
 
   return (
     <AppLayout>
-      <div className="min-h-[100dvh] flex flex-col">
+      <div className="shop-page min-h-[100dvh] flex flex-col">
 
         {/* Header */}
         <header

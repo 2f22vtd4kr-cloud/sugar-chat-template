@@ -1,5 +1,5 @@
 import { useGetConversation, getGetConversationQueryKey, getGetMeQueryKey } from "@workspace/api-client-react";
-import type { Message } from "@workspace/api-client-react";
+import type { ConversationWithMessages, Message } from "@workspace/api-client-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { GiftPanel, type GiftResult } from "@/components/GiftPanel";
 import { MilestoneCelebration } from "@/components/MilestoneCelebration";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { conversationForPreview } from "@/lib/demo-data";
 
 interface ConversationDetailProps {
   companionId: string;
@@ -58,6 +59,11 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
   );
 }
 
+function isConversationWithMessages(value: unknown): value is ConversationWithMessages {
+  if (!value || typeof value !== "object" || !("companion" in value) || !("messages" in value)) return false;
+  return Boolean(value.companion && typeof value.companion === "object" && Array.isArray(value.messages));
+}
+
 function MessageTimestamp({ createdAt }: { createdAt: string }) {
   return (
     <div className="flex justify-center">
@@ -82,9 +88,12 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const [celebratingMilestone, setCelebratingMilestone] = useState<number | null>(null);
   const [milestoneRewardCredits, setMilestoneRewardCredits] = useState(0);
 
-  const { data: conversation, isLoading } = useGetConversation(companionId, {
+  const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
     query: { queryKey: getGetConversationQueryKey(companionId) },
   });
+  const hasLiveConversation = isConversationWithMessages(fetchedConversation);
+  const conversation = hasLiveConversation ? fetchedConversation : conversationForPreview(companionId);
+  const isPreviewConversation = !hasLiveConversation && Boolean(conversation);
 
   const affinity = liveAffinity ?? conversation?.affinity ?? 0;
 
@@ -216,6 +225,8 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         </button>
       </header>
 
+      {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Frontend preview · replies are disabled. Tarot and companion visuals are available to explore.</p>}
+
       {/* Messages */}
       <main className="flex-1 overflow-y-auto px-4 py-4 pb-36 space-y-2">
         {isLoading ? (
@@ -252,7 +263,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         style={{ background: "linear-gradient(to top, rgba(8,2,4,1) 55%, transparent)" }}>
 
         {/* Gift panel */}
-        {!isLoading && conversation && (
+        {!isLoading && conversation && !isPreviewConversation && (
           <GiftPanel
             companionId={companionId}
             userCredits={userCredits}

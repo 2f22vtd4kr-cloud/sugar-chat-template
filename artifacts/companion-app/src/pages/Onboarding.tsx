@@ -6,6 +6,7 @@ import { useLocation } from "wouter";
 import { Zap, ChevronRight, MessageCircle, Sparkles, Sun, Moon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { companionsForPreview } from "@/lib/demo-data";
 
 interface OnboardingProps {
   firstName: string;
@@ -128,6 +129,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
   const [lightMode, setLightMode] = useState(() => document.documentElement.classList.contains("light"));
   const [, navigate] = useLocation();
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companionList = companionsForPreview(companions);
 
   const handleCompanionSelect = (companionId: string) => {
     haptic("medium");
@@ -228,7 +230,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
               transition={{ delay: 0.5 }}
               className="text-xs text-white/50"
             >
-              {t("onboarding.companions_waiting", { count: companions?.length ?? 12 })}
+              {t("onboarding.companions_waiting", { count: companionList.length })}
             </motion.p>
 
             {/* CTA */}
@@ -309,7 +311,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-3">
-                  {companions?.map((companion, i) => (
+                  {companionList.map((companion, i) => (
                     <CompanionCard
                       key={companion.id}
                       companion={companion}

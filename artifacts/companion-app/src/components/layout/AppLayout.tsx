@@ -1,8 +1,8 @@
 import { Link, useLocation } from "wouter";
-import { House, Users, MessageSquare, ShoppingBag, Settings } from "lucide-react";
+import { House, Users, MessageSquare, ShoppingBag, Settings, MoonStar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 
 interface AppLayoutProps {
@@ -11,11 +11,13 @@ interface AppLayoutProps {
 
 export function AppLayout({ children }: AppLayoutProps) {
   const [location] = useLocation();
+  const reduceMotion = useReducedMotion();
   const { t } = useTranslation();
   const navItems = [
     { href: "/", icon: House, label: t("nav.home") },
     { href: "/companions", icon: Users, label: t("nav.explore") },
     { href: "/conversations", icon: MessageSquare, label: t("nav.chats") },
+    { href: "/tarot", icon: MoonStar, label: "Tarot" },
     { href: "/shop", icon: ShoppingBag, label: t("nav.shop") },
     { href: "/settings", icon: Settings, label: t("nav.settings") },
   ];
@@ -29,7 +31,7 @@ export function AppLayout({ children }: AppLayoutProps) {
           style={{ background: "radial-gradient(circle, hsl(348 83% 51%) 0%, transparent 70%)", filter: "blur(65px)" }} />
       </div>
 
-      <main className="flex-1 pb-[5.5rem] overflow-y-auto overflow-x-hidden">{children}</main>
+      <motion.main key={location} initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }} className="flex-1 pb-[5.5rem] overflow-y-auto overflow-x-hidden">{children}</motion.main>
 
       <nav aria-label="Main navigation" className="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 glass-nav px-2 pb-[max(7px,env(safe-area-inset-bottom))]">
         <div className="flex items-center justify-around py-2">

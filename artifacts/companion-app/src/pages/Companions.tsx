@@ -8,6 +8,8 @@ import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { useState } from "react";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { CompanionMoodBoard } from "@/components/CompanionMoodBoard";
+import { companionsForPreview } from "@/lib/demo-data";
 
 function CompanionAvatar({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -42,6 +44,7 @@ export default function Companions() {
   const { haptic } = useTelegram();
   const [, navigate] = useLocation();
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companionList = companionsForPreview(companions);
 
   const openConversation = (companionId: string) => {
     haptic("medium");
@@ -68,7 +71,7 @@ export default function Companions() {
               </div>
             ))
           ) : (
-            companions?.map((companion, i) => (
+            companionList.map((companion, i) => (
               <motion.div
                 key={companion.id}
                 initial={{ opacity: 0, scale: 0.93 }}
@@ -87,6 +90,7 @@ export default function Companions() {
                   <div className="relative aspect-[.76]">
                     <CompanionAvatar src={companionPortraitUrl(companion.id, companion.avatarUrl)} name={companion.name} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
+                    <CompanionMoodBoard id={companion.id} name={companion.name} personality={companion.personality} />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: "radial-gradient(ellipse at bottom, rgba(225,29,72,0.22) 0%, transparent 70%)" }} />
                     <div className="absolute bottom-3 left-3 right-3">

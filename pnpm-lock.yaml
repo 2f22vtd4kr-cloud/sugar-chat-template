@@ -185,6 +185,9 @@ importers:
       '@workspace/db':
         specifier: workspace:*
         version: link:../../lib/db
+      '@workspace/tarot':
+        specifier: workspace:*
+        version: link:../../lib/tarot
       axios:
         specifier: ^1.17.0
         version: 1.17.0
@@ -249,6 +252,9 @@ importers:
 
   artifacts/companion-app:
     dependencies:
+      '@workspace/tarot':
+        specifier: workspace:*
+        version: link:../../lib/tarot
       i18next:
         specifier: ^26.3.1
         version: 26.3.1(typescript@5.9.3)
@@ -674,6 +680,8 @@ importers:
       drizzle-kit:
         specifier: ^0.31.10
         version: 0.31.10
+
+  lib/tarot: {}
 
   scripts:
     devDependencies:

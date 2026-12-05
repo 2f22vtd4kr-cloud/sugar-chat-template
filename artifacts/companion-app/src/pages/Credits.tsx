@@ -19,6 +19,7 @@ const STARS_PACKAGES = [
 export default function Credits() {
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const { data: ledger, isLoading: ledgerLoading } = useGetLedger({ query: { queryKey: getGetLedgerQueryKey() } });
+  const ledgerEntries = Array.isArray(ledger) ? ledger : [];
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const [loadingPackage, setLoadingPackage] = useState<string | null>(null);
@@ -190,7 +191,7 @@ export default function Credits() {
                 <p className="text-muted-foreground text-sm">No transaction history.</p>
               </div>
             ) : (
-              ledger?.map((entry, i) => (
+              ledgerEntries.map((entry, i) => (
                 <motion.div
                   key={entry.id}
                   initial={{ opacity: 0, y: 10 }}

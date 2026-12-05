@@ -14,6 +14,7 @@ export default function Conversations() {
   const { haptic } = useTelegram();
   const [, navigate] = useLocation();
   const { data: conversations, isLoading } = useListConversations({ query: { queryKey: getListConversationsQueryKey() } });
+  const conversationList = Array.isArray(conversations) ? conversations : [];
 
   const openConversation = (companionId: string) => {
     haptic("light");
@@ -39,13 +40,13 @@ export default function Conversations() {
                 </div>
               </div>
             ))
-          ) : !conversations?.length ? (
+          ) : !conversationList.length ? (
             <div className="text-center p-12 glass-card rounded-2xl flex flex-col items-center gap-3">
               <MessageSquare className="w-10 h-10 text-muted-foreground/40" />
               <p className="text-muted-foreground text-sm">{t("conversations.no_conversations")}</p>
             </div>
           ) : (
-            conversations?.map((conv, i) => (
+            conversationList.map((conv, i) => (
               <motion.div
                 key={conv.id}
                 initial={{ opacity: 0, x: -12 }}

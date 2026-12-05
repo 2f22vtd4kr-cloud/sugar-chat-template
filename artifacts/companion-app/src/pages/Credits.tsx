@@ -75,7 +75,7 @@ export default function Credits() {
 
   return (
     <AppLayout>
-      <div className="p-4 pt-8 space-y-8">
+      <div className="page-credits p-4 pt-8 space-y-8">
         {/* Balance header */}
         <header className="space-y-2 text-center">
           <motion.div

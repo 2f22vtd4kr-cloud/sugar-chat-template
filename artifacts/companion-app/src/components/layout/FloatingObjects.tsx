@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 
 interface FloatingObjectSpec {
-  src: string;
+  file: string;
   size: number;
   depth: number;
   centerX: number;
@@ -16,19 +16,20 @@ interface FloatingObjectSpec {
   right?: string;
 }
 
+// Keep the artwork near the edges so it frames the interface instead of obscuring controls.
 const floatingObjects: FloatingObjectSpec[] = [
-  { src: "/3d/sunglasses.webp", size: 170, depth: 30, duration: 8, blur: 0, opacity: 0.95, top: "20%", left: "-16%", centerX: 0.06, centerY: 0.25 },
-  { src: "/3d/heart.webp", size: 130, depth: 18, duration: 7, blur: 1, opacity: 0.85, top: "14%", right: "-6%", centerX: 0.89, centerY: 0.20 },
-  { src: "/3d/cherries.webp", size: 110, depth: 36, duration: 6.5, blur: 0, opacity: 0.9, top: "30%", left: "-6%", centerX: 0.08, centerY: 0.36 },
-  { src: "/3d/crown.webp", size: 100, depth: 40, duration: 7.5, blur: 2.5, opacity: 0.55, top: "26%", right: "18%", centerX: 0.69, centerY: 0.32 },
-  { src: "/3d/lipgloss.webp", size: 140, depth: 22, duration: 10, blur: 0.5, opacity: 0.85, top: "50%", right: "-12%", centerX: 0.94, centerY: 0.58 },
-  { src: "/3d/moon.webp", size: 150, depth: 14, duration: 11, blur: 1.5, opacity: 0.7, top: "50%", left: "-9%", centerX: 0.10, centerY: 0.59 },
-  { src: "/3d/perfume.webp", size: 150, depth: 26, duration: 9.5, blur: 0, opacity: 0.9, top: "60%", right: "-7%", centerX: 0.91, centerY: 0.69 },
-  { src: "/3d/lips.webp", size: 120, depth: 32, duration: 7, blur: 1, opacity: 0.8, top: "70%", left: "-5%", centerX: 0.10, centerY: 0.77 },
-  { src: "/3d/star.webp", size: 80, depth: 44, duration: 6, blur: 0, opacity: 0.9, top: "8%", left: "48%", centerX: 0.58, centerY: 0.12 },
-  { src: "/3d/champagne.webp", size: 170, depth: 20, duration: 12, blur: 2, opacity: 0.7, bottom: "-4%", right: "-10%", centerX: 0.88, centerY: 0.94 },
-  { src: "/3d/rose.webp", size: 190, depth: 28, duration: 9, blur: 0, opacity: 0.95, bottom: "-6%", left: "-12%", centerX: 0.12, centerY: 0.94 },
-  { src: "/3d/crystal.webp", size: 90, depth: 38, duration: 8.5, blur: 3, opacity: 0.5, top: "82%", left: "46%", centerX: 0.57, centerY: 0.87 },
+  { file: "sunglasses.webp", size: 116, depth: 22, duration: 8, blur: 0, opacity: .72, top: "16%", left: "1%", centerX: .13, centerY: .22 },
+  { file: "heart.webp", size: 94, depth: 18, duration: 7, blur: .5, opacity: .64, top: "12%", right: "2%", centerX: .88, centerY: .19 },
+  { file: "cherries.webp", size: 92, depth: 30, duration: 6.5, blur: 0, opacity: .7, top: "39%", left: "0%", centerX: .11, centerY: .43 },
+  { file: "crown.webp", size: 82, depth: 34, duration: 7.5, blur: 1.5, opacity: .48, top: "31%", right: "3%", centerX: .88, centerY: .35 },
+  { file: "lipgloss.webp", size: 108, depth: 22, duration: 10, blur: 0, opacity: .66, top: "58%", right: "0%", centerX: .91, centerY: .62 },
+  { file: "moon.webp", size: 106, depth: 14, duration: 11, blur: 1, opacity: .56, top: "61%", left: "0%", centerX: .10, centerY: .66 },
+  { file: "perfume.webp", size: 112, depth: 26, duration: 9.5, blur: 0, opacity: .62, bottom: "13%", right: "1%", centerX: .89, centerY: .83 },
+  { file: "lips.webp", size: 90, depth: 28, duration: 7, blur: .5, opacity: .58, bottom: "15%", left: "1%", centerX: .11, centerY: .82 },
+  { file: "star.webp", size: 68, depth: 36, duration: 6, blur: 0, opacity: .7, top: "5%", left: "46%", centerX: .5, centerY: .1 },
+  { file: "champagne.webp", size: 118, depth: 20, duration: 12, blur: 1.5, opacity: .5, bottom: "2%", right: "8%", centerX: .83, centerY: .95 },
+  { file: "rose.webp", size: 132, depth: 24, duration: 9, blur: 0, opacity: .68, bottom: "1%", left: "5%", centerX: .17, centerY: .95 },
+  { file: "crystal.webp", size: 74, depth: 32, duration: 8.5, blur: 2, opacity: .42, top: "82%", left: "45%", centerX: .5, centerY: .87 },
 ];
 
 const MORPH_SELECTOR = ".morph-press, .tarot-primary-button, .tarot-secondary-button";
@@ -55,10 +56,10 @@ function FloatingObject({
     const dx = (px as number) - spec.centerX * w;
     const dy = (py as number) - spec.centerY * h;
     const distance = Math.hypot(dx, dy);
-    const reach = 190;
+    const reach = 185;
     const force = distance < reach ? (reach - distance) / reach : 0;
-    const push = distance > 0 ? -(dx / distance) * 30 * force : 0;
-    return ((px as number) / w - 0.5) * spec.depth * 0.35 + push;
+    const push = distance > 0 ? -(dx / distance) * 24 * force : 0;
+    return ((px as number) / w - 0.5) * spec.depth * 0.28 + push;
   });
   const y = useTransform([pointerX, pointerY, viewportWidth, viewportHeight], ([px, py, width, height]) => {
     const w = width as number;
@@ -67,10 +68,10 @@ function FloatingObject({
     const dx = (px as number) - spec.centerX * w;
     const dy = (py as number) - spec.centerY * h;
     const distance = Math.hypot(dx, dy);
-    const reach = 190;
+    const reach = 185;
     const force = distance < reach ? (reach - distance) / reach : 0;
-    const push = distance > 0 ? -(dy / distance) * 30 * force : 0;
-    return ((py as number) / h - 0.5) * spec.depth * 0.35 + push;
+    const push = distance > 0 ? -(dy / distance) * 24 * force : 0;
+    return ((py as number) / h - 0.5) * spec.depth * 0.28 + push;
   });
 
   return (
@@ -90,10 +91,11 @@ function FloatingObject({
       }}
     >
       <motion.img
-        src={spec.src}
+        src={`${import.meta.env.BASE_URL}3d/${spec.file}`}
         alt=""
         draggable={false}
-        animate={reduceMotion ? undefined : { y: [0, -14, 0], rotate: [-4, 4, -4] }}
+        loading="lazy"
+        animate={reduceMotion ? undefined : { y: [0, -11, 0], rotate: [-4, 4, -4] }}
         transition={{ duration: spec.duration, repeat: Infinity, ease: "easeInOut" }}
       />
     </motion.div>
@@ -108,13 +110,12 @@ export function FloatingObjects() {
   const viewportHeight = useMotionValue(0);
 
   useEffect(() => {
-    if (reduceMotion) return;
-
     const syncViewport = () => {
       viewportWidth.set(window.innerWidth);
       viewportHeight.set(window.innerHeight);
     };
     syncViewport();
+
     const handlePointerMove = (event: PointerEvent) => {
       syncViewport();
       pointerX.set(event.clientX);
@@ -143,12 +144,12 @@ export function FloatingObjects() {
       window.removeEventListener("pointercancel", releasePointer);
       window.removeEventListener("pointerleave", releasePointer);
     };
-  }, [pointerX, pointerY, viewportWidth, viewportHeight, reduceMotion]);
+  }, [pointerX, pointerY, viewportWidth, viewportHeight]);
 
   return (
     <div className="app-floating-objects" aria-hidden="true">
       {floatingObjects.map((spec) => (
-        <FloatingObject key={spec.src} spec={spec} pointerX={pointerX} pointerY={pointerY} viewportWidth={viewportWidth} viewportHeight={viewportHeight} reduceMotion={reduceMotion} />
+        <FloatingObject key={spec.file} spec={spec} pointerX={pointerX} pointerY={pointerY} viewportWidth={viewportWidth} viewportHeight={viewportHeight} reduceMotion={reduceMotion} />
       ))}
     </div>
   );

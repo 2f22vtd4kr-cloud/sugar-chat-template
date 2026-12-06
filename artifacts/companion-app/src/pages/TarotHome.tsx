@@ -23,7 +23,7 @@ export default function TarotHome() {
         <motion.header initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6 flex items-center gap-3">
           <div className="tarot-mark"><WandSparkles size={20} /></div>
           <div>
-            <p className="tarot-eyebrow">A little ritual, just for you</p>
+            
             <h1 className="font-serif text-3xl tracking-tight">The reading room</h1>
           </div>
         </motion.header>
@@ -34,29 +34,29 @@ export default function TarotHome() {
           </div>
           <div className="tarot-intro-shade" />
           <div className="tarot-intro-copy">
-            <p className="tarot-eyebrow">78 cards · 78 original illustrations</p>
+            
             <h2 className="font-serif text-2xl leading-tight sm:text-3xl">A little less fortune.<br />A little more feeling.</h2>
-            <p className="max-w-sm text-sm leading-relaxed text-white/70">Find the image that stays with you. Start there.</p>
+            
           </div>
-          <div className="tarot-intro-foot"><span>22 MAJOR</span><span>56 MINOR</span><span>DRAW YOUR OWN MEANING</span></div>
+          
         </motion.section>
 
         <section className="mt-7" aria-label="Choose a deck">
-          <div className="mb-3 flex items-end justify-between"><div><p className="tarot-eyebrow">Choose your atmosphere</p><h2 className="font-serif text-2xl">Two ways in</h2></div><button className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Card guide</button></div>
+          <div className="mb-3 flex items-end justify-between"><div><h2 className="font-serif text-2xl">Two ways in</h2></div><button className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Card guide</button></div>
           <div className="tarot-deck-choices">
             <button className={`tarot-deck-option ${deck === "classic" ? "is-selected" : ""}`} onClick={() => setDeck("classic")} aria-pressed={deck === "classic"}>
               <span className="tarot-deck-preview tarot-deck-preview-classic"><TarotArtwork card={featuredCards[2]} className="tarot-deck-art-preview" /></span>
-              <span className="tarot-deck-option-copy"><strong>Classic symbolism</strong><small>Original illustrated deck</small></span><span className="tarot-radio" />
+              <span className="tarot-deck-option-copy"><strong>Classic symbolism</strong></span><span className="tarot-radio" />
             </button>
             <button className={`tarot-deck-option ${deck === "modern" ? "is-selected" : ""}`} onClick={() => setDeck("modern")} aria-pressed={deck === "modern"}>
               <span className="tarot-deck-preview tarot-deck-preview-modern"><TarotArtwork card={featuredCards[2]} deck="modern" className="tarot-deck-art-preview" /></span>
-              <span className="tarot-deck-option-copy"><strong>Afterglow</strong><small>Rose and violet palette</small></span><span className="tarot-radio" />
+              <span className="tarot-deck-option-copy"><strong>Afterglow</strong></span><span className="tarot-radio" />
             </button>
           </div>
         </section>
 
         <section className="mt-7" aria-label="Choose a companion for your reading">
-          <div className="mb-3"><p className="tarot-eyebrow">Set the intention</p><h2 className="font-serif text-2xl">Who should sit with you?</h2><p className="mt-1 text-sm text-muted-foreground">The same cards; their own distinct point of view.</p></div>
+          <div className="mb-3"><h2 className="font-serif text-2xl">Who should sit with you?</h2></div>
           {isLoading ? <div className="glass-card rounded-3xl p-5 text-sm text-muted-foreground">Setting the table…</div> : companionList.length ? (
             <div className="grid grid-cols-2 gap-3">
               {companionList.map((companion, index) => (

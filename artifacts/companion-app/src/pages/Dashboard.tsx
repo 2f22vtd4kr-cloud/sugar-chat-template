@@ -62,9 +62,9 @@ export default function Dashboard() {
       <div className="sugar-home px-4 pt-7 pb-8 space-y-7">
         <motion.header initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-primary mb-2">Sugar Chat · your private world</p>
+            
             <h1 className="font-serif text-[32px] leading-[1.05] tracking-tight">{t("dashboard.welcome")}, <span className="text-gradient-red">{displayName}</span></h1>
-            <p className="text-sm text-muted-foreground mt-2">A little closer, at your pace.</p>
+            
           </div>
           <Link href="/credits" className="shrink-0">
             <motion.div whileTap={{ scale: 0.94 }} className="credit-chip glass-card rounded-full px-3 py-2 flex items-center gap-2">
@@ -87,7 +87,7 @@ export default function Dashboard() {
           <div className="relative z-10 flex items-end justify-between gap-4">
             <div className="max-w-[235px]">
               <h2 className="font-serif text-[30px] leading-[.98] tracking-tight text-white">{companionList[0] ? `Meet ${companionList[0].name}` : "A little closer, a little more you."}</h2>
-              <p className="text-xs text-white/80 mt-2 max-w-[210px]">Find the voice, mood and company you are craving today.</p>
+              
             </div>
             <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic("light"); navigate("/companions"); }}
               className="shrink-0 w-11 h-11 rounded-full bg-white text-[#a91438] grid place-items-center shadow-lg" aria-label="Explore companions">
@@ -99,7 +99,7 @@ export default function Dashboard() {
         <section className="space-y-3">
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.25em] text-primary font-semibold">Your companions</p>
+              
               <h2 className="font-serif text-2xl mt-1">Choose your person</h2>
             </div>
             <Link href="/companions" className="text-xs font-semibold text-primary flex items-center gap-1">See all <ArrowUpRight className="w-3.5 h-3.5" /></Link>

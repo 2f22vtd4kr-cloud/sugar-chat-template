@@ -86,7 +86,7 @@ export default function Plans() {
             <Crown className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-3xl font-serif text-gradient-red">{t("plans.title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("plans.subtitle")}</p>
+          
         </motion.header>
 
         {/* Active sub */}

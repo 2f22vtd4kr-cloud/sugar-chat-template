@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 
-
 interface AppLayoutProps {
   children: React.ReactNode;
 }
@@ -22,11 +21,6 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <div className="app-shell min-h-[100dvh] text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
-      <div className="app-glass-backdrop" aria-hidden="true">
-        <span className="app-glass-backdrop__flutes" />
-        <span className="app-glass-backdrop__light" />
-      </div>
-
       <main className="relative z-10 flex-1 pb-[5.5rem] overflow-y-auto overflow-x-hidden">{children}</main>
 
       <nav aria-label="Main navigation" className="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 glass-nav px-2 pb-[max(7px,env(safe-area-inset-bottom))]">

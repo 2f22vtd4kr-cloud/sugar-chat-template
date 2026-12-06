@@ -42,6 +42,7 @@ export default function Companions() {
   const { haptic } = useTelegram();
   const [, navigate] = useLocation();
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companionList = Array.isArray(companions) ? companions : [];
 
   const openConversation = (companionId: string) => {
     haptic("medium");
@@ -67,8 +68,8 @@ export default function Companions() {
                 </div>
               </div>
             ))
-          ) : (
-            companions?.map((companion, i) => (
+          ) : companionList.length ? (
+            companionList.map((companion, i) => (
               <motion.div
                 key={companion.id}
                 initial={{ opacity: 0, scale: 0.93 }}
@@ -112,6 +113,10 @@ export default function Companions() {
                 </div>
               </motion.div>
             ))
+          ) : (
+            <p className="col-span-2 rounded-2xl glass-card p-6 text-center text-sm leading-relaxed text-muted-foreground">
+              {t("onboarding.no_companions")}
+            </p>
           )}
         </div>
       </div>

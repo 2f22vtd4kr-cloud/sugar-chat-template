@@ -19,6 +19,7 @@ const STARS_PACKAGES = [
 export default function Credits() {
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const { data: ledger, isLoading: ledgerLoading } = useGetLedger({ query: { queryKey: getGetLedgerQueryKey() } });
+  const ledgerEntries = Array.isArray(ledger) ? ledger : [];
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const [loadingPackage, setLoadingPackage] = useState<string | null>(null);
@@ -185,12 +186,12 @@ export default function Credits() {
               Array(3)
                 .fill(0)
                 .map((_, i) => <Skeleton key={i} className="h-16 w-full rounded-xl bg-card/50" />)
-            ) : ledger?.length === 0 ? (
+            ) : !ledgerEntries.length ? (
               <div className="text-center p-6 bg-card/30 rounded-2xl border border-white/5">
                 <p className="text-muted-foreground text-sm">No transaction history.</p>
               </div>
             ) : (
-              ledger?.map((entry, i) => (
+              ledgerEntries.map((entry, i) => (
                 <motion.div
                   key={entry.id}
                   initial={{ opacity: 0, y: 10 }}

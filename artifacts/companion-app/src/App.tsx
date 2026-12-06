@@ -19,6 +19,7 @@ import ShopPage from "@/pages/Shop";
 import InventoryPage from "@/pages/Inventory";
 import AdminPage from "@/pages/Admin";
 import Onboarding from "@/pages/Onboarding";
+import { FlutedGlassBackdrop } from "@/components/layout/FlutedGlassBackdrop";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -152,7 +153,12 @@ function OnboardingGate({ children }: { children: ReactNode }) {
 // ── Router ────────────────────────────────────────────────────────────────────
 function Router() {
   return (
-    <Switch>
+    <div className="app-root">
+      <div className="app-glass-backdrop" aria-hidden="true">
+        <FlutedGlassBackdrop />
+      </div>
+      <div className="app-route-content">
+        <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/companions" component={Companions} />
       <Route path="/conversations" component={Conversations} />
@@ -168,8 +174,10 @@ function Router() {
       <Route path="/plans" component={Plans} />
       <Route path="/settings" component={Settings} />
       <Route path="/admin" component={AdminPage} />
-      <Route component={NotFound} />
-    </Switch>
+          <Route component={NotFound} />
+        </Switch>
+      </div>
+    </div>
   );
 }
 

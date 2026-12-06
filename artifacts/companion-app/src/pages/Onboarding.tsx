@@ -7,6 +7,7 @@ import { useLocation } from "wouter";
 import { ArrowLeft, ChevronRight, MessageCircle, Moon, Sun, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { FlutedGlassBackdrop } from "@/components/layout/FlutedGlassBackdrop";
 
 interface OnboardingProps {
   firstName: string;
@@ -118,7 +119,10 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
   };
 
   return (
-    <main className="onboarding-page min-h-[100dvh] bg-background text-foreground">
+    <main className="onboarding-page min-h-[100dvh] text-foreground">
+      <div className="app-glass-backdrop" aria-hidden="true">
+        <FlutedGlassBackdrop />
+      </div>
       <div className="onboarding-shell">
         <header className="onboarding-topbar">
           <div className="onboarding-brand">

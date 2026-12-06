@@ -1355,12 +1355,12 @@ html.light .glass-fallback-object-cuffs span { background:radial-gradient(ellips
 .companion-mood-sprite.left { width:27%; left:3%; top:47%; z-index:1; }
 .companion-mood-sprite.right { width:29%; right:1%; top:54%; z-index:1; }
 .companion-moodboard-glint { position:absolute; z-index:1; width:62%; aspect-ratio:1; right:5%; top:20%; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.19),rgba(255,255,255,.035) 43%,transparent 70%); filter:blur(8px); pointer-events:none; }
-.companion-moodboard.mood-lavender { background-color:#33243e; }
-.companion-moodboard.mood-rose { background-color:#48202d; }
-.companion-moodboard.mood-gold { background-color:#45321e; }
-.companion-moodboard.mood-violet { background-color:#2d2044; }
-.companion-moodboard.mood-peach { background-color:#593329; }
-.companion-moodboard.mood-blue { background-color:#1e3045; }
+.companion-moodboard.mood-lavender { background-color:rgba(51,36,62,.18); }
+.companion-moodboard.mood-rose { background-color:rgba(72,32,45,.18); }
+.companion-moodboard.mood-gold { background-color:rgba(69,50,30,.18); }
+.companion-moodboard.mood-violet { background-color:rgba(45,32,68,.18); }
+.companion-moodboard.mood-peach { background-color:rgba(89,51,41,.18); }
+.companion-moodboard.mood-blue { background-color:rgba(30,48,69,.18); }
 @media (prefers-reduced-motion:reduce) { .companion-mood-sprite { animation:none!important; } }
 
 
@@ -1436,12 +1436,12 @@ html.light .app-root > .app-floating-objects { opacity: .42; }
   filter: blur(9px);
   pointer-events: none;
 }
-.companion-moodboard.mood-lavender { background-color: #33243e; }
-.companion-moodboard.mood-rose { background-color: #48202d; }
-.companion-moodboard.mood-gold { background-color: #45321e; }
-.companion-moodboard.mood-violet { background-color: #2d2044; }
-.companion-moodboard.mood-peach { background-color: #593329; }
-.companion-moodboard.mood-blue { background-color: #1e3045; }
+.companion-moodboard.mood-lavender { background-color: rgba(51,36,62,.18); }
+.companion-moodboard.mood-rose { background-color: rgba(72,32,45,.18); }
+.companion-moodboard.mood-gold { background-color: rgba(69,50,30,.18); }
+.companion-moodboard.mood-violet { background-color: rgba(45,32,68,.18); }
+.companion-moodboard.mood-peach { background-color: rgba(89,51,41,.18); }
+.companion-moodboard.mood-blue { background-color: rgba(30,48,69,.18); }
 @media (prefers-reduced-motion: reduce) {
   .companion-mood-object { animation: none !important; }
 }
@@ -1681,7 +1681,6 @@ html[data-sugar-theme="black"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255
 html[data-sugar-theme="white"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255 / .72); --lg-rim-shine: .55; }
 
 .home-hero-liquid-glass,
-.companion-card-liquid-glass,
 .shop-art-liquid-glass,
 .tarot-companion-liquid-glass {
   position: absolute !important;
@@ -1696,7 +1695,6 @@ html[data-sugar-theme="white"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255
   --lg-rim-shine: .78;
 }
 html[data-sugar-theme="red"] .home-hero-liquid-glass,
-html[data-sugar-theme="red"] .companion-card-liquid-glass,
 html[data-sugar-theme="red"] .shop-art-liquid-glass,
 html[data-sugar-theme="red"] .tarot-companion-liquid-glass {
   --lg-glass-clear: rgb(255 211 219 / .13);
@@ -1704,14 +1702,12 @@ html[data-sugar-theme="red"] .tarot-companion-liquid-glass {
   --lg-rim-shine: .98;
 }
 html[data-sugar-theme="white"] .home-hero-liquid-glass,
-html[data-sugar-theme="white"] .companion-card-liquid-glass,
 html[data-sugar-theme="white"] .shop-art-liquid-glass,
 html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
   --lg-glass-clear: rgb(255 255 255 / .10);
   --lg-rim-shine: .6;
 }
 .home-hero-liquid-glass { z-index: 2; }
-.companion-card-liquid-glass { z-index: 1; }
 .companion-card-copy { position: relative; z-index: 5; }
 .shop-art-liquid-glass { z-index: 1; }
 .shop-art-liquid-glass + .pointer-events-none { z-index: 2; }

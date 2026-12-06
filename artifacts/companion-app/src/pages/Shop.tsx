@@ -70,9 +70,70 @@ function ItemArt({
         <img
           src={artwork!}
           alt={itemId.replace(/_/g, " ")}
-      
-…[1 chars truncated — re-run with head/grep/tail for full output]…
- => void }) {
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <>
+          <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-white/25" />
+          <div className="absolute -bottom-16 -left-5 h-36 w-36 rounded-full border border-white/20" />
+          <span
+            className={`absolute inset-0 grid place-items-center select-none drop-shadow-xl ${compact ? "text-3xl" : "text-6xl"}`}
+            aria-hidden="true"
+          >
+            {emoji}
+          </span>
+        </>
+      )}
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/35 via-transparent to-white/10" />
+      {!compact && (
+        <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.18em] text-white/90 backdrop-blur-md">
+          Sugar boutique
+        </span>
+      )}
+    </div>
+  );
+}
+
+// ── Flash badge ───────────────────────────────────────────────────────────────
+function FlashBadge({ pct }: { pct: number }) {
+  return (
+    <motion.span
+      initial={{ scale: 0.8, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide flash-badge flash-pulse"
+    >
+      <Zap className="w-2 h-2" />-{Math.round(pct * 100)}%
+    </motion.span>
+  );
+}
+
+// ── Category tabs ─────────────────────────────────────────────────────────────
+const TABS = [
+  { id: "all", label: "All", icon: LayoutGrid },
+  { id: "romantic", label: "Romantic", icon: Heart },
+  { id: "spicy", label: "Spicy", icon: Flame },
+  { id: "kinky", label: "Kinky", icon: Sparkles },
+  { id: "luxury", label: "Luxury", icon: Crown },
+  { id: "playful", label: "Playful", icon: Smile },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
+
+const CATEGORY_ACCENTS: Record<Exclude<Tab, "all">, string> = {
+  romantic: "#f08b9c",
+  spicy: "#c78bdf",
+  kinky: "#e3a16c",
+  luxury: "#e8c477",
+  playful: "#7dcbb8",
+};
+const TAB_ACCENTS: Record<Tab, string> = {
+  all: "#f1e8ea",
+  ...CATEGORY_ACCENTS,
+};
+
+// ── Item card ─────────────────────────────────────────────────────────────────
+function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
   const isDiscounted =
     item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
   const categoryAccent = CATEGORY_ACCENTS[item.category];

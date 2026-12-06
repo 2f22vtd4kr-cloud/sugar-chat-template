@@ -42,7 +42,7 @@ function ItemArt({ itemId, emoji, gradient, compact = false }: { itemId: string;
   const showPhoto = Boolean(artwork) && !failed;
   return (
     <div
-      className={`relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-[22px]"}`}
+      className={`shop-art-surface relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-[22px]"}`}
       style={{ background: `linear-gradient(${gradient})` }}
     >
       {showPhoto ? (

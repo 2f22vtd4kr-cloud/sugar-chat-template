@@ -1389,3 +1389,87 @@ html.light .tarot-library-deck-switch button[aria-pressed="true"] { color:white;
 html.light .tarot-guide-panel { border-color:rgba(72,35,58,.14); background:rgba(72,35,58,.035); }
 html.light .tarot-guide-hint,html.light .tarot-guide-content ol,html.light .tarot-guide-content ul { color:rgba(54,30,46,.68); }
 @media (min-width:560px) { .tarot-guide-content { grid-template-columns:1fr 1fr; gap:1.5rem; } }
+
+/* Final visual pass: keep the glass world visible behind readable, interactive content. */
+.app-root > .app-floating-objects {
+  z-index: 0;
+  opacity: .62;
+  overflow: hidden;
+}
+html.light .app-root > .app-floating-objects { opacity: .42; }
+.app-route-content { position: relative; z-index: 1; }
+.app-floating-object { pointer-events: none; }
+.app-floating-object img { filter: drop-shadow(0 12px 22px rgba(42, 8, 27, .26)); }
+@media (max-width: 420px) {
+  .app-floating-object { max-width: 29vw; max-height: 29vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-floating-object img { animation: none !important; }
+}
+
+/* Character mood boards use the real transparent 3D object collection. */
+.companion-mood-sprite { display: none !important; }
+.companion-mood-object {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 39%;
+  height: 39%;
+  object-fit: contain;
+  filter: drop-shadow(0 11px 12px rgba(0,0,0,.34));
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+.companion-mood-object.hero { width: 48%; height: 48%; top: 29%; right: 25%; z-index: 2; }
+.companion-mood-object.left { width: 31%; height: 31%; top: 51%; left: 2%; z-index: 1; }
+.companion-mood-object.right { width: 32%; height: 32%; top: 53%; right: 0; z-index: 1; }
+.companion-moodboard-glint {
+  position: absolute;
+  z-index: 1;
+  width: 66%;
+  aspect-ratio: 1;
+  right: 3%;
+  top: 19%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,.035) 43%, transparent 70%);
+  filter: blur(9px);
+  pointer-events: none;
+}
+.companion-moodboard.mood-lavender { background-color: #33243e; }
+.companion-moodboard.mood-rose { background-color: #48202d; }
+.companion-moodboard.mood-gold { background-color: #45321e; }
+.companion-moodboard.mood-violet { background-color: #2d2044; }
+.companion-moodboard.mood-peach { background-color: #593329; }
+.companion-moodboard.mood-blue { background-color: #1e3045; }
+@media (prefers-reduced-motion: reduce) {
+  .companion-mood-object { animation: none !important; }
+}
+
+/* Touch and keyboard users receive the same tactile feedback as pointer users. */
+.morph-press::before, .tarot-primary-button::before, .tarot-secondary-button::before {
+  z-index: 0;
+}
+.morph-press > *, .tarot-primary-button > *, .tarot-secondary-button > * {
+  position: relative;
+  z-index: 1;
+}
+.morph-press:active::before, .tarot-primary-button:active::before, .tarot-secondary-button:active::before {
+  opacity: .9;
+}
+.morph-press:focus-visible, .tarot-primary-button:focus-visible, .tarot-secondary-button:focus-visible {
+  outline: 2px solid rgba(255,255,255,.86);
+  outline-offset: 3px;
+}
+@media (hover: none) {
+  .morph-press:active, .tarot-primary-button:active, .tarot-secondary-button:active {
+    transform: scale(.96);
+    filter: brightness(1.12) saturate(1.08);
+    box-shadow: 0 8px 22px rgba(225,29,72,.2), inset 0 1px 0 rgba(255,255,255,.34);
+  }
+}
+html.light .morph-press:focus-visible,
+html.light .tarot-primary-button:focus-visible,
+html.light .tarot-secondary-button:focus-visible {
+  outline-color: rgba(102, 42, 76, .82);
+}

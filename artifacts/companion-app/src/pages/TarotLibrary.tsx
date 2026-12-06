@@ -61,7 +61,7 @@ export default function TarotLibrary() {
         {cards.length === 0 && <div className="tarot-detail-panel mt-3 text-sm text-muted-foreground">No card matches that search. Try a suit, a name, or a broader keyword.</div>}
 
         <AnimatePresence>{selected && <div ref={detailRef}><CardDetail card={selected} deck={deck} onClose={() => setSelected(null)} /></div>}</AnimatePresence>
-        <p className="tarot-attribution">{TAROT_SOURCE}</p>
+        <p className="tarot-attribution">{TAROT_SOURCE} <a href="https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot" target="_blank" rel="noreferrer">Read Waite’s source text</a></p>
       </div>
     </AppLayout>
   );

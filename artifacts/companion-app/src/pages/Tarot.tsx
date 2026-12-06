@@ -124,7 +124,7 @@ function CardBack({ mode, progress, onProgress, onScratchComplete, revealed }: {
 const topicMarks: LucideIcon[] = [Heart, Flame, BriefcaseBusiness, Compass, GitBranch, Flower2, Waves, Clock3, MoonStar, House];
 function CardFace({ card, deck }: { card: DrawnCard; deck: DeckStyle }) {
   const meaning = card.reversed ? card.meaningReversed : card.meaningUpright;
-  const symbolism = getCardLongRead(card);
+  const symbolism = getCardLongRead(card, card.reversed);
   return (
     <div className={`tarot-card-face tarot-card-face-${deck} suit-${card.suit ?? "major"}`}>
       <div className="tarot-card-face-rule" />
@@ -135,7 +135,7 @@ function CardFace({ card, deck }: { card: DrawnCard; deck: DeckStyle }) {
       </div>
       <h3>{card.name}{card.reversed ? <span className="tarot-reversed-label"> · reversed</span> : null}</h3>
       <p className="tarot-card-short-meaning">{meaning}</p>
-      <details className="tarot-card-lore"><summary><BookOpen size={13} /> Open the long read</summary><p>{symbolism.symbolism}</p><p>{symbolism.reflection}</p></details>
+      <details className="tarot-card-lore"><summary><BookOpen size={13} /> Open the long read</summary><p>{symbolism.symbolism}</p><p>{symbolism.reading}</p><p>{symbolism.reflection}</p></details>
     </div>
   );
 }
@@ -248,7 +248,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
             <AnimatePresence>{allFlipped && <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="tarot-reading-summary">
               <div className="tarot-reading-summary-heading"><Sparkles size={16} /><div><p className="tarot-eyebrow">The thread between the cards</p><h3 className="font-serif text-xl">A reading to sit with</h3></div>{result.affinityGain > 0 && <span className="tarot-bond-pill">+{result.affinityGain} bond</span>}</div>
               <p className="tarot-reading-text">{result.readingText.replace(/\*\*(.*?)\*\*/g, "$1").replace(/\*(.*?)\*/g, "$1")}</p>
-              <div className="tarot-reading-prompts">{result.cards.map((card) => <details key={card.name}><summary>{card.position} · {card.name}</summary><div><p>{getCardLongRead(card).symbolism}</p><p className="tarot-reflection-copy">{getCardLongRead(card).reflection}</p></div></details>)}</div>
+              <div className="tarot-reading-prompts">{result.cards.map((card) => <details key={card.name}><summary>{card.position} · {card.name}</summary><div><p>{getCardLongRead(card, card.reversed).symbolism}</p><p>{getCardLongRead(card, card.reversed).reading}</p><p className="tarot-reflection-copy">{getCardLongRead(card, card.reversed).reflection}</p></div></details>)}</div>
               <div className="tarot-summary-actions"><button className="tarot-primary-button" onClick={() => navigate(`/conversations/${companionId}`)}>Carry this into your chat <ChevronRight size={16} /></button><button type="button" className="tarot-secondary-button" onClick={reset}><RotateCcw size={15} /> Another reading</button><button type="button" className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Explore all 78 cards</button></div>
             </motion.section>}</AnimatePresence>
           </motion.section>}

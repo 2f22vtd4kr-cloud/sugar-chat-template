@@ -56,7 +56,8 @@ void main() {
   float movingLight = 0.72 + 0.28 * sin(t * 0.16 + fluteId * 0.11 + uv.y * 2.0);
 
   vec3 color = mix(vec3(0.012, 0.009, 0.014), vec3(0.985, 0.982, 0.982), uLightTheme);
-  color = mix(color, vec3(0.60, 0.0039, 0.0), uRedTheme);
+  // The red theme base matches the sampled reference screen: RGB(153, 1, 1) / #990101.
+  color = mix(color, vec3(0.60, 0.0039, 0.0039), uRedTheme);
   vec3 rubyTint = mix(vec3(0.24, 0.012, 0.055), vec3(0.075, 0.018, 0.03), uLightTheme);
   rubyTint = mix(rubyTint, vec3(0.95, 0.035, 0.055), uRedTheme);
   color += rubyTint * ruby;

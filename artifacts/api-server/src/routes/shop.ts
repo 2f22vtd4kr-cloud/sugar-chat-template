@@ -242,7 +242,7 @@ router.post("/gift-item", async (req, res) => {
         affinity: sql`LEAST(${conversationsTable.affinity} + ${affinityGain}, 100)`,
         updatedAt: new Date(),
       })
-      .where(eq(conv.id, conv.id));
+      .where(eq(conversationsTable.id, conv.id));
 
     // Inject gift metadata into conversation as a system message
     await tx.insert(messagesTable).values({

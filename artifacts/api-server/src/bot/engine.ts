@@ -638,14 +638,9 @@ bot.on("pre_checkout_query", async (ctx) => {
 });
 
 bot.on("message", async (ctx, next) => {
-  const msg = ctx.message as Record<string, unknown>;
+  if (!("successful_payment" in ctx.message)) return next();
 
-  if (msg["successful_payment"]) {
-    const payment = msg["successful_payment"] as {
-      currency: string;
-      invoice_payload: string;
-      telegram_payment_charge_id?: string;
-    };
+  const payment = ctx.message.successful_payment;
 
     if (payment.currency !== "XTR") return next();
 
@@ -709,13 +704,9 @@ bot.on("message", async (ctx, next) => {
       .limit(1)
       .then((r) => r[0]!);
 
-    await ctx.reply(
-      `✅ Payment confirmed!\n\n+${pkg.credits} credits added.\nNew balance: ${updatedUser.credits} credits\n\nEnjoy chatting! ⚡`
-    );
-    return;
-  }
-
-  return next();
+  await ctx.reply(
+    `✅ Payment confirmed!\n\n+${pkg.credits} credits added.\nNew balance: ${updatedUser.credits} credits\n\nEnjoy chatting! ⚡`
+  );
 });
 
 // ── Companion selection ──────────────────────────────────────────────────────

@@ -52,7 +52,23 @@ const scenes: Record<string, MoodScene> = {
   },
 };
 
+const characterScenes: Record<string, MoodScene> = {
+  "elena-voss": { label: "Soft focus", note: "Art books · slow mornings", tint: "lavender", objects: [object("crystal.webp", "hero", 0, 7.2, -7), object("rose.webp", "left", .5, 8, 9), object("perfume.webp", "right", 1, 6.8, -10)] },
+  "mia-reyes": { label: "Out of office", note: "Road trips · bright ideas", tint: "peach", objects: [object("sunglasses.webp", "hero", 0, 6.2, -8), object("cherries.webp", "left", .5, 7, 12), object("champagne.webp", "right", 1, 7.4, -9)] },
+  "raven-noir": { label: "After hours", note: "Slow jazz · city rain", tint: "rose", objects: [object("rose.webp", "hero", 0, 7.4, -8), object("moon.webp", "left", .55, 8, 10), object("lips.webp", "right", 1, 6.5, -10)] },
+  "hana-sato": { label: "Quiet rituals", note: "Tea steam · first light", tint: "peach", objects: [object("moon.webp", "hero", 0, 7.6, -5), object("rose.webp", "left", .55, 8.1, -9), object("heart.webp", "right", 1.05, 7.2, 8)] },
+  "lilith-vex": { label: "Electric mischief", note: "Neon nights · no rules", tint: "violet", objects: [object("lips.webp", "hero", 0, 6.2, -8), object("sunglasses.webp", "left", .5, 7, 12), object("cherries.webp", "right", 1, 6.7, -9)] },
+  "alex-rivera": { label: "City wanderer", note: "Late trains · good playlists", tint: "blue", objects: [object("sunglasses.webp", "hero", 0, 6.8, -7), object("star.webp", "left", .55, 7.6, 10), object("champagne.webp", "right", 1, 7.1, -8)] },
+  "isabella-rose": { label: "Little luxuries", note: "Silk details · golden hour", tint: "rose", objects: [object("perfume.webp", "hero", 0, 7.5, 5), object("rose.webp", "left", .55, 8.1, -9), object("crown.webp", "right", 1.05, 7.2, 8)] },
+  "nya-miko": { label: "Playful daydream", note: "Color studies · sweet chaos", tint: "lavender", objects: [object("cherries.webp", "hero", 0, 6.4, -8), object("lipgloss.webp", "left", .5, 7, 12), object("star.webp", "right", 1, 6.7, -9)] },
+  "rhea-kane": { label: "Velvet strategy", note: "Clear plans · dark espresso", tint: "gold", objects: [object("crown.webp", "hero", 0, 7.8, 5), object("crystal.webp", "left", .6, 8.2, -8), object("perfume.webp", "right", 1.1, 7.1, 8)] },
+  "sophie-laurent": { label: "Warm company", note: "Small gestures · soft light", tint: "peach", objects: [object("heart.webp", "hero", 0, 7.4, 5), object("rose.webp", "left", .55, 8.1, -9), object("champagne.webp", "right", 1.05, 7.2, 8)] },
+  "sylvana-nightwhisper": { label: "Moonlit stories", note: "Folklore · quiet skies", tint: "blue", objects: [object("moon.webp", "hero", 0, 7.6, -6), object("crystal.webp", "left", .6, 8.4, 10), object("star.webp", "right", 1.15, 6.8, -12)] },
+  "victoria-hale": { label: "Quiet authority", note: "Black tie · precise details", tint: "gold", objects: [object("crown.webp", "hero", 0, 7.8, 5), object("champagne.webp", "left", .6, 8.2, -8), object("perfume.webp", "right", 1.1, 7.1, 8)] },
+};
+
 function resolveScene(name: string, personality: string, id: string): MoodScene {
+  if (characterScenes[id]) return characterScenes[id];
   const profile = `${name} ${personality}`.toLowerCase();
   if (/artist|creativ|dream|expressive|imagin/.test(profile)) return scenes.dreamer;
   if (/poet|writer|romantic|story|literary/.test(profile)) return scenes.poet;

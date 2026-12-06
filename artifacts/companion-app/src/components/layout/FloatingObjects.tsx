@@ -52,7 +52,7 @@ function FloatingObject({
   const x = useTransform([pointerX, pointerY, viewportWidth, viewportHeight], ([px, py, width, height]) => {
     const w = width as number;
     const h = height as number;
-    if (!w || !h) return 0;
+    if (!w || !h || (px as number) < -5000) return 0;
     const dx = (px as number) - spec.centerX * w;
     const dy = (py as number) - spec.centerY * h;
     const distance = Math.hypot(dx, dy);
@@ -64,7 +64,7 @@ function FloatingObject({
   const y = useTransform([pointerX, pointerY, viewportWidth, viewportHeight], ([px, py, width, height]) => {
     const w = width as number;
     const h = height as number;
-    if (!w || !h) return 0;
+    if (!w || !h || (px as number) < -5000) return 0;
     const dx = (px as number) - spec.centerX * w;
     const dy = (py as number) - spec.centerY * h;
     const distance = Math.hypot(dx, dy);
@@ -117,6 +117,7 @@ export function FloatingObjects() {
     syncViewport();
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (reduceMotion) return;
       syncViewport();
       pointerX.set(event.clientX);
       pointerY.set(event.clientY);
@@ -144,7 +145,7 @@ export function FloatingObjects() {
       window.removeEventListener("pointercancel", releasePointer);
       window.removeEventListener("pointerleave", releasePointer);
     };
-  }, [pointerX, pointerY, viewportWidth, viewportHeight]);
+  }, [pointerX, pointerY, viewportWidth, viewportHeight, reduceMotion]);
 
   return (
     <div className="app-floating-objects" aria-hidden="true">

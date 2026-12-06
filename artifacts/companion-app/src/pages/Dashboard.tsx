@@ -19,6 +19,7 @@ export default function Dashboard() {
   const [, navigate] = useLocation();
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const { data: companions, isLoading: companionsLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companionList = Array.isArray(companions) ? companions : [];
   const displayName = user?.firstName || user?.username || "there";
   const { data: streak } = useQuery<{ canClaimToday: boolean }>({
     queryKey: ["streak"],
@@ -75,7 +76,7 @@ export default function Dashboard() {
         <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
           className="relative overflow-hidden rounded-[28px] p-5 min-h-[218px] flex flex-col justify-between border border-white/15"
           style={{ background: "linear-gradient(125deg, #29101c 0%, #10131e 100%)", boxShadow: "0 22px 48px rgba(0,0,0,.28)" }}>
-          {companions?.[0] && <img src={companionPortraitUrl(companions[0].id, companions[0].avatarUrl)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-55" />}
+          {companionList[0] && <img src={companionPortraitUrl(companionList[0].id, companionList[0].avatarUrl)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-55" />}
           <div className="absolute inset-0 bg-gradient-to-r from-[#16060d]/95 via-[#210913]/70 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
           <div className="absolute -right-10 -top-14 h-56 w-56 rounded-full border border-white/20" />
@@ -85,7 +86,7 @@ export default function Dashboard() {
           </div>
           <div className="relative z-10 flex items-end justify-between gap-4">
             <div className="max-w-[235px]">
-              <h2 className="font-serif text-[30px] leading-[.98] tracking-tight text-white">{companions?.[0] ? `Meet ${companions[0].name}` : "A little closer, a little more you."}</h2>
+              <h2 className="font-serif text-[30px] leading-[.98] tracking-tight text-white">{companionList[0] ? `Meet ${companionList[0].name}` : "A little closer, a little more you."}</h2>
               <p className="text-xs text-white/80 mt-2 max-w-[210px]">Find the voice, mood and company you are craving today.</p>
             </div>
             <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic("light"); navigate("/companions"); }}
@@ -106,9 +107,9 @@ export default function Dashboard() {
 
           {companionsLoading ? (
             <div className="grid grid-cols-2 gap-3">{[0,1,2,3].map(i => <Skeleton key={i} className="aspect-[.78] rounded-[22px] bg-white/5" />)}</div>
-          ) : companions?.length ? (
+          ) : companionList.length ? (
             <div className="grid grid-cols-2 gap-3">
-              {companions.map((companion, i) => (
+              {companionList.map((companion, i) => (
                 <motion.article key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.08 + i * 0.055, type: "spring", stiffness: 260, damping: 24 }}
                   whileTap={{ scale: 0.975 }} onClick={() => { haptic("medium"); navigate(`/conversations/${companion.id}`); }}
@@ -143,7 +144,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 rounded-xl bg-primary/15 text-primary grid place-items-center"><ShoppingBag className="w-4 h-4" /></div>
             <div><p className="font-serif text-lg">The boutique</p><p className="text-[10px] text-muted-foreground mt-0.5">Gifts, moments & surprises</p></div>
           </Link>
-          <button onClick={() => { haptic("light"); if (companions?.[0]) navigate(`/tarot/${companions[0].id}`); else navigate("/companions"); }}
+          <button onClick={() => { haptic("light"); if (companionList[0]) navigate(`/tarot/${companionList[0].id}`); else navigate("/companions"); }}
             className="feature-tile glass-card rounded-[22px] p-4 min-h-[130px] text-left flex flex-col justify-between">
             <div className="w-9 h-9 rounded-xl bg-rose-500/15 text-primary grid place-items-center"><MoonStar className="w-4 h-4" /></div>
             <div><p className="font-serif text-lg">Tarot ritual</p><p className="text-[10px] text-muted-foreground mt-0.5">Scratch beneath the surface</p></div>

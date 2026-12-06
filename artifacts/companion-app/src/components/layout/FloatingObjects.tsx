@@ -37,30 +37,40 @@ function FloatingObject({
   spec,
   pointerX,
   pointerY,
+  viewportWidth,
+  viewportHeight,
   reduceMotion,
 }: {
   spec: FloatingObjectSpec;
   pointerX: MotionValue<number>;
   pointerY: MotionValue<number>;
+  viewportWidth: MotionValue<number>;
+  viewportHeight: MotionValue<number>;
   reduceMotion: boolean | null;
 }) {
-  const x = useTransform([pointerX, pointerY], ([px, py]) => {
-    const dx = (px as number) - spec.centerX;
-    const dy = (py as number) - spec.centerY;
-    const distance = Math.hypot(dx * window.innerWidth, dy * window.innerHeight);
+  const x = useTransform([pointerX, pointerY, viewportWidth, viewportHeight], ([px, py, width, height]) => {
+    const w = width as number;
+    const h = height as number;
+    if (!w || !h) return 0;
+    const dx = (px as number) - spec.centerX * w;
+    const dy = (py as number) - spec.centerY * h;
+    const distance = Math.hypot(dx, dy);
     const reach = 190;
     const force = distance < reach ? (reach - distance) / reach : 0;
-    const push = distance > 0 ? -(dx * window.innerWidth / distance) * 30 * force : 0;
-    return ((px as number) - 0.5) * spec.depth * 0.35 + push;
+    const push = distance > 0 ? -(dx / distance) * 30 * force : 0;
+    return ((px as number) / w - 0.5) * spec.depth * 0.35 + push;
   });
-  const y = useTransform([pointerX, pointerY], ([px, py]) => {
-    const dx = (px as number) - spec.centerX;
-    const dy = (py as number) - spec.centerY;
-    const distance = Math.hypot(dx * window.innerWidth, dy * window.innerHeight);
+  const y = useTransform([pointerX, pointerY, viewportWidth, viewportHeight], ([px, py, width, height]) => {
+    const w = width as number;
+    const h = height as number;
+    if (!w || !h) return 0;
+    const dx = (px as number) - spec.centerX * w;
+    const dy = (py as number) - spec.centerY * h;
+    const distance = Math.hypot(dx, dy);
     const reach = 190;
     const force = distance < reach ? (reach - distance) / reach : 0;
-    const push = distance > 0 ? -(dy * window.innerHeight / distance) * 30 * force : 0;
-    return ((py as number) - 0.5) * spec.depth * 0.35 + push;
+    const push = distance > 0 ? -(dy / distance) * 30 * force : 0;
+    return ((py as number) / h - 0.5) * spec.depth * 0.35 + push;
   });
 
   return (
@@ -92,8 +102,10 @@ function FloatingObject({
 
 export function FloatingObjects() {
   const reduceMotion = useReducedMotion();
-  const pointerX = useSpring(-2, { stiffness: 90, damping: 24 });
-  const pointerY = useSpring(-2, { stiffness: 90, damping: 24 });
+  const pointerX = useSpring(-10000, { stiffness: 90, damping: 24 });
+  const pointerY = useSpring(-10000, { stiffness: 90, damping: 24 });
+  const viewportWidth = useMotionValue(0);
+  const viewportHeight = useMotionValue(0);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -110,25 +122,27 @@ export function FloatingObjects() {
     };
 
     const releasePointer = () => {
-      pointerX.set(-2);
-      pointerY.set(-2);
+      pointerX.set(-10000);
+      pointerY.set(-10000);
     };
+    window.addEventListener("resize", syncViewport, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerup", releasePointer, { passive: true });
     window.addEventListener("pointercancel", releasePointer, { passive: true });
     window.addEventListener("pointerleave", releasePointer, { passive: true });
     return () => {
+      window.removeEventListener("resize", syncViewport);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", releasePointer);
       window.removeEventListener("pointercancel", releasePointer);
       window.removeEventListener("pointerleave", releasePointer);
     };
-  }, [pointerX, pointerY, reduceMotion]);
+  }, [pointerX, pointerY, viewportWidth, viewportHeight, reduceMotion]);
 
   return (
     <div className="app-floating-objects" aria-hidden="true">
       {floatingObjects.map((spec) => (
-        <FloatingObject key={spec.src} spec={spec} pointerX={pointerX} pointerY={pointerY} reduceMotion={reduceMotion} />
+        <FloatingObject key={spec.src} spec={spec} pointerX={pointerX} pointerY={pointerY} viewportWidth={viewportWidth} viewportHeight={viewportHeight} reduceMotion={reduceMotion} />
       ))}
     </div>
   );

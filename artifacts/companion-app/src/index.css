@@ -1681,7 +1681,6 @@ html[data-sugar-theme="black"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255
 html[data-sugar-theme="white"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255 / .72); --lg-rim-shine: .55; }
 
 .home-hero-liquid-glass,
-.shop-art-liquid-glass,
 .tarot-companion-liquid-glass {
   position: absolute !important;
   inset: 0;
@@ -1695,23 +1694,18 @@ html[data-sugar-theme="white"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255
   --lg-rim-shine: .78;
 }
 html[data-sugar-theme="red"] .home-hero-liquid-glass,
-html[data-sugar-theme="red"] .shop-art-liquid-glass,
 html[data-sugar-theme="red"] .tarot-companion-liquid-glass {
   --lg-glass-clear: rgb(255 211 219 / .13);
   --lg-glass-dispersion: .82;
   --lg-rim-shine: .98;
 }
 html[data-sugar-theme="white"] .home-hero-liquid-glass,
-html[data-sugar-theme="white"] .shop-art-liquid-glass,
 html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
   --lg-glass-clear: rgb(255 255 255 / .10);
   --lg-rim-shine: .6;
 }
 .home-hero-liquid-glass { z-index: 2; }
 .companion-card-copy { position: relative; z-index: 5; }
-.shop-art-liquid-glass { z-index: 1; }
-.shop-art-liquid-glass + .pointer-events-none { z-index: 2; }
-.shop-art-liquid-glass ~ span { z-index: 3; }
 .tarot-companion-liquid-glass { z-index: 1; }
 .tarot-companion-overlay { z-index: 2; }
 .tarot-companion-copy { z-index: 5; }

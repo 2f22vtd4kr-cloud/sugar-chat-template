@@ -1476,7 +1476,7 @@ html.light .tarot-secondary-button:focus-visible {
 
 /* ── Sugar Chat colour themes + Liquid Glass material system ─────────────── */
 :root {
-  --sugar-red: #990100;
+  --sugar-red: #990101;
   --sugar-pink: #ff739b;
   --lg-glass-bend: .82;
   --lg-glass-depth: .48;
@@ -1519,7 +1519,7 @@ html[data-sugar-theme="red"] {
   --scene-violet: #f4d8e5;
   --scene-ice: #ffe9ef;
   --scene-sage: #ffe0e6;
-  --background: 0 99% 30%;
+  --background: 0 98.7% 30.2%;
   --foreground: 0 0% 100%;
   --border: 0 45% 43%;
   --input: 0 45% 43%;
@@ -1558,7 +1558,7 @@ html[data-sugar-theme="white"] {
   --popover: 0 0% 100%;
   --popover-foreground: 345 18% 11%;
   --popover-border: 0 0% 89%;
-  --primary: 0 99% 30%;
+  --primary: 0 98.7% 30.2%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 95%;
   --secondary-foreground: 345 18% 11%;
@@ -1571,22 +1571,22 @@ html[data-sugar-theme="white"] {
   --lg-glass-clear-active: rgb(255 255 255 / .34);
   --lg-glass-dispersion: .34;
   --lg-rim-shine: .62;
-  --lg-fill: #990100;
+  --lg-fill: #990101;
   --lg-foreground: rgb(28 22 24 / .92);
 }
 
-/* The red ground uses the sampled reference colour, #990100. */
+/* The red ground uses the sampled reference colour, #990101. */
 html[data-sugar-theme="black"] body,
 html[data-sugar-theme="black"] .app-shell { background-color: #070709; }
 html[data-sugar-theme="red"] body,
-html[data-sugar-theme="red"] .app-shell { background-color: #990100; color: #fff; }
+html[data-sugar-theme="red"] .app-shell { background-color: #990101; color: #fff; }
 html[data-sugar-theme="white"].light body,
 html[data-sugar-theme="white"] .app-shell { background-color: #fff; }
 html[data-sugar-theme="black"] .app-glass-backdrop {
   background: radial-gradient(ellipse 74% 55% at 50% 40%, rgba(148, 17, 59, .17), transparent 78%), #070709;
 }
 html[data-sugar-theme="red"] .app-glass-backdrop {
-  background: radial-gradient(ellipse 70% 55% at 52% 40%, rgba(255, 167, 177, .12), transparent 78%), #990100;
+  background: radial-gradient(ellipse 70% 55% at 52% 40%, rgba(255, 167, 177, .12), transparent 78%), #990101;
 }
 html[data-sugar-theme="white"] .app-glass-backdrop {
   background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(221, 71, 104, .07), transparent 78%), #fff;
@@ -1648,12 +1648,12 @@ html[data-sugar-theme="white"] .app-glass-backdrop::after { opacity: .2; mix-ble
 .sugar-theme-segmented { width: 100%; }
 .sugar-theme-segmented .sugar-theme-choice { display: inline-flex; align-items: center; justify-content: center; gap: .42rem; font-size: .68rem; font-weight: 700; }
 .sugar-theme-dot { display: inline-block; width: .62rem; height: .62rem; flex: 0 0 .62rem; border-radius: 50%; border: 1px solid rgba(127,127,127,.35); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 1px 2px rgba(0,0,0,.12); }
-.sugar-theme-dot.is-red { background: #990100; border-color: rgba(255,255,255,.45); }
+.sugar-theme-dot.is-red { background: #990101; border-color: rgba(255,255,255,.45); }
 .sugar-theme-dot.is-black { background: #070709; border-color: rgba(255,255,255,.35); }
 .sugar-theme-dot.is-white { background: #fff; border-color: rgba(70,55,60,.3); }
 html[data-sugar-theme="red"] .sugar-theme-segmented { --lg-glass: rgba(255,255,255,.14); --lg-fill: #fff; --lg-foreground: #fff; }
 html[data-sugar-theme="black"] .sugar-theme-segmented { --lg-glass: rgba(255,255,255,.1); --lg-fill: #ff4778; }
-html[data-sugar-theme="white"] .sugar-theme-segmented { --lg-glass: rgba(130,30,55,.07); --lg-fill: #990100; }
+html[data-sugar-theme="white"] .sugar-theme-segmented { --lg-glass: rgba(130,30,55,.07); --lg-fill: #990101; }
 
 /* Refractive elements: preserve their underlying artwork and let Glisse bend it. */
 .app-tab-bar {

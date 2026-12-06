@@ -1343,3 +1343,22 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
 @media (prefers-reduced-motion:reduce) { .glass-fallback-float { animation:none; } .glass-fallback-object { transition:none; } }
 html.light .glass-fallback-object-cuffs span { background:radial-gradient(ellipse at 35% 26%,#fff,rgba(226,173,201,.55) 55%,rgba(166,100,138,.28)); }
 .onboarding-page, .admin-login-screen, .admin-dashboard { width:100%; max-width:none; margin:0; background:transparent !important; }
+
+
+/* Character-specific mood tableaux: transparent 3D toy sprites, layered like a tiny editorial set. */
+.companion-moodboard { isolation:isolate; background:radial-gradient(ellipse at 72% 48%,rgba(255,255,255,.14),transparent 46%),linear-gradient(145deg,rgba(16,8,18,.04),rgba(8,5,12,.30)); }
+.companion-moodboard::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,5,12,.10),transparent 34%,rgba(8,5,12,.34)); pointer-events:none; }
+.companion-moodboard-label { z-index:3; top:.65rem; left:.65rem; padding:.32rem .52rem; font-size:.49rem; letter-spacing:.12em; text-transform:uppercase; background:rgba(12,8,16,.48); border-color:rgba(255,255,255,.24); box-shadow:0 5px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.2); }
+.companion-moodboard-note { position:absolute; z-index:3; top:2.45rem; left:.72rem; color:rgba(255,255,255,.74); font-size:.52rem; letter-spacing:.045em; text-shadow:0 1px 8px rgba(0,0,0,.55); }
+.companion-mood-sprite { position:absolute; z-index:2; display:block; width:42%; aspect-ratio:1; background-repeat:no-repeat; background-size:300% 200%; filter:drop-shadow(0 12px 13px rgba(0,0,0,.38)); will-change:transform; pointer-events:none; }
+.companion-mood-sprite.hero { width:49%; right:20%; top:26%; z-index:2; }
+.companion-mood-sprite.left { width:27%; left:3%; top:47%; z-index:1; }
+.companion-mood-sprite.right { width:29%; right:1%; top:54%; z-index:1; }
+.companion-moodboard-glint { position:absolute; z-index:1; width:62%; aspect-ratio:1; right:5%; top:20%; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.19),rgba(255,255,255,.035) 43%,transparent 70%); filter:blur(8px); pointer-events:none; }
+.companion-moodboard.mood-lavender { background-color:#33243e; }
+.companion-moodboard.mood-rose { background-color:#48202d; }
+.companion-moodboard.mood-gold { background-color:#45321e; }
+.companion-moodboard.mood-violet { background-color:#2d2044; }
+.companion-moodboard.mood-peach { background-color:#593329; }
+.companion-moodboard.mood-blue { background-color:#1e3045; }
+@media (prefers-reduced-motion:reduce) { .companion-mood-sprite { animation:none!important; } }

@@ -367,5 +367,10 @@ export async function customFetch<T = unknown>(
     throw new ApiError(response, errorData, requestInfo);
   }
 
+  const pathname = new URL(requestInfo.url, "http://localhost").pathname;
+  if (responseType === "auto" && pathname.startsWith("/api/") && getMediaType(response.headers) === "text/html") {
+    throw new Error("The API is unavailable. The frontend preview is running without a backend.");
+  }
+
   return (await parseSuccessBody(response, responseType, requestInfo)) as T;
 }

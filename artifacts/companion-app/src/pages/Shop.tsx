@@ -416,7 +416,7 @@ export default function ShopPage() {
             style={{ background: "linear-gradient(118deg, #263d5c 0%, #63415f 52%, #b75c6d 100%)", boxShadow: "0 18px 38px rgba(0,0,0,.18)" }}>
             <div className="relative z-10 flex items-center gap-2 text-white/80">
               <Sparkles className="h-3.5 w-3.5" />
-              <span className="text-[9px] font-bold uppercase tracking-[.24em]">Objects of affection</span>
+              
             </div>
             <div className="relative z-10">
               <h2 className="font-serif text-[24px] leading-none text-white">Little things. Lasting chemistry.</h2>

@@ -26,7 +26,7 @@ export default function Conversations() {
       <div className="page-conversations p-4 pt-8 space-y-5">
         <motion.header initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-1">
           <h1 className="text-3xl font-serif text-gradient-red">{t("conversations.title")}</h1>
-          <p className="text-muted-foreground text-sm">{t("conversations.subtitle")}</p>
+          
         </motion.header>
 
         <div className="space-y-2.5">

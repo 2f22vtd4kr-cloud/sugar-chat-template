@@ -227,7 +227,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         </button>
       </header>
 
-      {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Frontend preview · replies are disabled. Tarot and companion visuals are available to explore.</p>}
+      {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Preview: replies are disabled.</p>}
 
       {/* Messages */}
       <main className="flex-1 overflow-y-auto px-4 py-4 pb-36 space-y-2">

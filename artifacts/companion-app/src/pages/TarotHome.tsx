@@ -6,6 +6,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { companionsForPreview } from "@/lib/demo-data";
 import { TarotArtwork } from "@/components/TarotArtwork";
+import { Glass } from "glisse";
 import { TAROT_CARDS } from "@workspace/tarot";
 import { useLocation } from "wouter";
 
@@ -69,7 +70,8 @@ export default function TarotHome() {
             <div className="grid grid-cols-2 gap-3">
               {companionList.map((companion, index) => (
                 <motion.button key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .045, type: "spring", stiffness: 260, damping: 25 }} whileTap={{ scale: .97 }} onClick={() => navigate(`/tarot/${companion.id}?deck=${deck}`)} className="tarot-companion-card group">
-                  <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} loading={index > 3 ? "lazy" : "eager"} />
+                  <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} loading={index > 3 ? "lazy" : "eager"} data-glisse-backdrop="" />
+                  <Glass variant="clear" className="tarot-companion-liquid-glass" aria-hidden="true" />
                   <span className="tarot-companion-overlay" />
                   <span className="tarot-companion-copy"><strong>{companion.name}</strong><small>{companion.personality}</small><span>Choose for a reading <ArrowRight size={13} /></span></span>
                 </motion.button>

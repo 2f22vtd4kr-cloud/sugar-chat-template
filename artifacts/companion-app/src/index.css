@@ -41,70 +41,161 @@
 }
 
 :root {
-  --button-outline: rgba(255,255,255,.10);
-  --badge-outline: rgba(255,255,255,.05);
+  --button-outline: rgba(255, 255, 255, 0.1);
+  --badge-outline: rgba(255, 255, 255, 0.05);
   --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255,.04);
-  --elevate-2: rgba(255,255,255,.09);
+  --elevate-1: rgba(255, 255, 255, 0.04);
+  --elevate-2: rgba(255, 255, 255, 0.09);
   --background: 340 30% 4%;
   --foreground: 350 15% 93%;
   --border: 340 22% 12%;
-  --input: 340 22% 12%;
-  --rin
+  --input: 340 2
 …[1 chars truncated — re-run with head/grep/tail for full output]…
-{ background-color:rgba(72,32,45,.18); }
-.companion-moodboard.mood-gold { background-color:rgba(69,50,30,.18); }
-.companion-moodboard.mood-violet { background-color:rgba(45,32,68,.18); }
-.companion-moodboard.mood-peach { background-color:rgba(89,51,41,.18); }
-.companion-moodboard.mood-blue { background-color:rgba(30,48,69,.18); }
-@media (prefers-reduced-motion:reduce) { .companion-mood-sprite { animation:none!important; } }
+top: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  width: max-content;
+  max-width: 100%;
+}
+.tarot-library-deck-switch button {
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.68rem;
+  font-weight: 650;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.tarot-library-deck-switch button[aria-pressed="true"] {
+  color: white;
+  background: linear-gradient(
+    120deg,
+    rgba(239, 75, 129, 0.85),
+    rgba(135, 94, 219, 0.82)
+  );
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+html.light .tarot-library-deck-switch {
+  border-color: rgba(72, 35, 58, 0.15);
+  background: rgba(72, 35, 58, 0.045);
+}
+html.light .tarot-library-deck-switch button {
+  color: rgba(54, 30, 46, 0.65);
+}
+html.light .tarot-library-deck-switch button[aria-pressed="true"] {
+  color: white;
+}
 
-
-/* The tarot artwork wrapper is the clipping frame for both scanned and generated decks. */
-.tarot-art { position:relative; display:block; width:100%; height:100%; min-width:0; min-height:0; overflow:hidden; border-radius:inherit; isolation:isolate; }
-.tarot-art > img, .tarot-art-svg { display:block; width:100%; height:100%; object-fit:cover; }
-.tarot-art-sheen { position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(118deg,rgba(255,255,255,.13),transparent 22%,transparent 72%,rgba(255,255,255,.07)); mix-blend-mode:screen; }
-.tarot-art-modern { background:#171321; }
-.tarot-art-modern .tarot-art-svg { overflow:hidden; }
-.tarot-library-deck-switch { display:flex; gap:.35rem; padding:.25rem; margin-top:.8rem; border:1px solid rgba(255,255,255,.12); border-radius:999px; background:rgba(255,255,255,.045); width:max-content; max-width:100%; }
-.tarot-library-deck-switch button { padding:.45rem .75rem; border-radius:999px; color:rgba(255,255,255,.58); font-size:.68rem; font-weight:650; transition:background .2s ease,color .2s ease,box-shadow .2s ease; }
-.tarot-library-deck-switch button[aria-pressed="true"] { color:white; background:linear-gradient(120deg,rgba(239,75,129,.85),rgba(135,94,219,.82)); box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28); }
-html.light .tarot-library-deck-switch { border-color:rgba(72,35,58,.15); background:rgba(72,35,58,.045); }
-html.light .tarot-library-deck-switch button { color:rgba(54,30,46,.65); }
-html.light .tarot-library-deck-switch button[aria-pressed="true"] { color:white; }
-
-.tarot-guide-panel { border:1px solid rgba(255,255,255,.12); border-radius:1rem; background:rgba(255,255,255,.035); overflow:hidden; }
-.tarot-guide-panel > summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem; cursor:pointer; font-size:.78rem; font-weight:600; list-style:none; }
-.tarot-guide-panel > summary::-webkit-details-marker { display:none; }
-.tarot-guide-hint { color:rgba(255,255,255,.48); font-size:.62rem; font-weight:400; }
-.tarot-guide-content { display:grid; gap:1rem; padding:0 1rem 1rem; }
-.tarot-guide-content section { min-width:0; }
-.tarot-guide-content ol,.tarot-guide-content ul { display:grid; gap:.45rem; margin:.55rem 0 0; padding-left:1.1rem; color:rgba(255,255,255,.72); font-size:.68rem; line-height:1.55; }
-.tarot-guide-content li::marker { color:rgba(255,255,255,.45); }
-.tarot-attribution a { display:inline-block; margin-left:.35rem; color:inherit; text-decoration:underline; text-decoration-color:rgba(255,255,255,.35); text-underline-offset:3px; }
-html.light .tarot-guide-panel { border-color:rgba(72,35,58,.14); background:rgba(72,35,58,.035); }
-html.light .tarot-guide-hint,html.light .tarot-guide-content ol,html.light .tarot-guide-content ul { color:rgba(54,30,46,.68); }
-@media (min-width:560px) { .tarot-guide-content { grid-template-columns:1fr 1fr; gap:1.5rem; } }
+.tarot-guide-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.035);
+  overflow: hidden;
+}
+.tarot-guide-panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  list-style: none;
+}
+.tarot-guide-panel > summary::-webkit-details-marker {
+  display: none;
+}
+.tarot-guide-hint {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.62rem;
+  font-weight: 400;
+}
+.tarot-guide-content {
+  display: grid;
+  gap: 1rem;
+  padding: 0 1rem 1rem;
+}
+.tarot-guide-content section {
+  min-width: 0;
+}
+.tarot-guide-content ol,
+.tarot-guide-content ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.55rem 0 0;
+  padding-left: 1.1rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.68rem;
+  line-height: 1.55;
+}
+.tarot-guide-content li::marker {
+  color: rgba(255, 255, 255, 0.45);
+}
+.tarot-attribution a {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
+html.light .tarot-guide-panel {
+  border-color: rgba(72, 35, 58, 0.14);
+  background: rgba(72, 35, 58, 0.035);
+}
+html.light .tarot-guide-hint,
+html.light .tarot-guide-content ol,
+html.light .tarot-guide-content ul {
+  color: rgba(54, 30, 46, 0.68);
+}
+@media (min-width: 560px) {
+  .tarot-guide-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
 
 /* Final visual pass: keep the glass world visible behind readable, interactive content. */
 .app-root > .app-floating-objects {
   z-index: 0;
-  opacity: .62;
+  opacity: 0.62;
   overflow: hidden;
 }
-html.light .app-root > .app-floating-objects { opacity: .42; }
-.app-route-content { position: relative; z-index: 1; }
-.app-floating-object { pointer-events: none; }
-.app-floating-object img { filter: drop-shadow(0 12px 22px rgba(42, 8, 27, .26)); }
+html.light .app-root > .app-floating-objects {
+  opacity: 0.42;
+}
+.app-route-content {
+  position: relative;
+  z-index: 1;
+}
+.app-floating-object {
+  pointer-events: none;
+}
+.app-floating-object img {
+  filter: drop-shadow(0 12px 22px rgba(42, 8, 27, 0.26));
+}
 @media (max-width: 420px) {
-  .app-floating-object { max-width: 29vw; max-height: 29vw; }
+  .app-floating-object {
+    max-width: 29vw;
+    max-height: 29vw;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-floating-object img { animation: none !important; }
+  .app-floating-object img {
+    animation: none !important;
+  }
 }
 
 /* Character mood boards use the real transparent 3D object collection. */
-.companion-mood-sprite { display: none !important; }
+.companion-mood-sprite {
+  display: none !important;
+}
 .companion-mood-object {
   position: absolute;
   z-index: 2;
@@ -112,14 +203,32 @@ html.light .app-root > .app-floating-objects { opacity: .42; }
   width: 39%;
   height: 39%;
   object-fit: contain;
-  filter: drop-shadow(0 11px 12px rgba(0,0,0,.34));
+  filter: drop-shadow(0 11px 12px rgba(0, 0, 0, 0.34));
   pointer-events: none;
   user-select: none;
   will-change: transform;
 }
-.companion-mood-object.hero { width: 48%; height: 48%; top: 29%; right: 25%; z-index: 2; }
-.companion-mood-object.left { width: 31%; height: 31%; top: 51%; left: 2%; z-index: 1; }
-.companion-mood-object.right { width: 32%; height: 32%; top: 53%; right: 0; z-index: 1; }
+.companion-mood-object.hero {
+  width: 48%;
+  height: 48%;
+  top: 29%;
+  right: 25%;
+  z-index: 2;
+}
+.companion-mood-object.left {
+  width: 31%;
+  height: 31%;
+  top: 51%;
+  left: 2%;
+  z-index: 1;
+}
+.companion-mood-object.right {
+  width: 32%;
+  height: 32%;
+  top: 53%;
+  right: 0;
+  z-index: 1;
+}
 .companion-moodboard-glint {
   position: absolute;
   z-index: 1;
@@ -128,56 +237,87 @@ html.light .app-root > .app-floating-objects { opacity: .42; }
   right: 3%;
   top: 19%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,.035) 43%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.035) 43%,
+    transparent 70%
+  );
   filter: blur(9px);
   pointer-events: none;
 }
-.companion-moodboard.mood-lavender { background-color: rgba(51,36,62,.18); }
-.companion-moodboard.mood-rose { background-color: rgba(72,32,45,.18); }
-.companion-moodboard.mood-gold { background-color: rgba(69,50,30,.18); }
-.companion-moodboard.mood-violet { background-color: rgba(45,32,68,.18); }
-.companion-moodboard.mood-peach { background-color: rgba(89,51,41,.18); }
-.companion-moodboard.mood-blue { background-color: rgba(30,48,69,.18); }
+.companion-moodboard.mood-lavender {
+  background-color: rgba(51, 36, 62, 0.18);
+}
+.companion-moodboard.mood-rose {
+  background-color: rgba(72, 32, 45, 0.18);
+}
+.companion-moodboard.mood-gold {
+  background-color: rgba(69, 50, 30, 0.18);
+}
+.companion-moodboard.mood-violet {
+  background-color: rgba(45, 32, 68, 0.18);
+}
+.companion-moodboard.mood-peach {
+  background-color: rgba(89, 51, 41, 0.18);
+}
+.companion-moodboard.mood-blue {
+  background-color: rgba(30, 48, 69, 0.18);
+}
 @media (prefers-reduced-motion: reduce) {
-  .companion-mood-object { animation: none !important; }
+  .companion-mood-object {
+    animation: none !important;
+  }
 }
 
 /* Touch and keyboard users receive the same tactile feedback as pointer users. */
-.morph-press::before, .tarot-primary-button::before, .tarot-secondary-button::before {
+.morph-press::before,
+.tarot-primary-button::before,
+.tarot-secondary-button::before {
   z-index: 0;
 }
-.morph-press > *, .tarot-primary-button > *, .tarot-secondary-button > * {
+.morph-press > *,
+.tarot-primary-button > *,
+.tarot-secondary-button > * {
   position: relative;
   z-index: 1;
 }
-.morph-press:active::before, .tarot-primary-button:active::before, .tarot-secondary-button:active::before {
-  opacity: .9;
+.morph-press:active::before,
+.tarot-primary-button:active::before,
+.tarot-secondary-button:active::before {
+  opacity: 0.9;
 }
-.morph-press:focus-visible, .tarot-primary-button:focus-visible, .tarot-secondary-button:focus-visible {
-  outline: 2px solid rgba(255,255,255,.86);
+.morph-press:focus-visible,
+.tarot-primary-button:focus-visible,
+.tarot-secondary-button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.86);
   outline-offset: 3px;
 }
 @media (hover: none) {
-  .morph-press:active, .tarot-primary-button:active, .tarot-secondary-button:active {
-    transform: scale(.96);
+  .morph-press:active,
+  .tarot-primary-button:active,
+  .tarot-secondary-button:active {
+    transform: scale(0.96);
     filter: brightness(1.12) saturate(1.08);
-    box-shadow: 0 8px 22px rgba(225,29,72,.2), inset 0 1px 0 rgba(255,255,255,.34);
+    box-shadow:
+      0 8px 22px rgba(225, 29, 72, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
   }
 }
 html.light .morph-press:focus-visible,
 html.light .tarot-primary-button:focus-visible,
 html.light .tarot-secondary-button:focus-visible {
-  outline-color: rgba(102, 42, 76, .82);
+  outline-color: rgba(102, 42, 76, 0.82);
 }
 
 /* ── Sugar Chat colour themes + Liquid Glass material system ─────────────── */
 :root {
   --sugar-red: #990101;
   --sugar-pink: #ff739b;
-  --lg-glass-bend: .82;
-  --lg-glass-depth: .48;
-  --lg-glass-dispersion: .42;
-  --lg-rim-shine: .72;
+  --lg-glass-bend: 0.82;
+  --lg-glass-depth: 0.48;
+  --lg-glass-dispersion: 0.42;
+  --lg-rim-shine: 0.72;
   --lg-fill: #ff3e73;
 }
 html[data-sugar-theme="black"] {
@@ -200,13 +340,13 @@ html[data-sugar-theme="black"] {
   --muted-foreground: 0 0% 65%;
   --accent: 340 80% 62%;
   --accent-foreground: 0 0% 100%;
-  --lg-glass: rgb(255 255 255 / .13);
-  --lg-glass-clear: rgb(255 255 255 / .11);
-  --lg-glass-clear-active: rgb(255 255 255 / .22);
-  --lg-glass-dispersion: .62;
-  --lg-rim-shine: .78;
+  --lg-glass: rgb(255 255 255 / 0.13);
+  --lg-glass-clear: rgb(255 255 255 / 0.11);
+  --lg-glass-clear-active: rgb(255 255 255 / 0.22);
+  --lg-glass-dispersion: 0.62;
+  --lg-rim-shine: 0.78;
   --lg-fill: #ff3e73;
-  --lg-foreground: rgb(255 255 255 / .96);
+  --lg-foreground: rgb(255 255 255 / 0.96);
 }
 html[data-sugar-theme="red"] {
   color-scheme: dark;
@@ -233,14 +373,14 @@ html[data-sugar-theme="red"] {
   --muted-foreground: 0 0% 86%;
   --accent: 333 100% 77%;
   --accent-foreground: 0 0% 12%;
-  --lg-glass: rgb(255 255 255 / .18);
-  --lg-glass-clear: rgb(255 255 255 / .15);
-  --lg-glass-clear-active: rgb(255 255 255 / .27);
-  --lg-glass-dispersion: .72;
-  --lg-rim-shine: .92;
+  --lg-glass: rgb(255 255 255 / 0.18);
+  --lg-glass-clear: rgb(255 255 255 / 0.15);
+  --lg-glass-clear-active: rgb(255 255 255 / 0.27);
+  --lg-glass-dispersion: 0.72;
+  --lg-rim-shine: 0.92;
   --lg-fill: #fff;
   --lg-on: #fff;
-  --lg-foreground: rgb(255 255 255 / .98);
+  --lg-foreground: rgb(255 255 255 / 0.98);
 }
 html[data-sugar-theme="white"] {
   color-scheme: light;
@@ -262,57 +402,106 @@ html[data-sugar-theme="white"] {
   --muted-foreground: 0 0% 42%;
   --accent: 345 52% 94%;
   --accent-foreground: 345 18% 13%;
-  --lg-glass: rgb(255 255 255 / .62);
-  --lg-glass-clear: rgb(255 255 255 / .18);
-  --lg-glass-clear-active: rgb(255 255 255 / .34);
-  --lg-glass-dispersion: .34;
-  --lg-rim-shine: .62;
+  --lg-glass: rgb(255 255 255 / 0.62);
+  --lg-glass-clear: rgb(255 255 255 / 0.18);
+  --lg-glass-clear-active: rgb(255 255 255 / 0.34);
+  --lg-glass-dispersion: 0.34;
+  --lg-rim-shine: 0.62;
   --lg-fill: #990101;
-  --lg-foreground: rgb(28 22 24 / .92);
+  --lg-foreground: rgb(28 22 24 / 0.92);
 }
 
 /* The red ground uses the sampled reference colour, #990101. */
 html[data-sugar-theme="black"] body,
-html[data-sugar-theme="black"] .app-shell { background-color: #070709; }
+html[data-sugar-theme="black"] .app-shell {
+  background-color: #070709;
+}
 html[data-sugar-theme="red"] body,
-html[data-sugar-theme="red"] .app-shell { background-color: #990101; color: #fff; }
+html[data-sugar-theme="red"] .app-shell {
+  background-color: #990101;
+  color: #fff;
+}
 html[data-sugar-theme="white"].light body,
-html[data-sugar-theme="white"] .app-shell { background-color: #fff; }
+html[data-sugar-theme="white"] .app-shell {
+  background-color: #fff;
+}
 html[data-sugar-theme="black"] .app-glass-backdrop {
-  background: radial-gradient(ellipse 74% 55% at 50% 40%, rgba(148, 17, 59, .17), transparent 78%), #070709;
+  background:
+    radial-gradient(
+      ellipse 74% 55% at 50% 40%,
+      rgba(148, 17, 59, 0.17),
+      transparent 78%
+    ),
+    #070709;
 }
 html[data-sugar-theme="red"] .app-glass-backdrop {
-  background: radial-gradient(ellipse 70% 55% at 52% 40%, rgba(255, 167, 177, .12), transparent 78%), #990101;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 52% 40%,
+      rgba(255, 167, 177, 0.12),
+      transparent 78%
+    ),
+    #990101;
 }
 html[data-sugar-theme="white"] .app-glass-backdrop {
-  background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(221, 71, 104, .07), transparent 78%), #fff;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 40%,
+      rgba(221, 71, 104, 0.07),
+      transparent 78%
+    ),
+    #fff;
 }
-html[data-sugar-theme="white"].light body { background: #fff; }
-html[data-sugar-theme="white"] .app-shell { color: hsl(345 18% 11%); }
+html[data-sugar-theme="white"].light body {
+  background: #fff;
+}
+html[data-sugar-theme="white"] .app-shell {
+  color: hsl(345 18% 11%);
+}
 html[data-sugar-theme="red"] .app-shell,
-html[data-sugar-theme="red"] .app-shell .text-foreground { color: #fff; }
-html[data-sugar-theme="red"] .app-shell .text-muted-foreground { color: rgba(255,255,255,.72); }
-html[data-sugar-theme="red"] .app-shell .text-primary { color: #ffb2c7; }
-html[data-sugar-theme="red"] .app-shell .text-gradient-red { background: none; color: #fff; -webkit-text-fill-color: #fff; }
+html[data-sugar-theme="red"] .app-shell .text-foreground {
+  color: #fff;
+}
+html[data-sugar-theme="red"] .app-shell .text-muted-foreground {
+  color: rgba(255, 255, 255, 0.72);
+}
+html[data-sugar-theme="red"] .app-shell .text-primary {
+  color: #ffb2c7;
+}
+html[data-sugar-theme="red"] .app-shell .text-gradient-red {
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
 html[data-sugar-theme="red"] .app-shell .page-companions > header h1,
 html[data-sugar-theme="red"] .app-shell .page-conversations > header h1,
 html[data-sugar-theme="red"] .app-shell .page-credits > header h1,
 html[data-sugar-theme="red"] .app-shell .page-plans > header h1,
 html[data-sugar-theme="red"] .app-shell .page-settings > header h1,
-html[data-sugar-theme="red"] .app-shell .tarot-page > header h1 { color: #fff; }
-html[data-sugar-theme="white"] .app-shell .text-muted-foreground { color: rgba(35,24,29,.60); }
+html[data-sugar-theme="red"] .app-shell .tarot-page > header h1 {
+  color: #fff;
+}
+html[data-sugar-theme="white"] .app-shell .text-muted-foreground {
+  color: rgba(35, 24, 29, 0.6);
+}
 html[data-sugar-theme="white"] .page-companions .glass-card.group {
-  background: rgba(255,255,255,.92);
-  border-color: rgba(153,1,0,.12);
-  box-shadow: 0 14px 32px rgba(50,20,27,.075), inset 0 1px 0 rgba(255,255,255,.98);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(153, 1, 0, 0.12);
+  box-shadow:
+    0 14px 32px rgba(50, 20, 27, 0.075),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
 }
 html[data-sugar-theme="white"] .shop-item-card {
-  background: rgba(255,255,255,.9) !important;
-  border-color: rgba(153,1,0,.14) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(153, 1, 0, 0.14) !important;
   color: #261d21;
-  box-shadow: 0 12px 28px rgba(50,20,27,.07), inset 0 1px 0 #fff;
+  box-shadow:
+    0 12px 28px rgba(50, 20, 27, 0.07),
+    inset 0 1px 0 #fff;
 }
-html[data-sugar-theme="red"] .shop-item-card { color: #fff; }
+html[data-sugar-theme="red"] .shop-item-card {
+  color: #fff;
+}
 
 /* Sparse solar glints move through the existing fluted light field. */
 .app-glass-backdrop::after {
@@ -321,35 +510,97 @@ html[data-sugar-theme="red"] .shop-item-card { color: #fff; }
   z-index: 1;
   inset: -18%;
   pointer-events: none;
-  opacity: .28;
+  opacity: 0.28;
   mix-blend-mode: screen;
   filter: blur(16px);
   background:
-    radial-gradient(17rem 8rem at 23% 35%, rgba(255,255,255,.18), transparent 74%),
-    radial-gradient(14rem 12rem at 78% 68%, rgba(255,83,137,.13), transparent 76%),
-    radial-gradient(4rem 18rem at 62% 18%, rgba(255,255,255,.11), transparent 78%);
+    radial-gradient(
+      17rem 8rem at 23% 35%,
+      rgba(255, 255, 255, 0.18),
+      transparent 74%
+    ),
+    radial-gradient(
+      14rem 12rem at 78% 68%,
+      rgba(255, 83, 137, 0.13),
+      transparent 76%
+    ),
+    radial-gradient(
+      4rem 18rem at 62% 18%,
+      rgba(255, 255, 255, 0.11),
+      transparent 78%
+    );
   animation: sugar-caustic-drift 27s ease-in-out infinite;
 }
-html[data-sugar-theme="red"] .app-glass-backdrop::after { opacity: .42; }
-html[data-sugar-theme="white"] .app-glass-backdrop::after { opacity: .2; mix-blend-mode: multiply; }
+html[data-sugar-theme="red"] .app-glass-backdrop::after {
+  opacity: 0.42;
+}
+html[data-sugar-theme="white"] .app-glass-backdrop::after {
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
 @keyframes sugar-caustic-drift {
-  0%, 100% { transform: translate3d(-1.2%, -1%, 0) rotate(-2deg); }
-  50% { transform: translate3d(1.8%, 1.4%, 0) rotate(2deg); }
+  0%,
+  100% {
+    transform: translate3d(-1.2%, -1%, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(1.8%, 1.4%, 0) rotate(2deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-glass-backdrop::after { animation: none; }
+  .app-glass-backdrop::after {
+    animation: none;
+  }
 }
 
 /* Theme selector material tint. */
-.sugar-theme-segmented { width: 100%; }
-.sugar-theme-segmented .sugar-theme-choice { display: inline-flex; align-items: center; justify-content: center; gap: .42rem; font-size: .68rem; font-weight: 700; }
-.sugar-theme-dot { display: inline-block; width: .62rem; height: .62rem; flex: 0 0 .62rem; border-radius: 50%; border: 1px solid rgba(127,127,127,.35); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 1px 2px rgba(0,0,0,.12); }
-.sugar-theme-dot.is-red { background: #990101; border-color: rgba(255,255,255,.45); }
-.sugar-theme-dot.is-black { background: #070709; border-color: rgba(255,255,255,.35); }
-.sugar-theme-dot.is-white { background: #fff; border-color: rgba(70,55,60,.3); }
-html[data-sugar-theme="red"] .sugar-theme-segmented { --lg-glass: rgba(255,255,255,.14); --lg-fill: #fff; --lg-foreground: #fff; }
-html[data-sugar-theme="black"] .sugar-theme-segmented { --lg-glass: rgba(255,255,255,.1); --lg-fill: #ff4778; }
-html[data-sugar-theme="white"] .sugar-theme-segmented { --lg-glass: rgba(130,30,55,.07); --lg-fill: #990101; }
+.sugar-theme-segmented {
+  width: 100%;
+}
+.sugar-theme-segmented .sugar-theme-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.sugar-theme-dot {
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  flex: 0 0 0.62rem;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.sugar-theme-dot.is-red {
+  background: #990101;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.sugar-theme-dot.is-black {
+  background: #070709;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.sugar-theme-dot.is-white {
+  background: #fff;
+  border-color: rgba(70, 55, 60, 0.3);
+}
+html[data-sugar-theme="red"] .sugar-theme-segmented {
+  --lg-glass: rgba(255, 255, 255, 0.14);
+  --lg-fill: #fff;
+  --lg-foreground: #fff;
+}
+html[data-sugar-theme="black"] .sugar-theme-segmented {
+  --lg-glass: rgba(255, 255, 255, 0.1);
+  --lg-fill: #ff4778;
+}
+html[data-sugar-theme="white"] .sugar-theme-segmented {
+  --lg-glass: rgba(130, 30, 55, 0.07);
+  --lg-fill: #990101;
+}
 
 /* Refractive elements: preserve their underlying artwork and let Glisse bend it. */
 .app-tab-bar {
@@ -368,47 +619,74 @@ html[data-sugar-theme="white"] .sugar-theme-segmented { --lg-glass: rgba(130,30,
   min-height: 68px;
   border-radius: 23px 23px 0 0;
   padding: 5px 8px 4px;
-  --lg-glass: rgb(255 255 255 / .13);
-  --lg-glass-dispersion: .42;
-  --lg-rim-shine: .7;
+  --lg-glass: rgb(255 255 255 / 0.13);
+  --lg-glass-dispersion: 0.42;
+  --lg-rim-shine: 0.7;
 }
-html[data-sugar-theme="red"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255 / .2); --lg-rim-shine: .95; }
-html[data-sugar-theme="black"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255 / .12); }
-html[data-sugar-theme="white"] .app-tab-bar__glass { --lg-glass: rgb(255 255 255 / .72); --lg-rim-shine: .55; }
+html[data-sugar-theme="red"] .app-tab-bar__glass {
+  --lg-glass: rgb(255 255 255 / 0.2);
+  --lg-rim-shine: 0.95;
+}
+html[data-sugar-theme="black"] .app-tab-bar__glass {
+  --lg-glass: rgb(255 255 255 / 0.12);
+}
+html[data-sugar-theme="white"] .app-tab-bar__glass {
+  --lg-glass: rgb(255 255 255 / 0.72);
+  --lg-rim-shine: 0.55;
+}
 
 .home-hero-liquid-glass,
+.shop-art-liquid-glass,
 .tarot-companion-liquid-glass {
   position: absolute !important;
   inset: 0;
   display: block;
   border-radius: inherit;
   pointer-events: none;
-  --lg-glass-clear: rgb(255 255 255 / .08);
-  --lg-glass-dispersion: .62;
-  --lg-glass-depth: .58;
-  --lg-glass-bend: .9;
-  --lg-rim-shine: .78;
+  --lg-glass-clear: rgb(255 255 255 / 0.08);
+  --lg-glass-dispersion: 0.62;
+  --lg-glass-depth: 0.58;
+  --lg-glass-bend: 0.9;
+  --lg-rim-shine: 0.78;
 }
 html[data-sugar-theme="red"] .home-hero-liquid-glass,
+html[data-sugar-theme="red"] .shop-art-liquid-glass,
 html[data-sugar-theme="red"] .tarot-companion-liquid-glass {
-  --lg-glass-clear: rgb(255 211 219 / .13);
-  --lg-glass-dispersion: .82;
-  --lg-rim-shine: .98;
+  --lg-glass-clear: rgb(255 211 219 / 0.13);
+  --lg-glass-dispersion: 0.82;
+  --lg-rim-shine: 0.98;
 }
 html[data-sugar-theme="white"] .home-hero-liquid-glass,
+html[data-sugar-theme="white"] .shop-art-liquid-glass,
 html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
-  --lg-glass-clear: rgb(255 255 255 / .10);
-  --lg-rim-shine: .6;
+  --lg-glass-clear: rgb(255 255 255 / 0.1);
+  --lg-rim-shine: 0.6;
 }
-.home-hero-liquid-glass { z-index: 2; }
-.companion-card-copy { position: relative; z-index: 5; }
-.tarot-companion-liquid-glass { z-index: 1; }
-.tarot-companion-overlay { z-index: 2; }
-.tarot-companion-copy { z-index: 5; }
+.home-hero-liquid-glass {
+  z-index: 2;
+}
+.companion-card-copy {
+  position: relative;
+  z-index: 5;
+}
+.tarot-companion-liquid-glass {
+  z-index: 1;
+}
+.tarot-companion-overlay {
+  z-index: 2;
+}
+.tarot-companion-copy {
+  z-index: 5;
+}
 .companion-card-art,
-.shop-art-surface { position: relative; isolation: isolate; }
+.shop-art-surface {
+  position: relative;
+  isolation: isolate;
+}
 .shop-art-surface::after,
-.companion-card-art::after { z-index: 3; }
+.companion-card-art::after {
+  z-index: 3;
+}
 
 /* Fine 3D pitch, low-amplitude float and a moving specular pool for each collectible. */
 .page-companions .glass-card.group,
@@ -419,22 +697,35 @@ html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
   transform-style: preserve-3d;
   translate: 0 0;
   animation: sugar-card-float 9.5s ease-in-out infinite;
-  transition: transform .34s cubic-bezier(.2,.8,.2,1), box-shadow .34s ease, border-color .34s ease;
+  transition:
+    transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.34s ease,
+    border-color 0.34s ease;
 }
-.page-companions .glass-card.group:nth-child(3n+2),
-.shop-item-card:nth-child(3n+2),
-.tarot-companion-card:nth-child(3n+2) { animation-delay: -3.1s; }
+.page-companions .glass-card.group:nth-child(3n + 2),
+.shop-item-card:nth-child(3n + 2),
+.tarot-companion-card:nth-child(3n + 2) {
+  animation-delay: -3.1s;
+}
 .page-companions .glass-card.group:nth-child(3n),
 .shop-item-card:nth-child(3n),
-.tarot-companion-card:nth-child(3n) { animation-delay: -6.2s; }
+.tarot-companion-card:nth-child(3n) {
+  animation-delay: -6.2s;
+}
 @keyframes sugar-card-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -2.4px; }
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -2.4px;
+  }
 }
 .page-companions .glass-card.group:hover,
 .shop-item-card:hover,
 .tarot-companion-card:hover {
-  transform: perspective(900px) rotateX(var(--sugar-tilt-y, 0deg)) rotateY(var(--sugar-tilt-x, 0deg)) translateY(-2px) translateZ(0);
+  transform: perspective(900px) rotateX(var(--sugar-tilt-y, 0deg))
+    rotateY(var(--sugar-tilt-x, 0deg)) translateY(-2px) translateZ(0);
 }
 .companion-card-art::after,
 .shop-art-surface::after,
@@ -446,23 +737,35 @@ html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(230px circle at var(--sugar-light-x, 50%) var(--sugar-light-y, 50%), rgba(255,255,255,.24), transparent 70%);
+  background: radial-gradient(
+    230px circle at var(--sugar-light-x, 50%) var(--sugar-light-y, 50%),
+    rgba(255, 255, 255, 0.24),
+    transparent 70%
+  );
   mix-blend-mode: screen;
-  transition: opacity .24s ease;
+  transition: opacity 0.24s ease;
 }
 .page-companions .glass-card.group:hover .companion-card-art::after,
 .shop-item-card:hover .shop-art-surface::after,
-.tarot-companion-card:hover::after { opacity: .9; }
+.tarot-companion-card:hover::after {
+  opacity: 0.9;
+}
 .page-companions .glass-card.group:active,
 .shop-item-card:active,
-.tarot-companion-card:active { transform: scale(.985); }
+.tarot-companion-card:active {
+  transform: scale(0.985);
+}
 @media (hover: none) {
   .page-companions .glass-card.group:active .companion-card-art::after,
   .shop-item-card:active .shop-art-surface::after,
-  .tarot-companion-card:active::after { opacity: .8; }
+  .tarot-companion-card:active::after {
+    opacity: 0.8;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .page-companions .glass-card.group,
   .shop-item-card,
-  .tarot-companion-card { animation: none; }
+  .tarot-companion-card {
+    animation: none;
+  }
 }

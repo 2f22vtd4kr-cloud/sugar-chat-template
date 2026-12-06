@@ -22,6 +22,7 @@ import InventoryPage from "@/pages/Inventory";
 import AdminPage from "@/pages/Admin";
 import Onboarding from "@/pages/Onboarding";
 import { FlutedGlassBackdrop } from "@/components/layout/FlutedGlassBackdrop";
+import { FloatingObjects } from "@/components/layout/FloatingObjects";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -159,6 +160,7 @@ function Router() {
       <div className="app-glass-backdrop" aria-hidden="true">
         <FlutedGlassBackdrop />
       </div>
+      <FloatingObjects />
       <div className="app-route-content">
         <Switch>
       <Route path="/" component={Dashboard} />

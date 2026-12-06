@@ -46,7 +46,6 @@ function MajorScene({ symbol, seed, color, light }: { symbol: string; seed: numb
   return (
     <g>
       <circle cx="90" cy="95" r={39 + (seed % 12)} fill={color} fillOpacity=".12" />
-      <circle cx="90" cy="95" r="30" fill="none" stroke={light} strokeOpacity=".38" strokeWidth=".8" />
       <circle cx={90 + ((seed % 13) - 6)} cy="89" r={12 + (seed % 7)} fill={light} fillOpacity=".75" />
       {Array.from({ length: starCount }, (_, index) => {
         const x = 17 + ((index * 43 + seed) % 146);

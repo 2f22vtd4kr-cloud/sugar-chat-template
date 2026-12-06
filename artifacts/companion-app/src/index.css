@@ -87,8 +87,8 @@
   --glow-red-lg: 0 0 40px rgba(225,29,72,0.28), 0 0 80px rgba(225,29,72,0.12);
   --glow-gold: 0 0 18px rgba(245,158,11,0.50);
   --glow-purple: 0 0 20px rgba(168,85,247,0.40);
-  --lg-bg: rgba(255,255,255,0.035);
-  --lg-blur: blur(26px) saturate(175%);
+  --lg-bg: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.025) 55%, rgba(255,255,255,.05));
+  --lg-blur: blur(34px) saturate(190%);
   --lg-border: 1px solid rgba(255,255,255,0.075);
   --lg-shadow: 0 8px 24px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.045);
   --tarot-ink: #0d0b12;
@@ -418,22 +418,16 @@ html.light .app-shell .tarot-page > header h1 { color:#7158a5; }
 @media (max-width:360px) { .shop-page .grid { gap:.625rem; } .shop-page .grid [role="button"] > div:first-child { min-height:7.5rem; } .shop-page .grid [role="button"] .font-serif { font-size:.9rem; } }
 
 /* Companion mood collages: character cues, not simulated availability or presence. */
-.companion-moodboard { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; color:white; }
-.companion-moodboard-label { position:absolute; top:2.8rem; left:.7rem; display:flex; align-items:center; gap:.3rem; border:1px solid rgba(255,255,255,.2); border-radius:999px; background:rgba(13,11,18,.38); padding:.27rem .48rem; font-size:.5rem; font-weight:700; letter-spacing:.14em; backdrop-filter:blur(14px); }
+.companion-moodboard { position:absolute; inset:0; overflow:hidden; pointer-events:none; color:white; }
+.companion-moodboard-label { position:absolute; top:.7rem; left:.7rem; display:flex; align-items:center; gap:.3rem; border:1px solid rgba(255,255,255,.2); border-radius:999px; background:rgba(13,11,18,.38); padding:.27rem .48rem; font-size:.5rem; font-weight:700; letter-spacing:.14em; backdrop-filter:blur(14px); }
 .companion-moodboard-chip { position:absolute; top:5.7rem; display:flex; align-items:center; gap:.25rem; max-width:90%; border:1px solid rgba(255,255,255,.34); border-radius:999px; background:rgba(244,240,234,.19); padding:.38rem .5rem; color:rgba(255,255,255,.94); font-size:.56rem; font-weight:600; letter-spacing:.01em; backdrop-filter:blur(18px) saturate(160%); box-shadow:0 5px 18px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.26); white-space:nowrap; }
-.companion-moodboard .mood-chip-1 { left:.55rem; }
-.companion-moodboard .mood-chip-2 { right:.55rem; top:7.5rem; }
-.companion-moodboard-title { position:absolute; top:4.1rem; left:.65rem; padding:.22rem .44rem; border-radius:999px; background:rgba(13,11,18,.44); font-family:var(--app-font-serif); font-size:.7rem; letter-spacing:.02em; text-shadow:0 2px 8px rgba(0,0,0,.5); backdrop-filter:blur(12px); }
-.companion-moodboard-orbit { position:absolute; top:4.6rem; right:1rem; width:2rem; aspect-ratio:1; border:1px solid rgba(255,255,255,.36); border-radius:50%; box-shadow:0 0 26px rgba(184,167,229,.24),inset 0 0 12px rgba(131,211,193,.12); }
+.companion-moodboard .mood-chip-1 { left:.55rem; top:2.4rem; }
+.companion-moodboard .mood-chip-2 { left:.55rem; top:4.1rem; }
+.companion-moodboard-object { position:absolute; right:.6rem; top:3.2rem; width:4.6rem; height:4.6rem; object-fit:contain; mix-blend-mode:screen; pointer-events:none; }
 .page-companions .group:hover .companion-moodboard-chip { border-color:rgba(255,255,255,.55); }
 
 /* A jewel-like editorial tarot room, supported by the reference collage from the user. */
 .tarot-experience { max-width:640px; isolation:isolate; background:radial-gradient(ellipse at 50% 10%,rgba(184,167,229,.1),transparent 40%),radial-gradient(ellipse at 5% 70%,rgba(131,211,193,.055),transparent 34%),var(--tarot-ink); }
-.tarot-ambient { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
-.tarot-ambient span { position:absolute; width:18rem; height:18rem; border:1px solid rgba(244,240,234,.055); border-radius:50%; filter:blur(.15px); animation:tarot-orbit 30s linear infinite; }
-.tarot-ambient span:nth-child(1) { top:8%; right:-13rem; }
-.tarot-ambient span:nth-child(2) { top:46%; left:-15rem; width:23rem; height:23rem; animation-duration:42s; animation-direction:reverse; }
-.tarot-ambient span:nth-child(3) { bottom:-15rem; right:15%; width:20rem; height:20rem; animation-duration:38s; }
 @keyframes tarot-orbit { to { transform:rotate(360deg); } }
 .tarot-experience-header { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; border-bottom:1px solid rgba(244,240,234,.08); background:rgba(13,11,18,.76); backdrop-filter:blur(30px) saturate(170%); -webkit-backdrop-filter:blur(30px) saturate(170%); }
 .tarot-experience-main { flex:1; padding:1.45rem 1rem 2.5rem; }
@@ -461,7 +455,7 @@ html.light .app-shell .tarot-page > header h1 { color:#7158a5; }
 .tarot-error { border:1px solid rgba(237,118,144,.32); border-radius:.9rem; background:rgba(237,118,144,.09); padding:.8rem; color:var(--tarot-paper); font-size:.8rem; }
 .tarot-loading { min-height:58vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.8rem; text-align:center; }
 .tarot-loading > p:last-child { max-width:20rem; color:rgba(244,240,234,.56); font-size:.8rem; line-height:1.5; }
-.tarot-loading-orbit { display:grid; place-items:center; width:5.4rem; height:5.4rem; margin-bottom:.5rem; border:1px solid rgba(184,167,229,.32); border-radius:50%; color:var(--tarot-lilac); box-shadow:0 0 35px rgba(184,167,229,.15),inset 0 0 22px rgba(131,211,193,.1); }
+.tarot-loading-orbit { display:grid; place-items:center; width:5.4rem; height:5.4rem; margin-bottom:.5rem; border:1px solid rgba(255,255,255,.14); border-radius:1.6rem; color:var(--tarot-lilac); background:linear-gradient(145deg,rgba(184,167,229,.18),rgba(131,211,193,.08)); backdrop-filter:blur(18px) saturate(170%); -webkit-backdrop-filter:blur(18px) saturate(170%); box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18); }
 .tarot-reading-stage { gap:1.2rem; }
 .tarot-reading-title { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; }
 .tarot-reading-title > div { display:flex; flex-direction:column; gap:.5rem; }
@@ -738,14 +732,48 @@ html.light .app-shell .page-companions > header h1, html.light .app-shell .page-
 @media (prefers-reduced-motion:reduce) { .app-glass-window::after { animation:none; } }
 
 /* ── Visual finish: let the artwork carry the emotion, not a single accent ── */
-.app-shell {
-  background:
-    radial-gradient(ellipse at 50% -12%, rgba(132,54,86,.16), transparent 42%),
-    hsl(var(--background));
+.app-shell,
+html.light .app-shell {
+  background: transparent;
 }
 .app-shell .glass-card {
-  background: rgba(255,255,255,.035);
-  border-color: rgba(255,255,255,.09);
+  background: var(--lg-bg);
+  border-color: rgba(255,255,255,.14);
+}
+
+.app-floating-objects { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; mix-blend-mode:screen; }
+.app-floating-object { position:absolute; will-change:transform; }
+.app-floating-object img { display:block; width:100%; height:100%; object-fit:contain; user-select:none; }
+html.light .app-floating-objects { display:none; }
+
+.morph-press, .tarot-primary-button, .tarot-secondary-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease, filter .25s ease;
+}
+.morph-press::before, .tarot-primary-button::before, .tarot-secondary-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.34), transparent 58%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.morph-press:hover::before, .tarot-primary-button:hover::before, .tarot-secondary-button:hover::before { opacity: 1; }
+.morph-press:hover, .tarot-primary-button:hover, .tarot-secondary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(225,29,72,.22), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.morph-press:active, .tarot-primary-button:active, .tarot-secondary-button:active {
+  transform: scale(.94);
+  filter: brightness(1.08);
+  transition-duration: .12s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .morph-press, .tarot-primary-button, .tarot-secondary-button { transition: none; }
 }
 .app-shell .glass-nav {
   background: rgba(12,10,16,.78);

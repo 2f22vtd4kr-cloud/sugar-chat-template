@@ -8,12 +8,12 @@ interface CompanionMoodBoardProps {
 }
 
 const soundscapes = [
-  { mood: "After-hours glow", sound: "Slow-burn soul", scene: "City, after rain" },
-  { mood: "Soft focus", sound: "Dream-pop loop", scene: "Studio at dusk" },
-  { mood: "Cool-headed", sound: "Minimal piano", scene: "Quiet, clear morning" },
-  { mood: "Electric pulse", sound: "Late-night house", scene: "Neon, no plans" },
-  { mood: "Velvet strategy", sound: "Dark jazz", scene: "One more move" },
-  { mood: "Warm company", sound: "Golden-hour R&B", scene: "Stay a little" },
+  { mood: "After-hours glow", sound: "Slow-burn soul", scene: "City, after rain", object: "/3d/moon.png" },
+  { mood: "Soft focus", sound: "Dream-pop loop", scene: "Studio at dusk", object: "/3d/rose.png" },
+  { mood: "Cool-headed", sound: "Minimal piano", scene: "Quiet, clear morning", object: "/3d/crystal.png" },
+  { mood: "Electric pulse", sound: "Late-night house", scene: "Neon, no plans", object: "/3d/star.png" },
+  { mood: "Velvet strategy", sound: "Dark jazz", scene: "One more move", object: "/3d/crown.png" },
+  { mood: "Warm company", sound: "Golden-hour R&B", scene: "Stay a little", object: "/3d/heart.png" },
 ];
 
 export function CompanionMoodBoard({ id, name, personality }: CompanionMoodBoardProps) {
@@ -30,10 +30,16 @@ export function CompanionMoodBoard({ id, name, personality }: CompanionMoodBoard
 
   return (
     <div className="companion-moodboard" aria-label={`Mood collage for ${name}: ${scene.mood}, ${scene.sound}, ${scene.scene}`}>
-      <div className="companion-moodboard-label"><Sparkles size={10} /> MOOD COLLAGE</div>
+      <div className="companion-moodboard-label"><Sparkles size={10} /> {scene.mood}</div>
       {[scene.sound, scene.scene].map((note, index) => <motion.span key={note} className={`companion-moodboard-chip mood-chip-${index + 1}`} animate={reduceMotion ? undefined : { y: [0, -4, 0], rotate: [0, index ? 1.2 : -1.2, 0] }} transition={{ duration: 4.4 + index * 1.3, delay: index * .45, repeat: Infinity, ease: "easeInOut" }}><AudioLines size={10} /> {note}</motion.span>)}
-      <motion.span className="companion-moodboard-title" animate={reduceMotion ? undefined : { opacity: [.72, 1, .72] }} transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}>{scene.mood}</motion.span>
-      <span className="companion-moodboard-orbit" aria-hidden="true" />
+      <motion.img
+        src={scene.object}
+        alt=""
+        draggable={false}
+        className="companion-moodboard-object"
+        animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [-6, 6, -6], scale: [1, 1.06, 1] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      />
     </div>
   );
 }

@@ -50,17 +50,9 @@ function ItemArt({ itemId, emoji, gradient, compact = false }: { itemId: string;
           alt={itemId.replace(/_/g, " ")}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-      ) : (
-        <>
-          <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-white/25" />
-          <div className="absolute -bottom-16 -left-5 h-36 w-36 rounded-full border border-white/20" />
-          <span className={`absolute inset-0 grid place-items-center select-none drop-shadow-xl ${compact ? "text-3xl" : "text-6xl"}`} aria-hidden="true">{emoji}</span>
-        </>
-      )}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/35 via-transparent to-white/10" />
-      {!compact && (
+          className=
+…[1 chars truncated — re-run with head/grep/tail for full output]…
+ (
         <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.18em] text-white/90 backdrop-blur-md">
           Sugar boutique
         </span>

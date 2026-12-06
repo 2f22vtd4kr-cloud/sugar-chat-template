@@ -110,9 +110,15 @@ export function FloatingObjects() {
   useEffect(() => {
     if (reduceMotion) return;
 
+    const syncViewport = () => {
+      viewportWidth.set(window.innerWidth);
+      viewportHeight.set(window.innerHeight);
+    };
+    syncViewport();
     const handlePointerMove = (event: PointerEvent) => {
-      pointerX.set(event.clientX / window.innerWidth);
-      pointerY.set(event.clientY / window.innerHeight);
+      syncViewport();
+      pointerX.set(event.clientX);
+      pointerY.set(event.clientY);
 
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>(MORPH_SELECTOR) : null;
       if (!target) return;

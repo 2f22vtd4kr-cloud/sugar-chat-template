@@ -21,15 +21,13 @@ export function AppLayout({ children }: AppLayoutProps) {
   ];
 
   return (
-    <div className="app-shell min-h-[100dvh] bg-background text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden>
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[350px] opacity-[0.08] rounded-full"
-          style={{ background: "radial-gradient(circle, hsl(348 83% 51%) 0%, transparent 70%)", filter: "blur(80px)" }} />
-        <div className="absolute bottom-24 -right-28 w-72 h-72 opacity-[0.035] rounded-full"
-          style={{ background: "radial-gradient(circle, hsl(348 83% 51%) 0%, transparent 70%)", filter: "blur(65px)" }} />
+    <div className="app-shell min-h-[100dvh] text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
+      <div className="app-glass-backdrop" aria-hidden="true">
+        <span className="app-glass-backdrop__flutes" />
+        <span className="app-glass-backdrop__light" />
       </div>
 
-      <main className="flex-1 pb-[5.5rem] overflow-y-auto overflow-x-hidden">{children}</main>
+      <main className="relative z-10 flex-1 pb-[5.5rem] overflow-y-auto overflow-x-hidden">{children}</main>
 
       <nav aria-label="Main navigation" className="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 glass-nav px-2 pb-[max(7px,env(safe-area-inset-bottom))]">
         <div className="flex items-center justify-around py-2">

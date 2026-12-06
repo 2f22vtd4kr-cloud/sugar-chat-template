@@ -1514,6 +1514,11 @@ html[data-sugar-theme="black"] {
 }
 html[data-sugar-theme="red"] {
   color-scheme: dark;
+  --scene-red: #fff;
+  --scene-pink: #ffd1dc;
+  --scene-violet: #f4d8e5;
+  --scene-ice: #ffe9ef;
+  --scene-sage: #ffe0e6;
   --background: 0 99% 30%;
   --foreground: 0 0% 100%;
   --border: 0 45% 43%;
@@ -1592,7 +1597,26 @@ html[data-sugar-theme="red"] .app-shell,
 html[data-sugar-theme="red"] .app-shell .text-foreground { color: #fff; }
 html[data-sugar-theme="red"] .app-shell .text-muted-foreground { color: rgba(255,255,255,.72); }
 html[data-sugar-theme="red"] .app-shell .text-primary { color: #ffb2c7; }
+html[data-sugar-theme="red"] .app-shell .text-gradient-red { background: none; color: #fff; -webkit-text-fill-color: #fff; }
+html[data-sugar-theme="red"] .app-shell .page-companions > header h1,
+html[data-sugar-theme="red"] .app-shell .page-conversations > header h1,
+html[data-sugar-theme="red"] .app-shell .page-credits > header h1,
+html[data-sugar-theme="red"] .app-shell .page-plans > header h1,
+html[data-sugar-theme="red"] .app-shell .page-settings > header h1,
+html[data-sugar-theme="red"] .app-shell .tarot-page > header h1 { color: #fff; }
 html[data-sugar-theme="white"] .app-shell .text-muted-foreground { color: rgba(35,24,29,.60); }
+html[data-sugar-theme="white"] .page-companions .glass-card.group {
+  background: rgba(255,255,255,.92);
+  border-color: rgba(153,1,0,.12);
+  box-shadow: 0 14px 32px rgba(50,20,27,.075), inset 0 1px 0 rgba(255,255,255,.98);
+}
+html[data-sugar-theme="white"] .shop-item-card {
+  background: rgba(255,255,255,.9) !important;
+  border-color: rgba(153,1,0,.14) !important;
+  color: #261d21;
+  box-shadow: 0 12px 28px rgba(50,20,27,.07), inset 0 1px 0 #fff;
+}
+html[data-sugar-theme="red"] .shop-item-card { color: #fff; }
 
 /* Sparse solar glints move through the existing fluted light field. */
 .app-glass-backdrop::after {
@@ -1694,7 +1718,11 @@ html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
 .shop-art-liquid-glass ~ span { z-index: 3; }
 .tarot-companion-liquid-glass { z-index: 1; }
 .tarot-companion-overlay { z-index: 2; }
-.tarot-companion-copy { z-index: 3; }
+.tarot-companion-copy { z-index: 5; }
+.companion-card-art,
+.shop-art-surface { position: relative; isolation: isolate; }
+.shop-art-surface::after,
+.companion-card-art::after { z-index: 3; }
 
 /* Fine 3D pitch, low-amplitude float and a moving specular pool for each collectible. */
 .page-companions .glass-card.group,
@@ -1722,8 +1750,8 @@ html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
 .tarot-companion-card:hover {
   transform: perspective(900px) rotateX(var(--sugar-tilt-y, 0deg)) rotateY(var(--sugar-tilt-x, 0deg)) translateY(-2px) translateZ(0);
 }
-.page-companions .glass-card.group::after,
-.shop-item-card::after,
+.companion-card-art::after,
+.shop-art-surface::after,
 .tarot-companion-card::after {
   content: "";
   position: absolute;
@@ -1736,15 +1764,15 @@ html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
   mix-blend-mode: screen;
   transition: opacity .24s ease;
 }
-.page-companions .glass-card.group:hover::after,
-.shop-item-card:hover::after,
+.page-companions .glass-card.group:hover .companion-card-art::after,
+.shop-item-card:hover .shop-art-surface::after,
 .tarot-companion-card:hover::after { opacity: .9; }
 .page-companions .glass-card.group:active,
 .shop-item-card:active,
 .tarot-companion-card:active { transform: scale(.985); }
 @media (hover: none) {
-  .page-companions .glass-card.group:active::after,
-  .shop-item-card:active::after,
+  .page-companions .glass-card.group:active .companion-card-art::after,
+  .shop-item-card:active .shop-art-surface::after,
   .tarot-companion-card:active::after { opacity: .8; }
 }
 @media (prefers-reduced-motion: reduce) {

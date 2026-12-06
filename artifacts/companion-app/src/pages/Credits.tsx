@@ -148,7 +148,7 @@ export default function Credits() {
                     <Button
                       onClick={() => handleStarsPurchase(pkg.id)}
                       disabled={loadingPackage !== null}
-                      className={`min-w-28 gap-1.5 font-semibold ${
+                      className={`morph-press min-w-28 gap-1.5 font-semibold ${
                         pkg.popular
                           ? "bg-yellow-400 text-black hover:bg-yellow-300"
                           : "bg-white/10 text-foreground hover:bg-white/20"

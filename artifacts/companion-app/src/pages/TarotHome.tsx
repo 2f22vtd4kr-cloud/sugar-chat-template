@@ -41,6 +41,14 @@ export default function TarotHome() {
           
         </motion.section>
 
+        <details className="tarot-guide-panel mt-5">
+          <summary><span>How to read the cards</span><span className="tarot-guide-hint">A quick field guide</span></summary>
+          <div className="tarot-guide-content">
+            <section><p className="tarot-eyebrow">First reading</p><ol><li>Ask an open question about a situation, choice, or feeling—not a fixed yes-or-no prediction</li><li>Notice the card's position before interpreting its image</li><li>Read the scene, then the upright or reversed meaning, then your own response</li><li>Keep what feels useful; the cards are prompts for reflection, not instructions</li></ol></section>
+            <section><p className="tarot-eyebrow">Reading deeper</p><ul><li>Look for repeated suits, numbers, court cards, and Major Arcana</li><li>Read neighbouring cards as a conversation, not as isolated definitions</li><li>A reversal can suggest blocked, inward, delayed, or excessive energy—not automatically a bad omen</li><li>Use the card guide whenever a symbol or historical detail is unfamiliar</li></ul></section>
+          </div>
+        </details>
+
         <section className="mt-7" aria-label="Choose a deck">
           <div className="mb-3 flex items-end justify-between"><div><h2 className="font-serif text-2xl">Two ways in</h2></div><button className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Card guide</button></div>
           <div className="tarot-deck-choices">

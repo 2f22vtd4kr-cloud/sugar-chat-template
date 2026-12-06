@@ -192,12 +192,9 @@ export default function Settings() {
                     className={cn(
                       "flex flex-col items-center gap-1 p-2 rounded-xl text-xs font-medium transition-all duration-200",
                       selectedLang === lang.code
-                        ? "text-white"
-                        : "bg-white/5 text-muted-foreground hover:bg-white/10"
+                        ? "settings-language-choice is-selected"
+                        : "settings-language-choice text-muted-foreground"
                     )}
-                    style={selectedLang === lang.code
-                      ? { background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 14px rgba(225,29,72,0.4)" }
-                      : undefined}
                   >
                     <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">{lang.code.toUpperCase()}</span>
                     <span className="text-[10px] leading-none">{lang.label}</span>

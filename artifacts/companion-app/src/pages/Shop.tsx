@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -69,70 +70,9 @@ function ItemArt({
         <img
           src={artwork!}
           alt={itemId.replace(/_/g, " ")}
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-      ) : (
-        <>
-          <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-white/25" />
-          <div className="absolute -bottom-16 -left-5 h-36 w-36 rounded-full border border-white/20" />
-          <span
-            className={`absolute inset-0 grid place-items-center select-none drop-shadow-xl ${compact ? "text-3xl" : "text-6xl"}`}
-            aria-hidden="true"
-          >
-            {emoji}
-          </span>
-        </>
-      )}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/35 via-transparent to-white/10" />
-      {!compact && (
-        <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.18em] text-white/90 backdrop-blur-md">
-          Sugar boutique
-        </span>
-      )}
-    </div>
-  );
-}
-
-// ── Flash badge ───────────────────────────────────────────────────────────────
-function FlashBadge({ pct }: { pct: number }) {
-  return (
-    <motion.span
-      initial={{ scale: 0.8, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide flash-badge flash-pulse"
-    >
-      <Zap className="w-2 h-2" />-{Math.round(pct * 100)}%
-    </motion.span>
-  );
-}
-
-// ── Category tabs ─────────────────────────────────────────────────────────────
-const TABS = [
-  { id: "all", label: "All", icon: LayoutGrid },
-  { id: "romantic", label: "Romantic", icon: Heart },
-  { id: "spicy", label: "Spicy", icon: Flame },
-  { id: "kinky", label: "Kinky", icon: Sparkles },
-  { id: "luxury", label: "Luxury", icon: Crown },
-  { id: "playful", label: "Playful", icon: Smile },
-] as const;
-type Tab = (typeof TABS)[number]["id"];
-
-const CATEGORY_ACCENTS: Record<Exclude<Tab, "all">, string> = {
-  romantic: "#f08b9c",
-  spicy: "#c78bdf",
-  kinky: "#e3a16c",
-  luxury: "#e8c477",
-  playful: "#7dcbb8",
-};
-const TAB_ACCENTS: Record<Tab, string> = {
-  all: "#f1e8ea",
-  ...CATEGORY_ACCENTS,
-};
-
-// ── Item card ─────────────────────────────────────────────────────────────────
-function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
+      
+…[1 chars truncated — re-run with head/grep/tail for full output]…
+ => void }) {
   const isDiscounted =
     item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
   const categoryAccent = CATEGORY_ACCENTS[item.category];
@@ -230,17 +170,12 @@ function PurchaseModal({
   const balanceAfter = credits - item.creditsCost;
   const canAfford = balanceAfter >= 0;
 
-  return (
+  return createPortal((
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-end justify-center"
-      style={{
-        background: "rgba(0,0,0,0.75)",
-        backdropFilter: "blur(8px)",
-        WebkitBackdropFilter: "blur(8px)",
-      }}
+      className="shop-purchase-overlay fixed inset-0 z-[60] flex items-end justify-center"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -250,16 +185,10 @@ function PurchaseModal({
         animate={{ y: 0, scale: 1 }}
         exit={{ y: "100%", scale: 0.97 }}
         transition={{ type: "spring", stiffness: 320, damping: 32 }}
-        className="w-full max-w-md rounded-t-3xl overflow-hidden"
-        style={{
-          background: "#0e0408",
-          border: "1px solid rgba(225,29,72,0.22)",
-          borderBottom: "none",
-        }}
+        className="shop-purchase-sheet w-full max-w-md rounded-t-3xl overflow-hidden"
       >
         <div
-          className="w-10 h-1 rounded-full mx-auto mt-3 mb-5"
-          style={{ background: "rgba(255,255,255,0.14)" }}
+          className="shop-purchase-handle w-10 h-1 rounded-full mx-auto mt-3 mb-5"
         />
 
         <div className="px-5 pb-8">
@@ -294,11 +223,7 @@ function PurchaseModal({
           </div>
 
           <div
-            className="rounded-2xl p-4 mb-5 space-y-2.5"
-            style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.07)",
-            }}
+            className="shop-purchase-summary rounded-2xl p-4 mb-5 space-y-2.5"
           >
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">
@@ -345,24 +270,14 @@ function PurchaseModal({
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="flex-1 h-12 rounded-2xl font-semibold text-sm transition-colors"
-              style={{
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.10)",
-              }}
+              className="shop-purchase-cancel flex-1 h-12 rounded-2xl font-semibold text-sm transition-colors"
             >
               {t("shop.cancel")}
             </button>
             <button
               disabled={!canAfford || isPending}
               onClick={onConfirm}
-              className="flex-1 h-12 rounded-2xl font-semibold text-sm text-white disabled:opacity-50 flex items-center justify-center gap-2"
-              style={{
-                background: canAfford
-                  ? "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))"
-                  : "rgba(255,255,255,0.08)",
-                boxShadow: canAfford ? "0 0 20px rgba(225,29,72,0.35)" : "none",
-              }}
+              className="shop-purchase-confirm flex-1 h-12 rounded-2xl font-semibold text-sm text-white disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isPending ? (
                 <span className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin" />
@@ -377,7 +292,7 @@ function PurchaseModal({
         </div>
       </motion.div>
     </motion.div>
-  );
+  ), document.body);
 }
 
 // ── Main page ─────────────────────────────────────────────────────────────────

@@ -17,6 +17,7 @@ function CardDetail({ card, deck, onClose }: { card: TarotCard; deck: "classic" 
         <section className="tarot-meaning-block"><p className="tarot-eyebrow">Upright</p><p>{card.meaningUpright}</p></section>
         <section className="tarot-meaning-block"><p className="tarot-eyebrow">Reversed</p><p>{card.meaningReversed}</p></section>
         <section className="tarot-meaning-block"><p className="tarot-eyebrow">Reading the image</p><p>{longRead.symbolism}</p></section>
+        <section className="tarot-meaning-block"><p className="tarot-eyebrow">Traditional reading</p><p>{longRead.reading}</p></section>
         <section className="tarot-meaning-block tarot-reflection"><p className="tarot-eyebrow">A question to carry</p><p>{longRead.reflection}</p></section>
       </div>
     </motion.aside>

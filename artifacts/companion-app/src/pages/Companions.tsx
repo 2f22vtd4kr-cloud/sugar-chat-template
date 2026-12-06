@@ -10,7 +10,6 @@ import { useState } from "react";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { CompanionMoodBoard } from "@/components/CompanionMoodBoard";
 import { companionsForPreview } from "@/lib/demo-data";
-import { Glass } from "glisse";
 
 function CompanionAvatar({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -35,7 +34,6 @@ function CompanionAvatar({ src, name }: { src: string; name: string }) {
       src={src}
       alt={name}
       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-      data-glisse-backdrop=""
       onError={() => setFailed(true)}
     />
   );
@@ -93,7 +91,6 @@ export default function Companions() {
                     <CompanionAvatar src={companionPortraitUrl(companion.id, companion.avatarUrl)} name={companion.name} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
                     <CompanionMoodBoard id={companion.id} name={companion.name} personality={companion.personality} />
-                    <Glass variant="clear" className="companion-card-liquid-glass" aria-hidden="true" />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: "radial-gradient(ellipse at bottom, rgba(225,29,72,0.22) 0%, transparent 70%)" }} />
                     <div className="companion-card-copy absolute bottom-3 left-3 right-3">

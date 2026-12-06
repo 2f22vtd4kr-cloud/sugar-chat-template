@@ -89,7 +89,7 @@ export default function Companions() {
                     if (event.key === "Enter" || event.key === " ") openConversation(companion.id);
                   }}
                 >
-                  <div className="relative aspect-[.76]">
+                  <div className="companion-card-art relative aspect-[.76]">
                     <CompanionAvatar src={companionPortraitUrl(companion.id, companion.avatarUrl)} name={companion.name} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
                     <CompanionMoodBoard id={companion.id} name={companion.name} personality={companion.personality} />

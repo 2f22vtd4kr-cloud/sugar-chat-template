@@ -32,7 +32,7 @@ const floatingObjects: FloatingObjectSpec[] = [
   { file: "crystal.webp", size: 74, depth: 32, duration: 8.5, blur: 2, opacity: .42, top: "82%", left: "45%", centerX: .5, centerY: .87 },
 ];
 
-const MORPH_SELECTOR = ".morph-press, .tarot-primary-button, .tarot-secondary-button";
+const MORPH_SELECTOR = ".morph-press, .tarot-primary-button, .tarot-secondary-button, .companion-tile, .page-companions .glass-card.group, .shop-item-card, .tarot-companion-card";
 
 function FloatingObject({
   spec,
@@ -125,8 +125,14 @@ export function FloatingObjects() {
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>(MORPH_SELECTOR) : null;
       if (!target) return;
       const rect = target.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / Math.max(1, rect.width);
+      const y = (event.clientY - rect.top) / Math.max(1, rect.height);
       target.style.setProperty("--mx", `${event.clientX - rect.left}px`);
       target.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      target.style.setProperty("--sugar-light-x", `${(x * 100).toFixed(1)}%`);
+      target.style.setProperty("--sugar-light-y", `${(y * 100).toFixed(1)}%`);
+      target.style.setProperty("--sugar-tilt-x", `${((x - 0.5) * 3.2).toFixed(2)}deg`);
+      target.style.setProperty("--sugar-tilt-y", `${((0.5 - y) * 3.2).toFixed(2)}deg`);
     };
 
     const releasePointer = () => {

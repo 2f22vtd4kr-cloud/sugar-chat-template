@@ -1362,3 +1362,17 @@ html.light .glass-fallback-object-cuffs span { background:radial-gradient(ellips
 .companion-moodboard.mood-peach { background-color:#593329; }
 .companion-moodboard.mood-blue { background-color:#1e3045; }
 @media (prefers-reduced-motion:reduce) { .companion-mood-sprite { animation:none!important; } }
+
+
+/* The tarot artwork wrapper is the clipping frame for both scanned and generated decks. */
+.tarot-art { position:relative; display:block; width:100%; height:100%; min-width:0; min-height:0; overflow:hidden; border-radius:inherit; isolation:isolate; }
+.tarot-art > img, .tarot-art-svg { display:block; width:100%; height:100%; object-fit:cover; }
+.tarot-art-sheen { position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(118deg,rgba(255,255,255,.13),transparent 22%,transparent 72%,rgba(255,255,255,.07)); mix-blend-mode:screen; }
+.tarot-art-modern { background:#171321; }
+.tarot-art-modern .tarot-art-svg { overflow:hidden; }
+.tarot-library-deck-switch { display:flex; gap:.35rem; padding:.25rem; margin-top:.8rem; border:1px solid rgba(255,255,255,.12); border-radius:999px; background:rgba(255,255,255,.045); width:max-content; max-width:100%; }
+.tarot-library-deck-switch button { padding:.45rem .75rem; border-radius:999px; color:rgba(255,255,255,.58); font-size:.68rem; font-weight:650; transition:background .2s ease,color .2s ease,box-shadow .2s ease; }
+.tarot-library-deck-switch button[aria-pressed="true"] { color:white; background:linear-gradient(120deg,rgba(239,75,129,.85),rgba(135,94,219,.82)); box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28); }
+html.light .tarot-library-deck-switch { border-color:rgba(72,35,58,.15); background:rgba(72,35,58,.045); }
+html.light .tarot-library-deck-switch button { color:rgba(54,30,46,.65); }
+html.light .tarot-library-deck-switch button[aria-pressed="true"] { color:white; }

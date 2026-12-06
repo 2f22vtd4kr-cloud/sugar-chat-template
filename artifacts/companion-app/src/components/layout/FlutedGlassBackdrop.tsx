@@ -84,13 +84,18 @@ void main() {
 }
 `;
 
-function compileShader(gl: WebGLRenderingContext, type: number, source: string) {
+function compileShader(
+  gl: WebGLRenderingContext,
+  type: number,
+  source: string,
+) {
   const shader = gl.createShader(type);
   if (!shader) throw new Error("Unable to create glass shader");
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    const message = gl.getShaderInfoLog(shader) ?? "Glass shader compilation failed";
+    const message =
+      gl.getShaderInfoLog(shader) ?? "Glass shader compilation failed";
     gl.deleteShader(shader);
     throw new Error(message);
   }
@@ -115,27 +120,44 @@ export function FlutedGlassBackdrop() {
     let program: WebGLProgram | null = null;
     let frameId = 0;
     let startTime = 0;
+    let hiddenAt = 0;
+    let pageVisible = document.visibilityState !== "hidden";
     let disposed = false;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     try {
       program = gl.createProgram();
       if (!program) throw new Error("Unable to create glass program");
-      gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, vertexShader));
-      gl.attachShader(program, compileShader(gl, gl.FRAGMENT_SHADER, fragmentShader));
+      gl.attachShader(
+        program,
+        compileShader(gl, gl.VERTEX_SHADER, vertexShader),
+      );
+      gl.attachShader(
+        program,
+        compileShader(gl, gl.FRAGMENT_SHADER, fragmentShader),
+      );
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        throw new Error(gl.getProgramInfoLog(program) ?? "Glass program link failed");
+        throw new Error(
+          gl.getProgramInfoLog(program) ?? "Glass program link failed",
+        );
       }
     } catch (error) {
-      console.warn("[GlassBackdrop] WebGL unavailable; using CSS fallback", error);
+      console.warn(
+        "[GlassBackdrop] WebGL unavailable; using CSS fallback",
+        error,
+      );
       return;
     }
 
     gl.useProgram(program);
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
     const position = gl.getAttribLocation(program, "aPosition");
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
@@ -144,8 +166,14 @@ export function FlutedGlassBackdrop() {
     const timeLocation = gl.getUniformLocation(program, "uTime");
     const themeLocation = gl.getUniformLocation(program, "uLightTheme");
     const redThemeLocation = gl.getUniformLocation(program, "uRedTheme");
-    let lightTheme = document.documentElement.dataset.sugarTheme === "white" ? 1 : (document.documentElement.classList.contains("light") ? 1 : 0);
-    let redTheme = document.documentElement.dataset.sugarTheme === "red" ? 1 : 0;
+    let lightTheme =
+      document.documentElement.dataset.sugarTheme === "white"
+        ? 1
+        : document.documentElement.classList.contains("light")
+          ? 1
+          : 0;
+    let redTheme =
+      document.documentElement.dataset.sugarTheme === "red" ? 1 : 0;
 
     const resize = () => {
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -155,39 +183,68 @@ export function FlutedGlassBackdrop() {
       canvas.width = width;
       canvas.height = height;
       gl.viewport(0, 0, width, height);
-      if (reducedMotion.matches) draw(performance.now());
+      if (reducedMotion.matches && pageVisible) draw(performance.now());
     };
 
     const draw = (now: number) => {
-      if (disposed) return;
+      if (disposed || !pageVisible) return;
       if (!startTime) startTime = now;
       gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
-      gl.uniform1f(timeLocation, reducedMotion.matches ? 0 : (now - startTime) / 1000);
+      gl.uniform1f(
+        timeLocation,
+        reducedMotion.matches ? 0 : (now - startTime) / 1000,
+      );
       gl.uniform1f(themeLocation, lightTheme);
       gl.uniform1f(redThemeLocation, redTheme);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       canvas.classList.add("is-ready");
-      if (!reducedMotion.matches) frameId = requestAnimationFrame(draw);
+      if (!reducedMotion.matches && pageVisible)
+        frameId = requestAnimationFrame(draw);
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
     const themeObserver = new MutationObserver(() => {
       const root = document.documentElement;
-      lightTheme = root.dataset.sugarTheme === "white" || (!root.dataset.sugarTheme && root.classList.contains("light")) ? 1 : 0;
+      lightTheme =
+        root.dataset.sugarTheme === "white" ||
+        (!root.dataset.sugarTheme && root.classList.contains("light"))
+          ? 1
+          : 0;
       redTheme = root.dataset.sugarTheme === "red" ? 1 : 0;
       if (reducedMotion.matches) draw(performance.now());
     });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-sugar-theme"] });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-sugar-theme"],
+    });
     resize();
-    if (reducedMotion.matches) draw(performance.now());
-    else frameId = requestAnimationFrame(draw);
+    if (pageVisible) {
+      if (reducedMotion.matches) draw(performance.now());
+      else frameId = requestAnimationFrame(draw);
+    }
 
     const onMotionChange = () => {
       cancelAnimationFrame(frameId);
+      if (!pageVisible) return;
       if (reducedMotion.matches) draw(performance.now());
       else frameId = requestAnimationFrame(draw);
     };
+    const onVisibilityChange = () => {
+      const visible = document.visibilityState !== "hidden";
+      if (visible === pageVisible) return;
+      pageVisible = visible;
+      cancelAnimationFrame(frameId);
+      if (!visible) {
+        hiddenAt = performance.now();
+        return;
+      }
+      if (hiddenAt && startTime) startTime += performance.now() - hiddenAt;
+      hiddenAt = 0;
+      if (reducedMotion.matches) draw(performance.now());
+      else frameId = requestAnimationFrame(draw);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
     reducedMotion.addEventListener("change", onMotionChange);
 
     return () => {
@@ -196,10 +253,18 @@ export function FlutedGlassBackdrop() {
       resizeObserver.disconnect();
       themeObserver.disconnect();
       reducedMotion.removeEventListener("change", onMotionChange);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       if (buffer) gl.deleteBuffer(buffer);
       if (program) gl.deleteProgram(program);
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="app-glass-backdrop__canvas" data-glisse-backdrop="" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className="app-glass-backdrop__canvas"
+      data-glisse-backdrop=""
+      aria-hidden="true"
+    />
+  );
 }

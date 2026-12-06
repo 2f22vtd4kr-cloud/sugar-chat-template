@@ -23,6 +23,7 @@ import AdminPage from "@/pages/Admin";
 import Onboarding from "@/pages/Onboarding";
 import { FlutedGlassBackdrop } from "@/components/layout/FlutedGlassBackdrop";
 import { FloatingObjects } from "@/components/layout/FloatingObjects";
+import { applySugarTheme, getSugarTheme } from "@/lib/theme";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -191,9 +192,7 @@ function Router() {
 function App() {
   // Apply the saved appearance before any route (including immersive Tarot) paints.
   useLayoutEffect(() => {
-    try {
-      document.documentElement.classList.toggle("light", localStorage.getItem("sugar_theme") === "light");
-    } catch { /* storage unavailable; keep the dark default */ }
+    applySugarTheme(getSugarTheme());
   }, []);
 
   return (

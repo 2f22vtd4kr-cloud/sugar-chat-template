@@ -7,7 +7,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { SUPPORTED_LANGUAGES } from "@/i18n";
-import { User, Globe, Sparkles, Shield, ExternalLink, Moon, Sun } from "lucide-react";
+import { User, Globe, Sparkles, Shield, ExternalLink, Moon } from "lucide-react";
+import { SegmentedControl } from "glisse";
+import { applySugarTheme, getSugarTheme, isSugarTheme, type SugarTheme } from "@/lib/theme";
 import { StreakProgressCard } from "@/components/StreakProgressCard";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -34,7 +36,7 @@ export default function Settings() {
   const qc = useQueryClient();
   const { toast } = useToast();
   const [saving, setSaving] = useState(false);
-  const [lightMode, setLightMode] = useState(() => { try { return localStorage.getItem("sugar_theme") === "light"; } catch { return false; } });
+  const [theme, setTheme] = useState<SugarTheme>(() => getSugarTheme());
   const [selectedLang, setSelectedLang] = useState(i18n.language.slice(0, 2));
 
   const handleSaveLanguage = async () => {
@@ -78,16 +80,31 @@ export default function Settings() {
           <h1 className="text-3xl font-serif text-gradient-red">{t("settings.title")}</h1>
         </motion.header>
 
-        <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="appearance-card glass-card rounded-2xl p-4 flex items-center justify-between gap-4">
+        <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="appearance-card glass-card rounded-2xl p-4 space-y-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-primary/15 text-primary grid place-items-center">{lightMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</div>
-            <div><p className="font-medium text-sm">{t("settings.appearance", "Appearance")}</p><p className="text-xs text-muted-foreground">{lightMode ? t("settings.light_mode", "Light mode") : t("settings.dark_mode", "Dark mode")}</p></div>
+            <div className="w-10 h-10 rounded-xl bg-primary/15 text-primary grid place-items-center"><Sparkles className="w-5 h-5" /></div>
+            <div>
+              <p className="font-medium text-sm">{t("settings.appearance", "Appearance")}</p>
+              <p className="text-xs text-muted-foreground">{theme === "red" ? "Red · vivid and expressive" : theme === "white" ? "White · clean and luminous" : "Black · cinematic and quiet"}</p>
+            </div>
           </div>
-          <button type="button" role="switch" aria-checked={lightMode} aria-label="Toggle light and dark appearance"
-            onClick={() => { const next = !lightMode; setLightMode(next); document.documentElement.classList.toggle("light", next); try { localStorage.setItem("sugar_theme", next ? "light" : "dark"); } catch { /* storage unavailable */ } haptic("light"); }}
-            className={cn("relative w-12 h-7 rounded-full transition-colors duration-200 shrink-0", lightMode ? "bg-primary" : "bg-white/15")}>
-            <span className={cn("absolute top-1 w-5 h-5 rounded-full bg-white shadow transition-transform duration-200", lightMode ? "translate-x-6" : "translate-x-1")} />
-          </button>
+          <SegmentedControl
+            aria-label="Choose colour theme"
+            size="lg"
+            className="sugar-theme-segmented w-full"
+            value={theme}
+            items={[
+              { value: "red", label: <span className="sugar-theme-choice"><i className="sugar-theme-dot is-red" />Red</span> },
+              { value: "black", label: <span className="sugar-theme-choice"><i className="sugar-theme-dot is-black" />Black</span> },
+              { value: "white", label: <span className="sugar-theme-choice"><i className="sugar-theme-dot is-white" />White</span> },
+            ]}
+            onValueChange={(value) => {
+              if (!isSugarTheme(value)) return;
+              setTheme(value);
+              applySugarTheme(value);
+              haptic("light");
+            }}
+          />
         </motion.section>
 
         {/* Account card */}

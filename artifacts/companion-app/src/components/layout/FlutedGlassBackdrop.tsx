@@ -12,6 +12,7 @@ precision mediump float;
 uniform vec2 uResolution;
 uniform float uTime;
 uniform float uLightTheme;
+uniform float uRedTheme;
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -54,13 +55,27 @@ void main() {
   float ribShade = mix(fluteShade, 0.99 + convex * 0.01, uLightTheme);
   float movingLight = 0.72 + 0.28 * sin(t * 0.16 + fluteId * 0.11 + uv.y * 2.0);
 
-  vec3 color = mix(vec3(0.035, 0.006, 0.018), vec3(0.76, 0.64, 0.68), uLightTheme);
-  color += mix(vec3(0.24, 0.012, 0.055), vec3(0.075, 0.018, 0.03), uLightTheme) * ruby;
-  color += mix(vec3(0.19, 0.018, 0.075), vec3(0.06, 0.019, 0.032), uLightTheme) * rose;
+  vec3 color = mix(vec3(0.012, 0.009, 0.014), vec3(0.985, 0.982, 0.982), uLightTheme);
+  color = mix(color, vec3(0.60, 0.0039, 0.0), uRedTheme);
+  vec3 rubyTint = mix(vec3(0.24, 0.012, 0.055), vec3(0.075, 0.018, 0.03), uLightTheme);
+  rubyTint = mix(rubyTint, vec3(0.95, 0.035, 0.055), uRedTheme);
+  color += rubyTint * ruby;
+  vec3 roseTint = mix(vec3(0.19, 0.018, 0.075), vec3(0.06, 0.019, 0.032), uLightTheme);
+  roseTint = mix(roseTint, vec3(1.0, 0.22, 0.38), uRedTheme);
+  color += roseTint * rose;
   color += mix(vec3(0.018, 0.003, 0.012), vec3(0.025, 0.008, 0.015), uLightTheme) * (0.5 + 0.5 * sin(uv.y * 5.2 - t * 0.1));
   color *= ribShade * (0.97 + fluteVariation * 0.045);
-  color += mix(vec3(0.2, 0.032, 0.06), vec3(0.68, 0.39, 0.48), uLightTheme) * specular * (0.12 + ruby * 0.42 + rose * 0.18) * movingLight;
-  color += mix(vec3(0.035, 0.008, 0.02), vec3(0.06, 0.018, 0.032), uLightTheme) * convex * (ruby * 0.3 + rose * 0.22);
+  vec3 specularTint = mix(vec3(0.2, 0.032, 0.06), vec3(0.68, 0.39, 0.48), uLightTheme);
+  specularTint = mix(specularTint, vec3(1.0, 0.72, 0.72), uRedTheme);
+  color += specularTint * specular * (0.12 + ruby * 0.42 + rose * 0.18) * movingLight;
+  vec3 edgeTint = mix(vec3(0.035, 0.008, 0.02), vec3(0.06, 0.018, 0.032), uLightTheme);
+  edgeTint = mix(edgeTint, vec3(0.30, 0.008, 0.025), uRedTheme);
+  color += edgeTint * convex * (ruby * 0.3 + rose * 0.22);
+
+  // Fine caustic streaks follow the drifting highlights rather than a permanent glow.
+  float causticWave = 0.5 + 0.5 * sin(uv.x * 22.0 + sin(uv.y * 8.0 + t * 0.19) * 2.2 - t * 0.13);
+  float caustic = smoothstep(0.72, 0.98, causticWave) * (ruby * 0.58 + rose * 0.42);
+  color += mix(vec3(0.16, 0.025, 0.045), vec3(0.98, 0.55, 0.60), max(uLightTheme, uRedTheme)) * caustic * 0.075;
 
   float vignette = 1.0 - smoothstep(0.25, 0.82, length((uv - 0.5) * vec2(0.9, 0.75)));
   color *= mix(0.76 + vignette * 0.24, 0.93 + vignette * 0.07, uLightTheme);
@@ -127,7 +142,9 @@ export function FlutedGlassBackdrop() {
     const resolutionLocation = gl.getUniformLocation(program, "uResolution");
     const timeLocation = gl.getUniformLocation(program, "uTime");
     const themeLocation = gl.getUniformLocation(program, "uLightTheme");
-    let lightTheme = document.documentElement.classList.contains("light") ? 1 : 0;
+    const redThemeLocation = gl.getUniformLocation(program, "uRedTheme");
+    let lightTheme = document.documentElement.dataset.sugarTheme === "white" ? 1 : (document.documentElement.classList.contains("light") ? 1 : 0);
+    let redTheme = document.documentElement.dataset.sugarTheme === "red" ? 1 : 0;
 
     const resize = () => {
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -146,6 +163,7 @@ export function FlutedGlassBackdrop() {
       gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
       gl.uniform1f(timeLocation, reducedMotion.matches ? 0 : (now - startTime) / 1000);
       gl.uniform1f(themeLocation, lightTheme);
+      gl.uniform1f(redThemeLocation, redTheme);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       canvas.classList.add("is-ready");
       if (!reducedMotion.matches) frameId = requestAnimationFrame(draw);
@@ -154,10 +172,12 @@ export function FlutedGlassBackdrop() {
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
     const themeObserver = new MutationObserver(() => {
-      lightTheme = document.documentElement.classList.contains("light") ? 1 : 0;
+      const root = document.documentElement;
+      lightTheme = root.dataset.sugarTheme === "white" || (!root.dataset.sugarTheme && root.classList.contains("light")) ? 1 : 0;
+      redTheme = root.dataset.sugarTheme === "red" ? 1 : 0;
       if (reducedMotion.matches) draw(performance.now());
     });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-sugar-theme"] });
     resize();
     if (reducedMotion.matches) draw(performance.now());
     else frameId = requestAnimationFrame(draw);
@@ -180,5 +200,5 @@ export function FlutedGlassBackdrop() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="app-glass-backdrop__canvas" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="app-glass-backdrop__canvas" data-glisse-backdrop="" aria-hidden="true" />;
 }

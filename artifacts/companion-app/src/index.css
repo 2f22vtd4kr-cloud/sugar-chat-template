@@ -1473,3 +1473,160 @@ html.light .tarot-primary-button:focus-visible,
 html.light .tarot-secondary-button:focus-visible {
   outline-color: rgba(102, 42, 76, .82);
 }
+
+/* ── Sugar Chat colour themes + Liquid Glass material system ─────────────── */
+:root {
+  --sugar-red: #990100;
+  --sugar-pink: #ff739b;
+  --lg-glass-bend: .82;
+  --lg-glass-depth: .48;
+  --lg-glass-dispersion: .42;
+  --lg-rim-shine: .72;
+  --lg-fill: #ff3e73;
+}
+html[data-sugar-theme="black"] {
+  color-scheme: dark;
+  --background: 0 0% 3%;
+  --foreground: 0 0% 96%;
+  --border: 0 0% 16%;
+  --input: 0 0% 16%;
+  --card: 0 0% 6%;
+  --card-foreground: 0 0% 96%;
+  --card-border: 0 0% 15%;
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 96%;
+  --popover-border: 0 0% 16%;
+  --primary: 345 90% 64%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 12%;
+  --secondary-foreground: 0 0% 94%;
+  --muted: 0 0% 13%;
+  --muted-foreground: 0 0% 65%;
+  --accent: 340 80% 62%;
+  --accent-foreground: 0 0% 100%;
+  --lg-glass: rgb(255 255 255 / .13);
+  --lg-glass-clear: rgb(255 255 255 / .11);
+  --lg-glass-clear-active: rgb(255 255 255 / .22);
+  --lg-glass-dispersion: .62;
+  --lg-rim-shine: .78;
+  --lg-fill: #ff3e73;
+  --lg-foreground: rgb(255 255 255 / .96);
+}
+html[data-sugar-theme="red"] {
+  color-scheme: dark;
+  --background: 0 99% 30%;
+  --foreground: 0 0% 100%;
+  --border: 0 45% 43%;
+  --input: 0 45% 43%;
+  --card: 0 78% 34%;
+  --card-foreground: 0 0% 100%;
+  --card-border: 0 45% 46%;
+  --popover: 0 82% 28%;
+  --popover-foreground: 0 0% 100%;
+  --popover-border: 0 45% 48%;
+  --primary: 333 100% 77%;
+  --primary-foreground: 0 0% 12%;
+  --secondary: 0 58% 39%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 58% 39%;
+  --muted-foreground: 0 0% 86%;
+  --accent: 333 100% 77%;
+  --accent-foreground: 0 0% 12%;
+  --lg-glass: rgb(255 255 255 / .18);
+  --lg-glass-clear: rgb(255 255 255 / .15);
+  --lg-glass-clear-active: rgb(255 255 255 / .27);
+  --lg-glass-dispersion: .72;
+  --lg-rim-shine: .92;
+  --lg-fill: #fff;
+  --lg-on: #fff;
+  --lg-foreground: rgb(255 255 255 / .98);
+}
+html[data-sugar-theme="white"] {
+  color-scheme: light;
+  --background: 0 0% 100%;
+  --foreground: 345 18% 11%;
+  --border: 0 0% 89%;
+  --input: 0 0% 89%;
+  --card: 0 0% 100%;
+  --card-foreground: 345 18% 11%;
+  --card-border: 0 0% 90%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 345 18% 11%;
+  --popover-border: 0 0% 89%;
+  --primary: 0 99% 30%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 95%;
+  --secondary-foreground: 345 18% 11%;
+  --muted: 0 0% 95%;
+  --muted-foreground: 0 0% 42%;
+  --accent: 345 52% 94%;
+  --accent-foreground: 345 18% 13%;
+  --lg-glass: rgb(255 255 255 / .62);
+  --lg-glass-clear: rgb(255 255 255 / .18);
+  --lg-glass-clear-active: rgb(255 255 255 / .34);
+  --lg-glass-dispersion: .34;
+  --lg-rim-shine: .62;
+  --lg-fill: #990100;
+  --lg-foreground: rgb(28 22 24 / .92);
+}
+
+/* The red ground uses the sampled reference colour, #990100. */
+html[data-sugar-theme="black"] body,
+html[data-sugar-theme="black"] .app-shell { background-color: #070709; }
+html[data-sugar-theme="red"] body,
+html[data-sugar-theme="red"] .app-shell { background-color: #990100; color: #fff; }
+html[data-sugar-theme="white"].light body,
+html[data-sugar-theme="white"] .app-shell { background-color: #fff; }
+html[data-sugar-theme="black"] .app-glass-backdrop {
+  background: radial-gradient(ellipse 74% 55% at 50% 40%, rgba(148, 17, 59, .17), transparent 78%), #070709;
+}
+html[data-sugar-theme="red"] .app-glass-backdrop {
+  background: radial-gradient(ellipse 70% 55% at 52% 40%, rgba(255, 167, 177, .12), transparent 78%), #990100;
+}
+html[data-sugar-theme="white"] .app-glass-backdrop {
+  background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(221, 71, 104, .07), transparent 78%), #fff;
+}
+html[data-sugar-theme="white"].light body { background: #fff; }
+html[data-sugar-theme="white"] .app-shell { color: hsl(345 18% 11%); }
+html[data-sugar-theme="red"] .app-shell,
+html[data-sugar-theme="red"] .app-shell .text-foreground { color: #fff; }
+html[data-sugar-theme="red"] .app-shell .text-muted-foreground { color: rgba(255,255,255,.72); }
+html[data-sugar-theme="red"] .app-shell .text-primary { color: #ffb2c7; }
+html[data-sugar-theme="white"] .app-shell .text-muted-foreground { color: rgba(35,24,29,.60); }
+
+/* Sparse solar glints move through the existing fluted light field. */
+.app-glass-backdrop::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -18%;
+  pointer-events: none;
+  opacity: .28;
+  mix-blend-mode: screen;
+  filter: blur(16px);
+  background:
+    radial-gradient(17rem 8rem at 23% 35%, rgba(255,255,255,.18), transparent 74%),
+    radial-gradient(14rem 12rem at 78% 68%, rgba(255,83,137,.13), transparent 76%),
+    radial-gradient(4rem 18rem at 62% 18%, rgba(255,255,255,.11), transparent 78%);
+  animation: sugar-caustic-drift 27s ease-in-out infinite;
+}
+html[data-sugar-theme="red"] .app-glass-backdrop::after { opacity: .42; }
+html[data-sugar-theme="white"] .app-glass-backdrop::after { opacity: .2; mix-blend-mode: multiply; }
+@keyframes sugar-caustic-drift {
+  0%, 100% { transform: translate3d(-1.2%, -1%, 0) rotate(-2deg); }
+  50% { transform: translate3d(1.8%, 1.4%, 0) rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-glass-backdrop::after { animation: none; }
+}
+
+/* Theme selector material tint. */
+.sugar-theme-segmented { width: 100%; }
+.sugar-theme-segmented .sugar-theme-choice { display: inline-flex; align-items: center; justify-content: center; gap: .42rem; font-size: .68rem; font-weight: 700; }
+.sugar-theme-dot { display: inline-block; width: .62rem; height: .62rem; flex: 0 0 .62rem; border-radius: 50%; border: 1px solid rgba(127,127,127,.35); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 1px 2px rgba(0,0,0,.12); }
+.sugar-theme-dot.is-red { background: #990100; border-color: rgba(255,255,255,.45); }
+.sugar-theme-dot.is-black { background: #070709; border-color: rgba(255,255,255,.35); }
+.sugar-theme-dot.is-white { background: #fff; border-color: rgba(70,55,60,.3); }
+html[data-sugar-theme="red"] .sugar-theme-segmented { --lg-glass: rgba(255,255,255,.14); --lg-fill: #fff; --lg-foreground: #fff; }
+html[data-sugar-theme="black"] .sugar-theme-segmented { --lg-glass: rgba(255,255,255,.1); --lg-fill: #ff4778; }
+html[data-sugar-theme="white"] .sugar-theme-segmented { --lg-glass: rgba(130,30,55,.07); --lg-fill: #990100; }

@@ -5,6 +5,8 @@ interface FloatingObjectSpec {
   src: string;
   size: number;
   depth: number;
+  centerX: number;
+  centerY: number;
   duration: number;
   blur: number;
   opacity: number;
@@ -15,18 +17,18 @@ interface FloatingObjectSpec {
 }
 
 const floatingObjects: FloatingObjectSpec[] = [
-  { src: "/3d/sunglasses.webp", size: 170, depth: 30, duration: 8, blur: 0, opacity: 0.95, top: "20%", left: "-16%" },
-  { src: "/3d/heart.webp", size: 130, depth: 18, duration: 7, blur: 1, opacity: 0.85, top: "14%", right: "-6%" },
-  { src: "/3d/cherries.webp", size: 110, depth: 36, duration: 6.5, blur: 0, opacity: 0.9, top: "30%", left: "-6%" },
-  { src: "/3d/crown.webp", size: 100, depth: 40, duration: 7.5, blur: 2.5, opacity: 0.55, top: "26%", right: "18%" },
-  { src: "/3d/lipgloss.webp", size: 140, depth: 22, duration: 10, blur: 0.5, opacity: 0.85, top: "50%", right: "-12%" },
-  { src: "/3d/moon.webp", size: 150, depth: 14, duration: 11, blur: 1.5, opacity: 0.7, top: "50%", left: "-9%" },
-  { src: "/3d/perfume.webp", size: 150, depth: 26, duration: 9.5, blur: 0, opacity: 0.9, top: "60%", right: "-7%" },
-  { src: "/3d/lips.webp", size: 120, depth: 32, duration: 7, blur: 1, opacity: 0.8, top: "70%", left: "-5%" },
-  { src: "/3d/star.webp", size: 80, depth: 44, duration: 6, blur: 0, opacity: 0.9, top: "8%", left: "48%" },
-  { src: "/3d/champagne.webp", size: 170, depth: 20, duration: 12, blur: 2, opacity: 0.7, bottom: "-4%", right: "-10%" },
-  { src: "/3d/rose.webp", size: 190, depth: 28, duration: 9, blur: 0, opacity: 0.95, bottom: "-6%", left: "-12%" },
-  { src: "/3d/crystal.webp", size: 90, depth: 38, duration: 8.5, blur: 3, opacity: 0.5, top: "82%", left: "46%" },
+  { src: "/3d/sunglasses.webp", size: 170, depth: 30, duration: 8, blur: 0, opacity: 0.95, top: "20%", left: "-16%", centerX: 0.06, centerY: 0.25 },
+  { src: "/3d/heart.webp", size: 130, depth: 18, duration: 7, blur: 1, opacity: 0.85, top: "14%", right: "-6%", centerX: 0.89, centerY: 0.20 },
+  { src: "/3d/cherries.webp", size: 110, depth: 36, duration: 6.5, blur: 0, opacity: 0.9, top: "30%", left: "-6%", centerX: 0.08, centerY: 0.36 },
+  { src: "/3d/crown.webp", size: 100, depth: 40, duration: 7.5, blur: 2.5, opacity: 0.55, top: "26%", right: "18%", centerX: 0.69, centerY: 0.32 },
+  { src: "/3d/lipgloss.webp", size: 140, depth: 22, duration: 10, blur: 0.5, opacity: 0.85, top: "50%", right: "-12%", centerX: 0.94, centerY: 0.58 },
+  { src: "/3d/moon.webp", size: 150, depth: 14, duration: 11, blur: 1.5, opacity: 0.7, top: "50%", left: "-9%", centerX: 0.10, centerY: 0.59 },
+  { src: "/3d/perfume.webp", size: 150, depth: 26, duration: 9.5, blur: 0, opacity: 0.9, top: "60%", right: "-7%", centerX: 0.91, centerY: 0.69 },
+  { src: "/3d/lips.webp", size: 120, depth: 32, duration: 7, blur: 1, opacity: 0.8, top: "70%", left: "-5%", centerX: 0.10, centerY: 0.77 },
+  { src: "/3d/star.webp", size: 80, depth: 44, duration: 6, blur: 0, opacity: 0.9, top: "8%", left: "48%", centerX: 0.58, centerY: 0.12 },
+  { src: "/3d/champagne.webp", size: 170, depth: 20, duration: 12, blur: 2, opacity: 0.7, bottom: "-4%", right: "-10%", centerX: 0.88, centerY: 0.94 },
+  { src: "/3d/rose.webp", size: 190, depth: 28, duration: 9, blur: 0, opacity: 0.95, bottom: "-6%", left: "-12%", centerX: 0.12, centerY: 0.94 },
+  { src: "/3d/crystal.webp", size: 90, depth: 38, duration: 8.5, blur: 3, opacity: 0.5, top: "82%", left: "46%", centerX: 0.57, centerY: 0.87 },
 ];
 
 const MORPH_SELECTOR = ".morph-press, .tarot-primary-button, .tarot-secondary-button";
@@ -42,8 +44,24 @@ function FloatingObject({
   pointerY: MotionValue<number>;
   reduceMotion: boolean | null;
 }) {
-  const x = useTransform(pointerX, (value) => value * spec.depth);
-  const y = useTransform(pointerY, (value) => value * spec.depth);
+  const x = useTransform([pointerX, pointerY], ([px, py]) => {
+    const dx = (px as number) - spec.centerX;
+    const dy = (py as number) - spec.centerY;
+    const distance = Math.hypot(dx * window.innerWidth, dy * window.innerHeight);
+    const reach = 190;
+    const force = distance < reach ? (reach - distance) / reach : 0;
+    const push = distance > 0 ? -(dx * window.innerWidth / distance) * 30 * force : 0;
+    return ((px as number) - 0.5) * spec.depth * 0.35 + push;
+  });
+  const y = useTransform([pointerX, pointerY], ([px, py]) => {
+    const dx = (px as number) - spec.centerX;
+    const dy = (py as number) - spec.centerY;
+    const distance = Math.hypot(dx * window.innerWidth, dy * window.innerHeight);
+    const reach = 190;
+    const force = distance < reach ? (reach - distance) / reach : 0;
+    const push = distance > 0 ? -(dy * window.innerHeight / distance) * 30 * force : 0;
+    return ((py as number) - 0.5) * spec.depth * 0.35 + push;
+  });
 
   return (
     <motion.div
@@ -74,15 +92,15 @@ function FloatingObject({
 
 export function FloatingObjects() {
   const reduceMotion = useReducedMotion();
-  const pointerX = useSpring(0, { stiffness: 60, damping: 20 });
-  const pointerY = useSpring(0, { stiffness: 60, damping: 20 });
+  const pointerX = useSpring(-2, { stiffness: 90, damping: 24 });
+  const pointerY = useSpring(-2, { stiffness: 90, damping: 24 });
 
   useEffect(() => {
     if (reduceMotion) return;
 
     const handlePointerMove = (event: PointerEvent) => {
-      pointerX.set(event.clientX / window.innerWidth - 0.5);
-      pointerY.set(event.clientY / window.innerHeight - 0.5);
+      pointerX.set(event.clientX / window.innerWidth);
+      pointerY.set(event.clientY / window.innerHeight);
 
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>(MORPH_SELECTOR) : null;
       if (!target) return;
@@ -91,8 +109,20 @@ export function FloatingObjects() {
       target.style.setProperty("--my", `${event.clientY - rect.top}px`);
     };
 
-    window.addEventListener("pointermove", handlePointerMove);
-    return () => window.removeEventListener("pointermove", handlePointerMove);
+    const releasePointer = () => {
+      pointerX.set(-2);
+      pointerY.set(-2);
+    };
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerup", releasePointer, { passive: true });
+    window.addEventListener("pointercancel", releasePointer, { passive: true });
+    window.addEventListener("pointerleave", releasePointer, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", releasePointer);
+      window.removeEventListener("pointercancel", releasePointer);
+      window.removeEventListener("pointerleave", releasePointer);
+    };
   }, [pointerX, pointerY, reduceMotion]);
 
   return (

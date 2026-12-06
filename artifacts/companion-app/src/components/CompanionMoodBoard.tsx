@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { AudioLines, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 interface CompanionMoodBoardProps {
   name: string;
@@ -7,39 +7,89 @@ interface CompanionMoodBoardProps {
   id: string;
 }
 
-const soundscapes = [
-  { mood: "After-hours glow", sound: "Slow-burn soul", scene: "City, after rain", object: "/3d/moon.webp" },
-  { mood: "Soft focus", sound: "Dream-pop loop", scene: "Studio at dusk", object: "/3d/rose.webp" },
-  { mood: "Cool-headed", sound: "Minimal piano", scene: "Quiet, clear morning", object: "/3d/crystal.webp" },
-  { mood: "Electric pulse", sound: "Late-night house", scene: "Neon, no plans", object: "/3d/star.webp" },
-  { mood: "Velvet strategy", sound: "Dark jazz", scene: "One more move", object: "/3d/crown.webp" },
-  { mood: "Warm company", sound: "Golden-hour R&B", scene: "Stay a little", object: "/3d/heart.webp" },
-];
+type Sprite = { col: number; row: number; className: string; delay: number; duration: number };
+type MoodScene = { label: string; note: string; tint: string; sprites: Sprite[] };
+
+const sprite = (col: number, row: number, className: string, delay = 0, duration = 5.8): Sprite =>
+  ({ col, row, className, delay, duration });
+
+const scenes: Record<string, MoodScene> = {
+  dreamer: {
+    label: "Soft focus",
+    note: "Dream-pop · blue hour",
+    tint: "lavender",
+    sprites: [sprite(1, 0, "hero"), sprite(0, 1, "left", .6, 6.8), sprite(2, 1, "right", 1.1, 7.2)],
+  },
+  poet: {
+    label: "After hours",
+    note: "Slow soul · city rain",
+    tint: "rose",
+    sprites: [sprite(0, 0, "hero"), sprite(1, 1, "left", .5, 6.4), sprite(2, 0, "right", 1.2, 7.1)],
+  },
+  strategist: {
+    label: "Velvet strategy",
+    note: "Dark jazz · low light",
+    tint: "gold",
+    sprites: [sprite(2, 0, "hero"), sprite(1, 0, "left", .7, 6.5), sprite(0, 1, "right", 1.25, 7.4)],
+  },
+  electric: {
+    label: "Electric pulse",
+    note: "Night drive · no plans",
+    tint: "violet",
+    sprites: [sprite(2, 1, "hero"), sprite(0, 0, "left", .55, 6.1), sprite(1, 1, "right", 1.1, 7.3)],
+  },
+  warm: {
+    label: "Warm company",
+    note: "Golden hour · slow R&B",
+    tint: "peach",
+    sprites: [sprite(0, 1, "hero"), sprite(2, 1, "left", .6, 6.7), sprite(1, 0, "right", 1.15, 7.5)],
+  },
+  mystic: {
+    label: "Reading the signs",
+    note: "Ambient · velvet night",
+    tint: "blue",
+    sprites: [sprite(1, 0, "hero"), sprite(2, 0, "left", .65, 6.6), sprite(0, 0, "right", 1.2, 7.4)],
+  },
+};
+
+function resolveScene(name: string, personality: string, id: string): MoodScene {
+  const profile = `${name} ${personality}`.toLowerCase();
+  if (/artist|creativ|dream|expressive/.test(profile)) return scenes.dreamer;
+  if (/poet|writer|romantic|story/.test(profile)) return scenes.poet;
+  if (/mentor|strateg|discipl|scholar|executiv|intellectual/.test(profile)) return scenes.strategist;
+  if (/night|neon|bold|chaos|playful|adventur/.test(profile)) return scenes.electric;
+  if (/warm|gentle|support|protect|guardian|kind/.test(profile)) return scenes.warm;
+  if (/mystic|occult|witch|mysterious|intuitive/.test(profile)) return scenes.mystic;
+  const seed = Array.from(id).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  return Object.values(scenes)[seed % Object.keys(scenes).length];
+}
 
 export function CompanionMoodBoard({ id, name, personality }: CompanionMoodBoardProps) {
   const reduceMotion = useReducedMotion();
-  const profileText = `${name} ${personality}`.toLowerCase();
-  const seed = Array.from(id).reduce((value, char) => value + char.charCodeAt(0), 0);
-  const matchingMood = profileText.match(/artist|creativ|dream/) ? 1
-    : profileText.match(/poet/) ? 0
-    : profileText.match(/mentor|strateg|discipl|executiv/) ? 2
-    : profileText.match(/night|neon|bold|chaos|playful/) ? 3
-    : profileText.match(/warm|gentle|support|protect|guardian/) ? 5
-    : soundscapes[seed % soundscapes.length].mood === "Soft focus" ? 4 : seed % soundscapes.length;
-  const scene = soundscapes[matchingMood];
+  const scene = resolveScene(name, personality, id);
 
   return (
-    <div className="companion-moodboard" aria-label={`Mood collage for ${name}: ${scene.mood}, ${scene.sound}, ${scene.scene}`}>
-      <div className="companion-moodboard-label"><Sparkles size={10} /> {scene.mood}</div>
-      {[scene.sound, scene.scene].map((note, index) => <motion.span key={note} className={`companion-moodboard-chip mood-chip-${index + 1}`} animate={reduceMotion ? undefined : { y: [0, -4, 0], rotate: [0, index ? 1.2 : -1.2, 0] }} transition={{ duration: 4.4 + index * 1.3, delay: index * .45, repeat: Infinity, ease: "easeInOut" }}><AudioLines size={10} /> {note}</motion.span>)}
-      <motion.img
-        src={scene.object}
-        alt=""
-        draggable={false}
-        className="companion-moodboard-object"
-        animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [-6, 6, -6], scale: [1, 1.06, 1] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
+    <div className={`companion-moodboard mood-${scene.tint}`} aria-label={`${name}'s mood: ${scene.label}. ${scene.note}`}>
+      <div className="companion-moodboard-label"><Sparkles size={10} /> {scene.label}</div>
+      <div className="companion-moodboard-note">{scene.note}</div>
+      {scene.sprites.map((item) => (
+        <motion.span
+          key={item.className}
+          className={`companion-mood-sprite ${item.className}`}
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url(${import.meta.env.BASE_URL}rubber-toy-sprites.png)`,
+            backgroundPosition: `${item.col * 50}% ${item.row * 100}%`,
+          }}
+          animate={reduceMotion ? undefined : {
+            y: [0, item.className === "hero" ? -12 : -8, 0],
+            rotate: [item.className === "left" ? -11 : 8, item.className === "left" ? -5 : 14, item.className === "left" ? -11 : 8],
+            scale: item.className === "hero" ? [1, 1.045, 1] : [1, 1.06, 1],
+          }}
+          transition={{ duration: item.duration, delay: item.delay, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
+      <div className="companion-moodboard-glint" aria-hidden="true" />
     </div>
   );
 }

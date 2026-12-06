@@ -30,7 +30,7 @@ export default function TarotHome() {
 
         <motion.section initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .06 }} className="tarot-intro glass-card">
           <div className="tarot-intro-gallery" aria-hidden="true">
-            {featuredCards.map((card, index) => <div key={card.name} className={`tarot-hero-card tarot-hero-card-${index}`}><TarotArtwork card={card} className="tarot-hero-art" /></div>)}
+            {featuredCards.map((card, index) => <div key={card.name} className={`tarot-hero-card tarot-hero-card-${index}`}><TarotArtwork card={card} deck={deck} className="tarot-hero-art" /></div>)}
           </div>
           <div className="tarot-intro-shade" />
           <div className="tarot-intro-copy">

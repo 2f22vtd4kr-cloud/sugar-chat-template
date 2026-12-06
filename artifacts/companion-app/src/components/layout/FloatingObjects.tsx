@@ -15,7 +15,7 @@ interface FloatingObjectSpec {
 }
 
 const floatingObjects: FloatingObjectSpec[] = [
-  { src: "/3d/rose.png", size: 150, depth: 28, duration: 9, blur: 0, opacity: 0.95, top: "4%", left: "-9%" },
+  { src: "/3d/rose.png", size: 150, depth: 28, duration: 9, blur: 0, opacity: 0.95, top: "58%", left: "-10%" },
   { src: "/3d/heart.png", size: 96, depth: 18, duration: 7, blur: 1.5, opacity: 0.8, top: "24%", right: "-6%" },
   { src: "/3d/moon.png", size: 118, depth: 14, duration: 11, blur: 2, opacity: 0.75, top: "50%", left: "-5%" },
   { src: "/3d/star.png", size: 84, depth: 34, duration: 8, blur: 0, opacity: 0.9, top: "70%", right: "3%" },

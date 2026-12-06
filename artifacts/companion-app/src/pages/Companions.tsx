@@ -106,7 +106,7 @@ export default function Companions() {
                     <button
                       type="button"
                       aria-label={`${t("companions.chat_now")} ${companion.name}`}
-                      className="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+                      className="morph-press w-7 h-7 rounded-full flex items-center justify-center hover:scale-110 active:scale-95"
                       style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 10px rgba(225,29,72,0.4)" }}
                       onClick={(e) => { e.stopPropagation(); openConversation(companion.id); }}
                     >

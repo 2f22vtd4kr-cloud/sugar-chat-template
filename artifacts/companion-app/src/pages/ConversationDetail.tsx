@@ -285,7 +285,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           </button>
           <Button
             onClick={handleContinueInBot}
-            className="flex-1 h-11 rounded-2xl font-semibold text-sm gap-2"
+            className="morph-press flex-1 h-11 rounded-2xl font-semibold text-sm gap-2"
             style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 24px rgba(225,29,72,0.3)" }}
           >
             <ExternalLink className="w-4 h-4" />

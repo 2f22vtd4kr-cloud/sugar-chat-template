@@ -14,6 +14,7 @@ import { Link, useLocation } from "wouter";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { CompanionMoodBoard } from "@/components/CompanionMoodBoard";
 import { companionsForPreview } from "@/lib/demo-data";
+import { Glass } from "glisse";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -78,9 +79,10 @@ export default function Dashboard() {
         <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
           className="relative overflow-hidden rounded-[28px] p-5 min-h-[218px] flex flex-col justify-between border border-white/15"
           style={{ background: "linear-gradient(125deg, #29101c 0%, #10131e 100%)", boxShadow: "0 22px 48px rgba(0,0,0,.28)" }}>
-          {companionList[0] && <img src={companionPortraitUrl(companionList[0].id, companionList[0].avatarUrl)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-55" />}
+          {companionList[0] && <img src={companionPortraitUrl(companionList[0].id, companionList[0].avatarUrl)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-55" data-glisse-backdrop="" />}
           <div className="absolute inset-0 bg-gradient-to-r from-[#16060d]/95 via-[#210913]/70 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
+          <Glass variant="clear" className="home-hero-liquid-glass" aria-hidden="true" />
           <div className="relative z-10 flex items-center justify-between">
             {isPremium && <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2 py-1 text-[9px] font-bold text-white"><Crown className="w-3 h-3" /> PREMIUM</span>}
           </div>

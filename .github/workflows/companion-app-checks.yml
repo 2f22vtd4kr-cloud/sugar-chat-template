@@ -36,6 +36,13 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Protect the approved age-verification experience
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.tsx)" = "fb63f3d0567ad626a247e91adc3361dfa14e310f"
+          test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.css)" = "171fb45afcac0757724a8a80d54f973f9a95aca1"
+          test "$(git rev-parse HEAD:artifacts/companion-app/public/age-gate/silhouette.jpg)" = "c000296809b9d95360597b8f13572e3924d9c313"
+
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:

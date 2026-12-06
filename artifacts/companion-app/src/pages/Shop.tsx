@@ -9,6 +9,7 @@ import { getGetMeQueryKey } from "@workspace/api-client-react";
 import { Coins, Package, Zap, Flame, LayoutGrid, Heart, Sparkles, Crown, Smile, ShoppingBag } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { shopArtworkUrl } from "@/lib/artwork";
+import { Glass } from "glisse";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface ShopItem {
@@ -51,6 +52,7 @@ function ItemArt({ itemId, emoji, gradient, compact = false }: { itemId: string;
           loading="lazy"
           onError={() => setFailed(true)}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          data-glisse-backdrop=""
         />
       ) : (
         <>
@@ -59,6 +61,7 @@ function ItemArt({ itemId, emoji, gradient, compact = false }: { itemId: string;
           <span className={`absolute inset-0 grid place-items-center select-none drop-shadow-xl ${compact ? "text-3xl" : "text-6xl"}`} aria-hidden="true">{emoji}</span>
         </>
       )}
+      {!compact && <Glass variant="clear" className="shop-art-liquid-glass" aria-hidden="true" />}
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/35 via-transparent to-white/10" />
       {!compact && (
         <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.18em] text-white/90 backdrop-blur-md">
@@ -111,7 +114,7 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
       role="button"
       tabIndex={0}
       onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick(); } }}
-      className="group relative rounded-[22px] overflow-hidden cursor-pointer active:opacity-90 transition-transform duration-300 hover:-translate-y-1"
+      className="shop-item-card group relative rounded-[22px] overflow-hidden cursor-pointer active:opacity-90 transition-transform duration-300 hover:-translate-y-1"
       style={{
         background: "rgba(255,255,255,0.04)",
         border: `1px solid ${categoryAccent}44`,

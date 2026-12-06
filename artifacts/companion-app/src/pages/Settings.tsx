@@ -182,7 +182,7 @@ export default function Settings() {
                       ? { background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 14px rgba(225,29,72,0.4)" }
                       : undefined}
                   >
-                    <span className="text-lg">{lang.flag}</span>
+                    <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">{lang.code.toUpperCase()}</span>
                     <span className="text-[10px] leading-none">{lang.label}</span>
                   </button>
                 ))}

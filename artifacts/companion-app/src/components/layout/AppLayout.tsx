@@ -1,20 +1,24 @@
 import { Link, useLocation } from "wouter";
-import { House, Users, MessageSquare, ShoppingBag, Settings } from "lucide-react";
+import { House, Users, MessageSquare, ShoppingBag, Settings, MoonStar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
+import { Suspense, lazy } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface AppLayoutProps {
   children: React.ReactNode;
+  showNavigation?: boolean;
 }
 
-export function AppLayout({ children }: AppLayoutProps) {
+export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
   const [location] = useLocation();
+  const reduceMotion = useReducedMotion();
   const { t } = useTranslation();
   const navItems = [
     { href: "/", icon: House, label: t("nav.home") },
     { href: "/companions", icon: Users, label: t("nav.explore") },
     { href: "/conversations", icon: MessageSquare, label: t("nav.chats") },
+    { href: "/tarot", icon: MoonStar, label: "Tarot" },
     { href: "/shop", icon: ShoppingBag, label: t("nav.shop") },
     { href: "/settings", icon: Settings, label: t("nav.settings") },
   ];
@@ -23,15 +27,15 @@ export function AppLayout({ children }: AppLayoutProps) {
     <div className="app-shell min-h-[100dvh] text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
       <main className="relative z-10 flex-1 pb-[5.5rem] overflow-y-auto overflow-x-hidden">{children}</main>
 
-      <nav aria-label="Main navigation" className="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 glass-nav px-2 pb-[max(7px,env(safe-area-inset-bottom))]">
-        <div className="flex items-center justify-around py-2">
+      {showNavigation && <nav aria-label="Main navigation" className="glass-nav app-tab-bar fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 px-2 pb-[max(7px,env(safe-area-inset-bottom))]">
+        <div className="flex items-center justify-around py-1.5">
           {navItems.map((item) => {
             const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
             const Icon = item.icon;
             return (
               <Link key={item.href} href={item.href} className="flex-1" aria-current={isActive ? "page" : undefined}>
-                <div className={cn("flex flex-col items-center gap-1 py-1 transition-colors duration-200", isActive ? "text-primary" : "text-muted-foreground")}>
-                  <div className="relative p-2 rounded-2xl">
+                <div className={cn("flex flex-col items-center gap-0.5 py-1 transition-colors duration-200", isActive ? "text-primary" : "text-muted-foreground")}>
+                  <div className="relative p-1.5 rounded-2xl">
                     {isActive && <motion.div layoutId="nav-pill" className="absolute inset-0 rounded-2xl nav-active-glass"
                       transition={{ type: "spring", stiffness: 480, damping: 34 }} />}
                     <Icon className="w-[19px] h-[19px] relative z-10" strokeWidth={isActive ? 2.4 : 1.8} />
@@ -42,7 +46,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             );
           })}
         </div>
-      </nav>
+      </nav>}
     </div>
   );
 }

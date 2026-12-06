@@ -18,6 +18,9 @@
   },
   "references": [
     {
+      "path": "../../lib/tarot"
+    },
+    {
       "path": "../../lib/api-client-react"
     }
   ]

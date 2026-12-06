@@ -15,6 +15,8 @@ import Settings from "@/pages/Settings";
 import Plans from "@/pages/Plans";
 import ConversationDetail from "@/pages/ConversationDetail";
 import TarotPage from "@/pages/Tarot";
+import TarotHome from "@/pages/TarotHome";
+import TarotLibrary from "@/pages/TarotLibrary";
 import ShopPage from "@/pages/Shop";
 import InventoryPage from "@/pages/Inventory";
 import AdminPage from "@/pages/Admin";
@@ -165,9 +167,11 @@ function Router() {
       <Route path="/conversations/:companionId">
         {(params) => <ConversationDetail companionId={params.companionId} />}
       </Route>
+      <Route path="/tarot/library" component={TarotLibrary} />
       <Route path="/tarot/:companionId">
         {(params) => <TarotPage companionId={params.companionId} />}
       </Route>
+      <Route path="/tarot" component={TarotHome} />
       <Route path="/shop" component={ShopPage} />
       <Route path="/inventory" component={InventoryPage} />
       <Route path="/credits" component={Credits} />

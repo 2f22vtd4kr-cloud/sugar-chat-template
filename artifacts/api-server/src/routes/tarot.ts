@@ -46,7 +46,17 @@ router.post("/reading", async (req, res) => {
   }
 
   const cardCount = spreadType === "five_card" ? 5 : 3;
-  const drawnCards = drawCards(cardCount);
+  const recentReadings = await db
+    .select({ cards: tarotReadingsTable.cards })
+    .from(tarotReadingsTable)
+    .where(and(eq(tarotReadingsTable.userId, userId), eq(tarotReadingsTable.companionId, companionId)))
+    .orderBy(desc(tarotReadingsTable.createdAt))
+    .limit(10);
+  const recentSpreads = new Set(recentReadings.map(({ cards }) => spreadSignature(cards)));
+  let drawnCards = drawCards(cardCount);
+  for (let attempt = 0; attempt < 12 && recentSpreads.has(spreadSignature(drawnCards)); attempt += 1) {
+    drawnCards = drawCards(cardCount);
+  }
 
   const topicInfo = TAROT_TOPICS.find((t) => t.id === topic);
   const topicLabel = topicInfo?.label ?? topic;
@@ -114,6 +124,19 @@ router.get("/history", async (req, res) => {
 
   res.json(readings);
 });
+
+function spreadSignature(cards: unknown): string {
+  let parsedCards = cards;
+  if (typeof parsedCards === "string") {
+    try { parsedCards = JSON.parse(parsedCards); } catch { return ""; }
+  }
+  if (!Array.isArray(parsedCards)) return "";
+  return parsedCards
+    .map((card: unknown) => typeof card === "object" && card !== null && "name" in card ? String(card.name) : "")
+    .filter(Boolean)
+    .sort()
+    .join("|");
+}
 
 function buildReadingNarrative(
   companionName: string,

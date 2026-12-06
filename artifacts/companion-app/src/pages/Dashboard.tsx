@@ -12,6 +12,8 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { Link, useLocation } from "wouter";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { CompanionMoodBoard } from "@/components/CompanionMoodBoard";
+import { companionsForPreview } from "@/lib/demo-data";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -19,7 +21,7 @@ export default function Dashboard() {
   const [, navigate] = useLocation();
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const { data: companions, isLoading: companionsLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
-  const companionList = Array.isArray(companions) ? companions : [];
+  const companionList = companionsForPreview(companions);
   const displayName = user?.firstName || user?.username || "there";
   const { data: streak } = useQuery<{ canClaimToday: boolean }>({
     queryKey: ["streak"],
@@ -62,7 +64,7 @@ export default function Dashboard() {
           <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-primary mb-2">Sugar Chat · your private world</p>
             <h1 className="font-serif text-[32px] leading-[1.05] tracking-tight">{t("dashboard.welcome")}, <span className="text-gradient-red">{displayName}</span></h1>
-            <p className="text-sm text-muted-foreground mt-2">Someone is waiting to hear from you.</p>
+            <p className="text-sm text-muted-foreground mt-2">A little closer, at your pace.</p>
           </div>
           <Link href="/credits" className="shrink-0">
             <motion.div whileTap={{ scale: 0.94 }} className="credit-chip glass-card rounded-full px-3 py-2 flex items-center gap-2">
@@ -79,9 +81,7 @@ export default function Dashboard() {
           {companionList[0] && <img src={companionPortraitUrl(companionList[0].id, companionList[0].avatarUrl)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-55" />}
           <div className="absolute inset-0 bg-gradient-to-r from-[#16060d]/95 via-[#210913]/70 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
-          <div className="absolute -right-10 -top-14 h-56 w-56 rounded-full border border-white/20" />
           <div className="relative z-10 flex items-center justify-between">
-            <span className="rounded-full border border-white/25 bg-black/25 px-3 py-1.5 text-[9px] font-bold tracking-[0.24em] text-white/85 uppercase backdrop-blur-md">Your private world</span>
             {isPremium && <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2 py-1 text-[9px] font-bold text-white"><Crown className="w-3 h-3" /> PREMIUM</span>}
           </div>
           <div className="relative z-10 flex items-end justify-between gap-4">
@@ -100,7 +100,7 @@ export default function Dashboard() {
           <div className="flex items-end justify-between">
             <div>
               <p className="text-[10px] uppercase tracking-[0.25em] text-primary font-semibold">Your companions</p>
-              <h2 className="font-serif text-2xl mt-1">Meet your companions</h2>
+              <h2 className="font-serif text-2xl mt-1">Choose your person</h2>
             </div>
             <Link href="/companions" className="text-xs font-semibold text-primary flex items-center gap-1">See all <ArrowUpRight className="w-3.5 h-3.5" /></Link>
           </div>
@@ -117,6 +117,7 @@ export default function Dashboard() {
                   <div className="aspect-[.78] relative">
                     <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading={i > 3 ? "lazy" : "eager"} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
+                    <CompanionMoodBoard id={companion.id} name={companion.name} personality={companion.personality} />
                     <div className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/25 backdrop-blur-md px-2 py-1 text-[9px] text-white/90">{companion.creditCostText} / msg</div>
                     <div className="absolute bottom-0 inset-x-0 p-3">
                       <h3 className="font-serif text-[19px] text-white leading-tight">{companion.name}</h3>
@@ -144,7 +145,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 rounded-xl bg-primary/15 text-primary grid place-items-center"><ShoppingBag className="w-4 h-4" /></div>
             <div><p className="font-serif text-lg">The boutique</p><p className="text-[10px] text-muted-foreground mt-0.5">Gifts, moments & surprises</p></div>
           </Link>
-          <button onClick={() => { haptic("light"); if (companionList[0]) navigate(`/tarot/${companionList[0].id}`); else navigate("/companions"); }}
+          <button onClick={() => { haptic("light"); navigate("/tarot"); }}
             className="feature-tile glass-card rounded-[22px] p-4 min-h-[130px] text-left flex flex-col justify-between">
             <div className="w-9 h-9 rounded-xl bg-rose-500/15 text-primary grid place-items-center"><MoonStar className="w-4 h-4" /></div>
             <div><p className="font-serif text-lg">Tarot ritual</p><p className="text-[10px] text-muted-foreground mt-0.5">Scratch beneath the surface</p></div>
@@ -153,7 +154,7 @@ export default function Dashboard() {
 
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <div><p className="text-[10px] uppercase tracking-[0.25em] text-primary font-semibold">Your daily streak</p><h2 className="font-serif text-xl mt-1">Keep your streak going</h2></div>
+            <div><p className="text-[10px] uppercase tracking-[0.25em] text-primary font-semibold">Daily ritual</p><h2 className="font-serif text-xl mt-1">Keep the thread going</h2></div>
             <Sparkles className="w-5 h-5 text-primary" />
           </div>
           <div className={streak?.canClaimToday ? "cursor-pointer" : ""} onClick={() => { if (streak?.canClaimToday) setModal("streak"); }}><StreakBanner /></div>

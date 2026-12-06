@@ -13,6 +13,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { GiftPanel, type GiftResult } from "@/components/GiftPanel";
 import { MilestoneCelebration } from "@/components/MilestoneCelebration";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { LiquidGlassAtmosphere } from "@/components/LiquidGlassAtmosphere";
 
 interface ConversationDetailProps {
   companionId: string;
@@ -153,6 +154,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
 
   return (
     <div className="conversation-page min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
+      <LiquidGlassAtmosphere />
       {/* Milestone celebration overlay */}
       {celebratingMilestone !== null && conversation && (
         <MilestoneCelebration

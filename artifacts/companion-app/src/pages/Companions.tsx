@@ -7,7 +7,8 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { useState } from "react";
-import { companionPortraitUrl } from "@/lib/artwork";
+import { companionMood, companionPortraitUrl } from "@/lib/artwork";
+import { CompanionMoodBadge } from "@/components/CompanionMoodBadge";
 
 function CompanionAvatar({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -42,6 +43,7 @@ export default function Companions() {
   const { haptic } = useTelegram();
   const [, navigate] = useLocation();
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companionList = Array.isArray(companions) ? companions : [];
 
   const openConversation = (companionId: string) => {
     haptic("medium");
@@ -67,8 +69,8 @@ export default function Companions() {
                 </div>
               </div>
             ))
-          ) : (
-            companions?.map((companion, i) => (
+          ) : companionList.length > 0 ? (
+            companionList.map((companion, i) => (
               <motion.div
                 key={companion.id}
                 initial={{ opacity: 0, scale: 0.93 }}
@@ -89,9 +91,11 @@ export default function Companions() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: "radial-gradient(ellipse at bottom, rgba(225,29,72,0.22) 0%, transparent 70%)" }} />
+                    <CompanionMoodBadge personality={companion.personality} companionName={companion.name} className="absolute top-3 right-3" />
                     <div className="absolute bottom-3 left-3 right-3">
                       <h3 className="font-serif font-semibold text-white text-[17px] leading-tight drop-shadow-sm">{companion.name}</h3>
                       <p className="text-[10px] text-white/60 line-clamp-1 mt-0.5">{companion.personality}</p>
+                      <p className="mood-caption mt-1 truncate">{companionMood(companion.personality).label}</p>
                     </div>
                   </div>
                   <div className="p-3 flex items-center justify-between bg-white/[0.025]">
@@ -102,7 +106,7 @@ export default function Companions() {
                     <button
                       type="button"
                       aria-label={`${t("companions.chat_now")} ${companion.name}`}
-                      className="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+                      className="liquid-glass-button w-7 h-7 rounded-full flex items-center justify-center transition-all hover:scale-110 active:scale-95"
                       style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 10px rgba(225,29,72,0.4)" }}
                       onClick={(e) => { e.stopPropagation(); openConversation(companion.id); }}
                     >
@@ -112,6 +116,12 @@ export default function Companions() {
                 </div>
               </motion.div>
             ))
+          ) : (
+            <div className="glass-card col-span-2 rounded-2xl p-6 text-center">
+              <div className="mood-glass-badge mx-auto mb-3"><span className="mood-sprite" aria-hidden="true" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}rubber-toy-sprites.png)`, backgroundPosition: "0% 0%" }} /></div>
+              <p className="text-sm font-medium text-foreground">Your next conversation is waiting.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Come back soon to meet your companions.</p>
+            </div>
           )}
         </div>
       </div>

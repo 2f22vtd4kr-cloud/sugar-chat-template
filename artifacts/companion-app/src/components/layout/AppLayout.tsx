@@ -3,6 +3,7 @@ import { House, Users, MessageSquare, ShoppingBag, Settings } from "lucide-react
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
+import { LiquidGlassAtmosphere } from "@/components/LiquidGlassAtmosphere";
 
 
 interface AppLayoutProps {
@@ -22,6 +23,7 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <div className="app-shell min-h-[100dvh] bg-background text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
+      <LiquidGlassAtmosphere />
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden>
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[350px] opacity-[0.08] rounded-full"
           style={{ background: "radial-gradient(circle, hsl(348 83% 51%) 0%, transparent 70%)", filter: "blur(80px)" }} />

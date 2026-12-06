@@ -1,11 +1,12 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Sparkles, RotateCcw, ChevronRight, Sun, Moon } from "lucide-react";
+import { ArrowLeft, Sparkles, RotateCcw, ChevronRight, Sun, Moon, Heart, Flame, MoonStar, Shuffle, Sprout, Waves, Hourglass, Orbit, House } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTelegram } from "@/context/TelegramContext";
 import { TAROT_TOPICS } from "@/tarot/cards";
 import type { TarotTopicId } from "@/tarot/cards";
 import { useTranslation } from "react-i18next";
+import { LiquidGlassAtmosphere } from "@/components/LiquidGlassAtmosphere";
 
 interface DrawnCard {
   name: string;
@@ -35,11 +36,29 @@ interface TarotReadingResult {
 type Phase = "topic" | "loading" | "reveal" | "reading";
 
 const CARD_SUITS_SYMBOL: Record<string, string> = {
-  cups: "🌊",
-  wands: "🔥",
-  swords: "⚔️",
-  pentacles: "🌕",
+  cups: "C",
+  wands: "W",
+  swords: "S",
+  pentacles: "P",
 };
+
+const TOPIC_ICONS: Record<TarotTopicId, typeof Heart> = {
+  love_relationships: Heart,
+  sexual_future: Flame,
+  career_success: Sparkles,
+  general_life: MoonStar,
+  romantic_decision: Shuffle,
+  self_growth: Sprout,
+  obstacles_love: Waves,
+  timing_romance: Hourglass,
+  spiritual_connection: Sparkles,
+  family_future: House,
+};
+
+function TopicIcon({ topicId }: { topicId: TarotTopicId }) {
+  const Icon = TOPIC_ICONS[topicId];
+  return <Icon className="size-4" aria-hidden="true" />;
+}
 
 function CardBack() {
   return (
@@ -48,15 +67,44 @@ function CardBack() {
       <div className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(45deg, rgba(228,198,142,0.10) 0px, rgba(228,198,142,0.10) 1px, transparent 1px, transparent 9px)" }} />
       <div className="w-16 h-16 rounded-full flex items-center justify-center"
         style={{ border: "2px solid rgba(228,198,142,0.65)", boxShadow: "0 0 28px rgba(164,132,211,0.28), inset 0 0 18px rgba(228,198,142,0.08)" }}>
-        <span className="text-3xl">✧</span>
+        <Sparkles className="size-7 text-amber-100" aria-hidden="true" />
       </div>
     </div>
   );
 }
 
+function cardArtwork(card: DrawnCard) {
+  if (card.suit === "cups") return { col: 0, row: 0, label: "Tidal heart" };
+  if (card.suit === "wands") return { col: 2, row: 1, label: "Living flame" };
+  if (card.suit === "swords") return { col: 2, row: 0, label: "Clear air" };
+  if (card.suit === "pentacles") return { col: 1, row: 1, label: "Earthly gift" };
+  const majorArt: Record<string, { col: number; row: number; label: string }> = {
+    "The Fool": { col: 0, row: 1, label: "First light" },
+    "The Magician": { col: 2, row: 1, label: "Will made real" },
+    "The High Priestess": { col: 1, row: 0, label: "Inner knowing" },
+    "The Empress": { col: 1, row: 1, label: "Soft abundance" },
+    "The Emperor": { col: 2, row: 0, label: "Steady power" },
+    "The Lovers": { col: 0, row: 0, label: "Two as one" },
+    "The Chariot": { col: 2, row: 1, label: "Forward motion" },
+    "Strength": { col: 0, row: 0, label: "Tender courage" },
+    "Wheel of Fortune": { col: 2, row: 0, label: "The turning point" },
+    "Justice": { col: 2, row: 0, label: "True balance" },
+    "Death": { col: 0, row: 1, label: "Beautiful becoming" },
+    "Temperance": { col: 1, row: 0, label: "A gentle blend" },
+    "The Devil": { col: 0, row: 0, label: "Honest desire" },
+    "The Tower": { col: 2, row: 1, label: "Truth breaks through" },
+    "The Star": { col: 2, row: 1, label: "A wish remembered" },
+    "The Moon": { col: 1, row: 0, label: "Dreams in motion" },
+    "The Sun": { col: 2, row: 1, label: "Open-hearted joy" },
+    "The World": { col: 1, row: 1, label: "A whole new cycle" },
+  };
+  return majorArt[card.name] ?? { col: 2, row: 0, label: "A new chapter" };
+}
+
 function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
   const meaning = card.reversed ? card.meaningReversed : card.meaningUpright;
-  const suitSymbol = card.suit ? CARD_SUITS_SYMBOL[card.suit] ?? "✦" : "✦";
+  const suitSymbol = card.suit ? CARD_SUITS_SYMBOL[card.suit] ?? "M" : "M";
+  const artwork = cardArtwork(card);
   const palette = card.suit === "cups"
     ? { top: "#123b47", mid: "#1c5961", bottom: "#102a39", edge: "#78c7c3", glow: "rgba(75,190,190,.20)" }
     : card.suit === "wands"
@@ -89,19 +137,37 @@ function CardFace({ card, visible }: { card: DrawnCard; visible: boolean }) {
           {card.reversed && <span className="text-rose-300 text-[10px] ml-1.5">↑↓</span>}
         </h3>
 
-        <div className="flex flex-wrap gap-1 mb-2">
+        <div className="tarot-card-art relative my-1.5 flex h-[76px] shrink-0 items-center justify-center overflow-hidden rounded-xl"
+          style={{ border: "1px solid " + palette.edge + "66", background: "radial-gradient(circle at 50% 45%, " + palette.glow + ", rgba(5,5,12,.30) 72%)" }}>
+          <Sparkles className="tarot-art-orbit absolute left-[17%] top-[17%] size-3" aria-hidden="true" />
+          <MoonStar className="tarot-art-orbit absolute right-[15%] bottom-[14%] size-3" aria-hidden="true" />
+          <span className="absolute inset-x-0 bottom-1 text-center text-[7px] uppercase tracking-[.22em]" style={{ color: palette.edge }}>{artwork.label}</span>
+          <motion.span
+            className="tarot-art-emblem relative -mt-1 block size-14"
+            aria-label={artwork.label}
+            role="img"
+            style={{
+              backgroundImage: `url(${import.meta.env.BASE_URL}rubber-toy-sprites.png)`,
+              backgroundPosition: `${artwork.col * 50}% ${artwork.row * 100}%`,
+              backgroundSize: "300% 200%",
+            }}
+            whileHover={{ scale: 1.12, rotate: 6 }}
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-1 mb-1">
           {card.keywords.slice(0, 2).map((kw) => (
             <span key={kw} className="text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded-full"
-              style={{ background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.5)" }}>
+              style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.72)" }}>
               {kw}
             </span>
           ))}
         </div>
 
-        <p className="text-[10px] leading-relaxed text-white/60 flex-1 overflow-hidden line-clamp-3">{meaning}</p>
+        <p className="text-[9px] leading-snug text-white/70 flex-1 overflow-hidden line-clamp-2">{meaning}</p>
 
         <div className="mt-auto pt-2 border-t border-white/5">
-          <p className="text-[10px] leading-snug italic"
+          <p className="text-[9px] leading-snug italic line-clamp-2"
             style={{ color: card.reversed ? "#f4c4d4" : "#f7e3bd" }}>
             {card.romanticFlavor}
           </p>
@@ -151,7 +217,8 @@ function FlipCard({ card, delay, onFlipComplete }: { card: DrawnCard; delay: num
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
       className="relative cursor-crosshair select-none"
-      style={{ perspective: "800px", touchAction: "none" }}
+      style={{ perspective: "800px", touchAction: "pan-y" }}
+      onClick={reveal}
       role="button"
       tabIndex={0}
       aria-label={flipped ? `Revealed card: ${card.name}` : "Scratch this tarot card to reveal it"}
@@ -164,7 +231,7 @@ function FlipCard({ card, delay, onFlipComplete }: { card: DrawnCard; delay: num
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-        style={{ transformStyle: "preserve-3d", height: "200px" }}
+        style={{ transformStyle: "preserve-3d", height: "244px" }}
       >
         <div className="absolute inset-0" style={{ backfaceVisibility: "hidden" }}>
           <CardBack />
@@ -175,9 +242,9 @@ function FlipCard({ card, delay, onFlipComplete }: { card: DrawnCard; delay: num
               style={{ background: "linear-gradient(135deg, rgba(210,24,69,.92), rgba(82,8,31,.94))", border: "1px solid rgba(255,255,255,.18)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.24)" }}
             >
               <div className="absolute inset-0 opacity-35" style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(255,255,255,.22) 0px, rgba(255,255,255,.22) 1px, transparent 1px, transparent 7px)" }} />
-              <span className="relative text-3xl drop-shadow-lg">✦</span>
+              <Sparkles className="relative size-8 text-rose-100 drop-shadow-lg" aria-hidden="true" />
               <span className="relative text-[9px] font-bold tracking-[.28em] uppercase text-white/90">Reveal your card</span>
-              <span className="relative text-[10px] text-white/70">Scratch to uncover</span>
+              <span className="relative text-[10px] text-white/70">Tap or trace to uncover</span>
               <div className="relative w-24 h-1 rounded-full bg-black/25 overflow-hidden">
                 <motion.div className="h-full rounded-full bg-white" animate={{ width: `${scratchProgress * 100}%` }} />
               </div>
@@ -256,6 +323,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
 
   return (
     <div className="tarot-page min-h-[100dvh] flex flex-col bg-background max-w-md mx-auto relative overflow-hidden">
+      <LiquidGlassAtmosphere />
       {/* Mystical ambient background */}
       <div className="fixed inset-0 pointer-events-none -z-10" aria-hidden>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[300px] opacity-[0.08]"
@@ -275,7 +343,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
           <h1 className="font-serif font-semibold text-sm text-gradient-red">Tarot Reading</h1>
           <p className="text-[10px] text-muted-foreground">A mystical companion-led spread</p>
         </div>
-        <div className="flex items-center gap-2"><button type="button" onClick={toggleTheme} aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} className="w-8 h-8 rounded-full glass-card grid place-items-center text-foreground">{lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}</button><span className="text-xl">🔮</span></div>
+        <div className="flex items-center gap-2"><button type="button" onClick={toggleTheme} aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} className="liquid-glass-button w-8 h-8 rounded-full glass-card grid place-items-center text-foreground">{lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}</button><Sparkles className="size-5 text-violet-200" aria-hidden="true" /></div>
       </header>
 
       <main className="flex-1 overflow-y-auto px-4 py-5 pb-8">
@@ -296,7 +364,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
                   animate={{ scale: [1, 1.08, 1] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                   className="text-5xl mb-2"
-                >🔮</motion.div>
+                ><span className="tarot-hero-charm" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}rubber-toy-sprites.png)` }} aria-hidden="true" /></motion.div>
                 <h2 className="font-serif text-2xl text-gradient-red">What shall we explore?</h2>
                 <p className="text-sm text-muted-foreground">Choose a topic and let the cards speak</p>
               </div>
@@ -316,11 +384,11 @@ export default function TarotPage({ companionId }: TarotPageProps) {
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.05, type: "spring", stiffness: 300, damping: 24 }}
                     onClick={() => handleTopicSelect(topic.id)}
-                    className="glass-card rounded-2xl p-3 text-left space-y-1.5 hover:brightness-125 active:scale-95 transition-all duration-150"
+                    className="liquid-glass-button glass-card rounded-2xl p-3 text-left space-y-1.5 hover:brightness-125 active:scale-95 transition-all duration-150"
                     style={{ border: "1px solid rgba(225,29,72,0.15)" }}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xl">{topic.emoji}</span>
+                      <span className="topic-icon"><TopicIcon topicId={topic.id} /></span>
                       <span className="text-xs font-semibold text-foreground leading-tight">{topic.label}</span>
                     </div>
                     <p className="text-[10px] text-muted-foreground leading-snug line-clamp-2">{topic.description}</p>
@@ -343,7 +411,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
                 animate={{ rotate: 360 }}
                 transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                 className="text-6xl"
-              >🌙</motion.div>
+              ><MoonStar className="size-14 text-rose-100" aria-hidden="true" /></motion.div>
               <div className="text-center space-y-2">
                 <p className="font-serif text-lg text-gradient-red">Consulting the cards...</p>
                 <p className="text-sm text-muted-foreground">
@@ -375,7 +443,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
             >
               <div className="text-center space-y-1 pt-1">
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-lg">{TAROT_TOPICS.find(t => t.id === selectedTopic)?.emoji}</span>
+                  {selectedTopic && <span className="topic-icon"><TopicIcon topicId={selectedTopic} /></span>}
                   <h2 className="font-serif text-lg text-gradient-red">{result.topicLabel}</h2>
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -408,7 +476,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
                         <Sparkles className="w-4 h-4 text-primary" />
                         <span className="text-xs font-bold uppercase tracking-widest text-primary">Reading</span>
                         <span className="ml-auto text-[10px] text-muted-foreground flex items-center gap-1">
-                          +{result.affinityGain} ❤️ bond
+                          +{result.affinityGain} <Heart className="size-3 fill-current" aria-hidden="true" /> bond
                         </span>
                       </div>
                       <p className="text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
@@ -419,7 +487,7 @@ export default function TarotPage({ companionId }: TarotPageProps) {
                     <div className="flex gap-2">
                       <button
                         onClick={() => navigate(`/conversations/${companionId}`)}
-                        className="flex-1 h-11 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2"
+                        className="liquid-glass-button flex-1 h-11 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 text-white"
                         style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 20px rgba(225,29,72,0.3)" }}
                       >
                         Continue with {result.companionName}

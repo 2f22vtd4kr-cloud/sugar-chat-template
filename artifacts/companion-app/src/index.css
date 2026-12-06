@@ -539,6 +539,99 @@ html.light .tarot-page .glass-card {
 html.light .tarot-page .text-foreground { color: hsl(345 24% 18%); }
 html.light .tarot-page .text-muted-foreground { color: hsl(345 10% 43%); }
 
+/* Liquid glass depth and tactile response shared across every surface. */
+.liquid-atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  perspective: 900px;
+}
+.liquid-float-object {
+  position: absolute;
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,.38));
+  opacity: .72;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.liquid-glass-button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.2);
+  background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.07));
+  box-shadow: 0 9px 20px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.26), inset 0 -2px 4px rgba(0,0,0,.12);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease, border-color .2s ease, filter .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.liquid-glass-button::after {
+  content: "";
+  position: absolute;
+  inset: 1px 1px auto;
+  height: 42%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.17), transparent);
+  pointer-events: none;
+}
+.liquid-glass-button:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.32); filter: brightness(1.12); }
+.liquid-glass-button:active { transform: translateY(1px) scale(.96); box-shadow: 0 3px 8px rgba(0,0,0,.2), inset 0 2px 6px rgba(0,0,0,.2); }
+.liquid-glass-button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+.app-shell > main, .app-shell > nav { position: relative; z-index: 1; }
+.tarot-page > header, .tarot-page > main, .conversation-page > header, .conversation-page > main, .conversation-page > div:not(.liquid-atmosphere) { position: relative; z-index: 1; }
+html.light .liquid-float-object { filter: drop-shadow(0 10px 14px rgba(92,18,43,.12)); }
+html.light .liquid-glass-button { background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(255,255,255,.45)); border-color: rgba(130,35,65,.17); box-shadow: 0 8px 18px rgba(92,18,43,.08), inset 0 1px 0 rgba(255,255,255,.95); }
+
+/* Character mood stickers and illustrated tarot faces add a little life. */
+.mood-glass-badge {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
+  box-shadow: 0 8px 22px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.34);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  font-size: 1.2rem;
+}
+.mood-caption { color: rgba(255,255,255,.66); font-size: 9px; letter-spacing: .025em; }
+.mood-sprite { display: block; width: 1.75rem; height: 1.75rem; background-size: 300% 200%; background-repeat: no-repeat; filter: drop-shadow(0 4px 5px rgba(0,0,0,.28)); }
+.tarot-card-art { isolation: isolate; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px rgba(0,0,0,.18); }
+.tarot-hero-charm { display: block; width: 3.25rem; height: 3.25rem; margin-inline: auto; background-size: 300% 200%; background-position: 0% 0%; background-repeat: no-repeat; filter: drop-shadow(0 8px 12px rgba(225,29,72,.28)); }
+.tarot-art-emblem {
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.34)) drop-shadow(0 0 12px rgba(255,255,255,.22));
+  transform: translateZ(24px);
+}
+
+.topic-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: .75rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+  color: hsl(348 80% 74%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 4px 12px rgba(0,0,0,.16);
+}
+html.light .topic-icon { border-color: rgba(130,35,65,.15); background: rgba(225,29,72,.08); color: hsl(348 68% 42%); box-shadow: inset 0 1px 0 rgba(255,255,255,.85); }
+.tarot-art-orbit { filter: drop-shadow(0 2px 5px rgba(0,0,0,.3)); opacity: .9; }
+html.light .mood-glass-badge { background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(255,255,255,.48)); border-color: rgba(130,35,65,.16); box-shadow: 0 8px 18px rgba(92,18,43,.1), inset 0 1px 0 rgba(255,255,255,.95); }
+html.light .mood-caption { color: rgba(255,255,255,.78); }
+html.light .tarot-card-art { box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 8px 16px rgba(40,15,28,.15); }
+
 /* Motion should remain deliberate, and never block accessibility preferences. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

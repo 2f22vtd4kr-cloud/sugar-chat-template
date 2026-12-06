@@ -86,7 +86,7 @@ export default function Plans() {
             <Crown className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-3xl font-serif text-gradient-red">{t("plans.title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("plans.subtitle")}</p>
+          
         </motion.header>
 
         {/* Active sub */}
@@ -150,7 +150,7 @@ export default function Plans() {
                       <Button
                         onClick={() => handleSubscribe(plan.id)}
                         disabled={loading !== null || isActive}
-                        className="w-full h-11 rounded-xl font-semibold text-base gap-2"
+                        className="morph-press w-full h-11 rounded-xl font-semibold text-base gap-2"
                         style={{ background: isMonthly ? "linear-gradient(135deg, #8063aa, #c08bb0)" : "rgba(90,160,150,.15)", color: isMonthly ? "#fff" : "#9de0d2", border: "1px solid " + accentColor + "66", boxShadow: isMonthly ? "0 12px 24px rgba(128,99,170,.18)" : "none" }}
                       >
                         {loading === plan.id ? (

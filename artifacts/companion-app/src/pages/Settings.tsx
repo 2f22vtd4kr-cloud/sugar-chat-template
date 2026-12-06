@@ -182,7 +182,7 @@ export default function Settings() {
                       ? { background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 14px rgba(225,29,72,0.4)" }
                       : undefined}
                   >
-                    <span className="text-lg">{lang.flag}</span>
+                    <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">{lang.code.toUpperCase()}</span>
                     <span className="text-[10px] leading-none">{lang.label}</span>
                   </button>
                 ))}
@@ -190,7 +190,7 @@ export default function Settings() {
               <Button
                 onClick={handleSaveLanguage}
                 disabled={saving || selectedLang === (user?.language ?? "en")}
-                className="w-full h-10 rounded-xl font-semibold"
+                className="morph-press w-full h-10 rounded-xl font-semibold"
                 style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}
               >
                 {saving ? t("settings.save") + "..." : t("settings.save")}
@@ -205,7 +205,7 @@ export default function Settings() {
             <CardContent className="p-4 space-y-3">
               <Button
                 variant="ghost"
-                className="w-full justify-between h-11 text-sm rounded-xl bg-white/5 hover:bg-white/10"
+                className="morph-press w-full justify-between h-11 text-sm rounded-xl bg-white/5 hover:bg-white/10"
                 onClick={() => {
                   haptic("light");
                   (window as any).Telegram?.WebApp?.openTelegramLink?.(`https://t.me/${import.meta.env.VITE_BOT_USERNAME ?? ""}`) ||
@@ -266,7 +266,7 @@ export default function Settings() {
               </p>
               <Button
                 variant="ghost"
-                className="w-full h-10 text-sm rounded-xl bg-red-950/40 text-red-400 hover:bg-red-950/60 hover:text-red-300"
+                className="morph-press w-full h-10 text-sm rounded-xl bg-red-950/40 text-red-400 hover:bg-red-950/60 hover:text-red-300"
                 onClick={handleResetAdult}
               >
                 {t("settings.nsfw_reset")}

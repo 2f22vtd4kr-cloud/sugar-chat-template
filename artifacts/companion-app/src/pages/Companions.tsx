@@ -8,6 +8,8 @@ import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { useState } from "react";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { CompanionMoodBoard } from "@/components/CompanionMoodBoard";
+import { companionsForPreview } from "@/lib/demo-data";
 
 function CompanionAvatar({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -22,7 +24,7 @@ function CompanionAvatar({ src, name }: { src: string; name: string }) {
     return (
       <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-rose-950 via-black to-rose-900">
         <div className="text-4xl font-serif font-bold text-white/90 drop-shadow-[0_0_18px_rgba(244,63,94,0.45)]">{initials}</div>
-        <div className="text-[9px] tracking-[0.35em] uppercase text-white/35">Red Room</div>
+        
       </div>
     );
   }
@@ -42,6 +44,7 @@ export default function Companions() {
   const { haptic } = useTelegram();
   const [, navigate] = useLocation();
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companionList = companionsForPreview(companions);
 
   const openConversation = (companionId: string) => {
     haptic("medium");
@@ -53,7 +56,7 @@ export default function Companions() {
       <div className="page-companions p-4 pt-8 space-y-5">
         <motion.header initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-1">
           <h1 className="text-3xl font-serif text-gradient-red">{t("companions.title")}</h1>
-          <p className="text-muted-foreground text-sm">{t("companions.subtitle")}</p>
+          
         </motion.header>
 
         <div className="grid grid-cols-2 gap-3">
@@ -67,8 +70,8 @@ export default function Companions() {
                 </div>
               </div>
             ))
-          ) : (
-            companions?.map((companion, i) => (
+          ) : companionList.length ? (
+            companionList.map((companion, i) => (
               <motion.div
                 key={companion.id}
                 initial={{ opacity: 0, scale: 0.93 }}
@@ -87,6 +90,7 @@ export default function Companions() {
                   <div className="relative aspect-[.76]">
                     <CompanionAvatar src={companionPortraitUrl(companion.id, companion.avatarUrl)} name={companion.name} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
+                    <CompanionMoodBoard id={companion.id} name={companion.name} personality={companion.personality} />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: "radial-gradient(ellipse at bottom, rgba(225,29,72,0.22) 0%, transparent 70%)" }} />
                     <div className="absolute bottom-3 left-3 right-3">
@@ -102,7 +106,7 @@ export default function Companions() {
                     <button
                       type="button"
                       aria-label={`${t("companions.chat_now")} ${companion.name}`}
-                      className="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+                      className="morph-press w-7 h-7 rounded-full flex items-center justify-center hover:scale-110 active:scale-95"
                       style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 10px rgba(225,29,72,0.4)" }}
                       onClick={(e) => { e.stopPropagation(); openConversation(companion.id); }}
                     >
@@ -112,6 +116,10 @@ export default function Companions() {
                 </div>
               </motion.div>
             ))
+          ) : (
+            <p className="col-span-2 rounded-2xl glass-card p-6 text-center text-sm leading-relaxed text-muted-foreground">
+              {t("onboarding.no_companions")}
+            </p>
           )}
         </div>
       </div>

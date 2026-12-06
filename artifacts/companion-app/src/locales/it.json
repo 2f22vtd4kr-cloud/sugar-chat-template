@@ -15,12 +15,17 @@
   "shop": { "title":"Negozio","subtitle":"Sorprendi la tua compagna con qualcosa di speciale","buy_now":"Acquista","confirm_title":"Conferma Acquisto","confirm_buy":"Acquista","cancel":"Annulla","balance_after":"Saldo dopo","not_enough":"Crediti insufficienti","purchase_failed":"Acquisto fallito","my_items":"I miei oggetti","flash_active":"⚡ Flash Sale attivo — sconti a tempo limitato!","empty_category":"Nessun articolo in questa categoria","cost":"Costo" },
   "inventory": { "title":"Il mio Inventario","subtitle":"Oggetti in possesso — inviali come regalo","owned":"Disponibili","gifted":"Regalati","send_gift":"Invia come Regalo","choose_companion":"Invia alla compagna","no_conversations":"Inizia prima una conversazione","cancel":"Annulla","empty_title":"Inventario vuoto","empty_desc":"Acquista articoli nel negozio per aggiungerli qui","go_shop":"Vai al Negozio" },
   "onboarding": {
-    "welcome_title": "Benvenuto, {{name}}! 💜",
-    "welcome_sub": "Le tue compagne AI ti aspettano. Scegline una e la tua storia inizia.",
+    "welcome_title": "Il tuo mondo privato inizia qui, {{name}}",
+    "intro_eyebrow": "Un mondo privato, fatto per te",
+    "gallery_caption": "Una connessione speciale",
+    "welcome_sub": "Le tue compagne ti aspettano. Scegline una e la tua storia inizierà.",
     "credits_label": "crediti iniziali",
     "companions_waiting": "{{count}} compagne pronte per te",
-    "cta": "Scegli una Compagna",
+    "cta": "Scegli una compagna",
+    "picker_eyebrow": "Trova la tua prima connessione",
     "pick_title": "La tua prima compagna",
-    "pick_sub": "Tocca quella che senti più vicina a te."
+    "pick_sub": "Scegli quella che ti attira di più.",
+    "back": "Indietro",
+    "no_companions": "Le tue compagne stanno arrivando. Riprova tra poco."
   }
 }

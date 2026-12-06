@@ -115,7 +115,7 @@ export default function InventoryPage() {
           </button>
           <div>
             <h1 className="font-serif font-bold text-base">{t("inventory.title")}</h1>
-            <p className="text-[10px] text-muted-foreground">{t("inventory.subtitle")}</p>
+            
           </div>
           <div className="ml-auto flex items-center gap-1 px-2.5 py-1 rounded-xl"
             style={{ background: "rgba(225,29,72,0.10)", border: "1px solid rgba(225,29,72,0.2)" }}>

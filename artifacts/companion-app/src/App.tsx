@@ -15,10 +15,14 @@ import Settings from "@/pages/Settings";
 import Plans from "@/pages/Plans";
 import ConversationDetail from "@/pages/ConversationDetail";
 import TarotPage from "@/pages/Tarot";
+import TarotHome from "@/pages/TarotHome";
+import TarotLibrary from "@/pages/TarotLibrary";
 import ShopPage from "@/pages/Shop";
 import InventoryPage from "@/pages/Inventory";
 import AdminPage from "@/pages/Admin";
 import Onboarding from "@/pages/Onboarding";
+import { FlutedGlassBackdrop } from "@/components/layout/FlutedGlassBackdrop";
+import { FloatingObjects } from "@/components/layout/FloatingObjects";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -152,24 +156,34 @@ function OnboardingGate({ children }: { children: ReactNode }) {
 // ── Router ────────────────────────────────────────────────────────────────────
 function Router() {
   return (
-    <Switch>
+    <div className="app-root">
+      <div className="app-glass-backdrop" aria-hidden="true">
+        <FlutedGlassBackdrop />
+      </div>
+      <FloatingObjects />
+      <div className="app-route-content">
+        <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/companions" component={Companions} />
       <Route path="/conversations" component={Conversations} />
       <Route path="/conversations/:companionId">
         {(params) => <ConversationDetail companionId={params.companionId} />}
       </Route>
+      <Route path="/tarot/library" component={TarotLibrary} />
       <Route path="/tarot/:companionId">
         {(params) => <TarotPage companionId={params.companionId} />}
       </Route>
+      <Route path="/tarot" component={TarotHome} />
       <Route path="/shop" component={ShopPage} />
       <Route path="/inventory" component={InventoryPage} />
       <Route path="/credits" component={Credits} />
       <Route path="/plans" component={Plans} />
       <Route path="/settings" component={Settings} />
       <Route path="/admin" component={AdminPage} />
-      <Route component={NotFound} />
-    </Switch>
+          <Route component={NotFound} />
+        </Switch>
+      </div>
+    </div>
   );
 }
 

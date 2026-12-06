@@ -1,0 +1,9 @@
+{
+  "name": "@workspace/tarot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/cards.ts"
+  }
+}

@@ -93,13 +93,18 @@
     "cost": "Cost"
   },
   "onboarding": {
-    "welcome_title": "Welcome, {{name}}! 💜",
-    "welcome_sub": "Your AI companions are waiting to connect with you. Choose one and your story begins.",
+    "welcome_title": "Your private world starts here, {{name}}",
+    "intro_eyebrow": "A private world, made personal",
+    "gallery_caption": "A closer connection",
+    "welcome_sub": "Your companions are waiting to connect with you. Choose one and your story begins.",
     "credits_label": "starting credits",
     "companions_waiting": "{{count}} companions ready for you",
-    "cta": "Choose a Companion",
-    "pick_title": "Your First Companion",
-    "pick_sub": "Tap the one you feel drawn to."
+    "cta": "Choose a companion",
+    "picker_eyebrow": "Find your first connection",
+    "pick_title": "Your first companion",
+    "pick_sub": "Choose the one you feel drawn to.",
+    "back": "Back",
+    "no_companions": "Your companions are taking a moment to arrive. Please try again shortly."
   },
   "inventory": {
     "title": "My Inventory",

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { AppLayout } from "@/components/layout/AppLayout";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
 } from "recharts";
@@ -59,7 +60,7 @@ function LoginScreen({ onLogin }: { onLogin: (t: string) => void }) {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-6">
+    <div className="admin-login-screen min-h-screen flex items-center justify-center px-6">
       <div
         className="w-full max-w-sm rounded-3xl p-8 flex flex-col gap-5"
         style={{
@@ -167,7 +168,7 @@ function Dashboard({ token }: { token: string }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="admin-dashboard min-h-screen flex items-center justify-center">
         <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: "hsl(348 76% 49%)", borderTopColor: "transparent" }} />
       </div>
     );
@@ -181,7 +182,7 @@ function Dashboard({ token }: { token: string }) {
   ] as const;
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="admin-dashboard min-h-screen pb-20">
       {/* Header */}
       <div
         className="sticky top-0 z-10 px-4 py-3 flex items-center justify-between"
@@ -415,6 +416,5 @@ function Dashboard({ token }: { token: string }) {
 export default function AdminPage() {
   const [token, setToken] = useState<string | null>(() => sessionStorage.getItem("admin_token"));
 
-  if (!token) return <LoginScreen onLogin={setToken} />;
-  return <Dashboard token={token} />;
+  return <AppLayout showNavigation={false}>{token ? <Dashboard token={token} /> : <LoginScreen onLogin={setToken} />}</AppLayout>;
 }

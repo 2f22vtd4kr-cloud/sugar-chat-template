@@ -15,12 +15,18 @@ interface FloatingObjectSpec {
 }
 
 const floatingObjects: FloatingObjectSpec[] = [
-  { src: "/3d/rose.png", size: 260, depth: 28, duration: 9, blur: 0, opacity: 0.95, top: "54%", left: "-14%" },
-  { src: "/3d/heart.png", size: 170, depth: 18, duration: 7, blur: 1, opacity: 0.85, top: "18%", right: "-8%" },
-  { src: "/3d/moon.png", size: 200, depth: 14, duration: 11, blur: 1.5, opacity: 0.8, top: "46%", left: "-8%" },
-  { src: "/3d/star.png", size: 150, depth: 34, duration: 8, blur: 0, opacity: 0.9, top: "68%", right: "-4%" },
-  { src: "/3d/crystal.png", size: 300, depth: 22, duration: 12, blur: 2, opacity: 0.75, bottom: "-6%", right: "-14%" },
-  { src: "/3d/crown.png", size: 130, depth: 40, duration: 6.5, blur: 2.5, opacity: 0.6, top: "34%", left: "62%" },
+  { src: "/3d/sunglasses.webp", size: 170, depth: 30, duration: 8, blur: 0, opacity: 0.95, top: "20%", left: "-16%" },
+  { src: "/3d/heart.webp", size: 130, depth: 18, duration: 7, blur: 1, opacity: 0.85, top: "14%", right: "-6%" },
+  { src: "/3d/cherries.webp", size: 110, depth: 36, duration: 6.5, blur: 0, opacity: 0.9, top: "30%", left: "-6%" },
+  { src: "/3d/crown.webp", size: 100, depth: 40, duration: 7.5, blur: 2.5, opacity: 0.55, top: "26%", right: "18%" },
+  { src: "/3d/lipgloss.webp", size: 140, depth: 22, duration: 10, blur: 0.5, opacity: 0.85, top: "50%", right: "-12%" },
+  { src: "/3d/moon.webp", size: 150, depth: 14, duration: 11, blur: 1.5, opacity: 0.7, top: "50%", left: "-9%" },
+  { src: "/3d/perfume.webp", size: 150, depth: 26, duration: 9.5, blur: 0, opacity: 0.9, top: "60%", right: "-7%" },
+  { src: "/3d/lips.webp", size: 120, depth: 32, duration: 7, blur: 1, opacity: 0.8, top: "70%", left: "-5%" },
+  { src: "/3d/star.webp", size: 80, depth: 44, duration: 6, blur: 0, opacity: 0.9, top: "8%", left: "48%" },
+  { src: "/3d/champagne.webp", size: 170, depth: 20, duration: 12, blur: 2, opacity: 0.7, bottom: "-4%", right: "-10%" },
+  { src: "/3d/rose.webp", size: 190, depth: 28, duration: 9, blur: 0, opacity: 0.95, bottom: "-6%", left: "-12%" },
+  { src: "/3d/crystal.webp", size: 90, depth: 38, duration: 8.5, blur: 3, opacity: 0.5, top: "82%", left: "46%" },
 ];
 
 const MORPH_SELECTOR = ".morph-press, .tarot-primary-button, .tarot-secondary-button";

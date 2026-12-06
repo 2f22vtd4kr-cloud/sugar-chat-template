@@ -8,12 +8,12 @@ interface CompanionMoodBoardProps {
 }
 
 const soundscapes = [
-  { mood: "After-hours glow", sound: "Slow-burn soul", scene: "City, after rain", object: "/3d/moon.png" },
-  { mood: "Soft focus", sound: "Dream-pop loop", scene: "Studio at dusk", object: "/3d/rose.png" },
-  { mood: "Cool-headed", sound: "Minimal piano", scene: "Quiet, clear morning", object: "/3d/crystal.png" },
-  { mood: "Electric pulse", sound: "Late-night house", scene: "Neon, no plans", object: "/3d/star.png" },
-  { mood: "Velvet strategy", sound: "Dark jazz", scene: "One more move", object: "/3d/crown.png" },
-  { mood: "Warm company", sound: "Golden-hour R&B", scene: "Stay a little", object: "/3d/heart.png" },
+  { mood: "After-hours glow", sound: "Slow-burn soul", scene: "City, after rain", object: "/3d/moon.webp" },
+  { mood: "Soft focus", sound: "Dream-pop loop", scene: "Studio at dusk", object: "/3d/rose.webp" },
+  { mood: "Cool-headed", sound: "Minimal piano", scene: "Quiet, clear morning", object: "/3d/crystal.webp" },
+  { mood: "Electric pulse", sound: "Late-night house", scene: "Neon, no plans", object: "/3d/star.webp" },
+  { mood: "Velvet strategy", sound: "Dark jazz", scene: "One more move", object: "/3d/crown.webp" },
+  { mood: "Warm company", sound: "Golden-hour R&B", scene: "Stay a little", object: "/3d/heart.webp" },
 ];
 
 export function CompanionMoodBoard({ id, name, personality }: CompanionMoodBoardProps) {

@@ -3,7 +3,8 @@ import { House, Users, MessageSquare, ShoppingBag, Settings, MoonStar } from "lu
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { Suspense, lazy } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { Glass } from "glisse";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -12,7 +13,6 @@ interface AppLayoutProps {
 
 export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
   const [location] = useLocation();
-  const reduceMotion = useReducedMotion();
   const { t } = useTranslation();
   const navItems = [
     { href: "/", icon: House, label: t("nav.home") },
@@ -27,8 +27,9 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
     <div className="app-shell min-h-[100dvh] text-foreground flex flex-col max-w-md mx-auto relative overflow-hidden">
       <main className="relative z-10 flex-1 pb-[5.5rem] overflow-y-auto overflow-x-hidden">{children}</main>
 
-      {showNavigation && <nav aria-label="Main navigation" className="glass-nav app-tab-bar fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 px-2 pb-[max(7px,env(safe-area-inset-bottom))]">
-        <div className="flex items-center justify-around py-1.5">
+      {showNavigation && <nav aria-label="Main navigation" className="app-tab-bar fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 px-2">
+        <Glass variant="regular" className="app-tab-bar__glass">
+          <div className="flex items-center justify-around py-1.5">
           {navItems.map((item) => {
             const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
             const Icon = item.icon;
@@ -45,7 +46,8 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
               </Link>
             );
           })}
-        </div>
+          </div>
+        </Glass>
       </nav>}
     </div>
   );

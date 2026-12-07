@@ -45,8 +45,8 @@ export function StreakBanner() {
       setJustClaimed(true);
       qc.invalidateQueries({ queryKey: ["streak"] });
       qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
-      const label = data.isMonthlyBonus ? t("streak.monthly_bonus") : data.isWeeklyBonus ? t("streak.weekly_bonus") : `Day ${data.streakDays}!`;
-      toast({ title: label, description: `+${data.rewardCredits} credits added to your balance!` });
+      const label = data.isMonthlyBonus ? t("streak.monthly_bonus") : data.isWeeklyBonus ? t("streak.weekly_bonus") : `Day ${data.streakDays}`;
+      toast({ title: label, description: `+${data.rewardCredits} credits added to your balance` });
       setTimeout(() => setJustClaimed(false), 3000);
     } catch {
       toast({ variant: "destructive", title: "Already claimed today" });

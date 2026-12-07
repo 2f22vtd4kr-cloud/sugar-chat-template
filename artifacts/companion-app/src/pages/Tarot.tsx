@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, BookOpen, ChevronRight, Compass, RotateCcw, Sparkles, Star, Heart, MoonStar, Flame, Waves, BriefcaseBusiness, GitBranch, Flower2, Clock3, House, type LucideIcon } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronRight, Compass, RotateCcw, Star, Heart, MoonStar, Flame, Waves, BriefcaseBusiness, GitBranch, Flower2, Clock3, House, type LucideIcon } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTelegram } from "@/context/TelegramContext";
 import { TAROT_TOPICS, drawCards, type TarotCard, type TarotTopicId } from "@workspace/tarot";
@@ -114,7 +114,7 @@ function CardBack({ mode, progress, onProgress, onScratchComplete, revealed, dec
   return (
     <div className="tarot-card-back">
       <img className="tarot-card-back-art" src={tarotCardBackSrc(deck)} alt="" aria-hidden="true" draggable={false} />
-      <span className="tarot-card-roman"><Star size={12} strokeWidth={1.5} /></span><Sparkles size={26} strokeWidth={1.2} /><span className="tarot-card-back-title">THE READING</span>
+      <span className="tarot-card-roman"><Star size={12} strokeWidth={1.5} /></span><Compass size={26} strokeWidth={1.2} /><span className="tarot-card-back-title">THE READING</span>
       <span className="tarot-card-back-hint">{mode === "scratch" ? "Gently brush away the veil" : "Turn when you feel ready"}</span>
       {mode === "scratch" && !revealed && <ScratchCanvas onProgress={onProgress} onComplete={onScratchComplete} />}
       {mode === "scratch" && !revealed && <span className="tarot-scratch-progress" style={{ width: `${Math.max(8, progress * 100)}%` }} />}
@@ -255,14 +255,14 @@ export default function TarotPage({ companionId }: { companionId: string }) {
             </section>
             <p className="tarot-eyebrow tarot-topic-label">Choose a theme</p>
             <div className="tarot-topic-grid">{TAROT_TOPICS.map((topic, index) => {
-              const TopicMark = topicMarks[index] ?? Sparkles;
+              const TopicMark = topicMarks[index] ?? Compass;
               return <motion.button key={topic.id} type="button" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .035 }} onClick={() => handleTopicSelect(topic.id)} className="tarot-topic-card"><span className="tarot-topic-index">{String(index + 1).padStart(2, "0")}</span><span className="tarot-topic-emoji" aria-hidden="true"><TopicMark size={18} strokeWidth={1.65} /></span><strong>{topic.label}</strong><small>{topic.description}</small><ChevronRight className="tarot-topic-arrow" size={15} /></motion.button>;
             })}</div>
             {error && <p role="alert" className="tarot-error">{error}</p>}
             <p className="tarot-attribution">{TAROT_SOURCE}</p>
           </motion.section>}
 
-          {phase === "loading" && <motion.section key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="tarot-loading"><motion.span animate={{ rotate: 360 }} transition={{ duration: 9, repeat: Infinity, ease: "linear" }} className="tarot-loading-orbit"><Sparkles size={28} /></motion.span><p className="tarot-eyebrow">Shuffling with intention</p><h2 className="font-serif text-2xl">Making room for the question.</h2><p>The cards are finding their places. No answer is decided before you turn them.</p></motion.section>}
+          {phase === "loading" && <motion.section key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="tarot-loading"><motion.span animate={{ rotate: 360 }} transition={{ duration: 9, repeat: Infinity, ease: "linear" }} className="tarot-loading-orbit"><Compass size={28} /></motion.span><p className="tarot-eyebrow">Shuffling with intention</p><h2 className="font-serif text-2xl">Making room for the question.</h2><p>The cards are finding their places. No answer is decided before you turn them.</p></motion.section>}
 
           {phase === "reveal" && result && <motion.section key="reveal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="tarot-stage tarot-reading-stage">
             <div className="tarot-reading-title"><div><p className="tarot-eyebrow">{deck === "classic" ? "Classic symbolism · original art" : "Afterglow · contemporary color study"}</p><h2 className="font-serif text-3xl">{result.topicLabel}</h2><p>{companionName} laid the cards with you. Choose a card from the hand.</p></div><button className="tarot-back-link" onClick={() => setPhase("topic")}><ArrowLeft size={15} /> Change question</button></div>
@@ -289,7 +289,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
               })()}
             </AnimatePresence>
             <AnimatePresence>{allFlipped && <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="tarot-reading-summary">
-              <div className="tarot-reading-summary-heading"><Sparkles size={16} /><div><p className="tarot-eyebrow">The thread between the cards</p><h3 className="font-serif text-xl">A reading to sit with</h3></div>{result.affinityGain > 0 && <span className="tarot-bond-pill">+{result.affinityGain} bond</span>}</div>
+              <div className="tarot-reading-summary-heading"><GitBranch size={16} /><div><p className="tarot-eyebrow">The thread between the cards</p><h3 className="font-serif text-xl">A reading to sit with</h3></div>{result.affinityGain > 0 && <span className="tarot-bond-pill">+{result.affinityGain} bond</span>}</div>
               <p className="tarot-reading-text">{result.readingText.replace(/\*\*(.*?)\*\*/g, "$1").replace(/\*(.*?)\*/g, "$1")}</p>
               <div className="tarot-reading-prompts">{result.cards.map((card) => <details key={card.name}><summary>{card.position} · {card.name}</summary><div><p>{getCardLongRead(card, card.reversed).symbolism}</p><p>{getCardLongRead(card, card.reversed).reading}</p><p className="tarot-reflection-copy">{getCardLongRead(card, card.reversed).reflection}</p></div></details>)}</div>
               <div className="tarot-summary-actions"><button className="tarot-primary-button" onClick={() => navigate(`/conversations/${companionId}`)}>Carry this into your chat <ChevronRight size={16} /></button><button type="button" className="tarot-secondary-button" onClick={reset}><RotateCcw size={15} /> Another reading</button><button type="button" className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Explore all 78 cards</button></div>

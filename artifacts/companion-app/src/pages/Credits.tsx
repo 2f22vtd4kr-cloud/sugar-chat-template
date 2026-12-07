@@ -46,7 +46,7 @@ export default function Credits() {
         tg.openInvoice(invoiceLink, (status: string) => {
           if (status === "paid") {
             toast({
-              title: "Payment successful! ⭐",
+              title: "Payment successful",
               description: "Your credits have been added. It may take a moment to reflect.",
             });
             setTimeout(() => {

@@ -47,7 +47,7 @@ export default function Plans() {
         tg.openInvoice(invoiceLink, (status: string) => {
           if (status === "paid") {
             haptic("heavy");
-            toast({ title: "Subscription activated! ⭐", description: "Your plan is now active." });
+            toast({ title: "Subscription activated", description: "Your plan is now active" });
             setTimeout(() => refetch(), 2000);
           } else if (status === "cancelled") {
             toast({ title: t("credits.cancelled", "Cancelled") });

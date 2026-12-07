@@ -114,7 +114,7 @@ function CardBack({ mode, progress, onProgress, onScratchComplete, revealed, dec
   return (
     <div className="tarot-card-back">
       <img className="tarot-card-back-art" src={tarotCardBackSrc(deck)} alt="" aria-hidden="true" draggable={false} />
-      <span className="tarot-card-roman">✧</span><Sparkles size={26} strokeWidth={1.2} /><span className="tarot-card-back-title">THE READING</span>
+      <span className="tarot-card-roman"><Star size={12} strokeWidth={1.5} /></span><Sparkles size={26} strokeWidth={1.2} /><span className="tarot-card-back-title">THE READING</span>
       <span className="tarot-card-back-hint">{mode === "scratch" ? "Gently brush away the veil" : "Turn when you feel ready"}</span>
       {mode === "scratch" && !revealed && <ScratchCanvas onProgress={onProgress} onComplete={onScratchComplete} />}
       {mode === "scratch" && !revealed && <span className="tarot-scratch-progress" style={{ width: `${Math.max(8, progress * 100)}%` }} />}

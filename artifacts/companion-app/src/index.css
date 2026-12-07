@@ -58,7 +58,7 @@
   --sidebar-foreground: 0 0% 95%;
   --sidebar-border: 0 0% 18%;
   --sidebar-primary: 0 0% 92%;
-  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-primary-foreground: 0 0% 8%;
   --sidebar-accent: 0 0% 16%;
   --sidebar-accent-foreground: 0 0% 95%;
   --sidebar-ring: 0 0% 72%;
@@ -79,10 +79,10 @@
   --app-font-serif: "Archivo", "Inter", sans-serif;
   --app-font-mono: Menlo, monospace;
   --radius: 1rem;
-  --shadow-sm: 0px 2px 4px 0px rgba(0, 0, 0, 0.6);
-  --shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.7);
-  --shadow-md: 0px 8px 16px 0px rgba(0, 0, 0, 0.7);
-  --shadow-lg: 0px 16px 32px 0px rgba(0, 0, 0, 0.8);
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: none;
+  --shadow-lg: none;
   --glow-red: none;
   --glow-red-lg: none;
   --glow-gold: none;

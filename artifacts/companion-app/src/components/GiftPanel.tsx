@@ -20,10 +20,10 @@ interface GiftPanelProps {
 }
 
 const GIFT_TYPES = [
-  { id: "rose",    emoji: "🌹", labelKey: "gifts.rose",    cost: 2,  affinityGain: 3,  color: "#E11D48" },
-  { id: "heart",   emoji: "💝", labelKey: "gifts.heart",   cost: 5,  affinityGain: 8,  color: "#F43F5E" },
-  { id: "diamond", emoji: "💎", labelKey: "gifts.diamond", cost: 15, affinityGain: 25, color: "#8B5CF6" },
-  { id: "star",    emoji: "⭐", labelKey: "gifts.star",    cost: 30, affinityGain: 50, color: "#F59E0B" },
+  { id: "rose", icon: Flower2, labelKey: "gifts.rose", cost: 2 },
+  { id: "heart", icon: Heart, labelKey: "gifts.heart", cost: 5 },
+  { id: "diamond", icon: Gem, labelKey: "gifts.diamond", cost: 15 },
+  { id: "star", icon: Star, labelKey: "gifts.star", cost: 30 },
 ] as const;
 
 export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelProps) {
@@ -120,7 +120,7 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
                     <Check className="w-4 h-4" strokeWidth={1.5} />
                   </motion.span>
                 ) : (
-                  <motion.span key="idle" className="text-muted-foreground"><GiftIcon className="w-4 h-4" strokeWidth={1.5} /></motion.span>
+                  <motion.span key="idle" className="text-muted-foreground"><Check className="w-4 h-4" strokeWidth={1.5} /></motion.span>
                 )}
               </AnimatePresence>
               <span className="text-[9px] font-medium" style={{ color: canAfford ? "#ededed" : "inherit" }}>

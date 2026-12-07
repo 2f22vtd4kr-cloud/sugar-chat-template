@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 
 interface FloatingObjectSpec {
   file: string; size: number; depth: number; centerX: number; centerY: number;
@@ -21,11 +21,27 @@ const floatingObjects: FloatingObjectSpec[] = [
 
 const MORPH_SELECTOR = ".morph-press, .tarot-primary-button, .tarot-secondary-button, .companion-tile, .feature-tile, .page-companions .glass-card.group, .page-conversations .glass-card.group, .page-inventory [role=button], .page-credits [data-slot=card], .page-plans [data-slot=card], .shop-item-card, .tarot-companion-card";
 
-function FloatingObject({ spec, pointerX, pointerY, viewportWidth, viewportHeight, reduceMotion, index }: {
+function FloatingObject({ spec, pointerX, pointerY, viewportWidth, viewportHeight, reduceMotion, index, isPageVisible }: {
   spec: FloatingObjectSpec; pointerX: MotionValue<number>; pointerY: MotionValue<number>;
   viewportWidth: MotionValue<number>; viewportHeight: MotionValue<number>;
-  reduceMotion: boolean | null; index: number;
+  reduceMotion: boolean | null; index: number; isPageVisible: boolean;
 }) {
+  const animationControls = useAnimationControls();
+  useEffect(() => {
+    if (reduceMotion || !isPageVisible) {
+      animationControls.stop();
+      return;
+    }
+
+    void animationControls.start({
+      y: [0, -9 - (index % 3) * 2, 0],
+      rotate: [-spec.rotate, spec.rotate * .72, -spec.rotate],
+      scale: [1, 1.018 + (index % 2) * .008, 1],
+      transition: { duration: spec.duration, delay: -(index * 1.73), repeat: Infinity, ease: "easeInOut" },
+    });
+    return () => animationControls.stop();
+  }, [animationControls, index, isPageVisible, reduceMotion, spec.duration, spec.rotate]);
+
   const x = useTransform([pointerX, pointerY, viewportWidth, viewportHeight], ([px, py, width, height]) => {
     const w = width as number, h = height as number;
     if (!w || !h || (px as number) < -5000) return 0;
@@ -47,18 +63,21 @@ function FloatingObject({ spec, pointerX, pointerY, viewportWidth, viewportHeigh
     <motion.div className="app-floating-object" data-object-index={index}
       style={{ width: spec.size, height: spec.size, top: spec.top, bottom: spec.bottom, left: spec.left, right: spec.right, x, y, opacity: spec.opacity }}>
       <motion.img src={`${import.meta.env.BASE_URL}3d/${spec.file}`} alt="" draggable={false} loading="lazy"
-        animate={reduceMotion ? undefined : {
-          y: [0, -9 - (index % 3) * 2, 0],
-          rotate: [-spec.rotate, spec.rotate * .72, -spec.rotate],
-          scale: [1, 1.018 + (index % 2) * .008, 1],
-        }}
-        transition={{ duration: spec.duration, delay: -(index * 1.73), repeat: Infinity, ease: "easeInOut" }} />
+        animate={animationControls} />
     </motion.div>
   );
 }
 
 export function FloatingObjects() {
   const reduceMotion = useReducedMotion();
+  const [isPageVisible, setIsPageVisible] = useState(true);
+
+  useEffect(() => {
+    const syncVisibility = () => setIsPageVisible(document.visibilityState !== "hidden");
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => document.removeEventListener("visibilitychange", syncVisibility);
+  }, []);
   const pointerX = useSpring(-10000, { stiffness: 75, damping: 26, mass: .8 });
   const pointerY = useSpring(-10000, { stiffness: 75, damping: 26, mass: .8 });
   const viewportWidth = useMotionValue(0), viewportHeight = useMotionValue(0);
@@ -98,6 +117,7 @@ export function FloatingObjects() {
 
   return <div className="app-floating-objects" aria-hidden="true">
     {floatingObjects.map((spec, index) => <FloatingObject key={spec.file} spec={spec} index={index}
-      pointerX={pointerX} pointerY={pointerY} viewportWidth={viewportWidth} viewportHeight={viewportHeight} reduceMotion={reduceMotion} />)}
+      pointerX={pointerX} pointerY={pointerY} viewportWidth={viewportWidth} viewportHeight={viewportHeight}
+      reduceMotion={reduceMotion} isPageVisible={isPageVisible} />)}
   </div>;
 }

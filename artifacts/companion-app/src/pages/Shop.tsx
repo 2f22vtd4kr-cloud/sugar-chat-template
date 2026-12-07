@@ -18,6 +18,7 @@ import {
   Crown,
   Smile,
   ShoppingBag,
+  Star,
 } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { shopArtworkUrl } from "@/lib/artwork";
@@ -29,6 +30,7 @@ interface ShopItem {
   emoji: string;
   description: string;
   creditsCost: number;
+  starsCost?: number;
   baseCreditsCost: number;
   category: "romantic" | "spicy" | "kinky" | "luxury" | "playful";
   gradient: string;
@@ -183,16 +185,7 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
               </span>
             )}
             <div className="flex items-center gap-1">
-              <Coins
-                className="w-3 h-3"
-                style={{ color: isDiscounted ? "#fbbf24" : categoryAccent }}
-              />
-              <span
-                className="font-bold text-sm"
-                style={{ color: isDiscounted ? "#fcd34d" : categoryAccent }}
-              >
-                {item.creditsCost}
-              </span>
+              {item.starsCost ? <><Star className="w-3 h-3 fill-current" style={{ color: "#f7c86b" }} /><span className="font-bold text-sm" style={{ color: "#f7c86b" }}>{item.starsCost} Stars</span></> : <><Coins className="w-3 h-3" style={{ color: isDiscounted ? "#fbbf24" : categoryAccent }} /><span className="font-bold text-sm" style={{ color: isDiscounted ? "#fcd34d" : categoryAccent }}>{item.creditsCost} credits</span></>}
             </div>
           </div>
           <span
@@ -229,7 +222,7 @@ function PurchaseModal({
   const isDiscounted =
     item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
   const balanceAfter = credits - item.creditsCost;
-  const canAfford = balanceAfter >= 0;
+  const canAfford = Boolean(item.starsCost) || balanceAfter >= 0;
 
   return createPortal((
     <motion.div
@@ -291,29 +284,10 @@ function PurchaseModal({
                 {t("shop.confirm_title")}
               </span>
               <div className="flex items-baseline gap-1.5">
-                {isDiscounted && (
-                  <span className="text-xs text-muted-foreground/50 line-through">
-                    {item.baseCreditsCost} cr
-                  </span>
-                )}
-                <span
-                  className="font-bold"
-                  style={{
-                    color: isDiscounted ? "#fcd34d" : "hsl(348 76% 65%)",
-                  }}
-                >
-                  {item.creditsCost} cr
-                </span>
+                {item.starsCost ? <span className="font-bold flex items-center gap-1" style={{ color: "#f7c86b" }}><Star className="w-3.5 h-3.5 fill-current" />{item.starsCost} Telegram Stars</span> : <>{isDiscounted && <span className="text-xs text-muted-foreground/50 line-through">{item.baseCreditsCost} cr</span>}<span className="font-bold" style={{ color: isDiscounted ? "#fcd34d" : "hsl(348 76% 65%)" }}>{item.creditsCost} cr</span></>}
               </div>
             </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">
-                {t("shop.balance_after")}
-              </span>
-              <span className={`font-bold ${canAfford ? "" : "text-red-400"}`}>
-                {balanceAfter} cr
-              </span>
-            </div>
+            {!item.starsCost && <div className="flex justify-between text-sm"><span className="text-muted-foreground">{t("shop.balance_after")}</span><span className={"font-bold " + (canAfford ? "" : "text-red-400")}>{balanceAfter} cr</span></div>}
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Bond gain</span>
               <span className="font-bold" style={{ color: "hsl(348 76% 65%)" }}>
@@ -322,11 +296,7 @@ function PurchaseModal({
             </div>
           </div>
 
-          {!canAfford && (
-            <p className="text-xs text-red-400 text-center mb-4">
-              {t("shop.not_enough")}
-            </p>
-          )}
+          {!canAfford && !item.starsCost && <p className="text-xs text-red-400 text-center mb-4">{t("shop.not_enough")}</p>}
 
           <div className="flex gap-3">
             <button
@@ -344,8 +314,7 @@ function PurchaseModal({
                 <span className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <>
-                  <Coins className="w-4 h-4" />
-                  {t("shop.confirm_buy")}
+                  {item.starsCost ? <><Star className="w-4 h-4 fill-current" /> Pay with Stars</> : <><Coins className="w-4 h-4" />{t("shop.confirm_buy")}</>}
                 </>
               )}
             </button>
@@ -368,6 +337,7 @@ export default function ShopPage() {
   const [selected, setSelected] = useState<ShopItem | null>(null);
   const [checkoutId, setCheckoutId] = useState<string | undefined>();
   const [credits, setCredits] = useState(0);
+  const [starsPending, setStarsPending] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -436,10 +406,38 @@ export default function ShopPage() {
     },
   });
 
+  const handleStarsPurchase = async (item: ShopItem) => {
+    if (!item.starsCost || starsPending) return;
+    setStarsPending(true);
+    try {
+      const response = await fetch(import.meta.env.BASE_URL + "api/shop/stars-invoice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ itemId: item.id }) });
+      if (!response.ok) throw new Error((await response.json()).error ?? "Could not create invoice");
+      const invoice = await response.json() as { invoiceLink: string; stars: number };
+      const telegram = (window as any).Telegram?.WebApp;
+      if (telegram?.openInvoice) {
+        telegram.openInvoice(invoice.invoiceLink, (status: string) => {
+          if (status === "paid") {
+            haptic("heavy");
+            toast({ title: item.emoji + " " + item.name + " purchased!", description: "Paid " + item.starsCost + " Telegram Stars. Your item is in inventory." });
+            setSelected(null);
+            qc.invalidateQueries({ queryKey: ["inventory"] });
+            qc.invalidateQueries({ queryKey: ["shop-items"] });
+          } else if (status === "failed") toast({ variant: "destructive", title: "Payment failed", description: "Please try again." });
+          else if (status === "cancelled") toast({ title: "Payment cancelled" });
+        });
+      } else {
+        window.open(invoice.invoiceLink, "_blank", "noopener,noreferrer");
+        toast({ title: "Invoice opened", description: "Complete the Telegram Stars payment to receive your item." });
+      }
+    } catch (error) {
+      toast({ variant: "destructive", title: "Could not start payment", description: error instanceof Error ? error.message : "Please try again." });
+    } finally { setStarsPending(false); }
+  };
+
   const handlePick = (item: ShopItem) => {
     haptic("medium");
     setSelected(item);
-    intentMutation.mutate(item.id);
+    if (!item.starsCost) intentMutation.mutate(item.id);
   };
 
   const filtered =
@@ -640,12 +638,12 @@ export default function ShopPage() {
             <PurchaseModal
               item={selected}
               credits={credits}
-              onConfirm={() => purchaseMutation.mutate(selected.id)}
+              onConfirm={() => selected.starsCost ? handleStarsPurchase(selected) : purchaseMutation.mutate(selected.id)}
               onClose={() => {
                 setSelected(null);
                 setCheckoutId(undefined);
               }}
-              isPending={purchaseMutation.isPending}
+              isPending={purchaseMutation.isPending || starsPending}
             />
           )}
         </AnimatePresence>

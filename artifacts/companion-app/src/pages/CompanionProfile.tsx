@@ -1,6 +1,6 @@
-import { useGetConversation, getGetConversationQueryKey } from "@workspace/api-client-react";
+import { useGetConversation, getGetConversationQueryKey, useListCompanions, getListCompanionsQueryKey } from "@workspace/api-client-react";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { conversationForPreview } from "@/lib/demo-data";
+import { conversationForPreview, companionsForPreview } from "@/lib/demo-data";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
@@ -19,9 +19,10 @@ export default function CompanionProfile({ companionId }: { companionId: string 
   const aboutRef = useRef<HTMLElement>(null);
   const lorebookRef = useRef<HTMLElement>(null);
   const { data } = useGetConversation(companionId, { query: { queryKey: getGetConversationQueryKey(companionId) } });
+  const { data: companionData } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
   const preview = conversationForPreview(companionId);
   const record = data && typeof data === "object" && "companion" in data ? data as typeof preview : preview;
-  const companion = record?.companion;
+  const companion = companionsForPreview(companionData).find((item) => item.id === companionId) || record?.companion;
   const age = CHARACTER_AGES[companionId];
   const portrait = companion ? companionPortraitUrl(companion.id, companion.avatarUrl) : "";
   const scenario = companion?.greetingText || companion?.personality || "A new story begins with your first conversation.";

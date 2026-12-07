@@ -6154,3 +6154,55 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .tarot-fan-card { will-change: auto; }
 }
+
+/* ── Graphite component finish: replace legacy dissolved colour effects ── */
+html[data-sugar-theme] {
+  --sugar-neutral-surface: linear-gradient(145deg, #29292c 0%, #1d1d20 100%);
+  --sugar-neutral-surface-soft: linear-gradient(145deg, #242427 0%, #19191c 100%);
+  --sugar-neutral-border: rgb(255 255 255 / .09);
+  --sugar-neutral-highlight: rgb(255 255 255 / .055);
+}
+.app-shell .gradient-red,
+.app-shell .gradient-gold {
+  background: var(--sugar-neutral-surface) !important;
+  color: #f1f1f3 !important;
+  box-shadow: none !important;
+}
+.app-shell .text-gradient-red,
+.app-shell .text-gradient-gold {
+  background: none !important;
+  color: #d7d7db !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.app-shell :is(.glass-card, .glass-panel, .shop-purchase-sheet, .shop-purchase-summary, .shop-purchase-cancel) {
+  background: var(--sugar-neutral-surface-soft) !important;
+  border-color: var(--sugar-neutral-border) !important;
+}
+.app-shell :is(button, [role="button"])[style*="linear-gradient"] {
+  background: var(--sugar-neutral-surface) !important;
+  border-color: var(--sugar-neutral-border) !important;
+  box-shadow: none !important;
+}
+.tarot-fan-card-inner {
+  transform-origin: center center;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+.tarot-fan-card.is-selected .tarot-fan-card-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 28%, rgb(255 255 255 / .13) 48%, transparent 68%);
+  transform: translateX(-120%);
+  animation: tarot-card-reveal-sheen 820ms cubic-bezier(.2,.7,.2,1) 180ms both;
+}
+@keyframes tarot-card-reveal-sheen {
+  to { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarot-fan-card.is-selected .tarot-fan-card-side::after { animation: none; }
+}

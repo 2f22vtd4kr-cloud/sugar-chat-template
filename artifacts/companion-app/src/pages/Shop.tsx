@@ -240,7 +240,7 @@ function PurchaseModal({
         initial={{ y: "100%", scale: 0.97 }}
         animate={{ y: 0, scale: 1 }}
         exit={{ y: "100%", scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 320, damping: 32 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         className="shop-purchase-sheet w-full max-w-md rounded-t-3xl overflow-hidden"
       >
         <div

@@ -156,7 +156,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
             {/* Connecting line */}
             <div className="absolute top-5 left-5 right-5 h-0.5" style={{ background: "rgba(255,255,255,0.1)" }}>
               <div
-                className="h-full transition-all duration-500"
+                className="h-full transition-none"
                 style={{
                   width: `${(schedule.filter(d => d.claimed || d.isToday).length / 7) * 100}%`,
                   background: "linear-gradient(90deg, hsl(348 76% 49%), hsl(330 80% 55%))",
@@ -264,7 +264,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
               whileTap={{ scale: 0.97 }}
               onClick={handleClaim}
               disabled={claiming || !streak.canClaimToday}
-              className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-2 transition-all"
+              className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-2 transition-colors"
               style={{
                 background: isSpecial
                   ? "linear-gradient(135deg, #F59E0B, #EF4444)"

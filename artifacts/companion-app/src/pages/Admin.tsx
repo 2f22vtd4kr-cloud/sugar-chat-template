@@ -209,7 +209,7 @@ function Dashboard({ token }: { token: string }) {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className="whitespace-nowrap text-xs px-3 py-1.5 rounded-full font-medium transition-all"
+              className="whitespace-nowrap text-xs px-3 py-1.5 rounded-full font-medium transition-colors"
               style={
                 tab === t.id
                   ? { background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", color: "#fff" }

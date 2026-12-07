@@ -88,7 +88,7 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
               disabled={!!sending}
               whileTap={{ scale: 0.98 }}
               className={cn(
-                "flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl transition-all duration-200 min-w-[54px]",
+                "flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl transition-colors duration-200 min-w-[54px]",
                 !canAfford && "opacity-40",
                 canAfford && "hover:brightness-125"
               )}
@@ -114,7 +114,7 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
                     initial={{ scale: 0, rotate: -20 }}
                     animate={{ scale: 1, rotate: 0 }}
                     exit={{ scale: 0 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                     className="text-base"
                   >
                     <Check className="w-4 h-4" strokeWidth={1.5} />

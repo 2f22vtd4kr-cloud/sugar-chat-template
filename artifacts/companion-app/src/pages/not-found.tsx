@@ -42,7 +42,7 @@ export default function NotFound() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          <Link href="/" className="inline-flex items-center justify-center h-10 px-8 rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 hover:border-primary/30 transition-all">
+          <Link href="/" className="inline-flex items-center justify-center h-10 px-8 rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 hover:border-primary/30 transition-colors">
             Return Home
           </Link>
         </motion.div>

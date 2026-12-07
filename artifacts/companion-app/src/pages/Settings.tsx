@@ -162,7 +162,7 @@ export default function Settings() {
                     key={lang.code}
                     onClick={() => { setSelectedLang(lang.code); haptic("light"); }}
                     className={cn(
-                      "flex flex-col items-center gap-1 p-2 rounded-xl text-xs font-medium transition-all duration-200",
+                      "flex flex-col items-center gap-1 p-2 rounded-xl text-xs font-medium transition-colors duration-160",
                       selectedLang === lang.code
                         ? "settings-language-choice is-selected"
                         : "settings-language-choice text-muted-foreground"
@@ -229,12 +229,12 @@ export default function Settings() {
                     await qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
                   }}
                   className={cn(
-                    "relative w-12 h-6 rounded-full transition-all duration-300 shrink-0",
+                    "relative w-12 h-6 rounded-full transition-transform duration-200 shrink-0",
                     (user as any)?.dailyTarotEnabled !== false ? "bg-primary shadow-[0_0_12px_rgba(225,29,72,0.45)]" : "bg-white/10"
                   )}
                 >
                   <span className={cn(
-                    "absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-all duration-300",
+                    "absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-colors duration-300",
                     (user as any)?.dailyTarotEnabled !== false ? "left-[26px]" : "left-0.5"
                   )} />
                 </button>

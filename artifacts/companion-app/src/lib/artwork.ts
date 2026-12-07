@@ -24,6 +24,8 @@ const shopPngArtwork = new Set([
 const shopSvgArtwork = new Set([
   "plane_ticket", "piercing_set", "body_lotion", "cat_ears",
   "dildo", "anal_plug", "lubricant",
+  "rose_pulse_wand", "duo_arc_massager", "blush_hour_corset",
+  "afterglow_stockings", "midnight_muse_bodysuit",
 ]);
 
 export function shopArtworkUrl(itemId: string): string | null {

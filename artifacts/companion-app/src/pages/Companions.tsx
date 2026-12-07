@@ -9,6 +9,21 @@ import { useState } from "react";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { companionsForPreview } from "@/lib/demo-data";
 
+const CHARACTER_AGES: Record<string, number> = {
+  "elena-voss": 27,
+  "mia-reyes": 25,
+  "raven-noir": 29,
+  "hana-sato": 24,
+  "lilith-vex": 26,
+  "alex-rivera": 28,
+  "isabella-rose": 27,
+  "nya-miko": 24,
+  "rhea-kane": 31,
+  "sophie-laurent": 28,
+  "sylvana-nightwhisper": 30,
+  "victoria-hale": 32,
+};
+
 function CompanionAvatar({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false);
   const initials = name
@@ -78,7 +93,7 @@ export default function Companions() {
                   <div className="companion-matte-card__copy">
                     <h3>{companion.name}</h3>
                     <div className="companion-matte-card__meta">
-                      {(companion as typeof companion & { age?: number | string }).age ? <span>{(companion as typeof companion & { age?: number | string }).age}</span> : null}
+                      {(companion as typeof companion & { age?: number | string }).age ?? CHARACTER_AGES[companion.id] ? <span>{(companion as typeof companion & { age?: number | string }).age ?? CHARACTER_AGES[companion.id]}</span> : null}
                       <p>{((companion as typeof companion & { openingScenario?: string; scenario?: string }).openingScenario || (companion as typeof companion & { scenario?: string }).scenario || companion.greetingText || companion.personality || "").slice(0, 92)}</p>
                     </div>
                   </div>

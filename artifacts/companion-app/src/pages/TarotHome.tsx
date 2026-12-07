@@ -1,16 +1,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, Compass, WandSparkles } from "lucide-react";
+import { BookOpen, Compass, WandSparkles } from "lucide-react";
 import { useListCompanions, getListCompanionsQueryKey } from "@workspace/api-client-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { companionsForPreview } from "@/lib/demo-data";
-import { TarotArtwork } from "@/components/TarotArtwork";
-import { Glass } from "glisse";
-import { TAROT_CARDS } from "@workspace/tarot";
 import { useLocation } from "wouter";
 
-const featuredCards = [TAROT_CARDS.find((card) => card.name === "The Fool")!, TAROT_CARDS.find((card) => card.name === "The Lovers")!, TAROT_CARDS.find((card) => card.name === "The Star")!];
 
 export default function TarotHome() {
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
@@ -29,19 +25,6 @@ export default function TarotHome() {
           </div>
         </motion.header>
 
-        <motion.section initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .06 }} className="tarot-intro glass-card">
-          <div className="tarot-intro-gallery" aria-hidden="true">
-            {featuredCards.map((card, index) => <div key={card.name} className={`tarot-hero-card tarot-hero-card-${index}`}><TarotArtwork card={card} deck={deck} className="tarot-hero-art" /></div>)}
-          </div>
-          <div className="tarot-intro-shade" />
-          <div className="tarot-intro-copy">
-            
-            <h2 className="font-serif text-2xl leading-tight sm:text-3xl">A little less fortune.<br />A little more feeling.</h2>
-            
-          </div>
-          
-        </motion.section>
-
         <details className="tarot-guide-panel mt-5">
           <summary><span>How to read the cards</span><span className="tarot-guide-hint">A quick field guide</span></summary>
           <div className="tarot-guide-content">
@@ -50,17 +33,11 @@ export default function TarotHome() {
           </div>
         </details>
 
-        <section className="mt-7" aria-label="Choose a deck">
-          <div className="mb-3 flex items-end justify-between"><div><h2 className="font-serif text-2xl">Two ways in</h2></div><button className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Card guide</button></div>
+        <section className="tarot-deck-picker" aria-label="Choose a deck">
+          <div className="tarot-deck-picker-heading"><h2>Choose your deck</h2><button className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Card guide</button></div>
           <div className="tarot-deck-choices">
-            <button className={`tarot-deck-option ${deck === "classic" ? "is-selected" : ""}`} onClick={() => setDeck("classic")} aria-pressed={deck === "classic"}>
-              <span className="tarot-deck-preview tarot-deck-preview-classic"><TarotArtwork card={featuredCards[2]} className="tarot-deck-art-preview" /></span>
-              <span className="tarot-deck-option-copy"><strong>Classic symbolism</strong></span><span className="tarot-radio" />
-            </button>
-            <button className={`tarot-deck-option ${deck === "modern" ? "is-selected" : ""}`} onClick={() => setDeck("modern")} aria-pressed={deck === "modern"}>
-              <span className="tarot-deck-preview tarot-deck-preview-modern"><TarotArtwork card={featuredCards[2]} deck="modern" className="tarot-deck-art-preview" /></span>
-              <span className="tarot-deck-option-copy"><strong>Afterglow</strong></span><span className="tarot-radio" />
-            </button>
+            <button className={`tarot-deck-option ${deck === "classic" ? "is-selected" : ""}`} onClick={() => setDeck("classic")} aria-pressed={deck === "classic"}><span className="tarot-deck-option-copy"><strong>Classic</strong><small>Traditional symbolism</small></span></button>
+            <button className={`tarot-deck-option ${deck === "modern" ? "is-selected" : ""}`} onClick={() => setDeck("modern")} aria-pressed={deck === "modern"}><span className="tarot-deck-option-copy"><strong>Afterglow</strong><small>Modern interpretations</small></span></button>
           </div>
         </section>
 
@@ -70,10 +47,8 @@ export default function TarotHome() {
             <div className="grid grid-cols-2 gap-3">
               {companionList.map((companion, index) => (
                 <motion.button key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .045, type: "spring", stiffness: 260, damping: 25 }} whileTap={{ scale: .97 }} onClick={() => navigate(`/tarot/${companion.id}?deck=${deck}`)} className="tarot-companion-card group">
-                  <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} loading={index > 3 ? "lazy" : "eager"} data-glisse-backdrop="" />
-                  <Glass variant="clear" className="tarot-companion-liquid-glass" aria-hidden="true" />
-                  <span className="tarot-companion-overlay" />
-                  <span className="tarot-companion-copy"><strong>{companion.name}</strong><small>{companion.personality}</small><span>Choose for a reading <ArrowRight size={13} /></span></span>
+                  <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} loading={index > 3 ? "lazy" : "eager"} />
+                  <span className="tarot-companion-copy"><strong>{companion.name}</strong><small>{companion.personality}</small></span>
                 </motion.button>
               ))}
             </div>

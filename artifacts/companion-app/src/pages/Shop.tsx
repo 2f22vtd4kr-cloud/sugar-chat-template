@@ -14,7 +14,6 @@ import {
   Flame,
   LayoutGrid,
   Heart,
-  Sparkles,
   Crown,
   Smile,
   ShoppingBag,
@@ -49,13 +48,9 @@ interface PurchaseResult {
 // ── Item Art — editorial product photography with a designed fallback ───────
 function ItemArt({
   itemId,
-  emoji,
-  gradient,
   compact = false,
 }: {
   itemId: string;
-  emoji: string;
-  gradient: string;
   compact?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
@@ -63,8 +58,8 @@ function ItemArt({
   const showPhoto = Boolean(artwork) && !failed;
   return (
     <div
-      className={`shop-art-surface relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-[22px]"}`}
-      style={{ background: `linear-gradient(${gradient})` }}
+      className={`shop-art-surface relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-2xl"}`}
+      style={{ background: "#1c1c1e" }}
     >
       {showPhoto ? (
         <img
@@ -82,11 +77,6 @@ function ItemArt({
         </>
       )}
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/35 via-transparent to-white/10" />
-      {!compact && (
-        <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.18em] text-white/90 backdrop-blur-md">
-          Sugar boutique
-        </span>
-      )}
     </div>
   );
 }
@@ -109,21 +99,21 @@ const TABS = [
   { id: "all", label: "All", icon: LayoutGrid },
   { id: "romantic", label: "Romantic", icon: Heart },
   { id: "spicy", label: "Spicy", icon: Flame },
-  { id: "kinky", label: "Kinky", icon: Sparkles },
+  { id: "kinky", label: "Kinky", icon: Package },
   { id: "luxury", label: "Luxury", icon: Crown },
   { id: "playful", label: "Playful", icon: Smile },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
 const CATEGORY_ACCENTS: Record<Exclude<Tab, "all">, string> = {
-  romantic: "#f08b9c",
-  spicy: "#c78bdf",
-  kinky: "#e3a16c",
-  luxury: "#e8c477",
-  playful: "#7dcbb8",
+  romantic: "#a1a1a6",
+  spicy: "#a1a1a6",
+  kinky: "#a1a1a6",
+  luxury: "#a1a1a6",
+  playful: "#a1a1a6",
 };
 const TAB_ACCENTS: Record<Tab, string> = {
-  all: "#f1e8ea",
+  all: "#ededed",
   ...CATEGORY_ACCENTS,
 };
 
@@ -153,7 +143,7 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
         border: `1px solid ${categoryAccent}44`,
       }}
     >
-      <ItemArt itemId={item.id} emoji={item.emoji} gradient={item.gradient} />
+      <ItemArt itemId={item.id} />
       {isDiscounted && item.flashDiscountPct && (
         <div className="absolute top-3 right-3 z-10">
           <FlashBadge pct={item.flashDiscountPct} />
@@ -180,11 +170,11 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
             <div className="flex items-center gap-1">
               <Coins
                 className="w-3 h-3"
-                style={{ color: isDiscounted ? "#fbbf24" : categoryAccent }}
+                style={{ color: "#a1a1a6" }}
               />
               <span
                 className="font-bold text-sm"
-                style={{ color: isDiscounted ? "#fcd34d" : categoryAccent }}
+                style={{ color: "#ededed" }}
               >
                 {item.creditsCost}
               </span>
@@ -252,16 +242,11 @@ function PurchaseModal({
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
               style={{
-                background: `linear-gradient(${item.gradient})`,
+                background: "#1c1c1e",
                 opacity: 0.9,
               }}
             >
-              <ItemArt
-                itemId={item.id}
-                emoji={item.emoji}
-                gradient={item.gradient}
-                compact
-              />
+              <ItemArt itemId={item.id} compact />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-serif font-bold text-lg leading-tight">
@@ -294,7 +279,7 @@ function PurchaseModal({
                 <span
                   className="font-bold"
                   style={{
-                    color: isDiscounted ? "#fcd34d" : "hsl(348 76% 65%)",
+                    color: "#a1a1a6",
                   }}
                 >
                   {item.creditsCost} cr
@@ -311,7 +296,7 @@ function PurchaseModal({
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Bond gain</span>
-              <span className="font-bold" style={{ color: "hsl(348 76% 65%)" }}>
+              <span className="font-bold" style={{ color: "#a1a1a6" }}>
                 +{item.affinityGain}
               </span>
             </div>
@@ -413,7 +398,7 @@ export default function ShopPage() {
       qc.invalidateQueries({ queryKey: ["inventory"] });
       qc.invalidateQueries({ queryKey: ["shop-items"] });
       toast({
-        title: `${data.item.emoji} ${data.item.name} added to inventory!`,
+        title: `${data.item.name} added to inventory`,
         description: data.flashSaleApplied
           ? `Flash sale — saved ${data.item.baseCreditsCost - data.item.creditsCost} cr`
           : `+${data.item.affinityGain} bond`,
@@ -511,11 +496,11 @@ export default function ShopPage() {
                 >
                   <Flame
                     className="w-3.5 h-3.5 flex-shrink-0"
-                    style={{ color: "#fbbf24" }}
+                    style={{ color: "#a1a1a6" }}
                   />
                   <p
                     className="text-xs font-semibold"
-                    style={{ color: "#fcd34d" }}
+                    style={{ color: "#ededed" }}
                   >
                     {t("shop.flash_active")}
                   </p>
@@ -562,22 +547,21 @@ export default function ShopPage() {
         {/* Grid */}
         <div className="flex-1 px-4 pt-4 pb-28">
           <div
-            className="relative isolate overflow-hidden rounded-[26px] mb-5 min-h-[122px] p-4 flex flex-col justify-between border border-white/15"
+            className="relative isolate overflow-hidden rounded-2xl mb-5 min-h-[120px] p-4 flex flex-col justify-between border border-white/15"
             style={{
               background:
-                "linear-gradient(118deg, #263d5c 0%, #63415f 52%, #b75c6d 100%)",
-              boxShadow: "0 18px 38px rgba(0,0,0,.18)",
+                "#1c1c1e",
+              boxShadow: "none",
             }}
           >
             <div className="relative z-10 flex items-center gap-2 text-white/80">
-              <Sparkles className="h-3.5 w-3.5" />
             </div>
             <div className="relative z-10">
               <h2 className="font-serif text-[24px] leading-none text-white">
-                Little things. Lasting chemistry.
+                Gifts for your conversations
               </h2>
               <p className="mt-2 text-[11px] text-white/75">
-                Small gestures. Big feelings.
+                Choose something to send in chat.
               </p>
             </div>
           </div>
@@ -617,17 +601,6 @@ export default function ShopPage() {
           )}
         </div>
 
-        {/* Ambient */}
-        <div className="fixed inset-0 pointer-events-none -z-10" aria-hidden>
-          <div
-            className="absolute top-24 left-1/2 -translate-x-1/2 w-96 h-72 opacity-[0.04] rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, hsl(348 76% 49%) 0%, transparent 70%)",
-              filter: "blur(80px)",
-            }}
-          />
-        </div>
 
         {/* Modal */}
         <AnimatePresence>

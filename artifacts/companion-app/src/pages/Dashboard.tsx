@@ -6,7 +6,7 @@ import { StreakClaimModal } from "@/components/StreakClaimModal";
 import { SurpriseOfferModal } from "@/components/SurpriseOfferModal";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Coins, Heart, MessageCircle, MoonStar, Sparkles, ShoppingBag, Crown } from "lucide-react";
+import { ArrowUpRight, Coins, Heart, MessageCircle, MoonStar, ShoppingBag, Crown } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
@@ -14,7 +14,6 @@ import { Link, useLocation } from "wouter";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { CompanionMoodBoard } from "@/components/CompanionMoodBoard";
 import { companionsForPreview } from "@/lib/demo-data";
-import { Glass } from "glisse";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -23,7 +22,6 @@ export default function Dashboard() {
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const { data: companions, isLoading: companionsLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
   const companionList = companionsForPreview(companions);
-  const displayName = user?.firstName || user?.username || "there";
   const { data: streak } = useQuery<{ canClaimToday: boolean }>({
     queryKey: ["streak"],
     queryFn: () => fetch(import.meta.env.BASE_URL + "api/users/me/streak").then((r) => r.json()),
@@ -60,11 +58,11 @@ export default function Dashboard() {
         {modal === "streak" && <StreakClaimModal key="streak-modal" onClose={() => setModal("none")} onClaimed={handleStreakClaimed} />}
         {modal === "surprise" && <SurpriseOfferModal key="surprise-modal" trigger={surprise.trigger} streakDays={surprise.streakDays} onClose={() => setModal("none")} />}
       </AnimatePresence>
-      <div className="sugar-home px-4 pt-7 pb-8 space-y-7">
+      <div className="sugar-home px-6 pt-7 pb-8 space-y-7">
         <motion.header initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             
-            <h1 className="font-serif text-[32px] leading-[1.05] tracking-tight">{t("dashboard.welcome")}, <span className="text-gradient-red">{displayName}</span></h1>
+            <h1 className="font-serif text-[32px] leading-[1.05] tracking-tight">{t("nav.explore")}</h1>
             
           </div>
           <Link href="/credits" className="shrink-0">
@@ -77,22 +75,21 @@ export default function Dashboard() {
         </motion.header>
 
         <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
-          className="relative overflow-hidden rounded-[28px] p-5 min-h-[218px] flex flex-col justify-between border border-white/15"
-          style={{ background: "linear-gradient(125deg, #29101c 0%, #10131e 100%)", boxShadow: "0 22px 48px rgba(0,0,0,.28)" }}>
-          {companionList[0] && <img src={companionPortraitUrl(companionList[0].id, companionList[0].avatarUrl)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-55" data-glisse-backdrop="" />}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#16060d]/95 via-[#210913]/70 to-transparent" />
+          className="relative overflow-hidden rounded-2xl p-5 min-h-[216px] flex flex-col justify-between border border-white/15"
+          style={{ background: "#1c1c1e", border: "1px solid rgba(255,255,255,.08)", boxShadow: "none" }}>
+          {companionList[0] && <img src={companionPortraitUrl(companionList[0].id, companionList[0].avatarUrl)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-55" />}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
-          <Glass variant="clear" className="home-hero-liquid-glass" aria-hidden="true" />
           <div className="relative z-10 flex items-center justify-between">
             {isPremium && <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2 py-1 text-[9px] font-bold text-white"><Crown className="w-3 h-3" /> Premium</span>}
           </div>
           <div className="relative z-10 flex items-end justify-between gap-4">
             <div className="max-w-[235px]">
-              <h2 className="font-serif text-[30px] leading-[.98] tracking-tight text-white">{companionList[0] ? `Meet ${companionList[0].name}` : "A little closer, a little more you."}</h2>
+              <h2 className="font-serif text-[30px] leading-[.98] tracking-tight text-white">{companionList[0] ? `Meet ${companionList[0].name}` : "Find a companion to start a conversation."}</h2>
               
             </div>
             <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic("light"); navigate("/companions"); }}
-              className="shrink-0 w-11 h-11 rounded-full bg-white text-[#a91438] grid place-items-center shadow-lg" aria-label="Explore companions">
+              className="shrink-0 w-11 h-11 rounded-full bg-white text-[#111] grid place-items-center" aria-label="Explore companions">
               <ArrowUpRight className="w-5 h-5" />
             </motion.button>
           </div>
@@ -108,7 +105,7 @@ export default function Dashboard() {
           </div>
 
           {companionsLoading ? (
-            <div className="grid grid-cols-2 gap-3">{[0,1,2,3].map(i => <Skeleton key={i} className="aspect-[.78] rounded-[22px] bg-white/5" />)}</div>
+            <div className="grid grid-cols-2 gap-3">{[0,1,2,3].map(i => <Skeleton key={i} className="aspect-[.78] rounded-2xl bg-white/5" />)}</div>
           ) : companionList.length ? (
             <div className="grid grid-cols-2 gap-3">
               {companionList.map((companion, i) => (
@@ -136,7 +133,7 @@ export default function Dashboard() {
           ) : (
             <div className="glass-card rounded-2xl p-6 text-center">
               <Heart className="w-7 h-7 text-primary mx-auto mb-2" />
-              <p className="text-sm text-muted-foreground">Your next connection is just around the corner.</p>
+              <p className="text-sm text-muted-foreground">Choose a companion to start a conversation.</p>
               <Link href="/companions" className="inline-flex mt-3 text-sm font-semibold text-primary">Explore companions</Link>
             </div>
           )}
@@ -156,8 +153,7 @@ export default function Dashboard() {
 
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <div><h2 className="font-serif text-xl mt-1">Keep the thread going</h2></div>
-            <Sparkles className="w-5 h-5 text-primary" />
+            <div><h2 className="font-serif text-xl mt-1">Your daily streak</h2></div>
           </div>
           <div className={streak?.canClaimToday ? "cursor-pointer" : ""} onClick={() => { if (streak?.canClaimToday) setModal("streak"); }}><StreakBanner /></div>
         </section>

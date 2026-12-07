@@ -89,7 +89,7 @@ export default function Dashboard() {
               
             </div>
             <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic("light"); navigate("/companions"); }}
-              className="shrink-0 w-11 h-11 rounded-full bg-white text-[#111] grid place-items-center" aria-label="Explore companions">
+              className="shrink-0 w-11 h-11 rounded-full bg-[#29292c] text-[#ededed] grid place-items-center" aria-label="Explore companions">
               <ArrowUpRight className="w-5 h-5" />
             </motion.button>
           </div>

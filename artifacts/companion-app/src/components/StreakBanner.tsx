@@ -114,8 +114,8 @@ export function StreakBanner() {
               exit={{ opacity: 0, scale: 0.8 }}
               className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-xs text-white transition-colors"
               style={{
-                background: "#ededed",
-                color: "#111",
+                background: "#29292c",
+                color: "#ededed",
                 boxShadow: "none",
                 opacity: claiming ? 0.7 : 1,
               }}

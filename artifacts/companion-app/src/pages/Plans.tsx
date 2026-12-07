@@ -146,7 +146,7 @@ export default function Plans() {
                         onClick={() => handleSubscribe(plan.id)}
                         disabled={loading !== null || isActive}
                         className="morph-press w-full h-11 rounded-xl font-semibold text-base gap-2"
-                        style={{ background: "#ededed", color: "#111", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "none" }}
+                        style={{ background: "#29292c", color: "#ededed", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "none" }}
                       >
                         {loading === plan.id ? (
                           <span className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />

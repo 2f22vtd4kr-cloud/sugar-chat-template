@@ -177,7 +177,7 @@ export default function Settings() {
                 onClick={handleSaveLanguage}
                 disabled={saving || selectedLang === (user?.language ?? "en")}
                 className="morph-press w-full h-10 rounded-xl font-semibold"
-                style={{ background: "#ededed", color: "#111", border: "1px solid rgba(255,255,255,0.08)" }}
+                style={{ background: "#29292c", color: "#ededed", border: "1px solid rgba(255,255,255,0.08)" }}
               >
                 {saving ? t("settings.save") + "..." : t("settings.save")}
               </Button>

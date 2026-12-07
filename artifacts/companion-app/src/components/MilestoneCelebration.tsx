@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Heart, Sparkles } from "lucide-react";
+import { Heart, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTelegram } from "@/context/TelegramContext";
 
@@ -116,7 +116,7 @@ export function MilestoneCelebration({ milestone, companionName, companionAvatar
               className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl"
               style={{ background: `linear-gradient(135deg, ${colors.primary}22, ${colors.secondary}15)`, border: `1px solid ${colors.primary}40` }}
             >
-              <Sparkles className="w-4 h-4" style={{ color: colors.secondary }} />
+              <Coins className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
               <span className="font-serif font-bold text-base" style={{ color: colors.secondary }}>
                 {t("milestone.reward_earned", { count: rewardCredits })}
               </span>

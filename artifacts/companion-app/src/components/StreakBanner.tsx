@@ -114,7 +114,7 @@ export function StreakBanner() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
-              className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-xs text-white transition-all"
+              className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-xs text-white transition-colors"
               style={{
                 background: isSpecial
                   ? "linear-gradient(135deg, #F59E0B, #EF4444)"

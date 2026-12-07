@@ -271,7 +271,7 @@ export default function InventoryPage() {
                         <button
                           key={conv.companionId}
                           onClick={() => setSelectedCompanion(conv.companionId)}
-                          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all"
+                          className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-colors"
                           style={{
                             background: selectedCompanion === conv.companionId
                               ? "rgba(225,29,72,0.15)"

@@ -46,7 +46,7 @@ function CompanionAvatar({ src, name }: { src: string; name: string }) {
     <img
       src={src}
       alt={name}
-      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      className="w-full h-full object-cover "
       onError={() => setFailed(true)}
     />
   );

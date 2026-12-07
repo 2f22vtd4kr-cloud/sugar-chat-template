@@ -111,7 +111,7 @@ export function SurpriseOfferModal({ trigger, streakDays, onClose }: SurpriseOff
                 transition={{ delay: 0.2 + i * 0.05, duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 onClick={handleBuy}
                 whileTap={{ scale: 0.98 }}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left transition-all"
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left transition-colors"
                 style={{
                   background: pkg.popular
                     ? "linear-gradient(135deg, rgba(225,29,72,0.2), rgba(244,63,94,0.12))"

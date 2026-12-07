@@ -159,7 +159,7 @@ function FanCard({ card, index, total, selectedIndex, revealed, deck, onSelect }
         opacity: selected ? 1 : selectedIndex === null ? 1 : revealed ? 0.36 : 0.48,
         filter: selected || selectedIndex === null ? "blur(0px)" : "blur(5px)",
       }}
-      transition={reduceMotion ? { duration: 0.01 } : { type: "spring", stiffness: 190, damping: 23, delay: selectedIndex === null ? index * 0.055 : 0 }}
+      transition={reduceMotion ? { duration: 0.01 } : { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: selectedIndex === null ? index * 0.055 : 0 }}
       style={{ zIndex: selected ? 90 : revealed ? 40 + index : index + 1 }}
       onClick={(event) => {
         if ((event.target as HTMLElement).closest("summary")) return;

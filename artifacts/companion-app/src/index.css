@@ -6226,3 +6226,52 @@ html[data-sugar-theme] {
   z-index: 1;
   text-shadow: 0 1px 8px rgb(0 0 0 / .72);
 }
+
+
+/* Final component-wide graphite pass: keep illustration artwork colourful, neutralise UI chrome. */
+.app-shell :is(
+  .glass-card,
+  .glass-panel,
+  .feature-tile,
+  .nav-active-glass,
+  .gradient-red,
+  .gradient-gold,
+  [class*="bg-gradient-to-r"],
+  [class*="bg-gradient-to-br"],
+  [class*="bg-gradient-to-l"],
+  [class*="bg-gradient-to-tr"]
+) {
+  background: var(--sugar-neutral-surface-soft) !important;
+  border-color: var(--sugar-neutral-border) !important;
+  box-shadow: none !important;
+}
+.app-shell :is(
+  .page-credits > header,
+  .page-credits [class*="bg-gradient"],
+  .page-plans [style*="linear-gradient"],
+  .page-settings [style*="linear-gradient"],
+  .shop-page [style*="linear-gradient(118deg"]
+) {
+  background: var(--sugar-neutral-surface) !important;
+  border-color: var(--sugar-neutral-border) !important;
+  color: #ededf0 !important;
+  box-shadow: none !important;
+}
+.app-shell :is(
+  .tarot-primary-button,
+  .tarot-topic-card,
+  .tarot-stage-symbol,
+  .tarot-mark,
+  .tarot-segmented button[aria-pressed="true"],
+  .tarot-filter-row button.is-active,
+  .tarot-deck-option.is-selected,
+  .tarot-reading-summary
+) {
+  background: var(--sugar-neutral-surface-soft) !important;
+  border-color: var(--sugar-neutral-border) !important;
+  box-shadow: none !important;
+  color: #ededf0 !important;
+}
+.app-shell .tarot-deck-option.is-selected :is(strong, small, span, svg) {
+  color: #ededf0 !important;
+}

@@ -22,10 +22,10 @@ html[data-sugar-theme]{--sugar-sheet-bg:#1c1c1e;--sugar-sheet-border:rgb(255 255
 .app-root :is(button,[role="button"]):not(.tarot-fan-card):active{transform:scale(.98)}
 .app-root :is(.font-bold,.font-extrabold,.font-black,.font-semibold){font-weight:500}
 .app-root :is(h1,h2,h3,h4,h5,h6){font-weight:500}
-.app-root :is([class*="uppercase"],[class*="tracking-"]){text-transform:none;letter-spacing:0}
+.app-root [class*="uppercase"]{text-transform:none!important}.app-root :is([class*="tracking-wide"],[class*="tracking-wider"],[class*="tracking-widest"]){letter-spacing:0!important}
 .app-root :is(.text-primary,.text-accent,.text-rose-300,.text-rose-400,.text-pink-300,.text-pink-400,.text-violet-300,.text-purple-300,.text-amber-300,.text-yellow-300,.text-teal-300,.text-sky-300,.text-blue-300){color:var(--sugar-neutral-primary)!important}
 .app-root :is(.text-muted-foreground,[class*="text-muted"]){color:var(--sugar-neutral-secondary)}
-.app-root svg.lucide{width:18px;height:18px;stroke-width:1.5}
+.app-root svg.lucide:not([class*="w-"]):not([class*="h-"]){width:18px;height:18px;stroke-width:1.5}
 .app-root :is(.rounded-full.badge,.badge.rounded-full,[class*="flash-badge"]){border-radius:6px;background:var(--sugar-neutral-raised);color:var(--sugar-neutral-secondary);box-shadow:none}
 .app-root [style*="border:"]{border-color:var(--sugar-neutral-border)!important}
 .app-root .bg-primary{background:#ededed!important}.app-root .text-primary-foreground{color:#111!important}

@@ -215,7 +215,8 @@ export default function TarotPage({ companionId }: { companionId: string }) {
     setPhase("loading");
     setError(null);
     setPreviewReading(false);
-    setSelectedCardIndex(null);\n    setRevealedIndices([]);
+    setSelectedCardIndex(null);
+    setRevealedIndices([]);
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}api/tarot/reading`, {
         method: "POST", headers: { "Content-Type": "application/json" },

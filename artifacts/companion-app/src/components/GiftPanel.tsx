@@ -120,7 +120,7 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
                     <Check className="w-4 h-4" strokeWidth={1.5} />
                   </motion.span>
                 ) : (
-                  <motion.span key="idle" className="text-muted-foreground"><Check className="w-4 h-4" strokeWidth={1.5} /></motion.span>
+                  <motion.span key="idle" className="text-muted-foreground"><GiftIcon className="w-4 h-4" strokeWidth={1.5} /></motion.span>
                 )}
               </AnimatePresence>
               <span className="text-[9px] font-medium" style={{ color: canAfford ? "#ededed" : "inherit" }}>

@@ -10,7 +10,6 @@ import { getGetMeQueryKey } from "@workspace/api-client-react";
 import {
   Package,
   Coins,
-  Package,
   Zap,
   Flame,
   LayoutGrid,
@@ -73,7 +72,7 @@ function ItemArt({
           alt={itemId.replace(/_/g, " ")}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
         <>

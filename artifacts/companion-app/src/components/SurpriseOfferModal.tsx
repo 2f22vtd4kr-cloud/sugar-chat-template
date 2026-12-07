@@ -12,8 +12,8 @@ interface SurpriseOfferModalProps {
 
 const OFFER_PACKAGES = [
   { id: "starter", credits: 50,  stars: 49,  label: "Starter",    badge: null,         popular: false },
-  { id: "boost",   credits: 150, stars: 99,  label: "Boost",      badge: "BEST VALUE",  popular: true  },
-  { id: "mega",    credits: 350, stars: 199, label: "Mega Pack",   badge: "+40% bonus", popular: false },
+  { id: "boost",   credits: 150, stars: 99,  label: "Boost",      badge: null,  popular: true  },
+  { id: "mega",    credits: 350, stars: 199, label: "Mega Pack",   badge: null, popular: false },
 ];
 
 export function SurpriseOfferModal({ trigger, streakDays, onClose }: SurpriseOfferModalProps) {
@@ -90,7 +90,7 @@ export function SurpriseOfferModal({ trigger, streakDays, onClose }: SurpriseOff
             <motion.div
               initial={{ scale: 0, rotate: -20 }}
               animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
               className="text-5xl mx-auto w-fit"
             >
               <Gift className="w-8 h-8 text-muted-foreground" strokeWidth={1.5} />
@@ -121,7 +121,7 @@ export function SurpriseOfferModal({ trigger, streakDays, onClose }: SurpriseOff
                 key={pkg.id}
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 + i * 0.07, type: "spring", stiffness: 280, damping: 24 }}
+                transition={{ delay: 0.2 + i * 0.05, duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 onClick={handleBuy}
                 whileTap={{ scale: 0.98 }}
                 className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left transition-all"

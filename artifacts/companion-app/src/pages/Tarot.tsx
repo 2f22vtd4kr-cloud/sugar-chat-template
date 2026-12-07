@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, BookOpen, ChevronRight, Compass, RotateCcw, Sparkles, Heart, MoonStar, Flame, Waves, BriefcaseBusiness, GitBranch, Flower2, Clock3, House, type LucideIcon } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronRight, Compass, RotateCcw, Sparkles, Star, Heart, MoonStar, Flame, Waves, BriefcaseBusiness, GitBranch, Flower2, Clock3, House, type LucideIcon } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTelegram } from "@/context/TelegramContext";
 import { TAROT_TOPICS, drawCards, type TarotCard, type TarotTopicId } from "@workspace/tarot";

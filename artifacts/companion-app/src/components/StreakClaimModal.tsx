@@ -176,10 +176,8 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
                   <div key={i} className="flex flex-col items-center gap-1.5">
                     <motion.div
                       initial={{ scale: 0.8 }}
-                      animate={{
-                        scale: isCurrent ? [1, 1.1, 1] : 1,
-                      }}
-                      transition={isCurrent ? { duration: 1.5, repeat: Infinity, ease: "easeInOut" } : {}}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
                       className="relative w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold"
                       style={{
                         background: isClaimed
@@ -204,8 +202,8 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
                       {isCurrent && !claimed && (
                         <motion.div
                           className="absolute inset-[-3px] rounded-full border-2 border-primary/50"
-                          animate={{ scale: [1, 1.25, 1], opacity: [0.8, 0, 0.8] }}
-                          transition={{ duration: 1.5, repeat: Infinity }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.16 }}
                         />
                       )}
                     </motion.div>

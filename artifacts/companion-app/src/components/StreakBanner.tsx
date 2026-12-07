@@ -74,13 +74,6 @@ export function StreakBanner() {
       }}
     >
       {/* Animated fire glow */}
-      <motion.div
-        className="absolute left-3 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full pointer-events-none"
-        animate={{ opacity: [0.15, 0.28, 0.15], scale: [1, 1.15, 1] }}
-        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-        style={{ background: isSpecial ? "radial-gradient(circle, rgba(245,158,11,0.6) 0%, transparent 70%)" : "radial-gradient(circle, rgba(225,29,72,0.5) 0%, transparent 70%)" }}
-      />
-
       <div className="relative flex items-center gap-3 px-4 py-3">
         {/* Fire icon */}
         <div className="flex-shrink-0 text-muted-foreground"><Flame className="w-5 h-5" strokeWidth={1.5} /></div>

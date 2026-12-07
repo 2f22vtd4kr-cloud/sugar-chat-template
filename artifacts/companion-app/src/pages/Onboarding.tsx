@@ -69,7 +69,7 @@ function CompanionCard({
           <img
             src={companionPortraitUrl(companion.id, companion.avatarUrl)}
             alt=""
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+            className="h-full w-full object-cover transition-opacity duration-160"
             onError={() => setImgFailed(true)}
           />
         )}

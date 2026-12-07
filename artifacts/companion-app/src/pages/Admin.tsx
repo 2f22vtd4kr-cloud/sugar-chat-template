@@ -416,5 +416,5 @@ function Dashboard({ token }: { token: string }) {
 export default function AdminPage() {
   const [token, setToken] = useState<string | null>(() => sessionStorage.getItem("admin_token"));
 
-  return <AppLayout showNavigation={false}>{token ? <Dashboard token={token} /> : <LoginScreen onLogin={setToken} />}</AppLayout>;
+  return <AppLayout>{token ? <Dashboard token={token} /> : <LoginScreen onLogin={setToken} />}</AppLayout>;
 }

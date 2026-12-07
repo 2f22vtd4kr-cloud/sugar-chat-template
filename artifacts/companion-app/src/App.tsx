@@ -78,7 +78,7 @@ class AppErrorBoundary extends Component<
                 border: "1px solid rgba(225,29,72,0.25)",
               }}
             >
-              <span className="text-3xl">💔</span>
+              <AlertCircle className="w-8 h-8 text-muted-foreground" strokeWidth={1.5} />
             </div>
             <h2 className="font-serif font-bold text-xl text-foreground">
               Something went wrong
@@ -94,9 +94,9 @@ class AppErrorBoundary extends Component<
             }}
             className="px-8 py-3 rounded-2xl text-sm font-semibold text-white"
             style={{
-              background:
-                "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))",
-              boxShadow: "0 0 20px rgba(225,29,72,0.35)",
+              background: "#ededed",
+              color: "#111",
+              boxShadow: "none",
             }}
           >
             Reload App

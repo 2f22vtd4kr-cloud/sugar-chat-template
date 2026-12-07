@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
-import { Flame, Coins } from "lucide-react";
+import { Flame, Coins, CheckCircle2 } from "lucide-react";
 
 interface StreakData {
   streakDays: number;
@@ -46,7 +46,7 @@ export function StreakBanner() {
       qc.invalidateQueries({ queryKey: ["streak"] });
       qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
       const label = data.isMonthlyBonus ? t("streak.monthly_bonus") : data.isWeeklyBonus ? t("streak.weekly_bonus") : `Day ${data.streakDays}!`;
-      toast({ title: `🔥 ${label}`, description: `+${data.rewardCredits} credits added to your balance!` });
+      toast({ title: label, description: `+${data.rewardCredits} credits added to your balance!` });
       setTimeout(() => setJustClaimed(false), 3000);
     } catch {
       toast({ variant: "destructive", title: "Already claimed today" });
@@ -83,13 +83,7 @@ export function StreakBanner() {
 
       <div className="relative flex items-center gap-3 px-4 py-3">
         {/* Fire icon */}
-        <motion.div
-          animate={{ rotate: [-4, 4, -4], scale: [1, 1.08, 1] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          className="flex-shrink-0 text-2xl select-none"
-        >
-          🔥
-        </motion.div>
+        <div className="flex-shrink-0 text-muted-foreground"><Flame className="w-5 h-5" strokeWidth={1.5} /></div>
 
         {/* Text */}
         <div className="flex-1 min-w-0">
@@ -154,7 +148,7 @@ export function StreakBanner() {
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
               className="text-xl"
             >
-              ✅
+              <CheckCircle2 className="w-5 h-5 text-muted-foreground" strokeWidth={1.5} />
             </motion.div>
           ) : (
             <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }}

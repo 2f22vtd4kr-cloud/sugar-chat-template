@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
-import { Zap, X, Gift } from "lucide-react";
+import { Zap, X, Gift, Flame, Heart, CheckCircle2, Star } from "lucide-react";
 
 interface WeekDay {
   dayOffset: number;
@@ -126,7 +126,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               className="text-4xl mx-auto w-fit"
             >
-              🔥
+              <Flame className="w-8 h-8 text-muted-foreground" strokeWidth={1.5} />
             </motion.div>
             <h2 className="font-serif font-bold text-xl text-white mt-2">
               {t("streak.modal_title")}
@@ -146,7 +146,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
               className="flex items-center gap-2 px-3 py-2 rounded-xl"
               style={{ background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.25)" }}
             >
-              <span className="text-base flex-shrink-0">💔</span>
+              <Heart className="w-4 h-4 flex-shrink-0 text-muted-foreground" strokeWidth={1.5} />
               <p className="text-[11px] text-yellow-300/80 leading-snug">
                 {t("streak.broken_reset", { count: streak.streakDays })}
               </p>
@@ -212,7 +212,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
 
                     <div className="text-center">
                       <div className={`text-[9px] font-bold ${isCurrent ? (day.isBonusDay ? "text-yellow-400" : "text-primary") : isClaimed ? "text-white/60" : "text-white/25"}`}>
-                        {day.isBonusDay ? "⭐" : <Zap className="w-2 h-2 mx-auto" />}
+                        {day.isBonusDay ? <Star className="w-3 h-3 mx-auto" strokeWidth={1.5} /> : <Zap className="w-3 h-3 mx-auto" strokeWidth={1.5} />}
                       </div>
                       <div className={`text-[9px] leading-tight ${isCurrent ? "text-white/80" : "text-white/30"}`}>
                         {t("streak.day_n", { n: day.dayOffset })}
@@ -233,7 +233,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
                 exit={{ scale: 0, opacity: 0 }}
                 className="text-center space-y-1"
               >
-                <p className="text-3xl">🎉</p>
+                <CheckCircle2 className="w-7 h-7 mx-auto text-muted-foreground" strokeWidth={1.5} />
                 <p className="font-serif font-bold text-white">{t("streak.claimed_success", { count: streak.nextRewardCredits })}</p>
               </motion.div>
             )}
@@ -248,12 +248,12 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
               className="flex items-center gap-2 px-3 py-2 rounded-xl"
               style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}
             >
-              <span className="text-lg">{streak.nextMilestone.emoji}</span>
+              <Star className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
               <div className="flex-1">
                 <p className="text-[11px] text-white/40 uppercase tracking-wider">{t("streak.next_milestone")}</p>
                 <p className="text-xs text-white/70 font-medium">
                   {streak.nextMilestone.label} — {t("streak.days_left", { count: streak.nextMilestone.daysLeft })}
-                  {streak.nextMilestone.hasGift && <span className="ml-1 text-primary">🎁</span>}
+                  {streak.nextMilestone.hasGift && <Gift className="inline w-3 h-3 ml-1 text-muted-foreground" strokeWidth={1.5} />}
                 </p>
               </div>
               <div className="text-right">

@@ -48,7 +48,6 @@ export default function TarotHome() {
               {companionList.map((companion, index) => (
                 <motion.button key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .045, type: "spring", stiffness: 260, damping: 25 }} whileTap={{ scale: .97 }} onClick={() => navigate(`/tarot/${companion.id}?deck=${deck}`)} className="tarot-companion-card group">
                   <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} loading={index > 3 ? "lazy" : "eager"} data-glisse-backdrop="" />
-                                    <span className="tarot-companion-overlay" />
                   <span className="tarot-companion-copy"><strong>{companion.name}</strong><small>{companion.personality}</small></span>
                 </motion.button>
               ))}

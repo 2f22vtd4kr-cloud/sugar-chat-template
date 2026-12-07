@@ -5624,3 +5624,16 @@ html[data-sugar-theme="white"] .page-credits [data-slot="card"] button {
 .page-shop .flash-pulse, .shop-page .flash-pulse, .page-credits .animate-pulse {
   animation: none !important;
 }
+
+/* Ensure the larger edge-framing objects are not clipped by the legacy 29vw cap. */
+.app-root > .app-floating-objects { opacity: .78; }
+html.light .app-root > .app-floating-objects { opacity: .66; }
+@media (max-width: 520px) {
+  .app-floating-object { max-width: none !important; max-height: none !important; opacity: .58 !important; }
+  .app-floating-object[data-object-index="0"], .app-floating-object[data-object-index="1"],
+  .app-floating-object[data-object-index="4"], .app-floating-object[data-object-index="5"] {
+    width: clamp(112px, 34vw, 156px) !important; height: clamp(112px, 34vw, 156px) !important;
+  }
+  .app-root > .app-floating-objects { opacity: .76; }
+  html.light .app-root > .app-floating-objects { opacity: .62; }
+}

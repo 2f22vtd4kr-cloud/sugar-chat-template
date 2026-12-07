@@ -15,6 +15,25 @@ const suitFile: Record<NonNullable<TarotCard["suit"]>, string> = {
   pentacles: "pents",
 };
 
+/** Generated preview cards take precedence; all other classic cards retain the public-domain RWS scans. */
+const generatedTarotCards: Record<string, string> = {
+  "classic:The Star": "classic-the-star.png",
+  "classic:The Hermit": "classic-the-hermit.png",
+  "classic:The Magician": "classic-the-magician.png",
+  "modern:The Moon": "modern-the-moon.png",
+  "modern:The Lovers": "modern-the-lovers.png",
+  "modern:The Tower": "modern-the-tower.png",
+};
+
+export function generatedTarotArtworkSrc(card: TarotCard, deck: "classic" | "modern") {
+  const file = generatedTarotCards[`${deck}:${card.name}`];
+  return file ? `${import.meta.env.BASE_URL}tarot/generated/${file}` : undefined;
+}
+
+export function tarotCardBackSrc(deck: "classic" | "modern") {
+  return `${import.meta.env.BASE_URL}tarot/generated/${deck}-card-back.png`;
+}
+
 /** Rider–Waite–Smith (1909, public domain) scans, resized into /public/tarot/rws. */
 export function tarotArtworkSrc(card: TarotCard) {
   const base = `${import.meta.env.BASE_URL}tarot/rws/`;
@@ -115,9 +134,12 @@ function ModernTarotArt({ card }: { card: TarotCard }) {
 }
 
 export function TarotArtwork({ card, deck = "classic", className }: TarotArtworkProps) {
+  const generatedSrc = generatedTarotArtworkSrc(card, deck);
   return (
     <span className={cn("tarot-art", `tarot-art-${deck}`, className)}>
-      {deck === "classic" ? (
+      {generatedSrc ? (
+        <img src={generatedSrc} alt={card.name} loading="lazy" decoding="async" draggable={false} />
+      ) : deck === "classic" ? (
         <img src={tarotArtworkSrc(card)} alt={card.name} loading="lazy" decoding="async" draggable={false} />
       ) : (
         <ModernTarotArt card={card} />

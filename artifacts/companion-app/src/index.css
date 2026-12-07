@@ -5781,3 +5781,45 @@ html[data-sugar-theme="white"] .feature-tile:nth-child(2) {
     pointer-events: none;
   }
 }
+
+
+/* White theme: give the Tarot controls and topic cards their own readable light-surface palette. */
+html[data-sugar-theme="white"] .tarot-page .tarot-segmented {
+  background: rgba(83, 20, 43, 0.055);
+  border: 1px solid rgba(112, 35, 61, 0.12);
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-segmented button {
+  color: rgba(54, 25, 37, 0.78);
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-segmented button[aria-pressed="true"] {
+  border-color: rgba(153, 1, 0, 0.22);
+  background: rgba(153, 1, 0, 0.085);
+  color: #541d2c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(92, 18, 43, 0.06);
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-segmented small {
+  color: rgba(69, 43, 53, 0.68);
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-topic-card {
+  border: 1px solid rgba(112, 35, 61, 0.15);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(250, 235, 239, 0.84));
+  color: #541d2c;
+  box-shadow: 0 10px 24px rgba(92, 18, 43, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-topic-card > strong {
+  color: #451a29;
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-topic-card > small {
+  color: rgba(69, 43, 53, 0.72);
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-topic-index,
+html[data-sugar-theme="white"] .tarot-page .tarot-topic-arrow {
+  color: rgba(69, 43, 53, 0.58);
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-topic-emoji {
+  color: #a52b50;
+}
+html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
+  border-color: rgba(153, 1, 0, 0.3);
+  background: linear-gradient(145deg, #fff, rgba(250, 224, 231, 0.96));
+}

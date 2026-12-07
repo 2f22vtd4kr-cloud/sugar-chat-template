@@ -46,34 +46,34 @@
   --opaque-button-border-intensity: 9;
   --elevate-1: rgba(255, 255, 255, 0.04);
   --elevate-2: rgba(255, 255, 255, 0.09);
-  --background: 340 30% 4%;
-  --foreground: 350 15% 93%;
-  --border: 340 22% 12%;
-  --input: 340 22% 12%;
-  --ring: 348 83% 51%;
-  --card: 340 25% 7%;
-  --card-foreground: 350 15% 93%;
-  --card-border: 340 22% 14%;
-  --sidebar: 340 25% 7%;
-  --sidebar-foreground: 350 15% 93%;
-  --sidebar-border: 340 22% 14%;
-  --sidebar-primary: 348 83% 51%;
+  --background: 0 0% 0%;
+  --foreground: 0 0% 95%;
+  --border: 0 0% 18%;
+  --input: 0 0% 16%;
+  --ring: 0 0% 72%;
+  --card: 0 0% 8%;
+  --card-foreground: 0 0% 95%;
+  --card-border: 0 0% 18%;
+  --sidebar: 0 0% 6%;
+  --sidebar-foreground: 0 0% 95%;
+  --sidebar-border: 0 0% 18%;
+  --sidebar-primary: 0 0% 92%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 340 22% 14%;
-  --sidebar-accent-foreground: 350 15% 93%;
-  --sidebar-ring: 348 83% 51%;
-  --popover: 340 25% 7%;
-  --popover-foreground: 350 15% 93%;
-  --popover-border: 340 22% 14%;
-  --primary: 348 83% 51%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 340 22% 12%;
-  --secondary-foreground: 350 15% 93%;
-  --muted: 340 20% 14%;
-  --muted-foreground: 340 12% 55%;
-  --accent: 351 88% 62%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 80% 60%;
+  --sidebar-accent: 0 0% 16%;
+  --sidebar-accent-foreground: 0 0% 95%;
+  --sidebar-ring: 0 0% 72%;
+  --popover: 0 0% 9%;
+  --popover-foreground: 0 0% 95%;
+  --popover-border: 0 0% 18%;
+  --primary: 0 0% 93%;
+  --primary-foreground: 0 0% 7%;
+  --secondary: 0 0% 13%;
+  --secondary-foreground: 0 0% 95%;
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 64%;
+  --accent: 0 0% 22%;
+  --accent-foreground: 0 0% 95%;
+  --destructive: 0 58% 56%;
   --destructive-foreground: 0 0% 100%;
   --app-font-sans: "Figtree", "Inter", sans-serif;
   --app-font-serif: "Archivo", "Inter", sans-serif;
@@ -83,21 +83,14 @@
   --shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.7);
   --shadow-md: 0px 8px 16px 0px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0px 16px 32px 0px rgba(0, 0, 0, 0.8);
-  --glow-red: 0 0 20px rgba(225, 29, 72, 0.45);
-  --glow-red-lg:
-    0 0 40px rgba(225, 29, 72, 0.28), 0 0 80px rgba(225, 29, 72, 0.12);
-  --glow-gold: 0 0 18px rgba(245, 158, 11, 0.5);
-  --glow-purple: 0 0 20px rgba(168, 85, 247, 0.4);
-  --lg-bg: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.09),
-    rgba(255, 255, 255, 0.025) 55%,
-    rgba(255, 255, 255, 0.05)
-  );
-  --lg-blur: blur(34px) saturate(190%);
+  --glow-red: none;
+  --glow-red-lg: none;
+  --glow-gold: none;
+  --glow-purple: none;
+  --lg-bg: #1c1c1e;
+  --lg-blur: none;
   --lg-border: 1px solid rgba(255, 255, 255, 0.075);
-  --lg-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --lg-shadow: none;
   --tarot-ink: #0d0b12;
   --tarot-paper: #f4f0ea;
   --tarot-rose: #ed7690;

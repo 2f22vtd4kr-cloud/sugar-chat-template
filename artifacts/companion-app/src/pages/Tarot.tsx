@@ -140,24 +140,51 @@ function CardFace({ card, deck }: { card: DrawnCard; deck: DeckStyle }) {
   );
 }
 
-function FlipCard({ card, delay, mode, deck, onFlipComplete }: { card: DrawnCard; delay: number; mode: RevealMode; deck: DeckStyle; onFlipComplete: () => void }) {
-  const [flipped, setFlipped] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const { haptic } = useTelegram();
-  const reveal = () => {
-    if (flipped) return;
-    haptic("medium");
-    setFlipped(true);
-    window.setTimeout(onFlipComplete, 580);
-  };
-
+function FanCard({ card, index, total, selectedIndex, revealed, deck, onSelect }: { card: DrawnCard; index: number; total: number; selectedIndex: number | null; revealed: boolean; deck: DeckStyle; onSelect: (index: number) => void }) {
+  const offset = index - (total - 1) / 2;
+  const selected = selectedIndex === index;
+  const meaning = card.reversed ? card.meaningReversed : card.meaningUpright;
   return (
-    <motion.div role="button" tabIndex={0} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.45, ease: [0.22, 1, 0.36, 1] }} onClick={() => { if (mode === "turn") reveal(); }} onKeyDown={(event) => { if (event.target instanceof HTMLElement && event.target.closest("summary")) return; if ((event.key === "Enter" || event.key === " ") && mode === "scratch") { event.preventDefault(); reveal(); } else if ((event.key === "Enter" || event.key === " ") && mode === "turn") { event.preventDefault(); reveal(); } }} className="tarot-flip-card" style={{ perspective: 1000 }} aria-label={flipped ? `${card.name}, ${card.reversed ? "reversed" : "upright"}, ${card.position}` : mode === "scratch" ? `Scratch to reveal ${card.position} card; press enter to reveal it` : `Turn over the ${card.position} card`}>
-      <motion.div className="tarot-flip-inner" animate={{ rotateY: flipped ? 180 : 0 }} transition={{ duration: 0.58, ease: [0.2, 0.8, 0.2, 1] }}>
-        <div className="tarot-flip-side tarot-flip-back"><CardBack mode={mode} progress={progress} onProgress={setProgress} onScratchComplete={reveal} revealed={flipped} /></div>
-        <div className="tarot-flip-side tarot-flip-front"><CardFace card={card} deck={deck} /></div>
+    <motion.div
+      role="button"
+      tabIndex={0}
+      aria-pressed={selected}
+      aria-label={revealed ? `${card.name}, ${card.position}, ${card.reversed ? "reversed" : "upright"}` : `Draw ${card.position} card`}
+      className={`tarot-fan-card ${selected ? "is-selected" : ""} ${revealed ? "is-revealed" : ""}`}
+      initial={{ opacity: 0, y: 42, scale: 0.82 }}
+      animate={{
+        x: selected ? 0 : offset * (total === 5 ? 43 : 50),
+        y: selected ? -54 : Math.abs(offset) * 7,
+        rotate: selected ? 0 : offset * (total === 5 ? 7 : 9),
+        scale: selected ? 1.14 : revealed ? 0.78 : 1,
+        opacity: selected ? 1 : selectedIndex === null ? 1 : revealed ? 0.36 : 0.48,
+        filter: selected || selectedIndex === null ? "blur(0px)" : "blur(5px)",
+      }}
+      transition={{ type: "spring", stiffness: 190, damping: 23, delay: selectedIndex === null ? index * 0.055 : 0 }}
+      style={{ zIndex: selected ? 90 : revealed ? 40 + index : index + 1 }}
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest("summary")) return;
+        onSelect(index);
+      }}
+      onKeyDown={(event) => {
+        if ((event.target as HTMLElement).closest("summary")) return;
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(index); }
+      }}
+    >
+      <motion.div className="tarot-fan-card-inner" animate={{ rotateY: revealed ? 180 : 0 }} transition={{ duration: 0.68, ease: [0.18, 0.78, 0.22, 1] }}>
+        <div className="tarot-fan-card-side tarot-fan-card-back"><CardBack mode="turn" progress={0} onProgress={() => undefined} onScratchComplete={() => undefined} revealed={revealed} /></div>
+        <div className="tarot-fan-card-side tarot-fan-card-front"><CardFace card={card} deck={deck} /></div>
       </motion.div>
+      {!revealed && <span className="tarot-fan-card-index">{String(index + 1).padStart(2, "0")}</span>}
     </motion.div>
+  );
+}
+
+function FanSpread({ cards, deck, selectedIndex, revealedIndices, onSelect }: { cards: DrawnCard[]; deck: DeckStyle; selectedIndex: number | null; revealedIndices: number[]; onSelect: (index: number) => void }) {
+  return (
+    <div className={`tarot-card-spread tarot-fan-spread ${cards.length === 5 ? "is-five" : "is-three"} ${selectedIndex !== null ? "has-selection" : ""}`}>
+      {cards.map((card, index) => <FanCard key={`${card.name}-${index}`} card={card} index={index} total={cards.length} selectedIndex={selectedIndex} revealed={revealedIndices.includes(index)} deck={deck} onSelect={onSelect} />)}
+    </div>
   );
 }
 
@@ -171,11 +198,11 @@ export default function TarotPage({ companionId }: { companionId: string }) {
   const [error, setError] = useState<string | null>(null);
   const [previewReading, setPreviewReading] = useState(false);
   const recentPreviewSpreads = useRef<string[]>([]);
-  const [flippedCount, setFlippedCount] = useState(0);
+  const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);\n  const [revealedIndices, setRevealedIndices] = useState<number[]>([]);
   const [spreadCount, setSpreadCount] = useState<3 | 5>(3);
   const [revealMode, setRevealMode] = useState<RevealMode>("turn");
   const companionName = result?.companionName ?? formatName(companionId);
-  const allFlipped = result ? flippedCount >= result.cards.length : false;
+  const allFlipped = result ? revealedIndices.length >= result.cards.length : false;
   const createPreviewReading = (topicId: TarotTopicId) => {
     const reading = makeLocalReading(companionId, topicId, spreadCount, new Set(recentPreviewSpreads.current));
     recentPreviewSpreads.current = [...recentPreviewSpreads.current, reading.cards.map((card) => card.name).sort().join("|")].slice(-10);
@@ -188,7 +215,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
     setPhase("loading");
     setError(null);
     setPreviewReading(false);
-    setFlippedCount(0);
+    setSelectedCardIndex(null);\n    setRevealedIndices([]);
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}api/tarot/reading`, {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -207,7 +234,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
 
   const reset = () => {
     haptic("light");
-    setPhase("topic"); setSelectedTopic(null); setResult(null); setFlippedCount(0); setError(null);
+    setPhase("topic"); setSelectedTopic(null); setResult(null); setSelectedCardIndex(null); setRevealedIndices([]); setError(null);
   };
 
   return (
@@ -241,10 +268,27 @@ export default function TarotPage({ companionId }: { companionId: string }) {
           {phase === "reveal" && result && <motion.section key="reveal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="tarot-stage tarot-reading-stage">
             <div className="tarot-reading-title"><div><p className="tarot-eyebrow">{deck === "classic" ? "Classic symbolism · original art" : "Afterglow · contemporary color study"}</p><h2 className="font-serif text-3xl">{result.topicLabel}</h2><p>{companionName} laid the cards with you. Turn each when it feels right.</p></div><button className="tarot-back-link" onClick={() => setPhase("topic")}><ArrowLeft size={15} /> Change question</button></div>
             {previewReading && <p className="tarot-preview-note" role="status">Local preview reading · no AI or account connection required</p>}
-            <div className={`tarot-card-spread ${result.cards.length === 5 ? "is-five" : "is-three"}`}>
-              {result.cards.map((card, index) => <FlipCard key={`${card.name}-${index}`} card={card} delay={index * .12} mode={revealMode} deck={deck} onFlipComplete={() => setFlippedCount((count) => Math.min(result.cards.length, count + 1))} />)}
-            </div>
-            <p className="tarot-reveal-hint">{revealMode === "turn" ? "Tap each card to turn it" : "Use a slow, circular motion to brush off the foil · Enter also reveals"}</p>
+            <FanSpread cards={result.cards} deck={deck} selectedIndex={selectedCardIndex} revealedIndices={revealedIndices} onSelect={(index) => {
+              haptic("medium");
+              setSelectedCardIndex(index);
+              window.setTimeout(() => setRevealedIndices((current) => current.includes(index) ? current : [...current, index]), 720);
+            }} />
+            <p className="tarot-reveal-hint">{selectedCardIndex === null ? "Choose a card from the hand" : "The chosen card is drawn forward · choose another to continue"}</p>
+            <AnimatePresence mode="wait">
+              {selectedCardIndex !== null && revealedIndices.includes(selectedCardIndex) && (() => {
+                const card = result.cards[selectedCardIndex];
+                const longRead = getCardLongRead(card, card.reversed);
+                return <motion.section key={`reading-${selectedCardIndex}`} initial={{ opacity: 0, y: 22, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: 10, filter: "blur(6px)" }} transition={{ duration: 0.55, ease: [0.2, 0.75, 0.2, 1] }} className="tarot-selected-reading">
+                  <p className="tarot-eyebrow">{card.position} · {card.reversed ? "Reversed" : "Upright"}</p>
+                  <h3 className="font-serif text-2xl">{card.name}</h3>
+                  <p className="tarot-selected-meaning">{card.reversed ? card.meaningReversed : card.meaningUpright}</p>
+                  <div className="tarot-selected-keywords">{card.keywords.map((word) => <span key={word}>{word}</span>)}</div>
+                  <p>{longRead.symbolism}</p>
+                  <p>{longRead.reading}</p>
+                  <p className="tarot-selected-reflection">{longRead.reflection}</p>
+                </motion.section>;
+              })()}
+            </AnimatePresence>
             <AnimatePresence>{allFlipped && <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="tarot-reading-summary">
               <div className="tarot-reading-summary-heading"><Sparkles size={16} /><div><p className="tarot-eyebrow">The thread between the cards</p><h3 className="font-serif text-xl">A reading to sit with</h3></div>{result.affinityGain > 0 && <span className="tarot-bond-pill">+{result.affinityGain} bond</span>}</div>
               <p className="tarot-reading-text">{result.readingText.replace(/\*\*(.*?)\*\*/g, "$1").replace(/\*(.*?)\*/g, "$1")}</p>

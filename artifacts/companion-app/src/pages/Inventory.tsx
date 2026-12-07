@@ -15,6 +15,7 @@ interface InventoryItem {
   itemId: string;
   itemName: string;
   creditsCost: number;
+  starsCost?: number;
   isGifted: boolean;
   giftedToCompanionId: string | null;
   giftedAt: string | null;
@@ -187,7 +188,7 @@ export default function InventoryPage() {
                           <div className="px-3.5 pb-3.5 flex flex-col gap-2">
                           <div>
                             <p className="font-semibold text-sm text-foreground leading-tight">{item.itemName}</p>
-                            <p className="text-[10px] text-muted-foreground mt-0.5">{item.creditsCost} cr</p>
+                            <p className="text-[10px] text-muted-foreground mt-0.5">{item.starsCost ? `${item.starsCost} ⭐` : `${item.creditsCost} cr`}</p>
                           </div>
                           <button
                             onClick={() => { haptic("medium"); setGiftingItem(item); }}

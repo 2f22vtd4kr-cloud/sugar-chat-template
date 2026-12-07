@@ -3,7 +3,7 @@ import type { ConversationWithMessages, Message } from "@workspace/api-client-re
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Heart, MessageSquare, ExternalLink, Image as ImageIcon, Sparkles, Sun, Moon, X } from "lucide-react";
+import { ArrowLeft, Heart, MessageSquare, ExternalLink, Image as ImageIcon, Compass, Sun, Moon, X } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
@@ -35,13 +35,13 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
       {!isUser && (
         <img src={avatarUrl} alt="companion"
           className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border"
-          style={{ borderColor: "rgba(225,29,72,0.3)" }} />
+          style={{ borderColor: "rgba(255,255,255,0.12)" }} />
       )}
       <div
         className={`max-w-[75%] rounded-2xl overflow-hidden ${isUser ? "rounded-br-sm" : "rounded-bl-sm"}`}
         style={isUser
-          ? { background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }
-          : { background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.08)" }}
+          ? { background: "#29292c" }
+          : { background: "#1c1c1e", border: "1px solid rgba(255,255,255,0.08)" }}
       >
         {isImage && message.mediaUrl ? (
           <div className="relative">
@@ -177,11 +177,6 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         />
       )}
 
-      {/* Ambient glow */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden>
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[500px] h-[300px] opacity-[0.05] rounded-full"
-          style={{ background: "radial-gradient(circle, hsl(348 76% 49%) 0%, transparent 70%)", filter: "blur(80px)" }} />
-      </div>
 
       {/* Companion moodboard — reopened from the chat avatar */}
       <AnimatePresence>
@@ -193,7 +188,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           >
             <motion.div
-              className="relative w-full max-w-sm aspect-[.72] max-h-[82dvh] overflow-hidden rounded-[30px] border border-white/20 bg-[#140910] shadow-2xl"
+              className="relative w-full max-w-sm aspect-[.72] max-h-[82dvh] overflow-hidden rounded-2xl border border-white/10 bg-[#1c1c1e]"
               role="dialog" aria-modal="true" aria-label={`${conversation.companion.name} moodboard`}
               onClick={(event) => event.stopPropagation()}
               initial={{ opacity: 0, y: 18, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }}
@@ -208,7 +203,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
                 <X className="h-4 w-4" />
               </button>
               <div className="absolute bottom-4 left-4 right-4 z-10 pointer-events-none">
-                <p className="font-serif text-2xl font-semibold text-white drop-shadow-lg">{conversation.companion.name}</p>
+                <p className="font-serif text-2xl font-medium text-white">{conversation.companion.name}</p>
                 <p className="mt-1 text-xs text-white/75">A closer look at their world</p>
               </div>
             </motion.div>
@@ -233,10 +228,10 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               onClick={() => { haptic("light"); setMoodBoardOpen(true); }} aria-label={`Open ${conversation?.companion.name} moodboard`}>
               <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt=""
-                className="w-9 h-9 rounded-full object-cover border-2" style={{ borderColor: "rgba(225,29,72,0.4)" }} />
+                className="w-9 h-9 rounded-full object-cover border-2" style={{ borderColor: "rgba(255,255,255,0.12)" }} />
               <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center"
-                style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>
-                <Heart className="w-2 h-2 text-white fill-white" />
+                style={{ background: "#242426" }}>
+                <Heart className="w-2 h-2 text-muted-foreground fill-current" />
               </span>
             </button>
             <div className="flex-1 min-w-0">
@@ -247,10 +242,10 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
                     className="h-full rounded-full"
                     animate={{ width: `${Math.min(affinity, 100)}%` }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    style={{ background: "linear-gradient(90deg, hsl(348 76% 40%), hsl(351 88% 62%))" }}
+                    style={{ background: "#a1a1a6" }}
                   />
                 </div>
-                <span className="text-[10px] font-medium" style={{ color: "hsl(348 76% 65%)" }}>
+                <span className="text-[10px] font-medium" style={{ color: "#a1a1a6" }}>
                   {t("conversations.affinity_label")} {affinity}
                 </span>
               </div>
@@ -314,15 +309,15 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           <button
             onClick={() => { haptic("medium"); navigate(`/tarot/${companionId}`); }}
             className="flex items-center gap-1.5 px-3 h-11 rounded-2xl font-semibold text-sm shrink-0"
-            style={{ background: "rgba(168,85,247,0.15)", border: "1px solid rgba(168,85,247,0.3)", color: "rgba(216,180,254,0.9)" }}
+            style={{ background: "#242426", border: "1px solid rgba(255,255,255,0.08)", color: "#ededed" }}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Compass className="w-3.5 h-3.5" strokeWidth={1.5} />
             Tarot
           </button>
           <Button
             onClick={handleContinueInBot}
             className="morph-press flex-1 h-11 rounded-2xl font-semibold text-sm gap-2"
-            style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 24px rgba(225,29,72,0.3)" }}
+            style={{ background: "#29292c", boxShadow: "none" }}
           >
             <ExternalLink className="w-4 h-4" />
             Continue in Telegram

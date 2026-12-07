@@ -35,8 +35,8 @@ function CompanionAvatar({ src, name }: { src: string; name: string }) {
 
   if (failed) {
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-rose-950 via-black to-rose-900">
-        <div className="text-4xl font-serif font-bold text-white/90 drop-shadow-[0_0_18px_rgba(244,63,94,0.45)]">{initials}</div>
+      <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-[#1c1c1e]">
+        <div className="text-4xl font-serif font-medium text-[#ededed]">{initials}</div>
         
       </div>
     );
@@ -66,9 +66,9 @@ export default function Companions() {
 
   return (
     <AppLayout>
-      <div className="page-companions p-4 pt-8 space-y-5">
+      <div className="page-companions p-6 pt-8 space-y-5">
         <motion.header initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-1">
-          <h1 className="text-3xl font-serif text-gradient-red">{t("companions.title")}</h1>
+          <h1 className="text-3xl font-serif text-foreground">{t("companions.title")}</h1>
           
         </motion.header>
 

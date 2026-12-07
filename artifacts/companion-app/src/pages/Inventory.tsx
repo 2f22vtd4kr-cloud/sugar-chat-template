@@ -109,18 +109,13 @@ export default function InventoryPage() {
             
           </div>
           <div className="ml-auto flex items-center gap-1 px-2.5 py-1 rounded-xl"
-            style={{ background: "rgba(225,29,72,0.10)", border: "1px solid rgba(225,29,72,0.2)" }}>
-            <Package className="w-3 h-3" style={{ color: "hsl(348 76% 65%)" }} />
-            <span className="text-xs font-bold" style={{ color: "hsl(348 76% 65%)" }}>{ownedItems.length}</span>
+            style={{ background: "#242426", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <Package className="w-3 h-3 text-muted-foreground" />
+            <span className="text-xs font-medium text-muted-foreground">{ownedItems.length}</span>
           </div>
         </header>
 
         <div className="flex-1 px-4 py-4 space-y-6 pb-24">
-          {/* Ambient glow */}
-          <div className="fixed inset-0 pointer-events-none -z-10">
-            <div className="absolute top-20 left-1/2 -translate-x-1/2 w-80 h-80 opacity-[0.04] rounded-full"
-              style={{ background: "radial-gradient(circle, hsl(348 76% 49%) 0%, transparent 70%)", filter: "blur(60px)" }} />
-          </div>
 
           {isLoading ? (
             <div className="grid grid-cols-2 gap-3">
@@ -144,8 +139,8 @@ export default function InventoryPage() {
               </div>
               <button
                 onClick={() => navigate("/shop")}
-                className="px-6 py-2.5 rounded-2xl text-sm font-semibold text-white"
-                style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 20px rgba(225,29,72,0.35)" }}
+                className="px-6 py-2.5 rounded-2xl text-sm font-medium text-[#ededed]"
+                style={{ background: "#29292c", boxShadow: "none" }}
               >
                 {t("inventory.go_shop")}
               </button>
@@ -155,7 +150,7 @@ export default function InventoryPage() {
               {/* Owned items */}
               {ownedItems.length > 0 && (
                 <section>
-                  <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground/70 mb-3">
+                  <h2 className="text-xs font-medium text-muted-foreground mb-3">
                     {t("inventory.owned")} ({ownedItems.length})
                   </h2>
                   <div className="grid grid-cols-2 gap-3">
@@ -173,7 +168,7 @@ export default function InventoryPage() {
                       >
                         <div className="flex flex-col gap-3">
                           <ItemVisual itemId={item.itemId} />
-                          <div className="px-3.5 pb-3.5 flex flex-col gap-2">
+                          <div className="px-4 pb-4 flex flex-col gap-2">
                           <div>
                             <p className="font-semibold text-sm text-foreground leading-tight">{item.itemName}</p>
                             <p className="text-[10px] text-muted-foreground mt-0.5">{item.creditsCost} cr</p>
@@ -182,9 +177,9 @@ export default function InventoryPage() {
                             onClick={() => { haptic("medium"); setGiftingItem(item); }}
                             className="flex items-center justify-center gap-1.5 w-full py-1.5 rounded-xl text-xs font-semibold transition-colors"
                             style={{
-                              background: "rgba(225,29,72,0.12)",
-                              border: "1px solid rgba(225,29,72,0.25)",
-                              color: "hsl(348 76% 65%)",
+                              background: "#242426",
+                              border: "1px solid rgba(255,255,255,0.08)",
+                              color: "#ededed",
                             }}
                           >
                             <Gift className="w-3 h-3" />
@@ -247,7 +242,7 @@ export default function InventoryPage() {
                 exit={{ y: "100%", scale: 0.97 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="w-full max-w-md rounded-t-3xl overflow-hidden"
-                style={{ background: "#0e0408", border: "1px solid rgba(225,29,72,0.25)", borderBottom: "none" }}
+                style={{ background: "#1c1c1e", border: "1px solid rgba(255,255,255,0.08)", borderBottom: "none" }}
               >
                 <div className="w-10 h-1 rounded-full mx-auto mt-3 mb-4"
                   style={{ background: "rgba(255,255,255,0.15)" }} />
@@ -283,11 +278,11 @@ export default function InventoryPage() {
                             src={companionPortraitUrl(conv.companion.id, conv.companion.avatarUrl)}
                             alt={conv.companion.name}
                             className="w-9 h-9 rounded-full object-cover border-2"
-                            style={{ borderColor: selectedCompanion === conv.companionId ? "rgba(225,29,72,0.5)" : "rgba(255,255,255,0.1)" }}
+                            style={{ borderColor: "rgba(255,255,255,0.12)" }}
                           />
                           <span className="font-medium text-sm">{conv.companion.name}</span>
                           {selectedCompanion === conv.companionId && (
-                            <CheckCircle2 className="ml-auto w-4 h-4 flex-shrink-0" style={{ color: "hsl(348 76% 65%)" }} />
+                            <CheckCircle2 className="ml-auto w-4 h-4 flex-shrink-0 text-muted-foreground" />
                           )}
                         </button>
                       ))}
@@ -298,7 +293,7 @@ export default function InventoryPage() {
                     <button
                       onClick={() => { setGiftingItem(null); setSelectedCompanion(null); }}
                       className="flex-1 h-11 rounded-2xl font-semibold text-sm"
-                      style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}
+                      style={{ background: "#242426", border: "1px solid rgba(255,255,255,0.08)" }}
                     >
                       {t("inventory.cancel")}
                     </button>
@@ -309,10 +304,10 @@ export default function InventoryPage() {
                         haptic("medium");
                         giftMutation.mutate({ inventoryId: giftingItem.id, companionId: selectedCompanion });
                       }}
-                      className="flex-1 h-11 rounded-2xl font-semibold text-sm text-white disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="flex-1 h-11 rounded-2xl font-medium text-sm text-[#ededed] disabled:opacity-50 flex items-center justify-center gap-2"
                       style={{
-                        background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))",
-                        boxShadow: "0 0 20px rgba(225,29,72,0.35)",
+                        background: "#29292c",
+                        boxShadow: "none",
                       }}
                     >
                       {giftMutation.isPending ? (

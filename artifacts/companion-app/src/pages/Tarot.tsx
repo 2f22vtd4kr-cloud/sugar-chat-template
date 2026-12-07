@@ -124,7 +124,6 @@ function CardBack({ mode, progress, onProgress, onScratchComplete, revealed }: {
 const topicMarks: LucideIcon[] = [Heart, Flame, BriefcaseBusiness, Compass, GitBranch, Flower2, Waves, Clock3, MoonStar, House];
 function CardFace({ card, deck }: { card: DrawnCard; deck: DeckStyle }) {
   const meaning = card.reversed ? card.meaningReversed : card.meaningUpright;
-  const symbolism = getCardLongRead(card, card.reversed);
   return (
     <div className={`tarot-card-face tarot-card-face-${deck} suit-${card.suit ?? "major"}`}>
       <div className="tarot-card-face-rule" />
@@ -135,7 +134,6 @@ function CardFace({ card, deck }: { card: DrawnCard; deck: DeckStyle }) {
       </div>
       <h3>{card.name}{card.reversed ? <span className="tarot-reversed-label"> · reversed</span> : null}</h3>
       <p className="tarot-card-short-meaning">{meaning}</p>
-      <details className="tarot-card-lore"><summary><BookOpen size={13} /> Open the long read</summary><p>{symbolism.symbolism}</p><p>{symbolism.reading}</p><p>{symbolism.reflection}</p></details>
     </div>
   );
 }
@@ -266,7 +264,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
           {phase === "loading" && <motion.section key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="tarot-loading"><motion.span animate={{ rotate: 360 }} transition={{ duration: 9, repeat: Infinity, ease: "linear" }} className="tarot-loading-orbit"><Sparkles size={28} /></motion.span><p className="tarot-eyebrow">Shuffling with intention</p><h2 className="font-serif text-2xl">Making room for the question.</h2><p>The cards are finding their places. No answer is decided before you turn them.</p></motion.section>}
 
           {phase === "reveal" && result && <motion.section key="reveal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="tarot-stage tarot-reading-stage">
-            <div className="tarot-reading-title"><div><p className="tarot-eyebrow">{deck === "classic" ? "Classic symbolism · original art" : "Afterglow · contemporary color study"}</p><h2 className="font-serif text-3xl">{result.topicLabel}</h2><p>{companionName} laid the cards with you. Turn each when it feels right.</p></div><button className="tarot-back-link" onClick={() => setPhase("topic")}><ArrowLeft size={15} /> Change question</button></div>
+            <div className="tarot-reading-title"><div><p className="tarot-eyebrow">{deck === "classic" ? "Classic symbolism · original art" : "Afterglow · contemporary color study"}</p><h2 className="font-serif text-3xl">{result.topicLabel}</h2><p>{companionName} laid the cards with you. Choose a card from the hand.</p></div><button className="tarot-back-link" onClick={() => setPhase("topic")}><ArrowLeft size={15} /> Change question</button></div>
             {previewReading && <p className="tarot-preview-note" role="status">Local preview reading · no AI or account connection required</p>}
             <FanSpread cards={result.cards} deck={deck} selectedIndex={selectedCardIndex} revealedIndices={revealedIndices} onSelect={(index) => {
               haptic("medium");

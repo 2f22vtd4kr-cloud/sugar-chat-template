@@ -190,7 +190,7 @@ body:has(.app-root) #root {
   border-radius: inherit;
   pointer-events: none;
   border: 1px solid rgba(255,255,255,.22);
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.28);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.28) !important;
 }
 .app-root .profile-avatar-glass::after {
   z-index: 3;

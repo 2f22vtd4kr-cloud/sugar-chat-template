@@ -63,3 +63,29 @@ html[data-sugar-theme="black"] {
   color: var(--sugar-neutral-secondary) !important;
 }
 .app-root :is([class*="border-red-"],[class*="border-rose-"]) { border-color: var(--sugar-neutral-border) !important; }
+
+/* Telegram mini-apps keep their phone proportions on desktop, but read as a deliberate framed window rather than a squeezed page column. */
+@media (min-width: 768px) {
+  html, body, #root { min-height: 100%; background: #101010; }
+  body { min-height: 100vh; padding: 3vh 0; }
+  .app-root, .app-root .app-route-content { min-height: 94vh; display: grid; place-items: center; }
+  .app-root .app-shell {
+    width: min(100%, 448px);
+    max-width: 448px;
+    height: min(900px, 94vh);
+    min-height: min(680px, 94vh);
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid #29292c;
+    border-radius: 28px;
+    background: #000;
+    box-shadow: none;
+  }
+  .app-root .app-tab-bar {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}

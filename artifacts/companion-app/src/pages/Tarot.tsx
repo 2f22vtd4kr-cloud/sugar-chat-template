@@ -6,7 +6,7 @@ import { useTelegram } from "@/context/TelegramContext";
 import { TAROT_TOPICS, drawCards, type TarotCard, type TarotTopicId } from "@workspace/tarot";
 import { getCardLongRead, TAROT_SOURCE } from "@/tarot/lore";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { TarotArtwork } from "@/components/TarotArtwork";
+import { TarotArtwork, tarotCardBackSrc } from "@/components/TarotArtwork";
 
 type Phase = "topic" | "loading" | "reveal";
 type RevealMode = "turn" | "scratch";
@@ -110,9 +110,10 @@ function ScratchCanvas({ onProgress, onComplete }: { onProgress: (value: number)
   return <canvas ref={(node) => { if (node && canvasRef.current !== node) { canvasRef.current = node; requestAnimationFrame(() => prepareCanvas(node)); } }} className="tarot-scratch-canvas" aria-hidden="true" onPointerDown={(event) => { isDrawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); scratchAt(event); }} onPointerMove={scratchAt} onPointerUp={() => { isDrawing.current = false; }} onPointerCancel={() => { isDrawing.current = false; }} />;
 }
 
-function CardBack({ mode, progress, onProgress, onScratchComplete, revealed }: { mode: RevealMode; progress: number; onProgress: (value: number) => void; onScratchComplete: () => void; revealed: boolean }) {
+function CardBack({ mode, progress, onProgress, onScratchComplete, revealed, deck }: { mode: RevealMode; progress: number; onProgress: (value: number) => void; onScratchComplete: () => void; revealed: boolean; deck: DeckStyle }) {
   return (
     <div className="tarot-card-back">
+      <img className="tarot-card-back-art" src={tarotCardBackSrc(deck)} alt="" aria-hidden="true" draggable={false} />
       <span className="tarot-card-roman">✧</span><Sparkles size={26} strokeWidth={1.2} /><span className="tarot-card-back-title">THE READING</span>
       <span className="tarot-card-back-hint">{mode === "scratch" ? "Gently brush away the veil" : "Turn when you feel ready"}</span>
       {mode === "scratch" && !revealed && <ScratchCanvas onProgress={onProgress} onComplete={onScratchComplete} />}
@@ -170,7 +171,7 @@ function FanCard({ card, index, total, selectedIndex, revealed, deck, onSelect }
       }}
     >
       <motion.div className="tarot-fan-card-inner" animate={{ rotateY: revealed ? 180 : 0 }} transition={reduceMotion ? { duration: 0.01 } : { duration: 0.68, ease: [0.18, 0.78, 0.22, 1] }}>
-        <div className="tarot-fan-card-side tarot-fan-card-back"><CardBack mode="turn" progress={0} onProgress={() => undefined} onScratchComplete={() => undefined} revealed={revealed} /></div>
+        <div className="tarot-fan-card-side tarot-fan-card-back"><CardBack mode="turn" progress={0} onProgress={() => undefined} onScratchComplete={() => undefined} revealed={revealed} deck={deck} /></div>
         <div className="tarot-fan-card-side tarot-fan-card-front"><CardFace card={card} deck={deck} /></div>
       </motion.div>
       {!revealed && <span className="tarot-fan-card-index">{String(index + 1).padStart(2, "0")}</span>}

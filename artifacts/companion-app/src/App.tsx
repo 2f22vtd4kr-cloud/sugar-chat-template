@@ -20,7 +20,7 @@ import { TelegramProvider } from "@/context/TelegramContext";
 import { NsfwModal } from "@/components/NsfwModal";
 import { useGetMe, getGetMeQueryKey } from "@workspace/api-client-react";
 import { applySugarTheme } from "@/lib/theme";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, LoaderCircle } from "lucide-react";
 import "@/matte-redesign.css";
 // Keep the protected opening gate and shared shell in the initial bundle;
 // load destination screens only when a user actually navigates to them.
@@ -216,7 +216,7 @@ function RouteLoading() {
       role="status"
       aria-label="Loading screen"
     >
-      <span className="h-2.5 w-2.5 rounded-full bg-primary animate-pulse" />
+      <LoaderCircle className="w-5 h-5 text-muted-foreground animate-spin" aria-hidden="true" />
     </div>
   );
 }

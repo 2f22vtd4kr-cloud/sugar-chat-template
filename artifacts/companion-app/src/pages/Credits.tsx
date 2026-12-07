@@ -151,7 +151,7 @@ export default function Credits() {
                       }`}
                     >
                       {loadingPackage === pkg.id ? (
-                        <span className="animate-pulse">...</span>
+                        <LoaderCircle className="w-4 h-4 animate-spin" aria-label="Processing payment" />
                       ) : (
                         <>
                           <Star className="w-3.5 h-3.5 fill-current" />

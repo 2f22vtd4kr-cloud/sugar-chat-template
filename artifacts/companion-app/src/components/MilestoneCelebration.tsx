@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Sparkles, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTelegram } from "@/context/TelegramContext";
 
@@ -13,13 +13,13 @@ interface MilestoneCelebrationProps {
 }
 
 const MILESTONE_COLORS: Record<number, { primary: string; secondary: string; glow: string }> = {
-  25:  { primary: "#E11D48", secondary: "#FB7185", glow: "rgba(225,29,72,0.5)" },
-  50:  { primary: "#DC2626", secondary: "#F87171", glow: "rgba(220,38,38,0.5)" },
-  75:  { primary: "#7C3AED", secondary: "#A78BFA", glow: "rgba(124,58,237,0.5)" },
-  100: { primary: "#D97706", secondary: "#FCD34D", glow: "rgba(217,119,6,0.6)" },
+  25: { primary: "#ededed", secondary: "#c9c9ce", glow: "transparent" },
+  50: { primary: "#ededed", secondary: "#c9c9ce", glow: "transparent" },
+  75: { primary: "#ededed", secondary: "#c9c9ce", glow: "transparent" },
+  100: { primary: "#ededed", secondary: "#c9c9ce", glow: "transparent" },
 };
 
-const HEART_COUNTS = 18;
+
 
 export function MilestoneCelebration({ milestone, companionName, companionAvatar, rewardCredits, onClose }: MilestoneCelebrationProps) {
   const { t } = useTranslation();
@@ -42,22 +42,6 @@ export function MilestoneCelebration({ milestone, companionName, companionAvatar
         style={{ background: "rgba(4,1,2,0.92)" }}
         onClick={handleClose}
       >
-        {/* Floating hearts */}
-        {Array.from({ length: HEART_COUNTS }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute pointer-events-none"
-            initial={{ opacity: 0, y: "110vh", x: `${(i / HEART_COUNTS) * 100}vw` }}
-            animate={{ opacity: [0, 0.9, 0], y: "-20vh" }}
-            transition={{ duration: 2.8 + Math.random() * 1.5, delay: Math.random() * 0.8, ease: "easeOut" }}
-            style={{ left: `${Math.random() * 100}%` }}
-          >
-            <span style={{ fontSize: `${10 + Math.random() * 18}px`, color: i % 3 === 0 ? colors.primary : i % 3 === 1 ? colors.secondary : "#fff" }}>
-              {i % 4 === 0 ? "💕" : i % 4 === 1 ? "✨" : i % 4 === 2 ? "🌟" : "❤️"}
-            </span>
-          </motion.div>
-        ))}
-
         {/* Main card */}
         <motion.div
           initial={{ scale: 0.7, y: 40, opacity: 0 }}

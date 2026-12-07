@@ -197,7 +197,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
               role="dialog" aria-modal="true" aria-label={`${conversation.companion.name} moodboard`}
               onClick={(event) => event.stopPropagation()}
               initial={{ opacity: 0, y: 18, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }}
-              transition={{ type: "spring", stiffness: 300, damping: 28 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
               <img src={companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl)} alt="" aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover object-[center_25%]" />

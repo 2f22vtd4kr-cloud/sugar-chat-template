@@ -46,7 +46,7 @@ export default function TarotHome() {
           {isLoading ? <div className="glass-card rounded-3xl p-5 text-sm text-muted-foreground">Setting the table…</div> : companionList.length ? (
             <div className="grid grid-cols-2 gap-3">
               {companionList.map((companion, index) => (
-                <motion.button key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .045, type: "spring", stiffness: 260, damping: 25 }} whileTap={{ scale: .97 }} onClick={() => navigate(`/tarot/${companion.id}?deck=${deck}`)} className="tarot-companion-card group">
+                <motion.button key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .045, duration: 0.28, ease: [0.22, 1, 0.36, 1] }} whileTap={{ scale: .97 }} onClick={() => navigate(`/tarot/${companion.id}?deck=${deck}`)} className="tarot-companion-card group">
                   <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} loading={index > 3 ? "lazy" : "eager"} />
                   <span className="tarot-companion-copy"><strong>{companion.name}</strong><small>{companion.personality}</small></span>
                 </motion.button>

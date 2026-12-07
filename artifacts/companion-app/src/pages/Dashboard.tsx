@@ -84,7 +84,7 @@ export default function Dashboard() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
           <Glass variant="clear" className="home-hero-liquid-glass" aria-hidden="true" />
           <div className="relative z-10 flex items-center justify-between">
-            {isPremium && <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2 py-1 text-[9px] font-bold text-white"><Crown className="w-3 h-3" /> PREMIUM</span>}
+            {isPremium && <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2 py-1 text-[9px] font-bold text-white"><Crown className="w-3 h-3" /> Premium</span>}
           </div>
           <div className="relative z-10 flex items-end justify-between gap-4">
             <div className="max-w-[235px]">
@@ -113,11 +113,11 @@ export default function Dashboard() {
             <div className="grid grid-cols-2 gap-3">
               {companionList.map((companion, i) => (
                 <motion.article key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + i * 0.055, type: "spring", stiffness: 260, damping: 24 }}
+                  transition={{ delay: 0.08 + i * 0.05, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   whileTap={{ scale: 0.975 }} onClick={() => { haptic("medium"); navigate(`/conversations/${companion.id}`); }}
                   className="companion-tile group relative overflow-hidden rounded-[22px] text-left cursor-pointer" role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); navigate(`/conversations/${companion.id}`); } }}>
                   <div className="aspect-[.78] relative">
-                    <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading={i > 3 ? "lazy" : "eager"} />
+                    <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} className="absolute inset-0 w-full h-full object-cover " loading={i > 3 ? "lazy" : "eager"} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
                     <CompanionMoodBoard id={companion.id} name={companion.name} personality={companion.personality} />
                     <div className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/25 backdrop-blur-md px-2 py-1 text-[9px] text-white/90">{companion.creditCostText} / msg</div>

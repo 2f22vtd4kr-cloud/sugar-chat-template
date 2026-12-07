@@ -5,7 +5,7 @@ import { companionPortraitUrl } from "@/lib/artwork";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { useRef } from "react";
-import { ArrowLeft, BookOpen, MessageCircle, UserRound, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, MessageCircle, UserRound } from "lucide-react";
 
 const CHARACTER_AGES: Record<string, number> = {
   "elena-voss": 27, "mia-reyes": 25, "raven-noir": 29, "hana-sato": 24,
@@ -51,8 +51,8 @@ export default function CompanionProfile({ companionId }: { companionId: string 
             <img src={portrait} alt={companion.name} className="h-full w-full object-cover object-top" />
           </div>
         </div>
-        <section className="px-5 pb-4 pt-[54px]">
-          <h1 className="text-[28px] font-bold leading-tight tracking-[-0.035em]">{companion.name}</h1>
+        <section className="px-5 pb-4 pt-14">
+          <h1 className="text-[28px] font-bold leading-tight ">{companion.name}</h1>
           <div className="mt-4 grid grid-cols-3 divide-x divide-white/10">
             <div className="pr-3"><div className="text-[19px] font-semibold tabular-nums">{age ?? "—"}</div><div className="text-[11px] text-white/50">Age</div></div>
             <div className="px-3"><div className="text-[19px] font-semibold tabular-nums">{affinity}</div><div className="text-[11px] text-white/50">Connection</div></div>
@@ -75,7 +75,7 @@ export default function CompanionProfile({ companionId }: { companionId: string 
           <div className="mb-4 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Lorebook</h2><p className="mt-1 text-[11px] text-white/45">The world behind the conversation</p></div><BookOpen size={19} className="text-white/55" /></div>
           <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="flex w-full items-stretch gap-3 text-left">
             <div className="h-[142px] w-[96px] flex-shrink-0 overflow-hidden rounded-[7px] bg-[#202020]"><img src={portrait} alt="" className="h-full w-full object-cover object-top" /></div>
-            <div className="min-w-0 flex-1 py-1"><div className="text-[10px] font-medium uppercase tracking-[0.12em] text-white/45">Opening scenario</div><h3 className="mt-2 text-[14px] font-semibold leading-snug">{companion.name}: The First Chapter</h3><p className="mt-2 line-clamp-4 text-[12px] leading-relaxed text-white/60">{scenario}</p><span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-white/80">Enter the story <Sparkles size={12} /></span></div>
+            <div className="min-w-0 flex-1 py-1"><div className="text-[10px] font-medium  text-white/45">Opening scenario</div><h3 className="mt-2 text-[14px] font-semibold leading-snug">{companion.name}: The First Chapter</h3><p className="mt-2 line-clamp-4 text-[12px] leading-relaxed text-white/60">{scenario}</p><span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-white/80">Enter the story</span></div>
           </button>
         </section>
       </div>

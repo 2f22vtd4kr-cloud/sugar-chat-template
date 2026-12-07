@@ -129,16 +129,12 @@ export default function Credits() {
                         : "border-teal-300/25 bg-gradient-to-r from-teal-400/10 to-sky-400/5"
                   }`}
                 >
-                  {pkg.popular && (
-                    <div className="absolute -right-12 top-4 rotate-45 bg-yellow-400 text-black text-[10px] font-bold uppercase tracking-wider py-1 w-40 text-center shadow-lg">
-                      Best Value
-                    </div>
-                  )}
+
                   <CardContent className="p-4 flex items-center justify-between">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="font-serif font-medium text-base">{pkg.label}</h3>
-                        {pkg.popular && <Sparkles className="w-3.5 h-3.5 text-yellow-400" />}
+                        
                       </div>
                       <p className="text-sm text-muted-foreground flex items-center gap-1">
                         <Coins className="w-3.5 h-3.5" />

@@ -121,12 +121,7 @@ export default function Plans() {
                 >
                   <Card className="glass-card rounded-2xl overflow-hidden border-0 relative"
                     style={{ border: "1px solid " + accentColor + "55", background: isMonthly ? "linear-gradient(145deg, rgba(113,82,151,.18), rgba(255,255,255,.025))" : "linear-gradient(145deg, rgba(70,139,132,.16), rgba(255,255,255,.025))", boxShadow: "0 16px 34px rgba(0,0,0,.16)" }}>
-                    {isMonthly && (
-                      <div className="absolute top-3 right-3 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full"
-                        style={{ background: "linear-gradient(135deg, #8063aa, #c08bb0)" }}>
-                        <Sparkles className="w-3 h-3" /> {t("plans.most_popular")}
-                      </div>
-                    )}
+
                     <CardContent className="p-5 space-y-4">
                       <div>
                         <h3 className="font-serif text-xl font-bold">{plan.label}</h3>

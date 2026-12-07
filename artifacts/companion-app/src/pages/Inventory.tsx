@@ -164,7 +164,7 @@ export default function InventoryPage() {
                         key={item.id}
                         initial={{ opacity: 0, y: 12, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ delay: i * 0.05, type: "spring", stiffness: 300, damping: 28 }}
+                        transition={{ delay: i * 0.05, duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                         className="relative rounded-2xl overflow-hidden cursor-pointer group"
                         style={{
                           background: "rgba(255,255,255,0.04)",
@@ -180,7 +180,7 @@ export default function InventoryPage() {
                           </div>
                           <button
                             onClick={() => { haptic("medium"); setGiftingItem(item); }}
-                            className="flex items-center justify-center gap-1.5 w-full py-1.5 rounded-xl text-xs font-semibold transition-all"
+                            className="flex items-center justify-center gap-1.5 w-full py-1.5 rounded-xl text-xs font-semibold transition-colors"
                             style={{
                               background: "rgba(225,29,72,0.12)",
                               border: "1px solid rgba(225,29,72,0.25)",
@@ -245,7 +245,7 @@ export default function InventoryPage() {
                 initial={{ y: "100%", scale: 0.97 }}
                 animate={{ y: 0, scale: 1 }}
                 exit={{ y: "100%", scale: 0.97 }}
-                transition={{ type: "spring", stiffness: 320, damping: 32 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="w-full max-w-md rounded-t-3xl overflow-hidden"
                 style={{ background: "#0e0408", border: "1px solid rgba(225,29,72,0.25)", borderBottom: "none" }}
               >

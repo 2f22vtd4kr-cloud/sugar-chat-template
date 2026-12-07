@@ -51,22 +51,18 @@ export default function Conversations() {
                 key={conv.id}
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 + i * 0.07, type: "spring", stiffness: 300, damping: 28 }}
+                transition={{ delay: 0.1 + i * 0.05, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div
-                  className="glass-card rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:brightness-110 transition-all duration-200 group relative overflow-hidden"
+                  className="glass-card rounded-2xl p-4 flex items-center gap-3 cursor-pointer transition-colors duration-160 group relative overflow-hidden"
                   onClick={() => openConversation(conv.companionId)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openConversation(conv.companionId); } }}
                 >
-                  {/* hover glow */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                    style={{ background: "linear-gradient(135deg, rgba(225,29,72,0.05), transparent)" }} />
-
                   <div className="relative flex-shrink-0">
                     <img src={companionPortraitUrl(conv.companionId, conv.companion.avatarUrl)} alt={conv.companion.name}
-                      className="w-13 h-13 w-[52px] h-[52px] rounded-full object-cover border-2"
+                      className="w-[52px] h-[52px] rounded-full object-cover border"
                       style={{ borderColor: "rgba(225,29,72,0.3)" }} />
                     <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full flex items-center justify-center"
                       style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>

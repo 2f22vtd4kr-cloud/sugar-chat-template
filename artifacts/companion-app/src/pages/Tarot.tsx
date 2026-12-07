@@ -144,7 +144,6 @@ function FanCard({ card, index, total, selectedIndex, revealed, deck, onSelect }
   const reduceMotion = useReducedMotion();
   const offset = index - (total - 1) / 2;
   const selected = selectedIndex === index;
-  const meaning = card.reversed ? card.meaningReversed : card.meaningUpright;
   return (
     <motion.div
       role="button"

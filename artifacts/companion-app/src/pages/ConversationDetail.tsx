@@ -3,7 +3,7 @@ import type { ConversationWithMessages, Message } from "@workspace/api-client-re
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Heart, MessageSquare, ExternalLink, Image as ImageIcon, Sparkles, Sun, Moon } from "lucide-react";
+import { ArrowLeft, Heart, MessageSquare, ExternalLink, Image as ImageIcon, Sparkles, Sun, Moon, X } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
@@ -13,6 +13,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { GiftPanel, type GiftResult } from "@/components/GiftPanel";
 import { MilestoneCelebration } from "@/components/MilestoneCelebration";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { CompanionMoodBoard } from "@/components/CompanionMoodBoard";
 import { conversationForPreview } from "@/lib/demo-data";
 import { AppLayout } from "@/components/layout/AppLayout";
 
@@ -88,6 +89,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const [pendingMilestones, setPendingMilestones] = useState<number[]>([]);
   const [celebratingMilestone, setCelebratingMilestone] = useState<number | null>(null);
   const [milestoneRewardCredits, setMilestoneRewardCredits] = useState(0);
+  const [moodBoardOpen, setMoodBoardOpen] = useState(false);
 
   const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
     query: { queryKey: getGetConversationQueryKey(companionId) },
@@ -181,6 +183,39 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           style={{ background: "radial-gradient(circle, hsl(348 76% 49%) 0%, transparent 70%)", filter: "blur(80px)" }} />
       </div>
 
+      {/* Companion moodboard — reopened from the chat avatar */}
+      <AnimatePresence>
+        {moodBoardOpen && conversation && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-5 backdrop-blur-xl"
+            role="presentation"
+            onClick={() => setMoodBoardOpen(false)}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="relative w-full max-w-sm aspect-[.72] max-h-[82dvh] overflow-hidden rounded-[30px] border border-white/20 bg-[#140910] shadow-2xl"
+              role="dialog" aria-modal="true" aria-label={`${conversation.companion.name} moodboard`}
+              onClick={(event) => event.stopPropagation()}
+              initial={{ opacity: 0, y: 18, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }}
+              transition={{ type: "spring", stiffness: 300, damping: 28 }}
+            >
+              <img src={companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl)} alt="" aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover object-[center_25%]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/20" />
+              <CompanionMoodBoard id={conversation.companion.id} name={conversation.companion.name} personality="" />
+              <button type="button" onClick={() => setMoodBoardOpen(false)} aria-label="Close moodboard"
+                className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-xl">
+                <X className="h-4 w-4" />
+              </button>
+              <div className="absolute bottom-4 left-4 right-4 z-10 pointer-events-none">
+                <p className="font-serif text-2xl font-semibold text-white drop-shadow-lg">{conversation.companion.name}</p>
+                <p className="mt-1 text-xs text-white/75">A closer look at their world</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Header */}
       <header className="sticky top-0 z-40 flex items-center gap-3 px-4 py-3 border-b"
         style={{ background: "rgba(12,3,6,0.88)", backdropFilter: "blur(32px)", WebkitBackdropFilter: "blur(32px)", borderBottomColor: "rgba(225,29,72,0.15)" }}>
@@ -195,14 +230,15 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           </>
         ) : (
           <>
-            <div className="relative">
-              <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt={conversation?.companion.name}
+            <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              onClick={() => { haptic("light"); setMoodBoardOpen(true); }} aria-label={`Open ${conversation?.companion.name} moodboard`}>
+              <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt=""
                 className="w-9 h-9 rounded-full object-cover border-2" style={{ borderColor: "rgba(225,29,72,0.4)" }} />
-              <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center"
+              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center"
                 style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>
                 <Heart className="w-2 h-2 text-white fill-white" />
-              </div>
-            </div>
+              </span>
+            </button>
             <div className="flex-1 min-w-0">
               <h2 className="font-serif font-semibold text-sm text-foreground truncate">{conversation?.companion.name}</h2>
               <div className="flex items-center gap-1.5 mt-0.5">

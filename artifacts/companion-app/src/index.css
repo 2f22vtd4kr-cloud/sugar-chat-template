@@ -5637,3 +5637,67 @@ html.light .app-root > .app-floating-objects { opacity: .66; }
   .app-root > .app-floating-objects { opacity: .76; }
   html.light .app-root > .app-floating-objects { opacity: .62; }
 }
+
+
+/* Shared physical response for selectable surfaces across every route. */
+.page-companions .glass-card.group,
+.page-conversations .glass-card.group,
+.page-inventory [role="button"],
+.page-credits [data-slot="card"],
+.page-plans [data-slot="card"],
+.feature-tile,
+.shop-item-card,
+.tarot-companion-card,
+.companion-tile {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition:
+    transform .42s cubic-bezier(.2,.8,.2,1),
+    box-shadow .42s ease,
+    border-color .32s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .page-companions .glass-card.group:hover,
+  .page-conversations .glass-card.group:hover,
+  .page-inventory [role="button"]:hover,
+  .page-credits [data-slot="card"]:hover,
+  .page-plans [data-slot="card"]:hover,
+  .feature-tile:hover,
+  .shop-item-card:hover,
+  .tarot-companion-card:hover,
+  .companion-tile:hover {
+    transform: perspective(1050px) rotateX(var(--sugar-tilt-y, 0deg)) rotateY(var(--sugar-tilt-x, 0deg)) translate3d(0,-3px,8px);
+    box-shadow: 0 20px 42px rgb(0 0 0 / .14), inset 0 1px 0 rgb(255 255 255 / .22);
+  }
+}
+.page-companions .glass-card.group:active,
+.page-conversations .glass-card.group:active,
+.page-inventory [role="button"]:active,
+.page-credits [data-slot="card"]:active,
+.page-plans [data-slot="card"]:active,
+.feature-tile:active,
+.shop-item-card:active,
+.tarot-companion-card:active,
+.companion-tile:active {
+  transform: scale(.986);
+}
+.feature-tile:nth-child(2) {
+  background: linear-gradient(145deg, rgb(255 255 255 / .085), rgb(255 255 255 / .025)) !important;
+}
+html[data-sugar-theme="white"] .feature-tile:nth-child(2) {
+  background: linear-gradient(145deg, rgb(153 1 1 / .055), rgb(255 255 255 / .72)) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-companions .glass-card.group,
+  .page-conversations .glass-card.group,
+  .page-inventory [role="button"],
+  .page-credits [data-slot="card"],
+  .page-plans [data-slot="card"],
+  .feature-tile,
+  .shop-item-card,
+  .tarot-companion-card,
+  .companion-tile {
+    transition: none !important;
+    transform: none !important;
+  }
+}

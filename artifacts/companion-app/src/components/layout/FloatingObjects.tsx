@@ -19,7 +19,7 @@ const floatingObjects: FloatingObjectSpec[] = [
   { file: "crystal.webp", size: 148, depth: 30, duration: 22, opacity: .58, rotate: 6, bottom: "-2%", left: "43%", centerX: .5, centerY: .98 },
 ];
 
-const MORPH_SELECTOR = ".morph-press, .tarot-primary-button, .tarot-secondary-button, .companion-tile, .page-companions .glass-card.group, .shop-item-card, .tarot-companion-card";
+const MORPH_SELECTOR = ".morph-press, .tarot-primary-button, .tarot-secondary-button, .companion-tile, .feature-tile, .page-companions .glass-card.group, .page-conversations .glass-card.group, .page-inventory [role=button], .page-credits [data-slot=card], .page-plans [data-slot=card], .shop-item-card, .tarot-companion-card";
 
 function FloatingObject({ spec, pointerX, pointerY, viewportWidth, viewportHeight, reduceMotion, index }: {
   spec: FloatingObjectSpec; pointerX: MotionValue<number>; pointerY: MotionValue<number>;

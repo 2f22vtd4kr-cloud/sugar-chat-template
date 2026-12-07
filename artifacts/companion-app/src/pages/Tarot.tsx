@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, BookOpen, ChevronRight, Compass, RotateCcw, Sparkles, Heart, MoonStar, Flame, Waves, BriefcaseBusiness, GitBranch, Flower2, Clock3, House, type LucideIcon } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTelegram } from "@/context/TelegramContext";
@@ -141,6 +141,7 @@ function CardFace({ card, deck }: { card: DrawnCard; deck: DeckStyle }) {
 }
 
 function FanCard({ card, index, total, selectedIndex, revealed, deck, onSelect }: { card: DrawnCard; index: number; total: number; selectedIndex: number | null; revealed: boolean; deck: DeckStyle; onSelect: (index: number) => void }) {
+  const reduceMotion = useReducedMotion();
   const offset = index - (total - 1) / 2;
   const selected = selectedIndex === index;
   const meaning = card.reversed ? card.meaningReversed : card.meaningUpright;
@@ -160,7 +161,7 @@ function FanCard({ card, index, total, selectedIndex, revealed, deck, onSelect }
         opacity: selected ? 1 : selectedIndex === null ? 1 : revealed ? 0.36 : 0.48,
         filter: selected || selectedIndex === null ? "blur(0px)" : "blur(5px)",
       }}
-      transition={{ type: "spring", stiffness: 190, damping: 23, delay: selectedIndex === null ? index * 0.055 : 0 }}
+      transition={reduceMotion ? { duration: 0.01 } : { type: "spring", stiffness: 190, damping: 23, delay: selectedIndex === null ? index * 0.055 : 0 }}
       style={{ zIndex: selected ? 90 : revealed ? 40 + index : index + 1 }}
       onClick={(event) => {
         if ((event.target as HTMLElement).closest("summary")) return;
@@ -171,7 +172,7 @@ function FanCard({ card, index, total, selectedIndex, revealed, deck, onSelect }
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(index); }
       }}
     >
-      <motion.div className="tarot-fan-card-inner" animate={{ rotateY: revealed ? 180 : 0 }} transition={{ duration: 0.68, ease: [0.18, 0.78, 0.22, 1] }}>
+      <motion.div className="tarot-fan-card-inner" animate={{ rotateY: revealed ? 180 : 0 }} transition={reduceMotion ? { duration: 0.01 } : { duration: 0.68, ease: [0.18, 0.78, 0.22, 1] }}>
         <div className="tarot-fan-card-side tarot-fan-card-back"><CardBack mode="turn" progress={0} onProgress={() => undefined} onScratchComplete={() => undefined} revealed={revealed} /></div>
         <div className="tarot-fan-card-side tarot-fan-card-front"><CardFace card={card} deck={deck} /></div>
       </motion.div>

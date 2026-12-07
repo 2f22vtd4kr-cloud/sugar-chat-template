@@ -105,7 +105,7 @@ function ModernTarotArt({ card }: { card: TarotCard }) {
       {orbit.map((point,i)=><g key={i} transform={`translate(${point.x} ${point.y}) scale(.72)`} stroke={`url(#${id}-foil)`} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">{smallGlyph[suit]}</g>)}
       <g transform={`translate(140 166) scale(${isMajor?1.18:.86})`} stroke={`url(#${id}-foil)`} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" filter={`url(#${id}-glow)`} opacity=".42"><Glyph kind={glyph} color={b}/></g>
       <g transform={`translate(140 166) scale(${isMajor?1.18:.86})`}><Glyph kind={glyph} color={b}/></g>
-      <path d="M35 286 Q140 ${252+(seed%28)} 245 286" fill="none" stroke={a} strokeOpacity=".6" strokeWidth="1.4"/>
+      <path d={`M35 286 Q140 ${252 + (seed % 28)} 245 286`} fill="none" stroke={a} strokeOpacity=".6" strokeWidth="1.4"/>
       <circle cx="140" cy="286" r="3" fill={b}/>
       <text x="140" y="322" textAnchor="middle" fill="#fff" fontSize="9" letterSpacing="3" opacity=".62">{isMajor ? "MAJOR ARCANA" : suit.toUpperCase()}</text>
       <text x="140" y="348" textAnchor="middle" fill="#fff" fontSize="14" fontFamily="Georgia,serif" letterSpacing=".6">{card.name.toUpperCase()}</text>

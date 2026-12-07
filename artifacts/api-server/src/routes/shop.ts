@@ -14,6 +14,7 @@ import { eq, desc, and, gte, sum } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { scheduleWhaleRecovery, cancelWhaleJob } from "../queues/whale-recovery-queue.js";
+import { bot } from "../bot/engine.js";
 
 const router = Router();
 router.use(requireTelegramAuth);
@@ -24,6 +25,7 @@ export interface ShopItem {
   emoji: string;
   description: string;
   creditsCost: number;
+  starsCost?: number;
   category: "romantic" | "spicy" | "kinky" | "luxury" | "playful";
   gradient: string;
   affinityGain: number;
@@ -45,7 +47,31 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: "dildo",          name: "Pleasure Wand",    emoji: "💜", description: "A smooth, premium pleasure wand — for moments when imagination needs company.",                              creditsCost: 35,  affinityGain: 8,  category: "kinky",    gradient: "135deg, #4c1d95, #5b21b6" },
   { id: "anal_plug",      name: "Jewel Plug",       emoji: "💎", description: "A polished stainless plug with a glittering jewel base — beauty meets sensation.",                           creditsCost: 45,  affinityGain: 10, category: "kinky",    gradient: "135deg, #0f172a, #1e293b" },
   { id: "lubricant",      name: "Lubricant",        emoji: "🫧", description: "Premium silicone-based lubricant — silky, long-lasting, never sticky.",                                     creditsCost: 18,  affinityGain: 4,  category: "kinky",    gradient: "135deg, #065f46, #047857" },
+  { id: "rose_pulse_wand", name: "Rose Pulse Wand", emoji: "🌸", description: "A sculpted blush-pink massager with a soft-touch finish and intuitive controls — a polished addition to a private self-care ritual.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky", gradient: "135deg, #8f5366, #d99aa6" },
+  { id: "duo_arc_massager", name: "Duo Arc Massager", emoji: "💗", description: "A sleek dual-ended design in muted rose, finished with a smooth matte surface and a refined metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 14, category: "kinky", gradient: "135deg, #945a70, #e3a3ad" },
+  { id: "blush_hour_corset", name: "Blush Hour Corset", emoji: "🎀", description: "A sheer blush corset with structured cups, delicate seams and a softly sculpted silhouette — romantic tailoring with a modern finish.", creditsCost: 0, starsCost: 240, affinityGain: 15, category: "spicy", gradient: "135deg, #986778, #e4b0b5" },
+  { id: "afterglow_stockings", name: "Afterglow Lace Stockings", emoji: "🩰", description: "Translucent rose-taupe stockings topped with intricate floral lace and satin bows — an elegant finishing touch.", creditsCost: 0, starsCost: 120, affinityGain: 8, category: "spicy", gradient: "135deg, #916c73, #d8aeb0" },
+  { id: "midnight_muse_bodysuit", name: "Midnight Muse Bodysuit", emoji: "🌹", description: "A delicate lace-and-mesh bodysuit with floral detailing, refined straps and a graceful, sculpted fit.", creditsCost: 0, starsCost: 260, affinityGain: 16, category: "spicy", gradient: "135deg, #79505f, #c88d9b" },
 ];
+
+// Fulfil Stars-priced shop items after Telegram confirms payment. The unique ledger referenceId makes webhook retries idempotent.
+export async function fulfillStarsShopPurchase(userId: string, itemId: string, paymentId: string, paidStars: number): Promise<{ item: ShopItem; duplicate: boolean }> {
+  const item = SHOP_ITEMS.find((candidate) => candidate.id === itemId && candidate.starsCost);
+  if (!item || !item.starsCost || paidStars !== item.starsCost) throw new Error("Shop item or Telegram Stars amount did not match the invoice");
+  const existing = await db.select({ id: ledgerEntriesTable.id }).from(ledgerEntriesTable).where(eq(ledgerEntriesTable.referenceId, paymentId)).limit(1).then((rows) => rows[0]);
+  if (existing) return { item, duplicate: true };
+  try {
+    await db.transaction(async (tx) => {
+      await tx.insert(ledgerEntriesTable).values({ id: randomUUID(), userId, amount: 0, type: "SHOP_STARS_PURCHASE", referenceId: paymentId, description: item.emoji + " " + item.name + " — " + item.starsCost + " Telegram Stars" });
+      await tx.insert(shopInventoryTable).values({ id: randomUUID(), userId, itemId: item.id, itemName: item.name, creditsCost: 0 });
+    });
+  } catch (error) {
+    const duplicate = await db.select({ id: ledgerEntriesTable.id }).from(ledgerEntriesTable).where(eq(ledgerEntriesTable.referenceId, paymentId)).limit(1).then((rows) => rows[0]);
+    if (!duplicate) throw error;
+    return { item, duplicate: true };
+  }
+  return { item, duplicate: false };
+}
 
 // ── Dynamic Pricing Matrix ───────────────────────────────────────────────────
 // P_dynamic = P_base × (1 + α × S_spend) × (1 − β × A_affinity) × (1 − γ × M_flash)
@@ -140,6 +166,20 @@ router.get("/items", async (req, res) => {
   res.json(itemsWithDynamic);
 });
 
+// ── POST /api/shop/stars-invoice ─────────────────────────────────────────────
+router.post("/stars-invoice", async (req, res) => {
+  const { itemId } = req.body as { itemId: string };
+  const item = SHOP_ITEMS.find((candidate) => candidate.id === itemId && candidate.starsCost);
+  if (!item?.starsCost) { res.status(404).json({ error: "Stars-priced item not found" }); return; }
+  try {
+    const invoiceLink = await bot.telegram.createInvoiceLink({ title: item.name, description: item.description, payload: "shop:" + item.id, currency: "XTR", prices: [{ label: item.name, amount: item.starsCost }], provider_token: "" });
+    res.json({ invoiceLink, stars: item.starsCost });
+  } catch (err: any) {
+    console.error("[Stars] Failed to create shop invoice:", err?.message);
+    res.status(500).json({ error: "Failed to create Stars invoice" });
+  }
+});
+
 // ── GET /api/shop/inventory ──────────────────────────────────────────────────
 router.get("/inventory", async (req, res) => {
   const userId = req.dbUserId!;
@@ -160,6 +200,7 @@ router.post("/checkout-intent", async (req, res) => {
 
   const item = SHOP_ITEMS.find((i) => i.id === itemId);
   if (!item) { res.status(404).json({ error: "Item not found" }); return; }
+  if (item.starsCost) { res.status(400).json({ error: "This item must be purchased with Telegram Stars" }); return; }
 
   // Cancel any existing pending timer for this user (they changed item)
   try {
@@ -275,6 +316,7 @@ router.post("/purchase", async (req, res) => {
 
   const item = SHOP_ITEMS.find((i) => i.id === itemId);
   if (!item) { res.status(404).json({ error: "Item not found" }); return; }
+  if (item.starsCost) { res.status(400).json({ error: "This item must be purchased with Telegram Stars" }); return; }
 
   // Compute dynamic price
   const { finalPrice, flashActive, discountPct } = await computeDynamicPrice(

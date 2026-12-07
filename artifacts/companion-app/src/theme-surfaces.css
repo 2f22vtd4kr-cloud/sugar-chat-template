@@ -1,17 +1,17 @@
-/* Theme-aware transactional surfaces. */
-html[data-sugar-theme="black"] { --sugar-sheet-bg: rgb(13 13 16 / .96); --sugar-sheet-border: rgb(255 255 255 / .13); --sugar-sheet-soft: rgb(255 255 255 / .055); --sugar-sheet-soft-border: rgb(255 255 255 / .1); --sugar-sheet-handle: rgb(255 255 255 / .25); --sugar-action-fill: linear-gradient(135deg,#d92f62,#f36b91); --sugar-action-shadow: 0 8px 24px rgb(225 29 72 / .2); }
-html[data-sugar-theme="red"] { --sugar-sheet-bg: rgb(116 0 0 / .97); --sugar-sheet-border: rgb(255 255 255 / .28); --sugar-sheet-soft: rgb(255 255 255 / .12); --sugar-sheet-soft-border: rgb(255 255 255 / .2); --sugar-sheet-handle: rgb(255 255 255 / .62); --sugar-action-fill: linear-gradient(135deg,#fff0f3,#ffd1dc); --sugar-action-shadow: 0 8px 26px rgb(65 0 0 / .22); }
-html[data-sugar-theme="white"] { --sugar-sheet-bg: rgb(255 255 255 / .98); --sugar-sheet-border: rgb(153 1 0 / .16); --sugar-sheet-soft: rgb(153 1 0 / .045); --sugar-sheet-soft-border: rgb(153 1 0 / .12); --sugar-sheet-handle: rgb(70 48 54 / .24); --sugar-action-fill: linear-gradient(135deg,#990100,#c82c45); --sugar-action-shadow: 0 8px 24px rgb(153 1 0 / .16); }
-.shop-purchase-overlay { background: rgb(8 4 6 / .68); -webkit-backdrop-filter: blur(16px) saturate(135%); backdrop-filter: blur(16px) saturate(135%); }
-html[data-sugar-theme="red"] .shop-purchase-overlay { background: rgb(47 0 0 / .38); }
-html[data-sugar-theme="white"] .shop-purchase-overlay { background: rgb(48 24 30 / .24); }
-.shop-purchase-sheet { color: hsl(var(--foreground)); background: var(--sugar-sheet-bg); border: 1px solid var(--sugar-sheet-border); border-bottom: 0; box-shadow: 0 -18px 60px rgb(0 0 0 / .22), inset 0 1px 0 rgb(255 255 255 / .12); -webkit-backdrop-filter: blur(32px) saturate(175%); backdrop-filter: blur(32px) saturate(175%); }
+/* Theme-aware transactional surfaces, kept in the app's neutral graphite system. */
+html[data-sugar-theme="black"] { --sugar-sheet-bg: linear-gradient(145deg, rgb(39 39 42 / .98), rgb(25 25 28 / .98)); --sugar-sheet-border: rgb(255 255 255 / .10); --sugar-sheet-soft: rgb(255 255 255 / .055); --sugar-sheet-soft-border: rgb(255 255 255 / .09); --sugar-sheet-handle: rgb(255 255 255 / .25); --sugar-action-fill: linear-gradient(145deg,#39393d,#252528); --sugar-action-shadow: none; }
+html[data-sugar-theme="red"] { --sugar-sheet-bg: linear-gradient(145deg, #29292c, #1d1d20); --sugar-sheet-border: rgb(255 255 255 / .12); --sugar-sheet-soft: rgb(255 255 255 / .07); --sugar-sheet-soft-border: rgb(255 255 255 / .10); --sugar-sheet-handle: rgb(255 255 255 / .42); --sugar-action-fill: linear-gradient(145deg,#39393d,#252528); --sugar-action-shadow: none; }
+html[data-sugar-theme="white"] { --sugar-sheet-bg: linear-gradient(145deg, #f0f0f2, #dedee1); --sugar-sheet-border: rgb(30 30 34 / .12); --sugar-sheet-soft: rgb(30 30 34 / .055); --sugar-sheet-soft-border: rgb(30 30 34 / .09); --sugar-sheet-handle: rgb(30 30 34 / .25); --sugar-action-fill: linear-gradient(145deg,#dedee1,#c9c9ce); --sugar-action-shadow: none; }
+.shop-purchase-overlay { background: rgb(0 0 0 / .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+html[data-sugar-theme="red"] .shop-purchase-overlay,
+html[data-sugar-theme="white"] .shop-purchase-overlay { background: rgb(0 0 0 / .62); }
+.shop-purchase-sheet { color: hsl(var(--foreground)); background: var(--sugar-sheet-bg); border: 1px solid var(--sugar-sheet-border); border-bottom: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .shop-purchase-handle { background: var(--sugar-sheet-handle); }
 .shop-purchase-summary,.shop-purchase-cancel { background: var(--sugar-sheet-soft); border: 1px solid var(--sugar-sheet-soft-border); }
-.shop-purchase-confirm { color: #fff; background: var(--sugar-action-fill); box-shadow: var(--sugar-action-shadow); }
-html[data-sugar-theme="red"] .shop-purchase-confirm { color: #6d0000; }
+.shop-purchase-confirm { color: #f5f5f7; background: var(--sugar-action-fill); box-shadow: none; }
+html[data-sugar-theme="white"] .shop-purchase-confirm { color: #171719; }
 .settings-language-choice { border: 1px solid transparent; background: rgb(128 128 128 / .08); transition: background 180ms ease,border-color 180ms ease,color 180ms ease; }
-.settings-language-choice.is-selected { color: #fff; background: var(--sugar-action-fill); border-color: var(--sugar-sheet-border); box-shadow: var(--sugar-action-shadow); }
+.settings-language-choice.is-selected { color: #f5f5f7; background: var(--sugar-action-fill); border-color: var(--sugar-sheet-border); box-shadow: none; }
+html[data-sugar-theme="white"] .settings-language-choice.is-selected { color: #171719; }
 html[data-sugar-theme] .settings-language-choice.is-selected .text-muted-foreground { color: currentColor !important; opacity: .76; }
-html[data-sugar-theme="red"] .settings-language-choice.is-selected { color: #6d0000; }
 @media (prefers-reduced-motion: reduce) { .settings-language-choice { transition: none; } }

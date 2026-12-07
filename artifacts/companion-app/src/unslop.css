@@ -1,149 +1,33 @@
-/* Sugar Chat frontend finish, aligned with heydamir/unslop. UI chrome is graphite; portraits and tarot illustrations keep their authored colour. */
-:root {
-  --sugar-neutral-bg: #000;
-  --sugar-neutral-surface: #151515;
-  --sugar-neutral-surface-soft: #1c1c1e;
-  --sugar-neutral-raised: #242426;
-  --sugar-neutral-border: rgb(255 255 255 / 8%);
-  --sugar-neutral-primary: #ededed;
-  --sugar-neutral-secondary: #a1a1a6;
-  --sugar-neutral-muted: #85858b;
-}
-html[data-sugar-theme="black"] {
-  --sugar-sheet-bg: #1c1c1e;
-  --sugar-action-fill: #29292c;
-  --sugar-action-shadow: none;
-}
-.app-root, .app-root .app-route-content, .app-root .app-shell, .onboarding-page {
-  color: var(--sugar-neutral-primary);
-  background: var(--sugar-neutral-bg);
-  background-image: none;
-  font-family: var(--app-font-sans, "Figtree", sans-serif);
-}
-.app-root :is(.glass-card,.glass-card-deep,.glass-panel,.glass-surface,.glass-nav,.glass-header,.glass-gold,.glass-amethyst,.feature-tile,.nav-active-glass,.appearance-card),
-.onboarding-page :is(.glass-card,.glass-panel,.appearance-card) {
-  color: var(--sugar-neutral-primary);
-  background: var(--sugar-neutral-surface-soft);
-  background-image: none;
-  border: 1px solid var(--sugar-neutral-border);
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-.app-root :is(.gradient-red,.gradient-gold,.text-gradient-red,.text-gradient-gold) {
-  color: var(--sugar-neutral-primary);
-  background: var(--sugar-neutral-surface-soft);
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
-  -webkit-background-clip: initial;
-  background-clip: initial;
-  box-shadow: none;
-}
-.app-root :is(button,[role="button"],input,textarea,select) { box-shadow: none; text-shadow: none; }
-.app-root :is(button,[role="button"]):not(.tarot-fan-card) {
-  transition-property: color, background-color, border-color, opacity, transform;
-  transition-duration: 160ms;
-  transition-timing-function: cubic-bezier(.22,1,.36,1);
-}
-.app-root :is(button,[role="button"]):not(.tarot-fan-card):active { transform: scale(.98); }
-.app-root :is(.bg-gradient-to-r,.bg-gradient-to-br,.bg-gradient-to-l,.bg-gradient-to-tr,[style*="linear-gradient"],[style*="radial-gradient"]) {
-  background-color: var(--sugar-neutral-surface-soft);
-  background-image: none;
-  border-color: var(--sugar-neutral-border);
-  box-shadow: none;
-}
-.app-root :is(.flash-pulse,.flash-sale-pulse,.animate-ping) { animation: none; }
-.app-root :is(.shadow,.shadow-sm,.shadow-md,.shadow-lg,.shadow-xl,.shadow-2xl,.drop-shadow,.drop-shadow-sm,.drop-shadow-md,.drop-shadow-lg,.drop-shadow-xl) {
-  box-shadow: none;
-  filter: none;
-}
-.app-root :is(.font-bold,.font-extrabold,.font-black,.font-semibold) { font-weight: 500; }
-.app-root :is(h1,h2,h3,h4,h5,h6) { font-weight: 500; text-transform: none; }
-.app-root :is([class*="uppercase"],[class*="tracking-"]) { text-transform: none !important; letter-spacing: 0 !important; }
-.app-root :is(.text-primary,.text-accent,.text-rose-300,.text-rose-400,.text-pink-300,.text-pink-400,.text-violet-300,.text-purple-300,.text-amber-300,.text-yellow-300) { color: var(--sugar-neutral-primary); }
-.app-root :is(.text-muted-foreground,[class*="text-muted"]) { color: var(--sugar-neutral-secondary); }
-.app-root svg.lucide { width: 18px; height: 18px; stroke-width: 1.5; }
-.app-root :is(.rounded-full.badge,.badge.rounded-full,[class*="flash-badge"]) {
-  border-radius: 6px;
-  background: var(--sugar-neutral-raised);
-  color: var(--sugar-neutral-secondary);
-  box-shadow: none;
-}
-.app-root .tarot-fan-card-side { box-shadow: none; }
-.app-root .tarot-primary-button { background: #ededed; color: #111; }
-.app-root .tarot-secondary-button { background: #303034; color: #ededed; }
-.app-root .tarot-selected-reading,.app-root .tarot-reading-summary,
-.app-root .tarot-library .tarot-detail-panel,.app-root .tarot-library .tarot-mini-card,.app-root .tarot-library .tarot-meaning-block {
-  background: var(--sugar-neutral-surface-soft);
-  border: 1px solid var(--sugar-neutral-border);
-  box-shadow: none;
-}
-.app-root :focus-visible { outline-color: #ededed; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-  .app-root *, .app-root *::before, .app-root *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
-
-/* The age gate is part of the frontend too: keep its fluted-glass moment, remove the red glow treatment. */
-.age-gate { background: #000 !important; color: #ededed !important; }
-.age-gate__canvas { filter: grayscale(1) !important; }
-.age-gate__fallback { filter: grayscale(1) contrast(1.08) brightness(.82) !important; }
-.age-gate__fallback::after { background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / .55)) !important; }
-.age-gate__line {
-  background: none !important;
-  -webkit-text-fill-color: #ededed !important;
-  color: #ededed !important;
-  filter: none !important;
-  text-shadow: none !important;
-  font-weight: 500 !important;
-  font-variation-settings: "wdth" 100, "wght" 500 !important;
-  letter-spacing: 0 !important;
-  animation: age-gate-neutral-rise .8s cubic-bezier(.22,1,.36,1) both !important;
-}
-.age-gate__line:nth-child(1) { animation-delay: .12s !important; }
-.age-gate__line:nth-child(2) { animation-delay: .2s !important; }
-.age-gate__line:nth-child(3) { animation-delay: .28s !important; }
-.age-gate__yes {
-  color: #ededed !important;
-  background: #1c1c1e !important;
-  border: 1px solid rgb(255 255 255 / .12) !important;
-  border-radius: 10px !important;
-  font-weight: 500 !important;
-  font-variation-settings: "wdth" 100, "wght" 500 !important;
-  letter-spacing: 0 !important;
-  -webkit-text-stroke: 0 !important;
-  text-shadow: none !important;
-}
-.age-gate__yes:hover,.age-gate__yes:focus-visible { transform: translate(-50%,-50%) !important; background: #29292c !important; }
-@keyframes age-gate-neutral-rise {
-  from { opacity: 0; transform: translate3d(0, 10px, 0); }
-  to { opacity: 1; transform: none; }
-}
-
-.app-root [style*="border:"] { border-color: var(--sugar-neutral-border) !important; }
-.app-root .bg-primary,.app-root .text-primary-foreground { color: #111 !important; }
-.app-root .bg-primary { background: #ededed !important; }
-
-.app-root button:not(.tarot-fan-card) { border-radius: 10px; }
-.app-root input,.app-root textarea,.app-root select { border-radius: 8px; }
-.app-root [class*="rounded-2xl"]:not(button) { border-radius: 14px; }
-.app-root [class*="rounded-3xl"]:not(button) { border-radius: 18px; }
-
-html[data-sugar-theme] {
-  --sugar-neutral-surface: #242426;
-  --sugar-neutral-surface-soft: #1c1c1e;
-  --sugar-neutral-border: rgb(255 255 255 / 8%);
-}
-.app-root { font-variant-numeric: tabular-nums; }
-.app-root button[style*="background"]:not(.tarot-primary-button):not(.shop-purchase-confirm),
-.app-root [role="button"][style*="background"] {
-  background-color: #242426 !important;
-  background-image: none !important;
-  border-color: var(--sugar-neutral-border) !important;
-  box-shadow: none !important;
-}
-.app-root :is(.flash-badge,.flash-pulse,.flash-sale-pulse) {
-  animation: none !important;
-  background: #242426 !important;
-  border-color: var(--sugar-neutral-border) !important;
-  color: #c9c9ce !important;
-}
+/* Sugar Chat frontend finish. Adapted from unslop by Damir Sokolovsky (CC BY 4.0). */
+:root{--sugar-neutral-bg:#000;--sugar-neutral-surface:#151515;--sugar-neutral-surface-soft:#1c1c1e;--sugar-neutral-raised:#242426;--sugar-neutral-border:rgb(255 255 255 / 8%);--sugar-neutral-primary:#ededed;--sugar-neutral-secondary:#a1a1a6;--sugar-neutral-muted:#85858b}
+html[data-sugar-theme]{--sugar-sheet-bg:#1c1c1e;--sugar-sheet-border:rgb(255 255 255 / 10%);--sugar-action-fill:#29292c;--sugar-action-shadow:none}
+.app-root,.app-root .app-route-content,.app-root .app-shell,.app-root main,.onboarding-page{color:var(--sugar-neutral-primary);background:var(--sugar-neutral-bg);background-image:none;font-family:var(--app-font-sans,"Figtree",sans-serif);font-variant-numeric:tabular-nums}
+.app-root :is(.glass-card,.glass-card-deep,.glass-panel,.glass-surface,.glass-nav,.glass-header,.glass-gold,.glass-amethyst,.feature-tile,.nav-active-glass,.appearance-card),.onboarding-page :is(.glass-card,.glass-panel,.appearance-card){color:var(--sugar-neutral-primary);background:var(--sugar-neutral-surface-soft);background-image:none;border:1px solid var(--sugar-neutral-border);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app-root :is(.gradient-red,.gradient-gold,.text-gradient-red,.text-gradient-gold){color:var(--sugar-neutral-primary);background:#1c1c1e;background-image:none;-webkit-text-fill-color:currentColor;-webkit-background-clip:initial;background-clip:initial;box-shadow:none}
+.app-root :is(.bg-gradient-to-r,.bg-gradient-to-br,.bg-gradient-to-l,.bg-gradient-to-tr,[style*="linear-gradient"],[style*="radial-gradient"],[style*="conic-gradient"]){background-color:var(--sugar-neutral-surface-soft)!important;background-image:none!important;box-shadow:none!important}
+.app-root :is(.flash-badge,.flash-pulse,.flash-sale-pulse,.kinky-card){animation:none!important;background:#242426!important;background-image:none!important;border:1px solid var(--sugar-neutral-border)!important;color:var(--sugar-neutral-secondary)!important;box-shadow:none!important}
+.app-root :is(.shadow,.shadow-sm,.shadow-md,.shadow-lg,.shadow-xl,.shadow-2xl,.drop-shadow,.drop-shadow-sm,.drop-shadow-md,.drop-shadow-lg,.drop-shadow-xl,[class*="shadow-"]){box-shadow:none!important;filter:none!important}
+.app-root :is(button,[role="button"],input,textarea,select){box-shadow:none;text-shadow:none}
+.app-root button[style*="background"]:not(.tarot-primary-button):not(.shop-purchase-confirm),.app-root [role="button"][style*="background"]{background-color:var(--sugar-neutral-raised)!important;background-image:none!important;border-color:var(--sugar-neutral-border)!important;box-shadow:none!important}
+.app-root :is(button,[role="button"]):not(.tarot-fan-card){transition-property:color,background-color,border-color,opacity,transform;transition-duration:160ms;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.app-root :is(button,[role="button"]):not(.tarot-fan-card):active{transform:scale(.98)}
+.app-root :is(.font-bold,.font-extrabold,.font-black,.font-semibold){font-weight:500}
+.app-root :is(h1,h2,h3,h4,h5,h6){font-weight:500}
+.app-root :is([class*="uppercase"],[class*="tracking-"]){text-transform:none;letter-spacing:0}
+.app-root :is(.text-primary,.text-accent,.text-rose-300,.text-rose-400,.text-pink-300,.text-pink-400,.text-violet-300,.text-purple-300,.text-amber-300,.text-yellow-300,.text-teal-300,.text-sky-300,.text-blue-300){color:var(--sugar-neutral-primary)!important}
+.app-root :is(.text-muted-foreground,[class*="text-muted"]){color:var(--sugar-neutral-secondary)}
+.app-root svg.lucide{width:18px;height:18px;stroke-width:1.5}
+.app-root :is(.rounded-full.badge,.badge.rounded-full,[class*="flash-badge"]){border-radius:6px;background:var(--sugar-neutral-raised);color:var(--sugar-neutral-secondary);box-shadow:none}
+.app-root [style*="border:"]{border-color:var(--sugar-neutral-border)!important}
+.app-root .bg-primary{background:#ededed!important}.app-root .text-primary-foreground{color:#111!important}
+.app-root .tarot-primary-button{background:#ededed;color:#111}.app-root .tarot-secondary-button{background:#303034;color:#ededed}
+.app-root .tarot-fan-card-side{box-shadow:none}
+.app-root .tarot-selected-reading,.app-root .tarot-reading-summary,.app-root .tarot-library .tarot-detail-panel,.app-root .tarot-library .tarot-mini-card,.app-root .tarot-library .tarot-meaning-block{background:var(--sugar-neutral-surface-soft);border:1px solid var(--sugar-neutral-border);box-shadow:none}
+.app-root :focus-visible{outline-color:#ededed;outline-offset:3px}
+.age-gate{background:#000!important;color:#ededed!important}.age-gate__canvas,.age-gate__fallback{filter:grayscale(1) contrast(1.05)!important}.age-gate__fallback::after{background:linear-gradient(180deg,transparent 45%,rgb(0 0 0 / .55))!important}
+.age-gate__line{background:none!important;-webkit-text-fill-color:#ededed!important;color:#ededed!important;filter:none!important;text-shadow:none!important;font-weight:500!important;font-variation-settings:"wdth" 100,"wght" 500!important;letter-spacing:0!important;animation:age-gate-neutral-rise .8s cubic-bezier(.22,1,.36,1) both!important}
+.age-gate__line:nth-child(1){animation-delay:.12s!important}.age-gate__line:nth-child(2){animation-delay:.2s!important}.age-gate__line:nth-child(3){animation-delay:.28s!important}
+.age-gate__yes{color:#ededed!important;background:#1c1c1e!important;border:1px solid rgb(255 255 255 / 12%)!important;border-radius:10px!important;font-weight:500!important;font-variation-settings:"wdth" 100,"wght" 500!important;letter-spacing:0!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+.age-gate__yes:hover,.age-gate__yes:focus-visible{transform:translate(-50%,-50%)!important;background:#29292c!important}
+@keyframes age-gate-neutral-rise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.app-root *,.app-root *::before,.app-root *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

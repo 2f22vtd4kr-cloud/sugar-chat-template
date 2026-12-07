@@ -64,13 +64,13 @@ function ScratchCanvas({ onProgress, onComplete }: { onProgress: (value: number)
     if (!context) return;
     context.scale(scale, scale);
     const foil = context.createLinearGradient(0, 0, rect.width, rect.height);
-    foil.addColorStop(0, "#27233b");
-    foil.addColorStop(0.52, "#67384f");
-    foil.addColorStop(1, "#243e48");
+    foil.addColorStop(0, "#242426");
+    foil.addColorStop(0.52, "#4a4a4e");
+    foil.addColorStop(1, "#242426");
     context.fillStyle = foil;
     context.fillRect(0, 0, rect.width, rect.height);
     context.globalAlpha = 0.3;
-    context.strokeStyle = "#f4d8e7";
+    context.strokeStyle = "#a1a1a6";
     context.lineWidth = 1;
     for (let x = -rect.height; x < rect.width + rect.height; x += 12) {
       context.beginPath();

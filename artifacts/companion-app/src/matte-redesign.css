@@ -1,168 +1,19 @@
-/* Post-age-gate matte-black system. The age gate is deliberately outside this scope. */
-.app-root,.app-root .app-route-content,.app-root .app-shell,.app-root main,.onboarding-page{color:#f5f5f5!important;background:#000!important;background-image:none!important}
-.app-root .app-glass-backdrop,.app-root .floating-objects,.app-root .floating-object,.app-root [data-floating-object],.onboarding-page .app-glass-backdrop,.onboarding-page .onboarding-theme-toggle{display:none!important}
-.app-root .text-gradient-red,.app-root .text-gradient,.onboarding-page .text-gradient-red{color:#f5f5f5!important;background:none!important;-webkit-text-fill-color:currentColor!important}
-.app-root .text-primary,.app-root .text-foreground,.onboarding-page .text-primary,.onboarding-page .text-foreground{color:#f5f5f5!important}
-.app-root .text-muted-foreground,.onboarding-page .text-muted-foreground{color:#a1a1aa!important}
-.app-root .glass-card,.app-root .glass-panel,.app-root .glass-surface,.app-root [class*="glass-card"],.app-root [class*="glass-panel"],.app-root .appearance-card,.onboarding-page .glass-card,.onboarding-page [class*="glass-panel"]{color:#f5f5f5!important;background:#1c1c1e!important;background-image:none!important;border:1px solid #303034!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.app-root [class*="glass"]:not(.profile-avatar-glass),.app-root [style*="backdrop-filter"]:not(.profile-avatar-glass){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.app-root .nav-active-glass,.app-root .app-tab-bar__glass{display:none!important}
-.app-root .app-tab-bar{padding:0 18px env(safe-area-inset-bottom,0px)!important;background:#000!important;border-top:1px solid #202024;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Sugar Chat monochrome shell. Companion portraits and tarot artwork remain untouched. */
+.app-root,.app-root .app-route-content,.app-root .app-shell,.app-root main,.onboarding-page{color:#ededed;background:#000;background-image:none}
+.app-root :is(.app-glass-backdrop,.app-scene-backdrop,.glass-scene,.app-noise-overlay,.app-window-noise,.app-floating-objects,.floating-objects){display:none!important}
+.app-root .app-tab-bar{padding:0 18px env(safe-area-inset-bottom,0px);background:#000;border-top:1px solid #202024;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .app-root .app-tab-bar__inner{height:62px;display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:430px;margin:0 auto}
-.app-root .app-tab-item{width:42px;height:46px;display:grid;place-items:center;color:#a1a1aa;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.app-root .app-tab-item{width:42px;height:46px;display:grid;place-items:center;color:#a1a1a6;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .app-root .app-tab-item.is-active{color:#fff}.app-root .app-tab-item__icon{width:23px;height:23px}
-/* The sole permitted glass element: the user's Telegram profile photo. */
-.app-root .profile-avatar-glass{position:relative;width:38px;height:38px;display:grid;place-items:center;overflow:hidden;border-radius:50%;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.48);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 0 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(175%);backdrop-filter:blur(14px) saturate(175%)}
-.app-root .profile-avatar-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.42),transparent 42%,rgba(255,255,255,.08))}
-.app-root .profile-avatar-glass img{width:100%;height:100%;object-fit:cover}
-/* Image-first companion cards with opaque caption strips below the portrait. */
-.app-root .companion-matte-card{display:flex;flex-direction:column;width:100%;overflow:hidden;padding:0;text-align:left;color:#f5f5f5;background:#1c1c1e;border:1px solid #303034;border-radius:14px;box-shadow:none;cursor:pointer}
-.app-root .companion-matte-card__portrait{width:100%;aspect-ratio:.82/1;overflow:hidden;background:#171719}
-.app-root .companion-matte-card__portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:none!important;transform:none!important}
-.app-root .companion-matte-card__copy{min-height:88px;padding:10px 11px 12px;background:#1c1c1e}
-.app-root .companion-matte-card__copy h3{margin:0 0 5px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;line-height:1.2}
-.app-root .companion-matte-card__meta{display:flex;align-items:flex-start;gap:6px;min-width:0}
-.app-root .companion-matte-card__meta span{flex:none;color:#c4c4c8;font-size:11px;line-height:1.4}
-.app-root .companion-matte-card__meta p{display:-webkit-box;min-width:0;margin:0;overflow:hidden;color:#a1a1aa;font-size:10px;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.app-root .companion-skeleton-card{background:#1c1c1e!important;border:1px solid #303034}.app-root .companion-skeleton-card [data-slot="skeleton"]{background:#29292d!important}
-.app-root .companion-matte-card:focus-visible,.app-root .app-tab-item:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.app-root .bg-white\\/\\[0\\.025\\],.app-root .bg-white\\/5,.app-root .bg-white\\/10{background:#1c1c1e!important}
-.app-root .border-white\\/5,.app-root .border-white\\/10{border-color:#303034!important}
-/* Neutralize decorative gradients and shadows on every post-gate route. */
-.app-root [class*="bg-gradient"],.onboarding-page [class*="bg-gradient"],.app-root [style*="linear-gradient"]{background-image:none!important;background-color:#1c1c1e!important;box-shadow:none!important}
-.app-root [class*="drop-shadow"],.app-root [class*="shadow-"],.onboarding-page [class*="drop-shadow"]{filter:none!important;box-shadow:none!important}
-.app-root [class*="backdrop-blur"],.onboarding-page [class*="backdrop-blur"]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.app-root [class*="glass"]:not(.profile-avatar-glass){background-color:#1c1c1e!important;background-image:none!important;border-color:#303034!important;box-shadow:none!important}
-.app-root div[style*="background: rgba"],.app-root div[style*="background-color: rgba"]{background:#242426!important;background-image:none!important;box-shadow:none!important}
-/* Explicitly reserve all blur/refraction for the profile avatar only. */
-.app-root *:not(.profile-avatar-glass):not(.profile-avatar-glass *){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-
-
-/* Reference-match pass: monochrome black UI, no blue accents or outlines. */
-.app-root,
-.app-root .app-route-content,
-.app-root .app-shell,
-.app-root main,
-.app-root .page-companions,
-.onboarding-page {
-  color: #f5f5f5 !important;
-  background: #000 !important;
-  background-image: none !important;
-}
-.app-root *,
-.app-root *::before,
-.app-root *::after {
-  box-shadow: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-}
-.app-root *:not(img):not(video):not(canvas) {
-  background-image: none !important;
-  color: #f5f5f5 !important;
-}
-.app-root [class*="bg-"],
-.app-root [style*="background"],
-.app-root [class*="card"],
-.app-root [class*="panel"],
-.app-root [class*="surface"],
-.app-root [class*="modal"],
-.app-root [class*="sheet"],
-.app-root button,
-.app-root [role="button"],
-.app-root input,
-.app-root textarea,
-.app-root select {
-  background-color: #111 !important;
-  border-color: transparent !important;
-}
-.app-root [class*="text-blue"],
-.app-root [class*="text-sky"],
-.app-root [class*="text-cyan"],
-.app-root [class*="text-indigo"],
-.app-root [class*="text-violet"],
-.app-root [class*="text-purple"],
-.app-root [class*="text-rose"],
-.app-root [class*="text-pink"],
-.app-root [class*="text-red"],
-.app-root [class*="text-primary"],
-.app-root [class*="text-accent"],
-.app-root [style*="color: rgb("] {
-  color: #f5f5f5 !important;
-  -webkit-text-fill-color: #f5f5f5 !important;
-}
-.app-root .text-muted-foreground,
-.app-root [class*="text-muted"],
-.app-root .companion-matte-card__meta p,
-.app-root .companion-matte-card__meta span {
-  color: #a3a3a3 !important;
-  -webkit-text-fill-color: #a3a3a3 !important;
-}
-.app-root svg,
-.app-root svg * {
-  color: #e5e5e5 !important;
-  stroke: currentColor !important;
-  filter: none !important;
-}
-.app-root .app-tab-bar {
-  background: #000 !important;
-  background-color: #000 !important;
-  border: 0 !important;
-  border-top: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-.app-root .app-tab-bar__inner {
-  background: #000 !important;
-  border: 0 !important;
-  outline: 0 !important;
-}
-.app-root .app-tab-item {
-  background: transparent !important;
-  border: 0 !important;
-  outline-offset: 3px;
-  color: #bdbdbd !important;
-}
-.app-root .app-tab-item.is-active {
-  color: #fff !important;
-}
-/* Keep the one requested avatar lens neutral, dark and free of blue tint. */
-.app-root .profile-avatar-glass {
-  background: rgba(255,255,255,.08) !important;
-  border: 1px solid rgba(255,255,255,.2) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(100%) !important;
-  backdrop-filter: blur(12px) saturate(100%) !important;
-}
-.app-root .profile-avatar-glass::after {
-  background: linear-gradient(145deg,rgba(255,255,255,.18),transparent 48%,rgba(255,255,255,.03)) !important;
-}
-.app-root .companion-matte-card {
-  background: #151515 !important;
-  border: 0 !important;
-  border-radius: 13px !important;
-  outline: 0 !important;
-}
-.app-root .companion-matte-card__copy {
-  background: #151515 !important;
-}
-.app-root .companion-matte-card__copy h3 {
-  color: #fff !important;
-}
-.app-root .companion-matte-card__meta p,
-.app-root .companion-matte-card__meta span {
-  color: #aaa !important;
-}
-.app-root .companion-skeleton-card {
-  background: #151515 !important;
-  border: 0 !important;
-}
-.app-root *:not(.profile-avatar-glass):not(.profile-avatar-glass *) {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-html:has(.app-root),
-body:has(.app-root),
-body:has(.app-root) #root {
-  background: #000 !important;
-  background-color: #000 !important;
-}
+.app-root .profile-avatar-glass{position:relative;width:38px;height:38px;display:grid;place-items:center;overflow:hidden;border-radius:50%;color:#ededed;background:#242426;border:1px solid rgb(255 255 255 / 12%);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app-root .profile-avatar-glass::after{content:none}.app-root .profile-avatar-glass img{width:100%;height:100%;object-fit:cover}
+.app-root .companion-matte-card{display:flex;flex-direction:column;width:100%;overflow:hidden;padding:0;text-align:left;color:#ededed;background:#1c1c1e;border:1px solid rgb(255 255 255 / 8%);border-radius:14px;box-shadow:none;cursor:pointer}
+.app-root .companion-matte-card__portrait{width:100%;aspect-ratio:.82/1;overflow:hidden;background:#151515}
+.app-root .companion-matte-card__portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:none;transform:none}
+.app-root .companion-matte-card__copy{min-height:88px;padding:12px;background:#1c1c1e}
+.app-root .companion-matte-card__copy h3{margin:0 0 6px;color:#ededed;font-family:var(--app-font-sans,"Figtree",sans-serif);font-size:14px;font-weight:500;line-height:1.25}
+.app-root .companion-matte-card__meta{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.app-root .companion-matte-card__meta span,.app-root .companion-matte-card__meta p{color:#a1a1a6;font-size:12px;line-height:1.4}
+.app-root .companion-matte-card__meta span{flex:none}.app-root .companion-matte-card__meta p{display:-webkit-box;min-width:0;margin:0;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.app-root .companion-skeleton-card{background:#1c1c1e;border:1px solid rgb(255 255 255 / 8%)}.app-root .companion-skeleton-card [data-slot="skeleton"]{background:#29292c}
+.app-root .companion-matte-card:focus-visible,.app-root .app-tab-item:focus-visible{outline:2px solid #ededed;outline-offset:3px}

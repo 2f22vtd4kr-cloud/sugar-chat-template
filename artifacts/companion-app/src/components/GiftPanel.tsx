@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { Flower2, Heart, Gem, Star } from "lucide-react";
+import { Flower2, Heart, Gem, Star, Check } from "lucide-react";
 
 export interface GiftResult {
   newAffinity: number;
@@ -117,10 +117,10 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
                     transition={{ type: "spring", stiffness: 400, damping: 15 }}
                     className="text-base"
                   >
-                    <GiftIcon className="w-4 h-4" strokeWidth={1.5} />
+                    <Check className="w-4 h-4" strokeWidth={1.5} />
                   </motion.span>
                 ) : (
-                  <motion.span key="idle" className="text-base">{gift.emoji}</motion.span>
+                  <motion.span key="idle" className="text-muted-foreground"><GiftIcon className="w-4 h-4" strokeWidth={1.5} /></motion.span>
                 )}
               </AnimatePresence>
               <span className="text-[9px] font-medium" style={{ color: canAfford ? "#ededed" : "inherit" }}>

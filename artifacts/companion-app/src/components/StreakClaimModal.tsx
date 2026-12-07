@@ -195,7 +195,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
                       }}
                     >
                       {isClaimed ? (
-                        <span className="text-white text-lg">✓</span>
+                        <CheckCircle2 className="w-5 h-5 text-muted-foreground" strokeWidth={1.5} />
                       ) : (
                         <span className={isFuture ? "text-white/40" : day.isBonusDay ? "text-yellow-300" : "text-white"}>
                           {day.credits}

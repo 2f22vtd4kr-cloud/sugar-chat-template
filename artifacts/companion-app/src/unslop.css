@@ -59,7 +59,7 @@ html[data-sugar-theme="black"] {
 }
 .app-root :is(.font-bold,.font-extrabold,.font-black,.font-semibold) { font-weight: 500; }
 .app-root :is(h1,h2,h3,h4,h5,h6) { font-weight: 500; text-transform: none; }
-.app-root :is([class*="uppercase"],[class*="tracking-"]) { text-transform: none; letter-spacing: 0; }
+.app-root :is([class*="uppercase"],[class*="tracking-"]) { text-transform: none !important; letter-spacing: 0 !important; }
 .app-root :is(.text-primary,.text-accent,.text-rose-300,.text-rose-400,.text-pink-300,.text-pink-400,.text-violet-300,.text-purple-300,.text-amber-300,.text-yellow-300) { color: var(--sugar-neutral-primary); }
 .app-root :is(.text-muted-foreground,[class*="text-muted"]) { color: var(--sugar-neutral-secondary); }
 .app-root svg.lucide { width: 18px; height: 18px; stroke-width: 1.5; }
@@ -85,6 +85,7 @@ html[data-sugar-theme="black"] {
 
 /* The age gate is part of the frontend too: keep its fluted-glass moment, remove the red glow treatment. */
 .age-gate { background: #000 !important; color: #ededed !important; }
+.age-gate__canvas { filter: grayscale(1) !important; }
 .age-gate__fallback { filter: grayscale(1) contrast(1.08) brightness(.82) !important; }
 .age-gate__fallback::after { background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / .55)) !important; }
 .age-gate__line {
@@ -117,3 +118,7 @@ html[data-sugar-theme="black"] {
   from { opacity: 0; transform: translate3d(0, 10px, 0); }
   to { opacity: 1; transform: none; }
 }
+
+.app-root [style*="border:"] { border-color: var(--sugar-neutral-border) !important; }
+.app-root .bg-primary,.app-root .text-primary-foreground { color: #111 !important; }
+.app-root .bg-primary { background: #ededed !important; }

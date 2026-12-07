@@ -164,7 +164,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   }, []);
 
   return (
-    <AppLayout showNavigation={false}>
+    <AppLayout>
     <div className="conversation-page min-h-[100dvh] flex flex-col max-w-md mx-auto relative overflow-hidden">
       {/* Milestone celebration overlay */}
       {celebratingMilestone !== null && conversation && (

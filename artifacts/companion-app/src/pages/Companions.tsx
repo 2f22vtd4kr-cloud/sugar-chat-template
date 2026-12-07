@@ -61,7 +61,7 @@ export default function Companions() {
 
   const openConversation = (companionId: string) => {
     haptic("medium");
-    navigate(`/conversations/${companionId}`);
+    navigate(`/companions/${companionId}`);
   };
 
   return (

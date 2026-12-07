@@ -25,6 +25,7 @@ import "@/matte-redesign.css";
 // load destination screens only when a user actually navigates to them.
 const NotFound = lazy(() => import("@/pages/not-found"));
 const Companions = lazy(() => import("@/pages/Companions"));
+const CompanionProfile = lazy(() => import("@/pages/CompanionProfile"));
 const Conversations = lazy(() => import("@/pages/Conversations"));
 const Credits = lazy(() => import("@/pages/Credits"));
 const Settings = lazy(() => import("@/pages/Settings"));
@@ -227,6 +228,7 @@ function Router() {
         <Suspense fallback={<RouteLoading />}>
           <Switch>
             <Route path="/" component={Companions} />
+            <Route path="/companions/:companionId">{(params) => <CompanionProfile companionId={params.companionId} />}</Route>
             <Route path="/companions" component={Companions} />
             <Route path="/conversations" component={Conversations} />
             <Route path="/conversations/:companionId">

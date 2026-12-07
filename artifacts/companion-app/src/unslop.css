@@ -122,3 +122,8 @@ html[data-sugar-theme="black"] {
 .app-root [style*="border:"] { border-color: var(--sugar-neutral-border) !important; }
 .app-root .bg-primary,.app-root .text-primary-foreground { color: #111 !important; }
 .app-root .bg-primary { background: #ededed !important; }
+
+.app-root button:not(.tarot-fan-card) { border-radius: 10px; }
+.app-root input,.app-root textarea,.app-root select { border-radius: 8px; }
+.app-root [class*="rounded-2xl"]:not(button) { border-radius: 14px; }
+.app-root [class*="rounded-3xl"]:not(button) { border-radius: 18px; }

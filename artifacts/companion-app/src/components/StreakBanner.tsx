@@ -62,9 +62,9 @@ export function StreakBanner() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: -8, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ type: "spring", stiffness: 300, damping: 28, delay: 0.35 }}
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       className="relative rounded-2xl overflow-hidden"
       style={{
         background: isSpecial
@@ -110,7 +110,7 @@ export function StreakBanner() {
               key="claim"
               onClick={handleClaim}
               disabled={claiming}
-              whileTap={{ scale: 0.9 }}
+              whileTap={{ scale: 0.98 }}
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
@@ -138,7 +138,7 @@ export function StreakBanner() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
-              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="text-xl"
             >
               <CheckCircle2 className="w-5 h-5 text-muted-foreground" strokeWidth={1.5} />

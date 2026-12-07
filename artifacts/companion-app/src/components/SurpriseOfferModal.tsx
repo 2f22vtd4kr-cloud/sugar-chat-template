@@ -52,7 +52,7 @@ export function SurpriseOfferModal({ trigger, streakDays, onClose }: SurpriseOff
         initial={{ y: 100, opacity: 0, scale: 0.93 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 100, opacity: 0, scale: 0.93 }}
-        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-sm mx-4 mb-4 sm:mb-0 rounded-3xl overflow-hidden relative"
         style={{
           background: "linear-gradient(180deg, #1a0508 0%, #0d0305 100%)",
@@ -70,19 +70,6 @@ export function SurpriseOfferModal({ trigger, streakDays, onClose }: SurpriseOff
         >
           <X className="w-4 h-4 text-white/60" />
         </button>
-
-        {/* Floating sparkles background */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {[...Array(6)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 rounded-full bg-primary/40"
-              style={{ left: `${15 + i * 15}%`, top: `${20 + (i % 3) * 25}%` }}
-              animate={{ y: [-4, 4, -4], opacity: [0.3, 0.8, 0.3] }}
-              transition={{ duration: 2 + i * 0.3, repeat: Infinity, ease: "easeInOut" }}
-            />
-          ))}
-        </div>
 
         <div className="p-5 pt-6 space-y-4 relative">
           {/* Header */}

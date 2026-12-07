@@ -47,39 +47,28 @@ export function MilestoneCelebration({ milestone, companionName, companionAvatar
           initial={{ scale: 0.7, y: 40, opacity: 0 }}
           animate={{ scale: 1, y: 0, opacity: 1 }}
           exit={{ scale: 0.85, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 280, damping: 22, delay: 0.15 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
           className="glass-card rounded-3xl p-7 max-w-[320px] w-full mx-6 text-center space-y-5 relative overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Background glow blob */}
           <div className="absolute inset-0 pointer-events-none"
-            style={{ background: `radial-gradient(ellipse at 50% 30%, ${colors.glow} 0%, transparent 70%)`, opacity: 0.35 }} />
+            style={{ background: "#1c1c1e", opacity: 0 }} />
 
           {/* Level badge */}
           <motion.div
             initial={{ scale: 0, rotate: -15 }}
             animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 18, delay: 0.35 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
             className="mx-auto w-fit px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest"
-            style={{ background: `linear-gradient(135deg, ${colors.primary}, ${colors.secondary})`, boxShadow: `0 0 20px ${colors.glow}` }}
+            style={{ background: "#ededed", color: "#111", boxShadow: "none" }}
           >
             {t("milestone.level", { level: milestone })}
           </motion.div>
 
           {/* Companion avatar with pulsing ring */}
           <div className="relative mx-auto w-24 h-24">
-            <motion.div
-              className="absolute inset-0 rounded-full"
-              animate={{ scale: [1, 1.12, 1], opacity: [0.6, 0.9, 0.6] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              style={{ background: `radial-gradient(circle, ${colors.glow} 0%, transparent 70%)` }}
-            />
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 rounded-full border-2 border-dashed opacity-40"
-              style={{ borderColor: colors.secondary }}
-            />
+            <div className="absolute inset-0 rounded-full border border-white/12" />
             <img
               src={companionAvatar}
               alt={companionName}
@@ -89,7 +78,7 @@ export function MilestoneCelebration({ milestone, companionName, companionAvatar
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 500, damping: 15, delay: 0.6 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
               className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center z-20"
               style={{ background: `linear-gradient(135deg, ${colors.primary}, ${colors.secondary})` }}
             >
@@ -123,7 +112,7 @@ export function MilestoneCelebration({ milestone, companionName, companionAvatar
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.75, type: "spring" }}
+              transition={{ delay: 0.5, duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl"
               style={{ background: `linear-gradient(135deg, ${colors.primary}22, ${colors.secondary}15)`, border: `1px solid ${colors.primary}40` }}
             >
@@ -134,7 +123,7 @@ export function MilestoneCelebration({ milestone, companionName, companionAvatar
             </motion.div>
           )}
 
-          <div className="h-px w-full" style={{ background: `linear-gradient(90deg, transparent, ${colors.primary}40, transparent)` }} />
+          <div className="h-px w-full" style={{ background: "rgba(255,255,255,0.08)" }} />
 
           <Button
             onClick={handleClose}

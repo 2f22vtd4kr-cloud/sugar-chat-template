@@ -99,7 +99,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
         initial={{ y: 80, opacity: 0, scale: 0.95 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
         exit={{ y: 80, opacity: 0, scale: 0.95 }}
-        transition={{ type: "spring", stiffness: 340, damping: 30 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-sm mx-4 mb-4 sm:mb-0 rounded-3xl overflow-hidden"
         style={{
           background: "linear-gradient(180deg, #1a0508 0%, #0d0305 100%)",
@@ -122,8 +122,6 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
           {/* Header */}
           <div className="text-center space-y-1 pr-6">
             <motion.div
-              animate={{ rotate: [-5, 5, -5], scale: [1, 1.12, 1] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               className="text-4xl mx-auto w-fit"
             >
               <Flame className="w-8 h-8 text-muted-foreground" strokeWidth={1.5} />

@@ -5476,3 +5476,65 @@ html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
     animation: none;
   }
 }
+
+/* ── Sugar collectible objects: larger, tactile, quietly art-directed ───── */
+.app-floating-objects { perspective: 1100px; transform-style: preserve-3d; contain: layout paint; }
+.app-floating-object {
+  transform-style: preserve-3d; will-change: transform; pointer-events: none;
+  filter: drop-shadow(0 22px 22px rgb(18 0 5 / .16)); transition: opacity 700ms ease;
+}
+.app-floating-object::before {
+  content: ""; position: absolute; inset: 12%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(255 255 255 / .24), transparent 68%);
+  filter: blur(18px); opacity: .72; transform: translateZ(-24px) scale(1.12);
+}
+.app-floating-object img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  transform: translateZ(24px); backface-visibility: hidden;
+  filter: drop-shadow(0 2px 1px rgb(255 255 255 / .22)) drop-shadow(0 14px 12px rgb(25 0 8 / .18)) saturate(1.12);
+}
+html[data-sugar-theme="red"] .app-floating-object { filter: drop-shadow(0 25px 25px rgb(30 0 0 / .22)); }
+html[data-sugar-theme="black"] .app-floating-object img {
+  filter: drop-shadow(0 1px 2px rgb(255 255 255 / .12)) drop-shadow(0 16px 16px rgb(0 0 0 / .42)) saturate(1.08);
+}
+html[data-sugar-theme="white"] .app-floating-object img {
+  filter: drop-shadow(0 2px 1px rgb(255 255 255 / .9)) drop-shadow(0 16px 16px rgb(58 25 36 / .14)) saturate(1.08);
+}
+@media (max-width: 520px) {
+  .app-floating-object { opacity: .48 !important; }
+  .app-floating-object[data-object-index="0"], .app-floating-object[data-object-index="1"],
+  .app-floating-object[data-object-index="4"], .app-floating-object[data-object-index="5"] {
+    width: clamp(112px, 34vw, 156px) !important; height: clamp(112px, 34vw, 156px) !important;
+  }
+  .app-floating-object[data-object-index="2"], .app-floating-object[data-object-index="3"] {
+    width: clamp(104px, 29vw, 138px) !important; height: clamp(104px, 29vw, 138px) !important;
+  }
+  .app-floating-object[data-object-index="6"], .app-floating-object[data-object-index="7"] {
+    opacity: .34 !important; width: clamp(90px, 24vw, 118px) !important; height: clamp(90px, 24vw, 118px) !important;
+  }
+}
+@media (max-width: 360px) { .app-floating-object { opacity: .34 !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .app-floating-object, .app-floating-object img { animation: none !important; transition: none !important; }
+}
+
+/* Restrained specular response: moving reflections belong to the object, not the chrome. */
+.page-companions .glass-card.group, .shop-item-card, .tarot-companion-card { --sugar-glass-sheen: rgb(255 255 255 / .32); isolation: isolate; }
+.page-companions .glass-card.group::before, .shop-item-card::before, .tarot-companion-card::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none;
+  opacity: .36;
+  background: linear-gradient(118deg, transparent 18%, rgb(255 255 255 / .24) 32%, transparent 47%),
+    radial-gradient(ellipse at var(--sugar-light-x, 24%) var(--sugar-light-y, 18%), rgb(255 255 255 / .2), transparent 52%);
+  background-size: 240% 100%, 100% 100%; background-position: 120% 0, center;
+  mix-blend-mode: screen; transition: opacity .45s ease, background-position 1.2s cubic-bezier(.2,.7,.2,1);
+}
+.page-companions .glass-card.group:hover::before, .shop-item-card:hover::before, .tarot-companion-card:hover::before {
+  opacity: .72; background-position: -30% 0, center;
+}
+html[data-sugar-theme="white"] .page-companions .glass-card.group::before,
+html[data-sugar-theme="white"] .shop-item-card::before, html[data-sugar-theme="white"] .tarot-companion-card::before { mix-blend-mode: soft-light; }
+html[data-sugar-theme="red"] .page-companions .glass-card.group::before,
+html[data-sugar-theme="red"] .shop-item-card::before, html[data-sugar-theme="red"] .tarot-companion-card::before {
+  background: linear-gradient(118deg, transparent 18%, rgb(255 226 231 / .3) 32%, transparent 47%),
+    radial-gradient(ellipse at var(--sugar-light-x, 24%) var(--sugar-light-y, 18%), rgb(255 233 239 / .22), transparent 52%);
+}

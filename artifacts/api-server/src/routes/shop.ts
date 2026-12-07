@@ -147,7 +147,7 @@ router.get("/items", async (req, res) => {
 
   const itemsWithDynamic = await Promise.all(
     SHOP_ITEMS.map(async (item) => {
-      const { finalPrice } = await computeDynamicPrice(item.creditsCost, userId, companionId);
+      const { finalPrice } = item.starsCost ? { finalPrice: 0 } : await computeDynamicPrice(item.creditsCost, userId, companionId);
       return {
         ...item,
         creditsCost:       Number(finalPrice)          || item.creditsCost,
@@ -189,7 +189,10 @@ router.get("/inventory", async (req, res) => {
     .where(eq(shopInventoryTable.userId, userId))
     .orderBy(desc(shopInventoryTable.createdAt))
     .limit(100);
-  res.json(items);
+  res.json(items.map((inventoryItem) => ({
+    ...inventoryItem,
+    starsCost: SHOP_ITEMS.find((item) => item.id === inventoryItem.itemId)?.starsCost,
+  })));
 });
 
 // ── POST /api/shop/checkout-intent ──────────────────────────────────────────

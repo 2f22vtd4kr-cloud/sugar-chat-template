@@ -32,11 +32,11 @@ html[data-sugar-theme]{--sugar-sheet-bg:#1c1c1e;--sugar-sheet-border:rgb(255 255
 .app-root [class*="backdrop-blur"]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .app-root :is([class*="text-[8px]"],[class*="text-[9px]"],[class*="text-[10px]"]){font-size:11px!important;line-height:1.4}
 .app-root .shop-art-surface{background:#1c1c1e!important}
-.app-root .shop-purchase-confirm{background:#ededed!important;color:#111!important;border-color:var(--sugar-neutral-border)!important;box-shadow:none!important}
+.app-root .shop-purchase-confirm{background:#29292c!important;color:#ededed!important;border-color:var(--sugar-neutral-border)!important;box-shadow:none!important}
 .app-root .shop-purchase-cancel{background:#242426!important;color:#ededed!important;border-color:var(--sugar-neutral-border)!important;box-shadow:none!important}
 .app-root [style*="border:"]{border-color:var(--sugar-neutral-border)!important}
-.app-root .bg-primary{background:#ededed!important}.app-root .text-primary-foreground{color:#111!important}
-.app-root .tarot-primary-button{background:#ededed;color:#111}.app-root .tarot-secondary-button{background:#303034;color:#ededed}
+.app-root .bg-primary{background:#29292c!important}.app-root .text-primary-foreground{color:#ededed!important}
+.app-root .tarot-primary-button{background:#29292c;color:#ededed}.app-root .tarot-secondary-button{background:#303034;color:#ededed}
 .app-root .tarot-fan-card-side{box-shadow:none}
 .app-root .tarot-selected-reading,.app-root .tarot-reading-summary,.app-root .tarot-library .tarot-detail-panel,.app-root .tarot-library .tarot-mini-card,.app-root .tarot-library .tarot-meaning-block{background:var(--sugar-neutral-surface-soft);border:1px solid var(--sugar-neutral-border);box-shadow:none}
 .app-root :focus-visible{outline-color:#ededed;outline-offset:3px}

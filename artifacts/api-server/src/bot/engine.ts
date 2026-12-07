@@ -671,6 +671,22 @@ bot.on("message", async (ctx, next) => {
       return;
     }
 
+    // Stars-priced boutique item payment.
+    if (payload.startsWith("shop:")) {
+      const itemId = payload.slice("shop:".length);
+      try {
+        const { fulfillStarsShopPurchase } = await import("../routes/shop.js");
+        const result = await fulfillStarsShopPurchase(user.id, itemId, paymentId, payment.total_amount);
+        await ctx.reply(result.duplicate
+          ? "Your payment for " + result.item.name + " was already processed. The item is in your inventory."
+          : "✅ " + result.item.name + " added to your inventory!\n\nPaid: " + result.item.starsCost + " ⭐ Telegram Stars\n\nOpen the boutique inventory to send it to a companion.");
+      } catch (err) {
+        console.error("[Bot] Shop Stars purchase fulfilment failed:", err);
+        await ctx.reply("Your Stars payment was received, but the boutique item could not be added automatically. Please contact support with your Telegram payment receipt.");
+      }
+      return;
+    }
+
     // Credit pack payment
     const pkg = STARS_PACKAGES[payload];
 

@@ -15,6 +15,7 @@ interface InventoryItem {
   itemId: string;
   itemName: string;
   creditsCost: number;
+  starsCost?: number;
   isGifted: boolean;
   giftedToCompanionId: string | null;
   giftedAt: string | null;
@@ -31,6 +32,8 @@ const ITEM_EMOJIS: Record<string, string> = {
   diamond_ring: "💍", vip_pass: "👑", control_ball: "🔮", piercing_set: "✨",
   body_lotion: "🧴", cat_ears: "🐱", lace_lingerie: "👙", bondage_rope: "🪢",
   dildo: "💜", anal_plug: "💎", lubricant: "🫧",
+  rose_pulse_wand: "🌸", duo_arc_massager: "💗", blush_hour_corset: "🎀",
+  afterglow_stockings: "🩰", midnight_muse_bodysuit: "🌹",
 };
 
 function ItemVisual({ itemId, compact = false }: { itemId: string; compact?: boolean }) {
@@ -185,7 +188,7 @@ export default function InventoryPage() {
                           <div className="px-3.5 pb-3.5 flex flex-col gap-2">
                           <div>
                             <p className="font-semibold text-sm text-foreground leading-tight">{item.itemName}</p>
-                            <p className="text-[10px] text-muted-foreground mt-0.5">{item.creditsCost} cr</p>
+                            <p className="text-[10px] text-muted-foreground mt-0.5">{item.starsCost ? `${item.starsCost} ⭐` : `${item.creditsCost} cr`}</p>
                           </div>
                           <button
                             onClick={() => { haptic("medium"); setGiftingItem(item); }}

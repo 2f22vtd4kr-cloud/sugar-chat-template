@@ -159,3 +159,10 @@
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+html:has(.app-root),
+body:has(.app-root),
+body:has(.app-root) #root {
+  background: #000 !important;
+  background-color: #000 !important;
+}

@@ -6150,8 +6150,8 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
 
 /* ── Graphite component finish: replace legacy dissolved colour effects ── */
 html[data-sugar-theme] {
-  --sugar-neutral-surface: linear-gradient(145deg, #29292c 0%, #1d1d20 100%);
-  --sugar-neutral-surface-soft: linear-gradient(145deg, #242427 0%, #19191c 100%);
+  --sugar-neutral-surface: #242426;
+  --sugar-neutral-surface-soft: #1c1c1e;
   --sugar-neutral-border: rgb(255 255 255 / .09);
   --sugar-neutral-highlight: rgb(255 255 255 / .055);
 }

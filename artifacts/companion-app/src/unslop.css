@@ -47,3 +47,19 @@ html[data-sugar-theme]{--sugar-sheet-bg:#1c1c1e;--sugar-sheet-border:rgb(255 255
 .age-gate__yes:hover,.age-gate__yes:focus-visible{transform:translate(-50%,-50%)!important;background:#29292c!important}
 @keyframes age-gate-neutral-rise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.app-root *,.app-root *::before,.app-root *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Solid neutral token overrides must win over the theme-specific legacy definitions. */
+html[data-sugar-theme="black"] {
+  --sugar-neutral-surface: #242426;
+  --sugar-neutral-surface-soft: #1c1c1e;
+  --sugar-neutral-border: rgb(255 255 255 / 8%);
+}
+.app-root button:not(.tarot-fan-card) { border-radius: 10px; }
+.app-root input,.app-root textarea,.app-root select { border-radius: 8px; }
+.app-root [class*="rounded-2xl"]:not(button) { border-radius: 14px; }
+.app-root [class*="rounded-3xl"]:not(button) { border-radius: 18px; }
+.app-root svg.lucide { stroke-width: 1.5 !important; }
+.app-root :is([class*="text-white/20"],[class*="text-white/25"],[class*="text-white/30"],[class*="text-white/35"],[class*="text-white/40"],[class*="text-white/45"],[class*="text-white/50"]) {
+  color: var(--sugar-neutral-secondary) !important;
+}
+.app-root :is([class*="border-red-"],[class*="border-rose-"]) { border-color: var(--sugar-neutral-border) !important; }

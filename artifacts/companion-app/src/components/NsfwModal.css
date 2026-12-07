@@ -142,17 +142,14 @@
   font-weight: 900;
   font-stretch: 125%;
   font-variation-settings: "wdth" 125, "wght" 900;
-  font-size: calc(5 * var(--u));
+  font-size: calc(7 * var(--u));
   letter-spacing: 0.04em;
   line-height: 1;
-  color: #fff6f3;
-  text-shadow:
-    0 0 calc(1.2 * var(--u)) rgba(255, 190, 175, 0.75),
-    0 0 calc(3.2 * var(--u)) rgba(255, 50, 35, 0.7);
-  opacity: 0;
-  animation:
-    age-gate-fade 1.1s ease 1.25s forwards,
-    age-gate-pulse 3.2s ease-in-out 2.4s infinite;
+  color: #ffffff;
+  text-shadow: none;
+  opacity: 1;
+  -webkit-text-stroke: 0.3px #ffffff;
+  animation: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.35s ease;
 }
 .age-gate__yes:hover,

@@ -199,7 +199,8 @@ export default function TarotPage({ companionId }: { companionId: string }) {
   const [error, setError] = useState<string | null>(null);
   const [previewReading, setPreviewReading] = useState(false);
   const recentPreviewSpreads = useRef<string[]>([]);
-  const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);\n  const [revealedIndices, setRevealedIndices] = useState<number[]>([]);
+  const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);
+  const [revealedIndices, setRevealedIndices] = useState<number[]>([]);
   const [spreadCount, setSpreadCount] = useState<3 | 5>(3);
   const companionName = result?.companionName ?? formatName(companionId);
   const allFlipped = result ? revealedIndices.length >= result.cards.length : false;

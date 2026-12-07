@@ -200,7 +200,6 @@ export default function TarotPage({ companionId }: { companionId: string }) {
   const recentPreviewSpreads = useRef<string[]>([]);
   const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);\n  const [revealedIndices, setRevealedIndices] = useState<number[]>([]);
   const [spreadCount, setSpreadCount] = useState<3 | 5>(3);
-  const [revealMode, setRevealMode] = useState<RevealMode>("turn");
   const companionName = result?.companionName ?? formatName(companionId);
   const allFlipped = result ? revealedIndices.length >= result.cards.length : false;
   const createPreviewReading = (topicId: TarotTopicId) => {
@@ -252,7 +251,6 @@ export default function TarotPage({ companionId }: { companionId: string }) {
             <div className="tarot-stage-heading"><span className="tarot-stage-symbol"><Compass size={22} /></span><p className="tarot-eyebrow">Take a breath · bring one honest question</p><h2 className="font-serif text-3xl tracking-tight">What feels present?</h2><p>Choose the thread you want to follow. The cards offer perspective, not a fixed future.</p></div>
             <section className="tarot-settings glass-card" aria-label="Reading options">
               <div><p className="tarot-eyebrow">Spread</p><div className="tarot-segmented">{([3, 5] as const).map((count) => <button key={count} type="button" aria-pressed={spreadCount === count} onClick={() => setSpreadCount(count)}>{count} cards <small>{count === 3 ? "Past · now · next" : "A deeper cross"}</small></button>)}</div></div>
-              <div><p className="tarot-eyebrow">Reveal, your way</p><div className="tarot-segmented">{(["turn", "scratch"] as const).map((mode) => <button key={mode} type="button" aria-pressed={revealMode === mode} onClick={() => setRevealMode(mode)}>{mode === "turn" ? "Turn" : "Scratch"}<small>{mode === "turn" ? "A slow, velvet flip" : "Brush away the foil"}</small></button>)}</div></div>
             </section>
             <p className="tarot-eyebrow tarot-topic-label">Choose a theme</p>
             <div className="tarot-topic-grid">{TAROT_TOPICS.map((topic, index) => {

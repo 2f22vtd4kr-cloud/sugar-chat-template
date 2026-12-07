@@ -1,0 +1,38 @@
+/* Post-age-gate matte-black system. The age gate is deliberately outside this scope. */
+.app-root,.app-root .app-route-content,.app-root .app-shell,.app-root main,.onboarding-page{color:#f5f5f5!important;background:#000!important;background-image:none!important}
+.app-root .app-glass-backdrop,.app-root .floating-objects,.app-root .floating-object,.app-root [data-floating-object],.onboarding-page .app-glass-backdrop,.onboarding-page .onboarding-theme-toggle{display:none!important}
+.app-root .text-gradient-red,.app-root .text-gradient,.onboarding-page .text-gradient-red{color:#f5f5f5!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.app-root .text-primary,.app-root .text-foreground,.onboarding-page .text-primary,.onboarding-page .text-foreground{color:#f5f5f5!important}
+.app-root .text-muted-foreground,.onboarding-page .text-muted-foreground{color:#a1a1aa!important}
+.app-root .glass-card,.app-root .glass-panel,.app-root .glass-surface,.app-root [class*="glass-card"],.app-root [class*="glass-panel"],.app-root .appearance-card,.onboarding-page .glass-card,.onboarding-page [class*="glass-panel"]{color:#f5f5f5!important;background:#1c1c1e!important;background-image:none!important;border:1px solid #303034!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.app-root [class*="glass"]:not(.profile-avatar-glass),.app-root [style*="backdrop-filter"]:not(.profile-avatar-glass){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.app-root .nav-active-glass,.app-root .app-tab-bar__glass{display:none!important}
+.app-root .app-tab-bar{padding:0 18px env(safe-area-inset-bottom,0px)!important;background:#000!important;border-top:1px solid #202024;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.app-root .app-tab-bar__inner{height:62px;display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:430px;margin:0 auto}
+.app-root .app-tab-item{width:42px;height:46px;display:grid;place-items:center;color:#a1a1aa;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.app-root .app-tab-item.is-active{color:#fff}.app-root .app-tab-item__icon{width:23px;height:23px}
+/* The sole permitted glass element: the user's Telegram profile photo. */
+.app-root .profile-avatar-glass{position:relative;width:38px;height:38px;display:grid;place-items:center;overflow:hidden;border-radius:50%;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.48);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 0 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(175%);backdrop-filter:blur(14px) saturate(175%)}
+.app-root .profile-avatar-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.42),transparent 42%,rgba(255,255,255,.08))}
+.app-root .profile-avatar-glass img{width:100%;height:100%;object-fit:cover}
+/* Image-first companion cards with opaque caption strips below the portrait. */
+.app-root .companion-matte-card{display:flex;flex-direction:column;width:100%;overflow:hidden;padding:0;text-align:left;color:#f5f5f5;background:#1c1c1e;border:1px solid #303034;border-radius:14px;box-shadow:none;cursor:pointer}
+.app-root .companion-matte-card__portrait{width:100%;aspect-ratio:.82/1;overflow:hidden;background:#171719}
+.app-root .companion-matte-card__portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:none!important;transform:none!important}
+.app-root .companion-matte-card__copy{min-height:88px;padding:10px 11px 12px;background:#1c1c1e}
+.app-root .companion-matte-card__copy h3{margin:0 0 5px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;line-height:1.2}
+.app-root .companion-matte-card__meta{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.app-root .companion-matte-card__meta span{flex:none;color:#c4c4c8;font-size:11px;line-height:1.4}
+.app-root .companion-matte-card__meta p{display:-webkit-box;min-width:0;margin:0;overflow:hidden;color:#a1a1aa;font-size:10px;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.app-root .companion-skeleton-card{background:#1c1c1e!important;border:1px solid #303034}.app-root .companion-skeleton-card [data-slot="skeleton"]{background:#29292d!important}
+.app-root .companion-matte-card:focus-visible,.app-root .app-tab-item:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.app-root .bg-white\\/\\[0\\.025\\],.app-root .bg-white\\/5,.app-root .bg-white\\/10{background:#1c1c1e!important}
+.app-root .border-white\\/5,.app-root .border-white\\/10{border-color:#303034!important}
+/* Neutralize decorative gradients and shadows on every post-gate route. */
+.app-root [class*="bg-gradient"],.onboarding-page [class*="bg-gradient"],.app-root [style*="linear-gradient"]{background-image:none!important;background-color:#1c1c1e!important;box-shadow:none!important}
+.app-root [class*="drop-shadow"],.app-root [class*="shadow-"],.onboarding-page [class*="drop-shadow"]{filter:none!important;box-shadow:none!important}
+.app-root [class*="backdrop-blur"],.onboarding-page [class*="backdrop-blur"]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.app-root [class*="glass"]:not(.profile-avatar-glass){background-color:#1c1c1e!important;background-image:none!important;border-color:#303034!important;box-shadow:none!important}
+.app-root div[style*="background: rgba"],.app-root div[style*="background-color: rgba"]{background:#242426!important;background-image:none!important;box-shadow:none!important}
+/* Explicitly reserve all blur/refraction for the profile avatar only. */
+.app-root *:not(.profile-avatar-glass):not(.profile-avatar-glass *){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

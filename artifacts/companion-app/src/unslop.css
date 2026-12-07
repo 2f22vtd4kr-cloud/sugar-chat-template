@@ -12,6 +12,10 @@ html[data-sugar-theme]{--sugar-sheet-bg:#1c1c1e;--sugar-sheet-border:rgb(255 255
 .app-root :is(.animate-pulse,.animate-ping,.animate-bounce,.pulse-glow,.shimmer){animation:none!important}
 .app-root :is(.flash-badge,.flash-pulse,.flash-sale-pulse,.kinky-card){animation:none!important;background:#242426!important;background-image:none!important;border:1px solid var(--sugar-neutral-border)!important;color:var(--sugar-neutral-secondary)!important;box-shadow:none!important}
 .app-root :is(.shadow,.shadow-sm,.shadow-md,.shadow-lg,.shadow-xl,.shadow-2xl,.drop-shadow,.drop-shadow-sm,.drop-shadow-md,.drop-shadow-lg,.drop-shadow-xl,[class*="shadow-"]){box-shadow:none!important;filter:none!important}
+.app-root [style*="box-shadow"],.app-root [style*="boxShadow"]{box-shadow:none!important}
+.app-root [style*="filter: blur"],.app-root [style*="filter:blur"]{filter:none!important}
+.app-root :is([style*="color: hsl(348"],[style*="color: #fcd34d"],[style*="color: #f59e0b"],[style*="color: #ffd700"],[style*="color: #ffa500"],[style*="color: #8b5cf6"],[style*="color: #f43f5e"],[style*="color: #e11d48"]){color:var(--sugar-neutral-primary)!important}
+.app-root :is([style*="background: rgba(225"],[style*="background: rgba(245"],[style*="background: hsl(348"]){background-color:var(--sugar-neutral-raised)!important;background-image:none!important}
 .app-root :is(button,[role="button"],input,textarea,select){box-shadow:none;text-shadow:none}
 .app-root button[style*="background"]:not(.tarot-primary-button):not(.shop-purchase-confirm),.app-root [role="button"][style*="background"]{background-color:var(--sugar-neutral-raised)!important;background-image:none!important;border-color:var(--sugar-neutral-border)!important;box-shadow:none!important}
 .app-root :is(button,[role="button"]):not(.tarot-fan-card){transition-property:color,background-color,border-color,opacity,transform;transition-duration:160ms;transition-timing-function:cubic-bezier(.22,1,.36,1)}

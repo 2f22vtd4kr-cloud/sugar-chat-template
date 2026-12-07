@@ -19,13 +19,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { TelegramProvider } from "@/context/TelegramContext";
 import { NsfwModal } from "@/components/NsfwModal";
 import { useGetMe, getGetMeQueryKey } from "@workspace/api-client-react";
-import { FlutedGlassBackdrop } from "@/components/layout/FlutedGlassBackdrop";
-import { FloatingObjects } from "@/components/layout/FloatingObjects";
-import { applySugarTheme, getSugarTheme } from "@/lib/theme";
+import { applySugarTheme } from "@/lib/theme";
+import "@/matte-redesign.css";
 // Keep the protected opening gate and shared shell in the initial bundle;
 // load destination screens only when a user actually navigates to them.
 const NotFound = lazy(() => import("@/pages/not-found"));
-const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const Companions = lazy(() => import("@/pages/Companions"));
 const Conversations = lazy(() => import("@/pages/Conversations"));
 const Credits = lazy(() => import("@/pages/Credits"));
@@ -225,14 +223,10 @@ function RouteLoading() {
 function Router() {
   return (
     <div className="app-root">
-      <div className="app-glass-backdrop" aria-hidden="true">
-        <FlutedGlassBackdrop />
-      </div>
-      <FloatingObjects />
       <div className="app-route-content">
         <Suspense fallback={<RouteLoading />}>
           <Switch>
-            <Route path="/" component={Dashboard} />
+            <Route path="/" component={Companions} />
             <Route path="/companions" component={Companions} />
             <Route path="/conversations" component={Conversations} />
             <Route path="/conversations/:companionId">
@@ -263,7 +257,7 @@ function Router() {
 function App() {
   // Apply the saved appearance before any route (including immersive Tarot) paints.
   useLayoutEffect(() => {
-    applySugarTheme(getSugarTheme());
+    applySugarTheme("black");
   }, []);
 
   return (

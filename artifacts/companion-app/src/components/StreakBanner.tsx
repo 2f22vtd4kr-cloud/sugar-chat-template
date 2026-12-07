@@ -67,10 +67,8 @@ export function StreakBanner() {
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       className="relative rounded-2xl overflow-hidden"
       style={{
-        background: isSpecial
-          ? "linear-gradient(135deg, rgba(245,158,11,0.18), rgba(239,68,68,0.12))"
-          : "linear-gradient(135deg, rgba(225,29,72,0.12), rgba(244,63,94,0.07))",
-        border: `1px solid ${isSpecial ? "rgba(245,158,11,0.3)" : "rgba(225,29,72,0.2)"}`,
+        background: "#1c1c1e",
+        border: "1px solid rgba(255,255,255,0.08)",
       }}
     >
       {/* Animated fire glow */}
@@ -81,7 +79,7 @@ export function StreakBanner() {
         {/* Text */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="font-serif font-bold text-sm" style={{ color: isSpecial ? "#FCD34D" : "hsl(348 76% 65%)" }}>
+            <span className="font-medium text-sm" style={{ color: "#ededed" }}>
               {displayDays > 0
                 ? t("streak.active", { count: displayDays })
                 : t("streak.start")}
@@ -90,7 +88,7 @@ export function StreakBanner() {
               <motion.span
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-300"
+                className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-[#242426] text-muted-foreground"
               >
                 {streak.isMonthlyBonus ? t("streak.monthly_bonus") : t("streak.weekly_bonus")}
               </motion.span>
@@ -116,10 +114,9 @@ export function StreakBanner() {
               exit={{ opacity: 0, scale: 0.8 }}
               className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-xs text-white transition-colors"
               style={{
-                background: isSpecial
-                  ? "linear-gradient(135deg, #F59E0B, #EF4444)"
-                  : "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))",
-                boxShadow: isSpecial ? "0 0 14px rgba(245,158,11,0.4)" : "0 0 14px rgba(225,29,72,0.35)",
+                background: "#ededed",
+                color: "#111",
+                boxShadow: "none",
                 opacity: claiming ? 0.7 : 1,
               }}
             >
@@ -146,7 +143,7 @@ export function StreakBanner() {
           ) : (
             <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               className="text-[10px] text-muted-foreground/60 text-right">
-              <Flame className="w-4 h-4 mx-auto" style={{ color: isSpecial ? "#F59E0B" : "hsl(348 76% 49%)" }} />
+              <Flame className="w-4 h-4 mx-auto" style={{ color: "#a1a1a6" }} />
             </motion.div>
           )}
         </AnimatePresence>

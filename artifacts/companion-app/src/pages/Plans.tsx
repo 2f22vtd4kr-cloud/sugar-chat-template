@@ -82,7 +82,7 @@ export default function Plans() {
           className="space-y-1 text-center"
         >
           <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-3 shadow-xl border border-white/20"
-            style={{ background: "linear-gradient(135deg, #7861a8, #d3a16d)" }}>
+            style={{ background: "#242426", border: "1px solid rgba(255,255,255,0.08)" }}>
             <Crown className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-3xl font-serif text-gradient-red">{t("plans.title")}</h1>
@@ -93,7 +93,7 @@ export default function Plans() {
         {!subLoading && activeSub && (
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }}>
             <div className="rounded-2xl p-4 text-center space-y-1"
-              style={{ background: "linear-gradient(125deg, rgba(108,150,155,.18), rgba(116,85,153,.16), rgba(215,177,112,.12))", border: "1px solid rgba(190,170,220,.25)" }}>
+              style={{ background: "#1c1c1e", border: "1px solid rgba(255,255,255,0.08)" }}>
               <p className="text-xs text-primary uppercase tracking-widest font-medium">{t("plans.active_plan")}</p>
               <p className="font-serif text-xl font-bold text-foreground">{activeSub.plan?.label}</p>
               <p className="text-xs text-muted-foreground">
@@ -111,7 +111,7 @@ export default function Plans() {
             plans?.map((plan, i) => {
               const isMonthly = plan.id === "monthly";
               const isActive = activeSub?.planId === plan.id;
-              const accentColor = isMonthly ? "#d7b5ef" : "#8fd6c7";
+              const accentColor = "#a1a1a6";
               return (
                 <motion.div
                   key={plan.id}
@@ -120,7 +120,7 @@ export default function Plans() {
                   transition={{ delay: 0.15 + i * 0.1 }}
                 >
                   <Card className="glass-card rounded-2xl overflow-hidden border-0 relative"
-                    style={{ border: "1px solid " + accentColor + "55", background: isMonthly ? "linear-gradient(145deg, rgba(113,82,151,.18), rgba(255,255,255,.025))" : "linear-gradient(145deg, rgba(70,139,132,.16), rgba(255,255,255,.025))", boxShadow: "0 16px 34px rgba(0,0,0,.16)" }}>
+                    style={{ border: "1px solid rgba(255,255,255,0.08)", background: "#1c1c1e", boxShadow: "none" }}>
 
                     <CardContent className="p-5 space-y-4">
                       <div>
@@ -128,7 +128,7 @@ export default function Plans() {
                         <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>
                       </div>
                       <div className="flex items-baseline gap-1">
-                        <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                        <Star className="w-5 h-5 fill-current text-muted-foreground" />
                         <span className="text-3xl font-bold font-serif">{plan.stars}</span>
                         <span className="text-muted-foreground text-sm">
                           {plan.id === "weekly" ? t("plans.per_week") : t("plans.per_month")}
@@ -146,7 +146,7 @@ export default function Plans() {
                         onClick={() => handleSubscribe(plan.id)}
                         disabled={loading !== null || isActive}
                         className="morph-press w-full h-11 rounded-xl font-semibold text-base gap-2"
-                        style={{ background: isMonthly ? "linear-gradient(135deg, #8063aa, #c08bb0)" : "rgba(90,160,150,.15)", color: isMonthly ? "#fff" : "#9de0d2", border: "1px solid " + accentColor + "66", boxShadow: isMonthly ? "0 12px 24px rgba(128,99,170,.18)" : "none" }}
+                        style={{ background: "#ededed", color: "#111", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "none" }}
                       >
                         {loading === plan.id ? (
                           <span className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />

@@ -7,7 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { SUPPORTED_LANGUAGES } from "@/i18n";
-import { User, Globe, Sparkles, Shield, ExternalLink, Moon } from "lucide-react";
+import { User, Globe, Shield, ExternalLink, Moon, Crown } from "lucide-react";
 import { StreakProgressCard } from "@/components/StreakProgressCard";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -85,7 +85,7 @@ export default function Settings() {
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: "linear-gradient(135deg, #456c82, #77609d)" }}>
+                  style={{ background: "#242426", border: "1px solid rgba(255,255,255,0.08)" }}>
                   <User className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -95,8 +95,8 @@ export default function Settings() {
                     </p>
                     {isPremium && (
                       <span className="flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full"
-                        style={{ background: "linear-gradient(135deg, #FFD700, #FFA500)", color: "#000" }}>
-                        <Sparkles className="w-2.5 h-2.5" /> Premium
+                        style={{ background: "#242426", color: "#ededed", border: "1px solid rgba(255,255,255,0.08)" }}>
+                        <Crown className="w-3 h-3" strokeWidth={1.5} /> Premium
                       </span>
                     )}
                   </div>
@@ -105,10 +105,10 @@ export default function Settings() {
                   </p>
                 </div>
               </div>
-              <div className="h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(138,111,183,0.35), transparent)" }} />
+              <div className="h-px" style={{ background: "#303034" }} />
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{t("settings.premium")}</span>
-                <span className={isPremium ? "text-yellow-400 font-medium" : "text-muted-foreground"}>
+                <span className={isPremium ? "text-muted-foreground font-medium" : "text-muted-foreground"}>
                   {isPremium ? t("settings.premium_yes") : t("settings.premium_no")}
                 </span>
               </div>
@@ -177,7 +177,7 @@ export default function Settings() {
                 onClick={handleSaveLanguage}
                 disabled={saving || selectedLang === (user?.language ?? "en")}
                 className="morph-press w-full h-10 rounded-xl font-semibold"
-                style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}
+                style={{ background: "#ededed", color: "#111", border: "1px solid rgba(255,255,255,0.08)" }}
               >
                 {saving ? t("settings.save") + "..." : t("settings.save")}
               </Button>

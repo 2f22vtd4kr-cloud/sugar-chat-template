@@ -1,4 +1,4 @@
-import { useGetConversation, getGetConversationQueryKey } from "@/workspace/api-client-react";
+import { useGetConversation, getGetConversationQueryKey } from "@workspace/api-client-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { conversationForPreview } from "@/lib/demo-data";
 import { companionPortraitUrl } from "@/lib/artwork";

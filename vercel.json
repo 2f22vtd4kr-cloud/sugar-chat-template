@@ -1,0 +1,17 @@
+{
+  "rewrites": [
+    { "source": "/companions/:companionId", "destination": "/index.html" },
+    { "source": "/companions", "destination": "/index.html" },
+    { "source": "/conversations/:companionId", "destination": "/index.html" },
+    { "source": "/conversations", "destination": "/index.html" },
+    { "source": "/tarot/library", "destination": "/index.html" },
+    { "source": "/tarot/:companionId", "destination": "/index.html" },
+    { "source": "/tarot", "destination": "/index.html" },
+    { "source": "/shop", "destination": "/index.html" },
+    { "source": "/inventory", "destination": "/index.html" },
+    { "source": "/credits", "destination": "/index.html" },
+    { "source": "/plans", "destination": "/index.html" },
+    { "source": "/settings", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" }
+  ]
+}

@@ -26,24 +26,15 @@ interface Conversation {
   companion: { id: string; name: string; avatarUrl: string };
 }
 
-const ITEM_EMOJIS: Record<string, string> = {
-  rose_bouquet: "🌹", wine_bottle: "🍷", plane_ticket: "✈️", silk_pajamas: "🩷",
-  diamond_ring: "💍", vip_pass: "👑", control_ball: "🔮", piercing_set: "✨",
-  body_lotion: "🧴", cat_ears: "🐱", lace_lingerie: "👙", bondage_rope: "🪢",
-  dildo: "💜", anal_plug: "💎", lubricant: "🫧",
-};
-
 function ItemVisual({ itemId, compact = false }: { itemId: string; compact?: boolean }) {
   const artwork = shopArtworkUrl(itemId);
   return (
     <div className={"relative isolate overflow-hidden " + (compact ? "w-12 h-12 rounded-xl" : "w-full h-32 rounded-t-[22px]")}
-      style={{ background: "linear-gradient(135deg, #283a52, #76516e)" }}>
+      style={{ background: "#1c1c1e" }}>
       {artwork ? (
         <img src={artwork} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
       ) : (
-        <span className={"absolute inset-0 grid place-items-center " + (compact ? "text-2xl" : "text-5xl")} aria-hidden="true">
-          {ITEM_EMOJIS[itemId] ?? "🎁"}
-        </span>
+        <span className="absolute inset-0 grid place-items-center text-muted-foreground" aria-hidden="true"><Package className={compact ? "w-6 h-6" : "w-10 h-10"} strokeWidth={1.5} /></span>
       )}
       {!compact && <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />}
     </div>
@@ -85,7 +76,7 @@ export default function InventoryPage() {
     },
     onSuccess: (data) => {
       haptic("heavy");
-      toast({ title: `🎁 ${data.itemName} sent!`, description: `+${data.affinityGain} bond with companion` });
+      toast({ title: `${data.itemName} sent`, description: `+${data.affinityGain} bond with companion` });
       qc.invalidateQueries({ queryKey: ["inventory"] });
       setGiftingItem(null);
       setSelectedCompanion(null);

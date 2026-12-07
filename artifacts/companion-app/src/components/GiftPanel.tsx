@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { Flower2, Heart, Gem, Star, Check } from "lucide-react";
+import { Flower2, Heart, Gem, Star } from "lucide-react";
 
 export interface GiftResult {
   newAffinity: number;

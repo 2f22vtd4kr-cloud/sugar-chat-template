@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { LockKeyhole } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
 } from "recharts";
@@ -70,7 +71,7 @@ function LoginScreen({ onLogin }: { onLogin: (t: string) => void }) {
         }}
       >
         <div className="text-center">
-          <div className="text-4xl mb-2">🔒</div>
+          <LockKeyhole className="w-7 h-7 mx-auto mb-2 text-muted-foreground" strokeWidth={1.5} />
           <h1 className="text-xl font-bold text-foreground">Admin Dashboard</h1>
           <p className="text-sm text-muted-foreground mt-1">Sugar Chat v8</p>
         </div>
@@ -177,7 +178,7 @@ function Dashboard({ token }: { token: string }) {
   const tabs = [
     { id: "overview", label: "Overview" },
     { id: "companions", label: "Companions" },
-    { id: "whales", label: "🐋 Whales" },
+    { id: "whales", label: "Whales" },
     { id: "transactions", label: "Transactions" },
   ] as const;
 
@@ -322,7 +323,7 @@ function Dashboard({ token }: { token: string }) {
                   >
                     <div>
                       <p className="text-sm font-semibold text-foreground">{c.name}</p>
-                      <p className="text-xs text-muted-foreground">{c.conversations} convos · avg ❤️ {c.avgAffinity}</p>
+                      <p className="text-xs text-muted-foreground">{c.conversations} conversations · avg affinity {c.avgAffinity}</p>
                     </div>
                     <div className="text-right">
                       <p className="text-sm font-bold text-rose-400">{c.messages.toLocaleString()}</p>
@@ -352,7 +353,7 @@ function Dashboard({ token }: { token: string }) {
                   }}
                 >
                   <span className="text-base font-bold text-muted-foreground w-6 text-center">
-                    {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}`}
+                    {i + 1}
                   </span>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-foreground truncate">
@@ -360,11 +361,11 @@ function Dashboard({ token }: { token: string }) {
                       {w.username && <span className="text-xs text-muted-foreground ml-1">@{w.username}</span>}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      🔥 {w.streakDays}d streak · 💎 {w.credits} credits left
+                      {w.streakDays}d streak · {w.credits} credits left
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-bold text-rose-400">⭐ {w.totalSpent.toLocaleString()}</p>
+                    <p className="text-sm font-bold text-rose-400">{w.totalSpent.toLocaleString()}</p>
                     <p className="text-xs text-muted-foreground">spent</p>
                   </div>
                 </div>

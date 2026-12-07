@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
 import {
+  Package,
   Coins,
   Package,
   Zap,
@@ -76,13 +77,8 @@ function ItemArt({
         />
       ) : (
         <>
-          <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-white/25" />
-          <div className="absolute -bottom-16 -left-5 h-36 w-36 rounded-full border border-white/20" />
-          <span
-            className={`absolute inset-0 grid place-items-center select-none drop-shadow-xl ${compact ? "text-3xl" : "text-6xl"}`}
-            aria-hidden="true"
-          >
-            {emoji}
+          <span className="absolute inset-0 grid place-items-center text-muted-foreground" aria-hidden="true">
+            <Package className={compact ? "w-7 h-7" : "w-12 h-12"} strokeWidth={1.5} />
           </span>
         </>
       )}
@@ -420,7 +416,7 @@ export default function ShopPage() {
       toast({
         title: `${data.item.emoji} ${data.item.name} added to inventory!`,
         description: data.flashSaleApplied
-          ? `Flash sale — saved ${data.item.baseCreditsCost - data.item.creditsCost} cr 🔥`
+          ? `Flash sale — saved ${data.item.baseCreditsCost - data.item.creditsCost} cr`
           : `+${data.item.affinityGain} bond`,
       });
       setSelected(null);

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { X, Zap, Star } from "lucide-react";
+import { X, Zap, Star, Gift } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
@@ -93,7 +93,7 @@ export function SurpriseOfferModal({ trigger, streakDays, onClose }: SurpriseOff
               transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
               className="text-5xl mx-auto w-fit"
             >
-              🎁
+              <Gift className="w-8 h-8 text-muted-foreground" strokeWidth={1.5} />
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 8 }}

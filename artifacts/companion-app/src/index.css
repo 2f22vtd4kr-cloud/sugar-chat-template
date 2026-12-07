@@ -5639,6 +5639,48 @@ html.light .app-root > .app-floating-objects { opacity: .66; }
 }
 
 
+/* Keep the glass scene and collectible objects behind the route, not behind its opaque shell. */
+.app-root > .app-glass-backdrop,
+.app-root > .app-floating-objects {
+  z-index: 0;
+}
+.app-root > .app-route-content {
+  position: relative;
+  z-index: 1;
+}
+.app-root .app-shell {
+  background: transparent !important;
+}
+
+/* Mobile collectibles remain large enough to read as tactile objects, but stay edge-framed. */
+@media (max-width: 520px) {
+  .app-floating-object { opacity: .7 !important; }
+  .app-floating-object[data-object-index="0"],
+  .app-floating-object[data-object-index="1"],
+  .app-floating-object[data-object-index="4"],
+  .app-floating-object[data-object-index="5"] {
+    width: clamp(132px, 42vw, 184px) !important;
+    height: clamp(132px, 42vw, 184px) !important;
+  }
+  .app-floating-object[data-object-index="2"],
+  .app-floating-object[data-object-index="3"] {
+    width: clamp(118px, 37vw, 162px) !important;
+    height: clamp(118px, 37vw, 162px) !important;
+  }
+  .app-floating-object[data-object-index="6"],
+  .app-floating-object[data-object-index="7"] {
+    width: clamp(96px, 28vw, 128px) !important;
+    height: clamp(96px, 28vw, 128px) !important;
+    opacity: .42 !important;
+  }
+  .app-root > .app-floating-objects { opacity: .9; }
+  html[data-sugar-theme="white"] .app-root > .app-floating-objects { opacity: .76; }
+}
+@media (max-width: 360px) {
+  .app-floating-object { opacity: .62 !important; }
+  .app-floating-object[data-object-index="6"],
+  .app-floating-object[data-object-index="7"] { opacity: .38 !important; }
+}
 /* Shared physical response for selectable surfaces across every route. */
 .page-companions .glass-card.group,
 .page-conversations .glass-card.group,

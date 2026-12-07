@@ -5781,6 +5781,3 @@ html[data-sugar-theme="white"] .feature-tile:nth-child(2) {
     pointer-events: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .app-floating-objects { display: none; }
-}

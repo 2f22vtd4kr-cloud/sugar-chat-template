@@ -323,69 +323,87 @@ body:has(.app-root) #root {
   .app-root .profile-avatar-glass { transition: none !important; }
 }
 
-/* The profile icon uses Glisse's drawn lens; these values tune its rim and dome. */
+/* A refractive lens: moving spectral caustics cross the glass while the fallback glyph bends slowly beneath them. */
 .app-root .profile-avatar-glass.lg-glass {
-  --lg-glass-clear: rgba(255,255,255,.055);
-  --lg-glass-clear-active: rgba(255,255,255,.13);
-  --lg-glass-depth: .38;
-  --lg-glass-bend: 1.2;
-  --lg-glass-dispersion: .16;
-  --lg-rim-shine: .72;
+  --lg-glass-clear: rgba(255,255,255,.08);
+  --lg-glass-clear-active: rgba(255,255,255,.16);
+  --lg-glass-depth: .58;
+  --lg-glass-bend: 1.7;
+  --lg-glass-dispersion: .34;
+  --lg-rim-shine: .9;
   --lg-rim-lit: along;
   position: relative !important;
-  width: 40px !important;
-  height: 40px !important;
+  width: 42px !important;
+  height: 42px !important;
   display: grid !important;
   place-items: center !important;
   flex: none !important;
   overflow: hidden !important;
   padding: 0 !important;
-  border: 1px solid rgba(255,255,255,.48) !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
   border-radius: 50% !important;
-  background-color: rgba(16,16,18,.52) !important;
+  background-color: rgba(205,222,255,.12) !important;
   box-shadow:
-    inset 0 1.5px 2px rgba(255,255,255,.48),
-    inset 0 -5px 8px rgba(0,0,0,.58),
-    0 0 0 1px rgba(255,255,255,.12),
-    0 4px 12px rgba(0,0,0,.4) !important;
-  -webkit-backdrop-filter: blur(4px) saturate(1.55) contrast(1.08) var(--lg-filter, brightness(1) saturate(1.5)) !important;
-  backdrop-filter: blur(4px) saturate(1.55) contrast(1.08) var(--lg-filter, brightness(1) saturate(1.5)) !important;
-  transition: transform 220ms cubic-bezier(.2,.8,.2,1), border-color 220ms ease !important;
+    inset 0 1px 2px rgba(255,255,255,.78),
+    inset 0 -7px 12px rgba(5,10,30,.5),
+    0 0 9px rgba(120,185,255,.38),
+    0 0 0 1px rgba(255,255,255,.18),
+    0 4px 14px rgba(0,0,0,.42) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(1.8) contrast(1.12) var(--lg-filter, brightness(1) saturate(1.5)) !important;
+  backdrop-filter: blur(7px) saturate(1.8) contrast(1.12) var(--lg-filter, brightness(1) saturate(1.5)) !important;
+  animation: profile-orb-morph 24s ease-in-out infinite alternate;
 }
 .app-root .profile-avatar-glass.lg-glass::before {
   content: "" !important;
   position: absolute !important;
-  inset: 2px !important;
-  z-index: 3 !important;
-  border: 1px solid rgba(255,255,255,.2) !important;
+  inset: -18% !important;
+  z-index: 5 !important;
   border-radius: inherit !important;
-  background: radial-gradient(ellipse at 30% 8%, rgba(255,255,255,.22), transparent 48%) !important;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.28) !important;
+  background:
+    radial-gradient(ellipse at 24% 42%, rgba(255,70,155,.62), transparent 24%),
+    radial-gradient(ellipse at 78% 65%, rgba(58,155,255,.62), transparent 28%),
+    radial-gradient(ellipse at 48% 18%, rgba(255,255,255,.9), transparent 18%),
+    linear-gradient(118deg, transparent 31%, rgba(255,255,255,.48) 46%, rgba(149,194,255,.2) 50%, transparent 64%);
+  background-size: 170% 170%;
+  background-position: 0% 50%;
+  filter: blur(1.4px);
+  mix-blend-mode: screen;
+  animation: profile-spectrum-drift 34s linear infinite alternate;
   pointer-events: none !important;
 }
 .app-root .profile-avatar-glass.lg-glass::after {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
-  z-index: 5 !important;
+  z-index: 6 !important;
   border-radius: inherit !important;
+  border: 1px solid rgba(255,255,255,.34) !important;
   background:
-    radial-gradient(ellipse at 34% 3%, rgba(255,255,255,.3), transparent 43%),
-    linear-gradient(155deg, rgba(255,255,255,.12), transparent 42%, rgba(255,255,255,.025) 73%, rgba(255,255,255,.14)) !important;
-  background-size: 180% 180% !important;
-  animation: profile-glass-drift 9s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 34% 5%, rgba(255,255,255,.82), transparent 35%),
+    linear-gradient(154deg, rgba(255,255,255,.3), transparent 40%, rgba(160,205,255,.08) 68%, rgba(255,255,255,.26));
+  background-size: 180% 180%;
+  background-position: 0% 0%;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.55);
+  animation: profile-specular-drift 29s ease-in-out infinite alternate;
   pointer-events: none !important;
 }
-@keyframes profile-glass-drift {
-  from { background-position: 0% 0%; }
-  to { background-position: 100% 100%; }
+@keyframes profile-orb-morph {
+  0%, 100% { border-radius: 48% 52% 55% 45% / 46% 44% 56% 54%; }
+  50% { border-radius: 54% 46% 45% 55% / 52% 57% 43% 48%; }
+}
+@keyframes profile-spectrum-drift {
+  from { transform: translate3d(-10%, -4%, 0) rotate(-8deg); background-position: 0% 40%; }
+  to { transform: translate3d(10%, 4%, 0) rotate(8deg); background-position: 100% 60%; }
+}
+@keyframes profile-specular-drift {
+  from { background-position: 0% 0%; opacity: .8; }
+  to { background-position: 100% 100%; opacity: 1; }
 }
 .app-root .profile-avatar-glass.lg-glass > img,
 .app-root .profile-avatar-glass.lg-glass > svg {
   position: relative !important;
   z-index: 4 !important;
-  filter: blur(.35px) brightness(1.08) drop-shadow(0 0 2px rgba(255,255,255,.24));
-  opacity: .92;
+  filter: blur(.55px) saturate(1.5) brightness(1.14) drop-shadow(-1px 0 rgba(255,75,155,.48)) drop-shadow(1px 0 rgba(75,160,255,.55));
 }
 .app-root .profile-avatar-glass.lg-glass > img {
   width: 100%;
@@ -397,14 +415,22 @@ body:has(.app-root) #root {
   width: 20px !important;
   height: 20px !important;
   flex: none !important;
-  color: #fff !important;
+  color: rgba(255,255,255,.94) !important;
   stroke: currentColor !important;
+  animation: profile-glyph-refract 22s ease-in-out infinite;
+}
+@keyframes profile-glyph-refract {
+  0%, 100% { transform: perspective(42px) rotateY(-7deg) scaleX(.96) scaleY(1.02); }
+  50% { transform: perspective(42px) rotateY(8deg) scaleX(1.05) scaleY(.96); }
 }
 .app-root .app-tab-item:active .profile-avatar-glass.lg-glass {
-  transform: scale(.94) !important;
-  border-color: rgba(255,255,255,.72) !important;
+  filter: brightness(1.12) !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-root .profile-avatar-glass.lg-glass { transition: none !important; }
-  .app-root .profile-avatar-glass.lg-glass::after { animation: none !important; }
+  .app-root .profile-avatar-glass.lg-glass,
+  .app-root .profile-avatar-glass.lg-glass::before,
+  .app-root .profile-avatar-glass.lg-glass::after,
+  .app-root .profile-avatar-glass.lg-glass > svg {
+    animation: none !important;
+  }
 }

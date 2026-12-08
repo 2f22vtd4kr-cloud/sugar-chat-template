@@ -408,9 +408,14 @@ body:has(.app-root) #root {
   height: 38px;
 }
 .liquid-avatar--profile {
-  width: 132px;
-  height: 132px;
-  flex-basis: 132px;
+  width: 256px;
+  height: 256px;
+  flex-basis: 256px;
+}
+.liquid-avatar--profile .liquid-avatar__lens {
+  inset: 30px;
+  width: auto;
+  height: auto;
 }
 .liquid-avatar__backdrop {
   position: absolute;
@@ -420,7 +425,7 @@ body:has(.app-root) #root {
   height: 114%;
   border-radius: 50%;
   object-fit: cover;
-  animation: liquid-avatar-drift 28s ease-in-out infinite alternate;
+  animation: liquid-avatar-drift 20s ease-in-out infinite alternate;
   will-change: transform;
 }
 .liquid-avatar__lens {
@@ -437,8 +442,8 @@ body:has(.app-root) #root {
   --lg-rim-shine: 1;
 }
 @keyframes liquid-avatar-drift {
-  from { transform: translate3d(-.45%, .25%, 0) scale(1.1); }
-  to { transform: translate3d(.45%, -.25%, 0) scale(1.14); }
+  from { transform: translate3d(-.6%, .35%, 0) scale(1.12); }
+  to { transform: translate3d(.6%, -.35%, 0) scale(1.16); }
 }
 @media (prefers-reduced-motion: reduce) {
   .liquid-avatar__backdrop { animation: none !important; transform: scale(1.12); }

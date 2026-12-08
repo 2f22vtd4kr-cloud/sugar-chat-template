@@ -84,10 +84,10 @@ export default function Settings() {
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <Card className="glass-card rounded-2xl overflow-hidden border-0">
             <CardContent className="p-4 space-y-3">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-col items-center gap-3 text-center">
                 <ProfileGlassAvatar size="profile" />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
+                <div className="flex w-full flex-col items-center gap-1">
+                  <div className="flex items-center justify-center gap-2">
                     <p className="font-serif font-medium text-base truncate">
                       {isLoading ? "..." : user?.username ? `@${user.username}` : user?.firstName ?? "Anonymous"}
                     </p>

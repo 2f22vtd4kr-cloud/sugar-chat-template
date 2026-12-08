@@ -12,7 +12,8 @@ interface AppLayoutProps {
 export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
   const [location] = useLocation();
   const { t } = useTranslation();
-  const { photoUrl, telegramUser } = useTelegram();
+  const { telegramUser } = useTelegram();
+  const avatarUrl = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0510-u8Q0IB15UUxgp9FJq5hWCt1c9W5OLu.jpeg";
   const navItems = [
     { href: "/companions", icon: Users, label: t("nav.explore") },
     { href: "/conversations", icon: MessageSquare, label: t("nav.chats") },
@@ -34,7 +35,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
               {item.profile ? (
                 <span className="profile-avatar-shell" aria-hidden="true">
                   <span className="profile-avatar-source">
-                    {photoUrl ? <img src={photoUrl} alt="" /> : <Icon size={21} strokeWidth={1.8} />}
+                    <img src={avatarUrl} alt="" />
                   </span>
                   <Glass
                     className="profile-avatar-glass"

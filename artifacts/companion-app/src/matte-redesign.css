@@ -414,7 +414,9 @@ body:has(.app-root) #root {
   z-index: 2;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(155deg, rgba(136, 225, 255, .16), transparent 42%, rgba(16, 92, 151, .14));
+  background:
+    radial-gradient(ellipse 95% 55% at 48% -5%, rgba(151, 234, 255, .38), transparent 72%),
+    linear-gradient(155deg, rgba(12, 91, 142, .2), transparent 43%, rgba(12, 39, 81, .22));
   content: "";
   pointer-events: none;
 }
@@ -442,9 +444,27 @@ body:has(.app-root) #root {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: hidden;
   border-radius: inherit;
-  background: radial-gradient(ellipse at 31% 12%, rgba(204, 245, 255, .18), transparent 36%);
+  background: linear-gradient(160deg, rgba(4, 32, 62, .14), transparent 42%, rgba(14, 103, 170, .2));
   pointer-events: none;
+}
+.liquid-avatar__lens::before,
+.liquid-avatar__lens::after {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.liquid-avatar__lens::before {
+  background: radial-gradient(ellipse 115% 70% at 92% 5%, transparent 36%, rgba(1, 27, 62, .48) 40%, rgba(0, 105, 201, .68) 43%, rgba(159, 237, 255, .84) 46%, rgba(4, 44, 83, .48) 50%, transparent 57%);
+}
+.liquid-avatar__lens::after {
+  background:
+    linear-gradient(153deg, transparent 39%, rgba(2, 27, 55, .3) 42%, rgba(63, 190, 255, .34) 45%, rgba(223, 250, 255, .58) 47%, rgba(15, 102, 167, .24) 50%, transparent 55%),
+    radial-gradient(ellipse at 14% 91%, rgba(0, 115, 255, .42), transparent 32%);
+  mix-blend-mode: screen;
 }
 @media (prefers-reduced-motion: reduce) {
   .liquid-avatar,

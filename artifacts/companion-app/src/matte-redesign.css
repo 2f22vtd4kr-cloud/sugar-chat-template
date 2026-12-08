@@ -322,3 +322,48 @@ body:has(.app-root) #root {
 @media (prefers-reduced-motion: reduce) {
   .app-root .profile-avatar-glass { transition: none !important; }
 }
+
+/* A slow lens drift keeps the portrait legible while the glass softly changes shape. */
+@keyframes profile-glass-morph {
+  0%, 100% { border-radius: 48% 52% 54% 46% / 52% 46% 54% 48%; }
+  33% { border-radius: 53% 47% 48% 52% / 45% 54% 46% 55%; }
+  68% { border-radius: 46% 54% 52% 48% / 55% 47% 53% 45%; }
+}
+@keyframes profile-glass-reflection {
+  0%, 100% { background-position: 5% 0%, 0% 0%; opacity: .64; }
+  50% { background-position: 95% 100%, 0% 0%; opacity: .9; }
+}
+#root .app-root .profile-avatar-glass {
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  animation: profile-glass-morph 24s ease-in-out infinite !important;
+  box-shadow: 0 0 16px rgba(255,255,255,.08), inset 0 1px 1px rgba(255,255,255,.3) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) contrast(108%) !important;
+  backdrop-filter: blur(18px) saturate(165%) contrast(108%) !important;
+}
+#root .app-root .profile-avatar-glass > img {
+  border-radius: inherit !important;
+  transform: scale(1.04);
+}
+#root .app-root .profile-avatar-glass::before {
+  inset: -18% !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at 35% 18%, rgba(255,255,255,.42), transparent 44%) !important;
+  background-size: 220% 220% !important;
+  animation: profile-glass-reflection 18s ease-in-out infinite !important;
+}
+#root .app-root .profile-avatar-glass::after {
+  background:
+    radial-gradient(ellipse at 30% 12%, rgba(255,255,255,.3), transparent 44%),
+    linear-gradient(145deg, rgba(255,255,255,.1), transparent 50%, rgba(255,255,255,.15)) !important;
+  background-size: 220% 220%, 100% 100% !important;
+  animation: profile-glass-reflection 18s ease-in-out infinite !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .app-root .profile-avatar-glass,
+  #root .app-root .profile-avatar-glass::before,
+  #root .app-root .profile-avatar-glass::after {
+    animation: none !important;
+  }
+}

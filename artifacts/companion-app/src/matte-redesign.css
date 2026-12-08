@@ -372,12 +372,20 @@ body:has(.app-root) #root {
   background:
     radial-gradient(ellipse at 34% 3%, rgba(255,255,255,.3), transparent 43%),
     linear-gradient(155deg, rgba(255,255,255,.12), transparent 42%, rgba(255,255,255,.025) 73%, rgba(255,255,255,.14)) !important;
+  background-size: 180% 180% !important;
+  animation: profile-glass-drift 9s ease-in-out infinite alternate;
   pointer-events: none !important;
+}
+@keyframes profile-glass-drift {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
 }
 .app-root .profile-avatar-glass.lg-glass > img,
 .app-root .profile-avatar-glass.lg-glass > svg {
   position: relative !important;
   z-index: 4 !important;
+  filter: blur(.35px) brightness(1.08) drop-shadow(0 0 2px rgba(255,255,255,.24));
+  opacity: .92;
 }
 .app-root .profile-avatar-glass.lg-glass > img {
   width: 100%;
@@ -398,4 +406,5 @@ body:has(.app-root) #root {
 }
 @media (prefers-reduced-motion: reduce) {
   .app-root .profile-avatar-glass.lg-glass { transition: none !important; }
+  .app-root .profile-avatar-glass.lg-glass::after { animation: none !important; }
 }

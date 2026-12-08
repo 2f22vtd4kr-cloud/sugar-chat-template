@@ -322,3 +322,80 @@ body:has(.app-root) #root {
 @media (prefers-reduced-motion: reduce) {
   .app-root .profile-avatar-glass { transition: none !important; }
 }
+
+/* The profile icon uses Glisse's drawn lens; these values tune its rim and dome. */
+.app-root .profile-avatar-glass.lg-glass {
+  --lg-glass-clear: rgba(255,255,255,.055);
+  --lg-glass-clear-active: rgba(255,255,255,.13);
+  --lg-glass-depth: .38;
+  --lg-glass-bend: 1.2;
+  --lg-glass-dispersion: .16;
+  --lg-rim-shine: .72;
+  --lg-rim-lit: along;
+  position: relative !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.48) !important;
+  border-radius: 50% !important;
+  background-color: rgba(16,16,18,.52) !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255,255,255,.48),
+    inset 0 -5px 8px rgba(0,0,0,.58),
+    0 0 0 1px rgba(255,255,255,.12),
+    0 4px 12px rgba(0,0,0,.4) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(1.55) contrast(1.08) var(--lg-filter, brightness(1) saturate(1.5)) !important;
+  backdrop-filter: blur(4px) saturate(1.55) contrast(1.08) var(--lg-filter, brightness(1) saturate(1.5)) !important;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), border-color 220ms ease !important;
+}
+.app-root .profile-avatar-glass.lg-glass::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 2px !important;
+  z-index: 3 !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: inherit !important;
+  background: radial-gradient(ellipse at 30% 8%, rgba(255,255,255,.22), transparent 48%) !important;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.28) !important;
+  pointer-events: none !important;
+}
+.app-root .profile-avatar-glass.lg-glass::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+  border-radius: inherit !important;
+  background:
+    radial-gradient(ellipse at 34% 3%, rgba(255,255,255,.3), transparent 43%),
+    linear-gradient(155deg, rgba(255,255,255,.12), transparent 42%, rgba(255,255,255,.025) 73%, rgba(255,255,255,.14)) !important;
+  pointer-events: none !important;
+}
+.app-root .profile-avatar-glass.lg-glass > img,
+.app-root .profile-avatar-glass.lg-glass > svg {
+  position: relative !important;
+  z-index: 4 !important;
+}
+.app-root .profile-avatar-glass.lg-glass > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.app-root .profile-avatar-glass.lg-glass > svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex: none !important;
+  color: #fff !important;
+  stroke: currentColor !important;
+}
+.app-root .app-tab-item:active .profile-avatar-glass.lg-glass {
+  transform: scale(.94) !important;
+  border-color: rgba(255,255,255,.72) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-root .profile-avatar-glass.lg-glass { transition: none !important; }
+}

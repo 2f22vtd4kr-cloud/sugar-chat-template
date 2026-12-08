@@ -221,3 +221,104 @@ body:has(.app-root) #root {
   .app-root .profile-avatar-glass { transition: none !important; }
 }
 
+
+
+/* Final material pass: all app plaques use the same neutral graphite surface.
+   The profile control is the sole exception and receives the Liquid Glass lens below. */
+.app-root {
+  --sugar-plaque-fill: #1c1c1e;
+  --sugar-plaque-border: #303034;
+}
+.app-root .glass-card,
+.app-root .glass-panel,
+.app-root .glass-surface,
+.app-root [class*="glass-card"],
+.app-root [class*="glass-panel"],
+.app-root .appearance-card,
+.app-root .companion-matte-card,
+.app-root .companion-matte-card__copy,
+.app-root .companion-skeleton-card,
+.app-root [class*="plaque"] {
+  color: #f5f5f5 !important;
+  background: var(--sugar-plaque-fill) !important;
+  background-color: var(--sugar-plaque-fill) !important;
+  background-image: none !important;
+  border-color: var(--sugar-plaque-border) !important;
+  box-shadow: none !important;
+}
+.app-root .glass-card::before,
+.app-root .glass-card::after,
+.app-root .glass-panel::before,
+.app-root .glass-panel::after,
+.app-root .glass-surface::before,
+.app-root .glass-surface::after,
+.app-root [class*="plaque"]::before,
+.app-root [class*="plaque"]::after {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Monochrome Liquid Glass profile lens — preserve the app's black/graphite palette.
+   Reflections are neutral silver only; no chromatic or rainbow treatment. */
+.app-root .profile-avatar-glass {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background:
+    linear-gradient(145deg,
+      rgba(255,255,255,.22) 0%,
+      rgba(190,190,190,.10) 38%,
+      rgba(255,255,255,.055) 68%,
+      rgba(255,255,255,.15) 100%) !important;
+  border: 1px solid rgba(255,255,255,.48) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.62),
+    inset 0 -1px 2px rgba(0,0,0,.24),
+    0 0 0 1px rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(100%) contrast(112%) !important;
+  backdrop-filter: blur(22px) saturate(100%) contrast(112%) !important;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), border-color 220ms ease !important;
+}
+.app-root .profile-avatar-glass::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 2px !important;
+  z-index: 2 !important;
+  border: 1px solid rgba(255,255,255,.20) !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.22) !important;
+}
+.app-root .profile-avatar-glass::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(ellipse at 28% 10%, rgba(255,255,255,.42), transparent 43%),
+    linear-gradient(145deg, rgba(255,255,255,.17) 0%, transparent 46%, rgba(255,255,255,.035) 72%, rgba(255,255,255,.12) 100%) !important;
+}
+.app-root .profile-avatar-glass > img,
+.app-root .profile-avatar-glass > svg {
+  position: relative !important;
+  z-index: 4 !important;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.app-root .profile-avatar-glass > svg {
+  width: 21px !important;
+  height: 21px !important;
+  flex: none !important;
+  color: #fff !important;
+  stroke: currentColor !important;
+}
+.app-root .app-tab-item:active .profile-avatar-glass {
+  transform: scale(.95) !important;
+  border-color: rgba(255,255,255,.68) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-root .profile-avatar-glass { transition: none !important; }
+}

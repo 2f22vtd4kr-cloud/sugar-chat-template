@@ -7,7 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { SUPPORTED_LANGUAGES } from "@/i18n";
-import { User, Globe, Sparkles, Shield, ExternalLink, Moon } from "lucide-react";
+import { Globe, Sparkles, Shield, ExternalLink, Moon } from "lucide-react";
 import { StreakProgressCard } from "@/components/StreakProgressCard";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -84,10 +84,9 @@ export default function Settings() {
           <Card className="glass-card rounded-2xl overflow-hidden border-0">
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: "linear-gradient(135deg, #456c82, #77609d)" }}>
-                  <User className="w-6 h-6 text-white" />
-                </div>
+                <span className="profile-avatar-glass profile-avatar-glass--showcase" aria-hidden="true">
+                  <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0510-5HYULA2Cc4SLuSe7TBneiT0C2qzymk.jpeg" alt="" />
+                </span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="font-serif font-medium text-base truncate">

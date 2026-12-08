@@ -342,10 +342,12 @@ body:has(.app-root) #root {
   backdrop-filter: blur(18px) saturate(165%) contrast(108%) !important;
 }
 #root .app-root .profile-avatar-glass > img {
+  z-index: 1 !important;
   border-radius: inherit !important;
   transform: scale(1.04);
 }
 #root .app-root .profile-avatar-glass::before {
+  z-index: 2 !important;
   inset: -18% !important;
   border: 0 !important;
   border-radius: 50% !important;
@@ -359,6 +361,30 @@ body:has(.app-root) #root {
     linear-gradient(145deg, rgba(255,255,255,.1), transparent 50%, rgba(255,255,255,.15)) !important;
   background-size: 220% 220%, 100% 100% !important;
   animation: profile-glass-reflection 18s ease-in-out infinite !important;
+}
+#root .app-root .profile-avatar-glass--showcase {
+  width: 104px !important;
+  height: 104px !important;
+  flex: 0 0 104px !important;
+  border-color: rgba(255,255,255,.32) !important;
+  box-shadow: 0 0 30px rgba(255,255,255,.12), inset 0 1px 2px rgba(255,255,255,.52) !important;
+}
+#root .app-root .profile-avatar-glass--showcase::before {
+  inset: -4% !important;
+  background:
+    radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.62), transparent 40%),
+    linear-gradient(118deg, transparent 27%, rgba(255,255,255,.78) 32%, rgba(255,255,255,.32) 35%, rgba(255,255,255,.08) 41%, transparent 49%),
+    radial-gradient(ellipse at 74% 78%, rgba(255,255,255,.2), transparent 42%) !important;
+  background-size: 220% 220%, 220% 220%, 220% 220% !important;
+}
+#root .app-root .profile-avatar-glass--showcase::after {
+  -webkit-backdrop-filter: blur(1.2px) saturate(175%) contrast(108%) brightness(1.06) !important;
+  backdrop-filter: blur(1.2px) saturate(175%) contrast(108%) brightness(1.06) !important;
+  background:
+    radial-gradient(ellipse at 30% 12%, rgba(255,255,255,.46), transparent 42%),
+    linear-gradient(115deg, transparent 25%, rgba(255,255,255,.34) 32%, rgba(255,255,255,.06) 39%, transparent 47%),
+    linear-gradient(145deg, rgba(255,255,255,.16), transparent 48%, rgba(255,255,255,.2)) !important;
+  background-size: 220% 220%, 220% 220%, 100% 100% !important;
 }
 @media (prefers-reduced-motion: reduce) {
   #root .app-root .profile-avatar-glass,

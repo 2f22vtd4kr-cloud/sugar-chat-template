@@ -401,11 +401,9 @@ body:has(.app-root) #root {
   isolation: isolate;
   overflow: hidden;
   aspect-ratio: 1;
-  border: 1px solid rgba(255, 255, 255, .34);
+  border: 0;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
-  animation: liquid-avatar-morph 26s ease-in-out infinite;
-  will-change: border-radius;
+  box-shadow: none;
 }
 .liquid-avatar--tab {
   width: 38px;
@@ -416,7 +414,7 @@ body:has(.app-root) #root {
   z-index: 2;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(ellipse at 30% 13%, rgba(255, 255, 255, .2), transparent 45%);
+  background: linear-gradient(155deg, rgba(136, 225, 255, .16), transparent 42%, rgba(16, 92, 151, .14));
   content: "";
   pointer-events: none;
 }
@@ -431,41 +429,24 @@ body:has(.app-root) #root {
 .liquid-avatar__backdrop {
   position: absolute;
   z-index: 0;
-  inset: -7%;
-  width: 114%;
-  height: 114%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  animation: liquid-avatar-drift 28s ease-in-out infinite alternate;
-  will-change: transform;
 }
 .liquid-avatar__lens {
-  position: absolute !important;
+  position: absolute;
   z-index: 1;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: inherit !important;
-  --lg-blur: 0px;
-  --lg-glass-depth: .7;
-  --lg-glass-bend: 2;
-  --lg-glass-dispersion: .6;
-  --lg-rim-shine: .58;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-@keyframes liquid-avatar-morph {
-  0%, 100% { border-radius: 50% 50% 47% 53% / 49% 47% 53% 51%; }
-  34% { border-radius: 46% 54% 52% 48% / 53% 45% 55% 47%; }
-  68% { border-radius: 54% 46% 45% 55% / 46% 54% 47% 53%; }
-}
-@keyframes liquid-avatar-drift {
-  from { transform: translate3d(-1%, .7%, 0) scale(1.12); }
-  to { transform: translate3d(1%, -.7%, 0) scale(1.18); }
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 31% 12%, rgba(204, 245, 255, .18), transparent 36%);
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .liquid-avatar,
   .liquid-avatar__backdrop { animation: none !important; }
-  .liquid-avatar__backdrop { transform: scale(1.12); }
 }

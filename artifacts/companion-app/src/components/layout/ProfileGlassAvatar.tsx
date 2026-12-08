@@ -1,5 +1,3 @@
-import { Glass } from "glisse";
-
 const profileImageUrl =
   "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0510-5HYULA2Cc4SLuSe7TBneiT0C2qzymk.jpeg";
 
@@ -26,13 +24,8 @@ export function ProfileGlassAvatar({ size }: ProfileGlassAvatarProps) {
         src={profileImageUrl}
         alt=""
         crossOrigin="anonymous"
-        data-glisse-backdrop=""
       />
-      <Glass
-        variant="clear"
-        className="liquid-avatar__lens"
-        aria-hidden="true"
-      />
+      <span className="liquid-avatar__lens" aria-hidden="true" />
     </span>
   );
 }

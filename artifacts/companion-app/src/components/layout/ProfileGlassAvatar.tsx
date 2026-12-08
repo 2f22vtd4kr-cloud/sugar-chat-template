@@ -8,8 +8,19 @@ interface ProfileGlassAvatarProps {
 }
 
 export function ProfileGlassAvatar({ size }: ProfileGlassAvatarProps) {
+  if (size === "profile") {
+    return (
+      <img
+        className="liquid-avatar__profile-photo"
+        src={profileImageUrl}
+        alt="Your profile photo"
+        crossOrigin="anonymous"
+      />
+    );
+  }
+
   return (
-    <span className={`liquid-avatar liquid-avatar--${size}`} aria-hidden="true">
+    <span className="liquid-avatar liquid-avatar--tab" aria-hidden="true">
       <img
         className="liquid-avatar__backdrop"
         src={profileImageUrl}
@@ -19,7 +30,6 @@ export function ProfileGlassAvatar({ size }: ProfileGlassAvatarProps) {
       />
       <Glass
         variant="clear"
-        interactive={size === "profile"}
         className="liquid-avatar__lens"
         aria-hidden="true"
       />

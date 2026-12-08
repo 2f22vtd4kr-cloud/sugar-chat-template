@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Users, MessageSquare, ShoppingBag, MoonStar, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
+import { ProfileGlassAvatar } from "./ProfileGlassAvatar";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -11,7 +12,7 @@ interface AppLayoutProps {
 export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
   const [location] = useLocation();
   const { t } = useTranslation();
-  const { photoUrl, telegramUser } = useTelegram();
+  const { telegramUser } = useTelegram();
   const navItems = [
     { href: "/companions", icon: Users, label: t("nav.explore") },
     { href: "/conversations", icon: MessageSquare, label: t("nav.chats") },
@@ -30,7 +31,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
             const isActive = (item.href === "/companions" && (location === "/" || location.startsWith("/companions"))) || (item.href !== "/companions" && location.startsWith(item.href));
             const Icon = item.icon;
             return <Link key={item.href} href={item.href} aria-label={item.label} aria-current={isActive ? "page" : undefined} className={`app-tab-item${isActive ? " is-active" : ""}`}>
-              {item.profile ? <span className="profile-avatar-glass" aria-hidden="true"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_0510-5HYULA2Cc4SLuSe7TBneiT0C2qzymk.jpeg" alt="" /></span> : <Icon className="app-tab-item__icon" strokeWidth={1.8} />}
+              {item.profile ? <ProfileGlassAvatar size="tab" /> : <Icon className="app-tab-item__icon" strokeWidth={1.8} />}
             </Link>;
           })}
         </div>

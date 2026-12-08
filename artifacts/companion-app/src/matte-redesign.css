@@ -5,7 +5,7 @@
 .app-root .text-primary,.app-root .text-foreground,.onboarding-page .text-primary,.onboarding-page .text-foreground{color:#f5f5f5!important}
 .app-root .text-muted-foreground,.onboarding-page .text-muted-foreground{color:#a1a1aa!important}
 .app-root .glass-card,.app-root .glass-panel,.app-root .glass-surface,.app-root [class*="glass-card"],.app-root [class*="glass-panel"],.app-root .appearance-card,.onboarding-page .glass-card,.onboarding-page [class*="glass-panel"]{color:#f5f5f5!important;background:#1c1c1e!important;background-image:none!important;border:1px solid #303034!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.app-root [class*="glass"]:not(.profile-avatar-glass),.app-root [style*="backdrop-filter"]:not(.profile-avatar-glass){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.app-root [class*="glass"]:not(.profile-avatar-glass):not(.liquid-avatar__lens),.app-root [style*="backdrop-filter"]:not(.profile-avatar-glass){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .app-root .nav-active-glass,.app-root .app-tab-bar__glass{display:none!important}
 .app-root .app-tab-bar{padding:0 18px env(safe-area-inset-bottom,0px)!important;background:#000!important;border-top:1px solid #202024;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .app-root .app-tab-bar__inner{height:62px;display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:430px;margin:0 auto}
@@ -32,10 +32,10 @@
 .app-root [class*="bg-gradient"],.onboarding-page [class*="bg-gradient"],.app-root [style*="linear-gradient"]{background-image:none!important;background-color:#1c1c1e!important;box-shadow:none!important}
 .app-root [class*="drop-shadow"],.app-root [class*="shadow-"],.onboarding-page [class*="drop-shadow"]{filter:none!important;box-shadow:none!important}
 .app-root [class*="backdrop-blur"],.onboarding-page [class*="backdrop-blur"]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.app-root [class*="glass"]:not(.profile-avatar-glass){background-color:#1c1c1e!important;background-image:none!important;border-color:#303034!important;box-shadow:none!important}
+.app-root [class*="glass"]:not(.profile-avatar-glass):not(.liquid-avatar__lens){background-color:#1c1c1e!important;background-image:none!important;border-color:#303034!important;box-shadow:none!important}
 .app-root div[style*="background: rgba"],.app-root div[style*="background-color: rgba"]{background:#242426!important;background-image:none!important;box-shadow:none!important}
 /* Explicitly reserve all blur/refraction for the profile avatar only. */
-.app-root *:not(.profile-avatar-glass):not(.profile-avatar-glass *){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.app-root *:not(.profile-avatar-glass):not(.profile-avatar-glass *):not(.liquid-avatar):not(.liquid-avatar *){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 
 /* Reference-match pass: monochrome black UI, no blue accents or outlines. */
@@ -56,7 +56,7 @@
   text-shadow: none !important;
   filter: none !important;
 }
-.app-root *:not(img):not(video):not(canvas) {
+.app-root *:not(img):not(video):not(canvas):not(.liquid-avatar__lens):not(.liquid-avatar__lens *) {
   background-image: none !important;
   color: #f5f5f5 !important;
 }
@@ -155,7 +155,7 @@
   background: #151515 !important;
   border: 0 !important;
 }
-.app-root *:not(.profile-avatar-glass):not(.profile-avatar-glass *) {
+.app-root *:not(.profile-avatar-glass):not(.profile-avatar-glass *):not(.liquid-avatar):not(.liquid-avatar *) {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -392,4 +392,54 @@ body:has(.app-root) #root {
   #root .app-root .profile-avatar-glass::after {
     animation: none !important;
   }
+}
+
+.liquid-avatar {
+  position: relative;
+  display: block;
+  flex: none;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.liquid-avatar--tab {
+  width: 38px;
+  height: 38px;
+}
+.liquid-avatar--profile {
+  width: 132px;
+  height: 132px;
+  flex-basis: 132px;
+}
+.liquid-avatar__backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: liquid-avatar-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.liquid-avatar__lens {
+  position: absolute !important;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% !important;
+  --lg-glass-depth: .55;
+  --lg-glass-bend: 1.7;
+  --lg-glass-dispersion: 1.4;
+  --lg-rim-shine: 1;
+}
+@keyframes liquid-avatar-drift {
+  from { transform: translate3d(-.45%, .25%, 0) scale(1.1); }
+  to { transform: translate3d(.45%, -.25%, 0) scale(1.14); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-avatar__backdrop { animation: none !important; transform: scale(1.12); }
 }

@@ -8,10 +8,11 @@ const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, ""
 const companionPortraits = new Set([
   "alex-rivera", "elena-voss", "hana-sato", "isabella-rose", "lilith-vex",
   "mia-reyes", "nya-miko", "raven-noir", "rhea-kane", "sophie-laurent",
-  "sylvana-nightwhisper", "victoria-hale",
+  "sylvana-nightwhisper", "victoria-hale", "vivienne-sterling",
 ]);
 
 export function companionPortraitUrl(companionId: string, fallbackUrl?: string | null): string {
+  if (companionId === "vivienne-sterling") return withBase("companions/vivienne-sterling.webp");
   if (companionPortraits.has(companionId)) return withBase(`companions/${companionId}.png`);
   if (fallbackUrl?.startsWith("/companions/")) return withBase(fallbackUrl);
   return fallbackUrl || withBase("companions/elena-voss.png");

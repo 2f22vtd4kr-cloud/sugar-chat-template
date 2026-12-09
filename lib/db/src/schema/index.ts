@@ -1,6 +1,7 @@
 import { pgTable, text, integer, bigint, timestamp, uniqueIndex, boolean, jsonb, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
+import { sql } from "drizzle-orm";
 
 export const usersTable = pgTable("users", {
   id: text("id").primaryKey(),
@@ -80,6 +81,18 @@ export const subscriptionsTable = pgTable("subscriptions", {
   status: text("status").notNull().default("active"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
+
+export const galleryEntitlementsTable = pgTable("gallery_entitlements", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => usersTable.id, { onDelete: "cascade" }),
+  companionId: text("companion_id").notNull(),
+  imageId: text("image_id").notNull(),
+  starsPaymentId: text("stars_payment_id").notNull().unique(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  revokedAt: timestamp("revoked_at"),
+}, (t) => ({
+  uniqueUserGalleryImage: uniqueIndex("unique_user_gallery_image").on(t.userId, t.companionId, t.imageId).where(sql`${t.revokedAt} is null`),
+}));
 
 export const giftsTable = pgTable("gifts", {
   id: text("id").primaryKey(),
@@ -177,6 +190,7 @@ export type Conversation = typeof conversationsTable.$inferSelect;
 export type Message = typeof messagesTable.$inferSelect;
 export type LedgerEntry = typeof ledgerEntriesTable.$inferSelect;
 export type Subscription = typeof subscriptionsTable.$inferSelect;
+export type GalleryEntitlement = typeof galleryEntitlementsTable.$inferSelect;
 export type Gift = typeof giftsTable.$inferSelect;
 export type TarotReading = typeof tarotReadingsTable.$inferSelect;
 export type ShopInventory = typeof shopInventoryTable.$inferSelect;

@@ -58,6 +58,14 @@ export default function Companions() {
   const [, navigate] = useLocation();
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
   const companionList = companionsForPreview(companions);
+  const [search, setSearch] = useState("");
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const allTags = Array.from(new Set(companionList.flatMap((item) => ((item as typeof item & { tags?: string }).tags || "").split(",").map((tag) => tag.trim()).filter(Boolean)))).sort();
+  const filteredCompanions = companionList.filter((item) => {
+    const tags = ((item as typeof item & { tags?: string }).tags || "").split(",").map((tag) => tag.trim());
+    const matchesSearch = !search || item.name.toLowerCase().includes(search.toLowerCase()) || item.personality.toLowerCase().includes(search.toLowerCase()) || tags.some((tag) => tag.includes(search.toLowerCase()));
+    return matchesSearch && (!selectedTag || tags.includes(selectedTag));
+  });
 
   const openConversation = (companionId: string) => {
     haptic("medium");
@@ -72,6 +80,20 @@ export default function Companions() {
           
         </motion.header>
 
+        <div className="space-y-3">
+          <input
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search companions or traits…"
+            aria-label="Search companions or traits"
+            className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.045] px-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-rose-400/40"
+          />
+          {allTags.length > 0 && <div className="flex gap-2 overflow-x-auto pb-1">
+            <button type="button" onClick={() => setSelectedTag(null)} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-[10px] capitalize ${!selectedTag ? "border-rose-300/40 bg-rose-400/15 text-white" : "border-white/10 bg-white/[0.03] text-white/55"}`}>All traits</button>
+            {allTags.map((tag) => <button key={tag} type="button" onClick={() => setSelectedTag(selectedTag === tag ? null : tag)} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-[10px] capitalize ${selectedTag === tag ? "border-rose-300/40 bg-rose-400/15 text-white" : "border-white/10 bg-white/[0.03] text-white/55"}`}>{tag.replace(/-/g, " ")}</button>)}
+          </div>}
+        </div>
+
         <div className="grid grid-cols-2 gap-3">
           {isLoading ? (
             Array(4).fill(0).map((_, i) => (
@@ -83,8 +105,8 @@ export default function Companions() {
                 </div>
               </div>
             ))
-          ) : companionList.length ? (
-            companionList.map((companion, i) => (
+          ) : filteredCompanions.length ? (
+            filteredCompanions.map((companion, i) => (
               <motion.div key={companion.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.035, 0.28), duration: 0.22 }}>
                 <button type="button" className="companion-matte-card" onClick={() => openConversation(companion.id)} aria-label={`Open ${companion.name}`}>
                   <div className="companion-matte-card__portrait">
@@ -95,15 +117,19 @@ export default function Companions() {
                     <div className="companion-matte-card__meta">
                       {(companion as typeof companion & { age?: number | string }).age ?? CHARACTER_AGES[companion.id] ? <span>{(companion as typeof companion & { age?: number | string }).age ?? CHARACTER_AGES[companion.id]}</span> : null}
                       <p>{((companion as typeof companion & { openingScenario?: string; scenario?: string }).openingScenario || (companion as typeof companion & { scenario?: string }).scenario || companion.greetingText || companion.personality || "").slice(0, 92)}</p>
+                      {((companion as typeof companion & { tags?: string }).tags || "").split(",").filter(Boolean).slice(0, 3).length > 0 && <div className="mt-1 flex flex-wrap gap-1">{((companion as typeof companion & { tags?: string }).tags || "").split(",").filter(Boolean).slice(0, 3).map((tag) => <span key={tag} className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[9px] capitalize text-white/55">{tag.replace(/-/g, " ")}</span>)}</div>}
                     </div>
                   </div>
                 </button>
               </motion.div>
             ))
           ) : (
-            <p className="col-span-2 rounded-xl bg-[#1c1c1e] p-6 text-center text-sm leading-relaxed text-white/60">
-              {t("onboarding.no_companions")}
-            </p>
+            <div className="col-span-2 rounded-xl border border-white/10 bg-white/[0.025] p-6 text-center">
+              <p className="text-sm leading-relaxed text-white/60">No companions match your search or selected traits.</p>
+              <button type="button" onClick={() => { setSearch(""); setSelectedTag(null); }} className="mt-3 rounded-full border border-rose-300/25 bg-rose-400/10 px-4 py-2 text-xs font-medium text-rose-100/85">
+                Clear filters
+              </button>
+            </div>
           )}
         </div>
       </div>

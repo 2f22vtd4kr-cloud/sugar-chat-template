@@ -4,14 +4,128 @@ import { conversationForPreview, companionsForPreview } from "@/lib/demo-data";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
-import { useRef } from "react";
-import { ArrowLeft, BookOpen, MessageCircle, UserRound, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, BookOpen, MessageCircle, UserRound, Lock, Crown } from "lucide-react";
 
-const CHARACTER_AGES: Record<string, number> = {
-  "elena-voss": 27, "mia-reyes": 25, "raven-noir": 29, "hana-sato": 24,
-  "lilith-vex": 26, "alex-rivera": 28, "isabella-rose": 27, "nya-miko": 24,
-  "rhea-kane": 31, "sophie-laurent": 28, "sylvana-nightwhisper": 30, "victoria-hale": 32,
+type CompanionExtra = {
+  age?: number | null;
+  tags?: string | null;
+  openingScenario?: string | null;
+  lore?: string | null;
 };
+type GalleryImage = { id: string; url?: string; previewUrl: string; priceStars: number; unlocked: boolean };
+type GalleryResponse = { unlocked: boolean; vip: boolean; requiredPlan: string; monthlyVipStars: number; monthlyVipDays: number; imageCount: number; individualPriceStars: number; images: GalleryImage[] };
+
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
+
+function PremiumGallery({ companionId, haptic, navigate }: { companionId: string; haptic: (type?: "light" | "medium" | "heavy" | "soft" | "rigid") => void; navigate: (path: string) => void }) {
+  const [gallery, setGallery] = useState<GalleryResponse | null>(null);
+  const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(true);
+  const [buying, setBuying] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [purchaseError, setPurchaseError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const objectUrls: string[] = [];
+    async function load() {
+      setLoading(true);
+      try {
+        const response = await fetch(assetUrl(`/api/companions/${companionId}/gallery`));
+        if (!response.ok) throw new Error("Gallery status unavailable");
+        const data = await response.json() as GalleryResponse;
+        if (!active) return;
+        setGallery(data);
+
+        const unlockedImages = data.images.filter((item) => item.unlocked && item.url);
+        const entries = await Promise.all(unlockedImages.map(async (item) => {
+          const imageResponse = await fetch(assetUrl(item.url!));
+          if (!imageResponse.ok) throw new Error("Gallery image unavailable");
+          const blob = await imageResponse.blob();
+          const url = URL.createObjectURL(blob);
+          objectUrls.push(url);
+          return [item.id, url] as const;
+        }));
+        if (active) setImageUrls(Object.fromEntries(entries));
+      } catch {
+        if (active) setGallery(null);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void load();
+    return () => {
+      active = false;
+      objectUrls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [companionId, refreshKey]);
+
+  const buyImage = async (imageId: string) => {
+    setBuying(imageId);
+    setPurchaseError(null);
+    haptic("medium");
+    try {
+      const response = await fetch(assetUrl(`/api/companions/${companionId}/gallery/${imageId}/invoice`), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      const result = await response.json() as { invoiceLink?: string; error?: string };
+      if (!response.ok || !result.invoiceLink) throw new Error(result.error || "Could not create invoice");
+
+      const tg = (window as any).Telegram?.WebApp;
+      if (tg?.openInvoice) {
+        tg.openInvoice(result.invoiceLink, (status: string) => {
+          if (status === "paid") {
+            haptic("heavy");
+            window.setTimeout(() => setRefreshKey((value) => value + 1), 1200);
+          }
+        });
+      } else {
+        window.open(result.invoiceLink, "_blank", "noopener,noreferrer");
+      }
+    } catch (error) {
+      setPurchaseError(error instanceof Error ? error.message : "Could not open the Stars invoice. Please try again.");
+    } finally {
+      setBuying(null);
+    }
+  };
+
+  if (loading) return <div className="mt-5 grid grid-cols-2 gap-3">{[0, 1, 2, 3].map((n) => <div key={n} className="aspect-[3/4] animate-pulse rounded-xl bg-white/[0.06]" />)}</div>;
+  if (!gallery) return <p className="mt-3 text-xs text-white/45">The gallery is temporarily unavailable. Please try again later.</p>;
+
+  return (
+    <>
+      {!gallery.vip && (
+        <button type="button" onClick={() => { haptic("medium"); navigate("/plans"); }} className="mt-4 flex w-full items-center gap-4 rounded-2xl border border-[#c8a5e8]/25 bg-gradient-to-br from-[#6c477f]/20 to-[#1c1723] p-4 text-left">
+          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-white/[0.06]"><Lock size={20} className="text-[#d8b9f3]" /></div>
+          <div className="min-w-0 flex-1"><div className="flex items-center gap-2 text-sm font-semibold">Monthly VIP <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wider text-white/75">All galleries</span></div><p className="mt-1 text-xs leading-relaxed text-white/55">Unlock every companion's private gallery for {gallery.monthlyVipStars} Telegram Stars · {gallery.monthlyVipDays} days.</p></div>
+          <Crown size={18} className="flex-shrink-0 text-white/75" />
+        </button>
+      )}
+      {purchaseError && <p role="alert" className="mt-3 rounded-xl border border-rose-300/20 bg-rose-400/10 px-3 py-2 text-xs text-rose-100/85">{purchaseError}</p>}
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {gallery.images.map((item, index) => (
+          <div key={item.id} className="relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]">
+            {item.unlocked && imageUrls[item.id] ? (
+              <img src={imageUrls[item.id]} alt={`Vivienne Sterling private portrait ${index + 1}`} className="h-full w-full object-cover" />
+            ) : (
+              <>
+                <img src={assetUrl(item.previewUrl)} alt="Blurred private portrait teaser" draggable={false} className="h-full w-full select-none object-cover" />
+                <div className="absolute inset-0 bg-black/20" />
+                <button type="button" disabled={buying !== null} onClick={() => void buyImage(item.id)} className="absolute inset-x-2 bottom-2 flex items-center justify-center rounded-full border border-white/20 bg-black/80 px-2 py-2 text-[10px] font-semibold text-white backdrop-blur-md disabled:opacity-60">
+                  {buying === item.id ? <span className="mr-1.5 h-3 w-3 animate-spin rounded-full border border-white/30 border-t-white" /> : <Lock size={11} className="mr-1.5" />}
+                  {buying === item.id ? "Opening invoice…" : `Unlock · ${item.priceStars} Stars`}
+                </button>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
 
 export default function CompanionProfile({ companionId }: { companionId: string }) {
   const { haptic } = useTelegram();
@@ -23,12 +137,15 @@ export default function CompanionProfile({ companionId }: { companionId: string 
   const preview = conversationForPreview(companionId);
   const record = data && typeof data === "object" && "companion" in data ? data as typeof preview : preview;
   const companion = companionsForPreview(companionData).find((item) => item.id === companionId) || record?.companion;
-  const age = CHARACTER_AGES[companionId];
+  const extra = (companion ?? {}) as CompanionExtra;
+  const age = extra.age;
   const portrait = companion ? companionPortraitUrl(companion.id, companion.avatarUrl) : "";
-  const scenario = companion?.greetingText || companion?.personality || "A new story begins with your first conversation.";
+  const scenario = extra.openingScenario || companion?.greetingText || companion?.personality || "A new story begins with your first conversation.";
   const about = companion?.personality || scenario;
   const affinity = record?.affinity ?? 0;
   const messageCount = record?.messages?.length ?? 0;
+  const tags = (extra.tags || "").split(",").map((tag) => tag.trim()).filter(Boolean);
+  const lore = extra.lore || "Every companion has a story that unfolds through your conversations.";
   const goTo = (tab: "about" | "lorebook") => {
     haptic("light");
     (tab === "about" ? aboutRef.current : lorebookRef.current)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -59,6 +176,7 @@ export default function CompanionProfile({ companionId }: { companionId: string 
             <div className="pl-3"><div className="text-[19px] font-semibold tabular-nums">{messageCount}</div><div className="text-[11px] text-white/50">Messages</div></div>
           </div>
           <p className="mt-4 max-w-[38ch] text-[13px] leading-[1.55] text-white/75">{about}</p>
+          {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 bg-white/[0.045] px-2.5 py-1 text-[10px] capitalize tracking-wide text-white/65">{tag.replace(/-/g, " ")}</span>)}</div>}
           <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#292929] text-[13px] font-semibold text-white transition-colors active:bg-[#383838]"><MessageCircle size={15} /> Start conversation</button>
           <div className="mt-4 flex items-center justify-center gap-8 text-white/55">
             <button type="button" onClick={() => goTo("about")} className="grid h-10 w-10 place-items-center" aria-label="About this character"><UserRound size={21} /></button>
@@ -71,13 +189,21 @@ export default function CompanionProfile({ companionId }: { companionId: string 
           <p className="mt-2 text-[13px] leading-relaxed text-white/65">{about}</p>
           <p className="mt-3 text-[13px] leading-relaxed text-white/65">{scenario}</p>
         </section>
-        <section ref={lorebookRef} className="scroll-mt-5 px-5 pb-10">
+        <section ref={lorebookRef} className="scroll-mt-5 px-5 pb-8">
           <div className="mb-4 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Lorebook</h2><p className="mt-1 text-[11px] text-white/45">The world behind the conversation</p></div><BookOpen size={19} className="text-white/55" /></div>
-          <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="flex w-full items-stretch gap-3 text-left">
-            <div className="h-[142px] w-[96px] flex-shrink-0 overflow-hidden rounded-[7px] bg-[#202020]"><img src={portrait} alt="" className="h-full w-full object-cover object-top" /></div>
-            <div className="min-w-0 flex-1 py-1"><div className="text-[10px] font-medium uppercase tracking-[0.12em] text-white/45">Opening scenario</div><h3 className="mt-2 text-[14px] font-semibold leading-snug">{companion.name}: The First Chapter</h3><p className="mt-2 line-clamp-4 text-[12px] leading-relaxed text-white/60">{scenario}</p><span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-white/80">Enter the story <Sparkles size={12} /></span></div>
-          </button>
+          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-4">
+            <div className="text-[10px] font-medium uppercase tracking-[0.12em] text-white/45">Opening chapter</div>
+            <h3 className="mt-2 text-[15px] font-semibold">{companion.name}: The Sterling Archive</h3>
+            <p className="mt-2 text-[12px] leading-relaxed text-white/65">{lore}</p>
+            <p className="mt-3 text-[11px] leading-relaxed text-white/45">{scenario}</p>
+          </div>
         </section>
+        {companionId === "vivienne-sterling" && (
+          <section className="px-5 pb-10">
+            <div className="mb-2 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Private album</h2><p className="mt-1 text-[11px] text-white/45">Exclusive portraits from Sterling House</p></div><Crown size={19} className="text-[#d8b9f3]" /></div>
+            <PremiumGallery companionId={companionId} haptic={haptic} navigate={navigate} />
+          </section>
+        )}
       </div>
     </AppLayout>
   );

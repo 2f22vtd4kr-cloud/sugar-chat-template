@@ -1,0 +1,161 @@
+/* Strict flat monochrome layer. Loaded last; no gradients, glows, blur or glossy borders. */
+.app-root {
+  --sugar-canvas: #000;
+  --sugar-surface: #222224;
+  --sugar-surface-raised: #2a2a2c;
+  --sugar-surface-border: #363638;
+  --sugar-text: #f4f4f4;
+  --sugar-muted: #a4a4a8;
+  color: var(--sugar-text) !important;
+  background: #000 !important;
+}
+.app-root,
+.app-root .app-shell,
+.app-root .app-route-content,
+.app-root main,
+.app-root main > div {
+  background-color: #000 !important;
+  background-image: none !important;
+}
+.app-root *:not(img):not(video):not(canvas):not(svg):not(path):not(circle):not(line):not(polyline):not(rect):not(polygon) {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.app-root :is(
+  .glass, .glass-card, .glass-card-deep, .glass-header, .glass-nav,
+  .glass-panel, .glass-surface, .glass-gold, .glass-amethyst,
+  [data-slot="card"], [class*="panel"], [class*="plaque"], [class*="sheet"],
+  [class*="modal"], [class*="dialog"], [class*="popover"], [class*="banner"],
+  [class*="purchase"], [class*="tile"], [class*="surface"], [class*="card"]
+) {
+  color: #ededed !important;
+  background: #222224 !important;
+  background-color: #222224 !important;
+  background-image: none !important;
+  border-color: #363638 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.app-root :is(button, [role="button"], [role="tab"], input, textarea, select) {
+  color: #ededed !important;
+  background-color: #29292b !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline-color: #77777b !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.app-root :is(button, [role="button"], [role="tab"]):is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
+  background-color: #353537 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.app-root :is(button, [role="button"], [role="tab"]):focus-visible,
+.app-root a:focus-visible,
+.app-root input:focus-visible,
+.app-root textarea:focus-visible,
+.app-root select:focus-visible {
+  outline: 2px solid #8a8a8e !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+.app-root .settings-language-choice.is-selected,
+.app-root .shop-purchase-confirm,
+.app-root .app-primary-action,
+.app-root .tarot-primary-button {
+  color: #111 !important;
+  background: #e4e4e6 !important;
+  background-color: #e4e4e6 !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.app-root .settings-language-choice:not(.is-selected) {
+  color: #bcbcc0 !important;
+  background: #242426 !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+.app-root [class*="text-rose"], .app-root [class*="text-pink"],
+.app-root [class*="text-red"], .app-root [class*="text-purple"],
+.app-root [class*="text-violet"], .app-root [class*="text-indigo"],
+.app-root [class*="text-blue"], .app-root [class*="text-cyan"],
+.app-root [class*="text-sky"], .app-root [class*="text-green"],
+.app-root [class*="text-emerald"], .app-root [class*="text-yellow"],
+.app-root [class*="text-amber"], .app-root [class*="text-orange"] {
+  color: #c9c9cd !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.app-root [class*="bg-rose"], .app-root [class*="bg-pink"],
+.app-root [class*="bg-red"], .app-root [class*="bg-purple"],
+.app-root [class*="bg-violet"], .app-root [class*="bg-indigo"],
+.app-root [class*="bg-blue"], .app-root [class*="bg-cyan"],
+.app-root [class*="bg-sky"], .app-root [class*="bg-green"],
+.app-root [class*="bg-emerald"], .app-root [class*="bg-yellow"],
+.app-root [class*="bg-amber"], .app-root [class*="bg-orange"] {
+  color: #ededed !important;
+  background: #29292b !important;
+  background-image: none !important;
+}
+.app-root [class*="border-rose"], .app-root [class*="border-pink"],
+.app-root [class*="border-red"], .app-root [class*="border-purple"],
+.app-root [class*="border-violet"], .app-root [class*="border-indigo"],
+.app-root [class*="border-blue"], .app-root [class*="border-cyan"],
+.app-root [class*="border-green"], .app-root [class*="border-emerald"],
+.app-root [class*="border-yellow"], .app-root [class*="border-amber"] {
+  border-color: #363638 !important;
+}
+/* Remove the page-title bands and reclaim their vertical space. */
+.app-root .page-settings > header,
+.app-root .page-companions > header { display: none !important; }
+.app-root .page-settings,
+.app-root .page-companions { padding-top: 16px !important; }
+/* The single remaining companion gets a full-width portrait and real copy space. */
+.app-root .page-companions > .grid { grid-template-columns: minmax(0, 1fr) !important; }
+.app-root .companion-matte-card {
+  width: 100%;
+  border: 0 !important;
+  border-radius: 18px;
+  background: #222224 !important;
+  background-image: none !important;
+}
+.app-root .companion-matte-card__portrait {
+  aspect-ratio: 1.2 / 1;
+  background: #29292b !important;
+}
+.app-root .companion-matte-card__copy {
+  min-height: 158px;
+  padding: 18px 18px 20px !important;
+  background: #222224 !important;
+  background-image: none !important;
+}
+.app-root .companion-matte-card__copy h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+.app-root .companion-matte-card__meta {
+  display: block;
+}
+.app-root .companion-matte-card__meta span {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.app-root .companion-matte-card__meta p {
+  display: -webkit-box;
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-line-clamp: 4;
+}
+.app-root .companion-matte-card__copy .mt-1 { margin-top: 12px !important; }
+.app-root .companion-matte-card:focus-visible { outline: 2px solid #77777b !important; }
+/* Profile hero: generated artwork is an image, never a CSS gradient. */
+.app-root .page-companions + * { background-image: none !important; }
+.app-root .app-tab-bar,
+.app-root .app-tab-bar__inner { background: #000 !important; background-image: none !important; border: 0 !important; }
+.app-root .app-tab-item { color: #a1a1a6 !important; background: transparent !important; }
+.app-root .app-tab-item.is-active { color: #fff !important; }

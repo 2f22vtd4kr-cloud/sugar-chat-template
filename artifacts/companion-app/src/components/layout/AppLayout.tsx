@@ -30,7 +30,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
             const isActive = (item.href === "/companions" && (location === "/" || location.startsWith("/companions"))) || (item.href !== "/companions" && location.startsWith(item.href));
             const Icon = item.icon;
             return <Link key={item.href} href={item.href} aria-label={item.label} aria-current={isActive ? "page" : undefined} className={`app-tab-item${isActive ? " is-active" : ""}`}>
-              {item.profile ? <span className="profile-avatar-glass" aria-hidden="true">{photoUrl ? <img src={photoUrl} alt="" /> : <Icon size={21} strokeWidth={1.8} />}</span> : <Icon className="app-tab-item__icon" strokeWidth={1.8} />}
+              {item.profile ? <span className="profile-avatar" aria-hidden="true">{photoUrl ? <img src={photoUrl} alt="" /> : <Icon size={21} strokeWidth={1.8} />}</span> : <Icon className="app-tab-item__icon" strokeWidth={1.8} />}
             </Link>;
           })}
         </div>

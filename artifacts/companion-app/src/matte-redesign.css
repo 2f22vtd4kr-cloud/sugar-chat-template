@@ -220,3 +220,277 @@ body:has(.app-root) #root,
   object-fit: cover;
 }
 .app-root .profile-avatar > svg { flex: none; color: currentColor; }
+
+/* App-wide monochrome finish. This lives strictly inside .app-root so the
+   opening age-confirmation and onboarding experiences retain their own art. */
+.app-root {
+  --sugar-canvas: #000000;
+  --sugar-surface: #202022;
+  --sugar-surface-raised: #29292c;
+  --sugar-surface-border: #38383c;
+  --sugar-text: #f5f5f5;
+  --sugar-muted: #a6a6aa;
+  --background: 0 0% 0%;
+  --foreground: 0 0% 96%;
+  --card: 0 0% 12%;
+  --card-foreground: 0 0% 96%;
+  --card-border: 0 0% 22%;
+  --popover: 0 0% 12%;
+  --popover-foreground: 0 0% 96%;
+  --popover-border: 0 0% 22%;
+  --primary: 0 0% 78%;
+  --primary-foreground: 0 0% 8%;
+  --primary-border: 0 0% 38%;
+  --secondary: 0 0% 18%;
+  --secondary-foreground: 0 0% 92%;
+  --secondary-border: 0 0% 28%;
+  --muted: 0 0% 17%;
+  --muted-foreground: 0 0% 65%;
+  --muted-border: 0 0% 27%;
+  --accent: 0 0% 26%;
+  --accent-foreground: 0 0% 96%;
+  --accent-border: 0 0% 36%;
+  --ring: 0 0% 72%;
+  --destructive: 0 0% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --button-outline: rgb(255 255 255 / .14);
+  --badge-outline: rgb(255 255 255 / .1);
+  --sugar-sheet-bg: rgb(25 25 27 / .98);
+  --sugar-sheet-border: rgb(255 255 255 / .14);
+  --sugar-sheet-soft: rgb(255 255 255 / .06);
+  --sugar-sheet-soft-border: rgb(255 255 255 / .12);
+  --sugar-sheet-handle: rgb(255 255 255 / .3);
+  --sugar-action-fill: linear-gradient(135deg, #555559, #343438);
+  --sugar-action-shadow: none;
+  color: var(--sugar-text);
+  background: var(--sugar-canvas);
+}
+
+/* All reusable app windows use the same restrained graphite gradient. */
+.app-root .glass-card,
+.app-root .glass-panel,
+.app-root .glass-surface,
+.app-root [class*="glass-card"],
+.app-root [class*="glass-panel"],
+.app-root [class*="plaque"],
+.app-root .settings-language-choice,
+.app-root .shop-purchase-sheet,
+.app-root .shop-purchase-summary,
+.app-root .shop-purchase-cancel,
+.app-root .appearance-card {
+  color: #f3f3f4 !important;
+  background: linear-gradient(135deg, #29292c 0%, #1d1d20 58%, #242225 100%) !important;
+  background-color: #222225 !important;
+  background-image: linear-gradient(135deg, #29292c 0%, #1d1d20 58%, #242225 100%) !important;
+  border-color: #39393d !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Hard-coded colourful Tailwind surfaces are flattened to neutral greys. */
+.app-root [class*="bg-rose"],
+.app-root [class*="bg-pink"],
+.app-root [class*="bg-red"],
+.app-root [class*="bg-purple"],
+.app-root [class*="bg-violet"],
+.app-root [class*="bg-indigo"],
+.app-root [class*="bg-teal"],
+.app-root [class*="bg-cyan"],
+.app-root [class*="bg-sky"],
+.app-root [class*="bg-amber"],
+.app-root [class*="bg-yellow"],
+.app-root [class*="bg-emerald"],
+.app-root [class*="bg-green"] {
+  background-color: #29292c !important;
+  border-color: #414145 !important;
+}
+.app-root [class*="from-rose"],
+.app-root [class*="via-rose"],
+.app-root [class*="to-rose"],
+.app-root [class*="from-pink"],
+.app-root [class*="via-pink"],
+.app-root [class*="to-pink"],
+.app-root [class*="from-red"],
+.app-root [class*="via-red"],
+.app-root [class*="to-red"],
+.app-root [class*="from-purple"],
+.app-root [class*="via-purple"],
+.app-root [class*="to-purple"],
+.app-root [class*="from-violet"],
+.app-root [class*="via-violet"],
+.app-root [class*="to-violet"],
+.app-root [class*="from-indigo"],
+.app-root [class*="via-indigo"],
+.app-root [class*="to-indigo"],
+.app-root [class*="from-teal"],
+.app-root [class*="via-teal"],
+.app-root [class*="to-teal"],
+.app-root [class*="from-amber"],
+.app-root [class*="via-amber"],
+.app-root [class*="to-amber"],
+.app-root [class*="from-yellow"],
+.app-root [class*="via-yellow"],
+.app-root [class*="to-yellow"],
+.app-root [class*="from-emerald"],
+.app-root [class*="via-emerald"],
+.app-root [class*="to-emerald"],
+.app-root [class*="from-green"],
+.app-root [class*="via-green"],
+.app-root [class*="to-green"] {
+  background-image: linear-gradient(135deg, #303034, #1c1c1e) !important;
+}
+.app-root [class*="text-rose"],
+.app-root [class*="text-pink"],
+.app-root [class*="text-red"],
+.app-root [class*="text-purple"],
+.app-root [class*="text-violet"],
+.app-root [class*="text-indigo"],
+.app-root [class*="text-cyan"],
+.app-root [class*="text-sky"],
+.app-root [class*="text-teal"],
+.app-root [class*="text-amber"],
+.app-root [class*="text-yellow"],
+.app-root [class*="text-emerald"],
+.app-root [class*="text-green"] {
+  color: #dedee0 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Inline gradient treatments used by older screens (settings, chats, plans,
+   credits and inventory) are neutralized without touching portrait imagery. */
+.app-root [style*="linear-gradient"]:not(:has(img)) {
+  background: linear-gradient(135deg, #303034 0%, #1c1c1e 65%, #252326 100%) !important;
+  box-shadow: none !important;
+}
+.app-root [style*="225,29,72"],
+.app-root [style*="hsl(348"],
+.app-root [style*="#d92f62"],
+.app-root [style*="#f36b91"],
+.app-root [style*="#8063aa"],
+.app-root [style*="#c08bb0"],
+.app-root [style*="#7861a8"],
+.app-root [style*="#d3a16d"],
+.app-root [style*="128,99,170"],
+.app-root [style*="190,170,220"] {
+  border-color: #454549 !important;
+  color: #dedee0 !important;
+}
+
+/* Selected controls, progress and icon chips use silver rather than pink. */
+.app-root .settings-language-choice.is-selected,
+.app-root .shop-purchase-confirm,
+.app-root .app-primary-action,
+.app-root button[class*="bg-primary"] {
+  color: #fff !important;
+  background: linear-gradient(135deg, #66666b, #3b3b40) !important;
+  border-color: #77777d !important;
+  box-shadow: none !important;
+}
+.app-root [class*="shadow-[0_0_"],
+.app-root [class*="glow-red"],
+.app-root [class*="glow-purple"],
+.app-root [class*="glow-gold"] {
+  box-shadow: none !important;
+}
+.app-root .companion-matte-card,
+.app-root .companion-matte-card__copy {
+  background: linear-gradient(135deg, #29292c 0%, #1d1d20 58%, #242225 100%) !important;
+  background-color: #222225 !important;
+  background-image: linear-gradient(135deg, #29292c 0%, #1d1d20 58%, #242225 100%) !important;
+}
+.app-root .app-tab-bar,
+.app-root .app-tab-bar__inner { background: #000 !important; }
+
+/* Final neutralization for legacy inline styles and data visualizations. */
+.app-root .page-plans .glass-card,
+.app-root .page-settings .glass-card,
+.app-root .page-credits .glass-card,
+.app-root .page-inventory .glass-card,
+.app-root .page-shop .glass-card,
+.app-root .page-tarot .glass-card,
+.app-root .page-plans [style*="linear-gradient"],
+.app-root .page-settings [style*="linear-gradient"],
+.app-root .page-credits [style*="linear-gradient"],
+.app-root .page-inventory [style*="linear-gradient"],
+.app-root .page-shop [style*="linear-gradient"] {
+  background-color: #222225 !important;
+  background-image: linear-gradient(135deg, #303034 0%, #1c1c1e 68%, #252326 100%) !important;
+  border-color: #454549 !important;
+  box-shadow: none !important;
+}
+.app-root [style*="225, 29, 72"],
+.app-root [style*="225,29,72"],
+.app-root [style*="hsl(348"],
+.app-root [style*="hsl(351"],
+.app-root [style*="hsl(330"],
+.app-root [style*="#d92f62"],
+.app-root [style*="#f36b91"],
+.app-root [style*="#8063aa"],
+.app-root [style*="#c08bb0"],
+.app-root [style*="#7861a8"],
+.app-root [style*="#d3a16d"],
+.app-root [style*="#FFD700"],
+.app-root [style*="#FFA500"],
+.app-root [style*="#f7c86b"],
+.app-root [style*="#fcd34d"],
+.app-root [style*="143, 214, 199"],
+.app-root [style*="113, 82, 151"],
+.app-root [style*="70, 139, 132"],
+.app-root [style*="215, 181, 239"],
+.app-root [style*="138, 111, 183"] {
+  color: #dedee0 !important;
+  border-color: #454549 !important;
+  box-shadow: none !important;
+}
+.app-root [style*="background"][style*="225, 29, 72"],
+.app-root [style*="background"][style*="225,29,72"],
+.app-root [style*="background"][style*="hsl(348"],
+.app-root [style*="background"][style*="hsl(351"],
+.app-root [style*="background"][style*="#8063aa"],
+.app-root [style*="background"][style*="#c08bb0"],
+.app-root [style*="background"][style*="#FFD700"],
+.app-root [style*="background"][style*="#FFA500"] {
+  background-color: #303034 !important;
+  background-image: linear-gradient(135deg, #36363a, #242427) !important;
+}
+.app-root [style*="radial-gradient"] {
+  background-image: none !important;
+  filter: none !important;
+}
+.app-root [class*="border-rose"],
+.app-root [class*="border-pink"],
+.app-root [class*="border-red"],
+.app-root [class*="border-purple"],
+.app-root [class*="border-violet"],
+.app-root [class*="border-teal"],
+.app-root [class*="border-amber"],
+.app-root [class*="border-yellow"] {
+  border-color: #454549 !important;
+}
+.app-root [class*="fill-yellow"],
+.app-root [class*="fill-amber"],
+.app-root [class*="fill-rose"],
+.app-root [class*="fill-red"] { fill: #d4d4d8 !important; }
+.app-root [fill*="hsl(348"],
+.app-root [fill*="hsl(351"],
+.app-root [fill*="225,29,72"] { fill: #a3a3a3 !important; }
+.app-root .page-plans [style*="linear-gradient"],
+.app-root .page-plans [style*="rgba(70"],
+.app-root .page-plans [style*="rgba(113"] {
+  color: #eee !important;
+}
+.app-root svg[class*="text-yellow"],
+.app-root svg[class*="text-amber"],
+.app-root svg[class*="text-rose"],
+.app-root svg[class*="text-red"],
+.app-root svg[class*="text-purple"],
+.app-root svg[class*="text-violet"],
+.app-root svg[class*="text-teal"],
+.app-root svg[class*="text-emerald"],
+.app-root svg[class*="text-green"],
+.app-root .page-plans .lucide-star {
+  color: #dedee0 !important;
+  stroke: #dedee0 !important;
+  fill: #dedee0 !important;
+}

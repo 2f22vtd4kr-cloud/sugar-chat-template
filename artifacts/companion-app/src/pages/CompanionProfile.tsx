@@ -173,29 +173,27 @@ export default function CompanionProfile({ companionId }: { companionId: string 
     (tab === "about" ? aboutRef.current : lorebookRef.current)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  if (!companion) return <AppLayout><div className="min-h-[70dvh] grid place-items-center bg-black px-6 text-center text-sm text-white/60">This character profile is unavailable.</div></AppLayout>;
+  if (companionId !== "vivienne-sterling" || !companion) return <AppLayout><div className="min-h-[70dvh] grid place-items-center bg-black px-6 text-center text-sm text-white/60">This character profile is unavailable.</div></AppLayout>;
 
   return (
     <AppLayout>
       <div className="min-h-[100dvh] bg-black pb-8 text-white">
-        <header className="flex h-12 items-center gap-3 bg-black px-4">
+        <header className="flex h-10 items-center bg-black px-4">
           <button type="button" onClick={() => { haptic("light"); navigate("/companions"); }} aria-label="Back to companions" className="grid h-9 w-9 place-items-center text-white/85"><ArrowLeft size={20} /></button>
-          <span className="min-w-0 flex-1 truncate text-sm font-semibold">{companion.name}</span>
-          <span className="text-[11px] text-white/45">Character</span>
         </header>
-        <div className="relative h-[150px] overflow-visible bg-[#111111]">
-          <img src={portrait} alt="" aria-hidden="true" className="h-full w-full object-cover object-[center_34%] opacity-70" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/80" />
-          <div className="absolute -bottom-11 left-5 h-[104px] w-[104px] overflow-hidden rounded-full border-[5px] border-black bg-[#222222]">
+        <div className="relative h-[190px] overflow-visible bg-[#111111]">
+          <img src={assetUrl("/companions/vivienne-dither-banner.jpg")} alt="" aria-hidden="true" className="h-full w-full object-cover object-[center_42%]" />
+          <div className="absolute inset-0 bg-black/20" />
+          <div className="absolute -bottom-11 left-5 h-[104px] w-[104px] overflow-hidden rounded-full bg-[#222222]">
             <img src={portrait} alt={companion.name} className="h-full w-full object-cover object-top" />
           </div>
         </div>
         <section className="px-5 pb-4 pt-[54px]">
           <h1 className="text-[28px] font-bold leading-tight tracking-[-0.035em]">{companion.name}</h1>
           <div className="mt-4 grid grid-cols-3 divide-x divide-white/10">
-            <div className="pr-3"><div className="text-[19px] font-semibold tabular-nums">{age ?? "—"}</div><div className="text-[11px] text-white/50">Age</div></div>
-            <div className="px-3"><div className="text-[19px] font-semibold tabular-nums">{affinity}</div><div className="text-[11px] text-white/50">Connection</div></div>
-            <div className="pl-3"><div className="text-[19px] font-semibold tabular-nums">{messageCount}</div><div className="text-[11px] text-white/50">Messages</div></div>
+            <div className="pr-3"><div className="text-[19px] font-semibold tabular-nums">{affinity}</div><div className="text-[11px] text-white/50">Connection</div></div>
+            <div className="px-3"><div className="text-[19px] font-semibold tabular-nums">{messageCount}</div><div className="text-[11px] text-white/50">Chats</div></div>
+            <div className="pl-3"><div className="text-[19px] font-semibold tabular-nums">{age ?? 40}</div><div className="text-[11px] text-white/50">Age</div></div>
           </div>
           <p className="mt-4 max-w-[38ch] text-[13px] leading-[1.55] text-white/75">{about}</p>
           {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 bg-white/[0.045] px-2.5 py-1 text-[10px] capitalize tracking-wide text-white/65">{tag.replace(/-/g, " ")}</span>)}</div>}

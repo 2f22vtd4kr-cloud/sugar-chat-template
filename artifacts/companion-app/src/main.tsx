@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 import "./theme-surfaces.css";
-import "./monochrome-system.css";
-// Must load after the entire legacy theme stack so graphite tokens win the cascade.
 import "./matte-redesign.css";
+// Load last so the monochrome contract overrides all legacy and page-specific themes.
+import "./monochrome-system.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

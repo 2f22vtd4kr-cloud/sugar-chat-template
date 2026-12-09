@@ -68,18 +68,8 @@ export default function Settings() {
 
   return (
     <AppLayout>
-      <div className="page-settings p-4 pt-8 space-y-6 pb-8">
-        <motion.header
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-1"
-        >
-          <h1 className="text-3xl font-serif text-gradient-red">{t("settings.title")}</h1>
-        </motion.header>
-
-
-
-        {/* Account card */}
+      <div className="page-settings p-4 pt-4 space-y-6 pb-8">
+{/* Account card */}
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <Card className="glass-card rounded-2xl overflow-hidden border-0">
             <CardContent className="p-4 space-y-3">

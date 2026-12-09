@@ -41,7 +41,7 @@ router.get("/active", requireTelegramAuth, async (req, res) => {
         gte(subscriptionsTable.expiresAt, new Date())
       )
     )
-    .orderBy(subscriptionsTable.expiresAt)
+    .orderBy(desc(subscriptionsTable.expiresAt))
     .limit(1)
     .then((r) => r[0] ?? null);
 

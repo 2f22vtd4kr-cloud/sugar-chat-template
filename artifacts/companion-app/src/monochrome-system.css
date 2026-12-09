@@ -1,0 +1,180 @@
+/* Global monochrome design contract for Sugar Chat.
+   Keep photographic/illustrative media intact; every interface surface and
+   interactive state uses only neutral black/grey/white values. */
+:root,
+html[data-sugar-theme],
+html[data-theme] {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 96%;
+  --border: 0 0% 22%;
+  --input: 0 0% 22%;
+  --ring: 0 0% 72%;
+  --card: 0 0% 11%;
+  --card-foreground: 0 0% 96%;
+  --card-border: 0 0% 22%;
+  --popover: 0 0% 11%;
+  --popover-foreground: 0 0% 96%;
+  --popover-border: 0 0% 22%;
+  --primary: 0 0% 88%;
+  --primary-foreground: 0 0% 7%;
+  --secondary: 0 0% 19%;
+  --secondary-foreground: 0 0% 94%;
+  --muted: 0 0% 17%;
+  --muted-foreground: 0 0% 65%;
+  --accent: 0 0% 24%;
+  --accent-foreground: 0 0% 96%;
+  --destructive: 0 0% 32%;
+  --destructive-foreground: 0 0% 96%;
+  --sidebar: 0 0% 8%;
+  --sidebar-foreground: 0 0% 96%;
+  --sidebar-border: 0 0% 20%;
+  --sidebar-primary: 0 0% 88%;
+  --sidebar-primary-foreground: 0 0% 7%;
+  --sidebar-accent: 0 0% 19%;
+  --sidebar-accent-foreground: 0 0% 96%;
+  --sidebar-ring: 0 0% 72%;
+  --sugar-canvas: #000;
+  --sugar-surface: #1c1c1e;
+  --sugar-surface-raised: #262629;
+  --sugar-surface-border: #38383b;
+  --sugar-text: #f5f5f5;
+  --sugar-muted: #a6a6aa;
+  --sugar-sheet-bg: #171719;
+  --sugar-sheet-border: #38383b;
+  --sugar-sheet-soft: #242426;
+  --sugar-sheet-soft-border: #38383b;
+  --sugar-sheet-handle: #77777d;
+  --sugar-action-fill: #e5e5e5;
+  --sugar-action-shadow: none;
+  --glow-red: none;
+  --glow-red-lg: none;
+  --glow-gold: none;
+  --glow-purple: none;
+  --lg-bg: #1c1c1e;
+  --lg-blur: none;
+  --lg-border: 1px solid #38383b;
+  --lg-shadow: none;
+  --button-outline: rgb(255 255 255 / .12);
+  --badge-outline: rgb(255 255 255 / .1);
+}
+html,
+body,
+body #root,
+.app-root,
+.app-root .app-shell,
+.app-root .app-route-content {
+  color: var(--sugar-text, #f5f5f5);
+  background: #000 !important;
+  background-image: none !important;
+}
+.app-root {
+  color-scheme: dark;
+  background: #000 !important;
+}
+.app-root :is(
+  .glass, .glass-card, .glass-card-deep, .glass-header, .glass-nav,
+  .glass-gold, .glass-amethyst, .glass-panel, .glass-surface,
+  [class*="plaque"], [class*="panel"], [class*="sheet"], [class*="modal"],
+  [class*="dialog"], [class*="popover"], [class*="card"], [class*="chip"],
+  [class*="pill"], [class*="badge"], [class*="banner"], [class*="tile"],
+  [class*="surface"], [class*="purchase"]
+) {
+  color: #ededed !important;
+  background-color: #1c1c1e !important;
+  background-image: none !important;
+  border-color: #38383b !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.app-root :is(button, [role="button"], [role="tab"], input, textarea, select) {
+  color: #ededed;
+  border-color: #38383b !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  outline-color: #a6a6aa !important;
+}
+.app-root :is(button, [role="button"], [role="tab"]):is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.app-root :is(button, [role="button"], [role="tab"]):focus-visible,
+.app-root a:focus-visible,
+.app-root input:focus-visible,
+.app-root textarea:focus-visible,
+.app-root select:focus-visible {
+  outline: 2px solid #a6a6aa !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+.app-root :is(
+  [class*="text-rose"], [class*="text-pink"], [class*="text-red"],
+  [class*="text-purple"], [class*="text-violet"], [class*="text-indigo"],
+  [class*="text-blue"], [class*="text-cyan"], [class*="text-sky"],
+  [class*="text-green"], [class*="text-emerald"], [class*="text-yellow"],
+  [class*="text-amber"], [class*="text-orange"]
+) {
+  color: #c7c7cb !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.app-root :is(
+  [class*="bg-rose"], [class*="bg-pink"], [class*="bg-red"],
+  [class*="bg-purple"], [class*="bg-violet"], [class*="bg-indigo"],
+  [class*="bg-blue"], [class*="bg-cyan"], [class*="bg-sky"],
+  [class*="bg-green"], [class*="bg-emerald"], [class*="bg-yellow"],
+  [class*="bg-amber"], [class*="bg-orange"]
+) {
+  color: #ededed !important;
+  background-color: #29292c !important;
+  background-image: none !important;
+}
+.app-root :is(
+  [class*="border-rose"], [class*="border-pink"], [class*="border-red"],
+  [class*="border-purple"], [class*="border-violet"], [class*="border-indigo"],
+  [class*="border-blue"], [class*="border-cyan"], [class*="border-sky"],
+  [class*="border-green"], [class*="border-emerald"], [class*="border-yellow"],
+  [class*="border-amber"], [class*="border-orange"]
+) { border-color: #38383b !important; }
+.app-root :is(
+  .text-gradient-red, .text-gradient-gold, .gradient-red, .gradient-gold,
+  .glow-red, .glow-red-lg, .glow-gold, .glow-purple, .pulse-glow,
+  .flash-pulse, .flash-badge, .shimmer, .nav-active-glass
+) {
+  color: #ededed !important;
+  background: #242426 !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #38383b !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+.app-root :is(.glass, .glass-card, .glass-card-deep, .glass-header, .glass-nav)::before,
+.app-root :is(.glass, .glass-card, .glass-card-deep, .glass-header, .glass-nav)::after,
+.app-root .feature-tile::after {
+  content: none !important;
+  display: none !important;
+}
+.app-root :is(.shop-purchase-confirm, .settings-language-choice.is-selected) {
+  color: #111 !important;
+  background: #e5e5e5 !important;
+  background-image: none !important;
+  border-color: #e5e5e5 !important;
+  box-shadow: none !important;
+}
+.app-root .shop-purchase-cancel,
+.app-root .shop-purchase-summary {
+  color: #ededed !important;
+  background: #242426 !important;
+  border-color: #38383b !important;
+  box-shadow: none !important;
+}
+.app-root :is(.app-tab-bar, .app-tab-bar__inner) {
+  color: #bdbdc2 !important;
+  background: #000 !important;
+  background-image: none !important;
+  border-color: #29292c !important;
+  box-shadow: none !important;
+}
+.app-root .app-tab-item.is-active { color: #fff !important; }
+.app-root :is(svg, svg *) { filter: none; }

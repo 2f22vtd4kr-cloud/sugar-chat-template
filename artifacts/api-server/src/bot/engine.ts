@@ -8,6 +8,7 @@ import {
   messagesTable,
   ledgerEntriesTable,
   conversationCheckpointsTable,
+  galleryEntitlementsTable,
 } from "@workspace/db";
 import { eq, and, desc, lt, isNull, or } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -634,6 +635,46 @@ bot.on("pre_checkout_query", async (ctx) => {
     await ctx.answerPreCheckoutQuery(false, "Only Telegram Stars payments are supported.");
     return;
   }
+
+  if (query.invoice_payload.startsWith("gallery:")) {
+    const [, version, companionId, imageId] = query.invoice_payload.split(":");
+    const validImage = version === "v1" && companionId === "vivienne-sterling"
+      && ["portrait-01", "portrait-02", "portrait-03", "portrait-04"].includes(imageId ?? "");
+    if (!validImage || query.total_amount !== 49) {
+      await ctx.answerPreCheckoutQuery(false, "This gallery invoice is invalid or has an incorrect price.");
+      return;
+    }
+
+    try {
+      const user = await upsertUser(ctx.from.id, ctx.from.username);
+      const existing = await db.select({ id: galleryEntitlementsTable.id })
+        .from(galleryEntitlementsTable)
+        .where(and(
+          eq(galleryEntitlementsTable.userId, user.id),
+          eq(galleryEntitlementsTable.companionId, companionId!),
+          eq(galleryEntitlementsTable.imageId, imageId!),
+          isNull(galleryEntitlementsTable.revokedAt),
+        )).limit(1).then((rows) => rows[0]);
+      if (existing) {
+        await ctx.answerPreCheckoutQuery(false, "You already own this portrait.");
+        return;
+      }
+    } catch {
+      await ctx.answerPreCheckoutQuery(false, "We could not verify your gallery purchase. Please try again.");
+      return;
+    }
+  }
+
+  if (query.invoice_payload.startsWith("sub:")) {
+    const planId = query.invoice_payload.slice(4);
+    const plans = await import("../routes/plans.js");
+    const plan = plans.SUBSCRIPTION_PLANS[planId];
+    if (!plan || query.total_amount !== plan.stars) {
+      await ctx.answerPreCheckoutQuery(false, "This subscription invoice is invalid or has an incorrect price.");
+      return;
+    }
+  }
+
   await ctx.answerPreCheckoutQuery(true);
 });
 
@@ -649,11 +690,44 @@ bot.on("message", async (ctx, next) => {
     const { id: telegramId, username } = ctx.from!;
     const user = await upsertUser(telegramId, username);
 
+    // Individual companion gallery purchase — permanent per-image entitlement.
+    if (payload.startsWith("gallery:")) {
+      const [, version, companionId, imageId] = payload.split(":");
+      const validImage = version === "v1" && companionId === "vivienne-sterling"
+        && ["portrait-01", "portrait-02", "portrait-03", "portrait-04"].includes(imageId ?? "");
+      if (!validImage || payment.total_amount !== 49) {
+        console.error("[Gallery] Rejected successful payment with invalid payload or amount", { currency: payment.currency, amount: payment.total_amount });
+        await ctx.reply("Your payment was received, but this gallery purchase could not be verified. Please contact support with your Telegram receipt.");
+        return;
+      }
+
+      try {
+        await db.insert(galleryEntitlementsTable).values({
+          id: randomUUID(),
+          userId: user.id,
+          companionId: companionId!,
+          imageId: imageId!,
+          starsPaymentId: payment.telegram_payment_charge_id,
+        }).onConflictDoNothing();
+        await ctx.reply("✅ Private portrait unlocked permanently. Return to Vivienne's profile to view it.");
+      } catch (err) {
+        console.error("[Gallery] Entitlement fulfilment failed:", err);
+        await ctx.reply("Payment received. Your portrait is being unlocked. Please reopen the profile in a moment.");
+      }
+      return;
+    }
+
     // Subscription payment
     if (payload.startsWith("sub:")) {
       const planId = payload.slice(4);
       try {
-        const { activateSubscription } = await import("../routes/plans.js");
+        const { activateSubscription, SUBSCRIPTION_PLANS } = await import("../routes/plans.js");
+        const plan = SUBSCRIPTION_PLANS[planId];
+        if (!plan || payment.total_amount !== plan.stars) {
+          console.error("[Bot] Rejected subscription payment with invalid payload or amount", { amount: payment.total_amount });
+          await ctx.reply("Your payment was received, but the subscription could not be verified. Please contact support with your Telegram receipt.");
+          return;
+        }
         await activateSubscription(user.id, planId, paymentId);
         const planNames: Record<string, string> = {
           weekly: "Weekly Pass",

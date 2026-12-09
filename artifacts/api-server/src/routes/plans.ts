@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
 import { db, subscriptionsTable, ledgerEntriesTable, usersTable } from "@workspace/db";
-import { eq, and, gte } from "drizzle-orm";
+import { eq, and, gte, desc } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { sql } from "drizzle-orm";
 import { bot } from "../bot/engine.js";
@@ -19,8 +19,8 @@ export const SUBSCRIPTION_PLANS: Record<string, {
   },
   monthly: {
     id: "monthly", label: "Monthly VIP", stars: 175, daysValid: 30,
-    description: "Everything in Weekly + priority AI + 50% off images",
-    benefits: ["unlimited_chat", "daily_images", "priority_ai", "half_images", "premium_badge"],
+    description: "Everything in Weekly + priority AI + 50% off images + every companion private gallery",
+    benefits: ["unlimited_chat", "daily_images", "priority_ai", "half_images", "all_companion_galleries", "premium_badge"],
   },
 };
 
@@ -41,7 +41,7 @@ router.get("/active", requireTelegramAuth, async (req, res) => {
         gte(subscriptionsTable.expiresAt, new Date())
       )
     )
-    .orderBy(subscriptionsTable.expiresAt)
+    .orderBy(desc(subscriptionsTable.expiresAt))
     .limit(1)
     .then((r) => r[0] ?? null);
 
@@ -84,33 +84,43 @@ export async function activateSubscription(userId: string, planId: string, payme
   const plan = SUBSCRIPTION_PLANS[planId];
   if (!plan) throw new Error(`Unknown plan: ${planId}`);
 
-  const now = new Date();
-  const expiresAt = new Date(now.getTime() + plan.daysValid * 24 * 60 * 60 * 1000);
-
   await db.transaction(async (tx) => {
-    await tx.insert(subscriptionsTable).values({
-      id: randomUUID(),
-      userId,
-      planId,
-      starsPaymentId: paymentId,
-      startsAt: now,
-      expiresAt,
-      status: "active",
-    });
+    // Telegram may redeliver the same successful_payment update.
+    const alreadyProcessed = await tx.select({ id: subscriptionsTable.id })
+      .from(subscriptionsTable)
+      .where(eq(subscriptionsTable.starsPaymentId, paymentId))
+      .limit(1).then((rows) => rows[0]);
+    if (alreadyProcessed) return;
 
-    await tx
-      .update(usersTable)
+    const now = new Date();
+    const current = await tx.select()
+      .from(subscriptionsTable)
+      .where(and(
+        eq(subscriptionsTable.userId, userId),
+        eq(subscriptionsTable.planId, planId),
+        eq(subscriptionsTable.status, "active"),
+        gte(subscriptionsTable.expiresAt, now),
+      ))
+      .orderBy(desc(subscriptionsTable.expiresAt))
+      .limit(1).then((rows) => rows[0] ?? null);
+
+    const startsAt = current && current.expiresAt > now ? current.expiresAt : now;
+    const expiresAt = new Date(startsAt.getTime() + plan.daysValid * 24 * 60 * 60 * 1000);
+
+    await tx.insert(subscriptionsTable).values({
+      id: randomUUID(), userId, planId, starsPaymentId: paymentId,
+      startsAt, expiresAt, status: "active",
+    }).onConflictDoNothing();
+
+    await tx.update(usersTable)
       .set({ isTelegramPremium: true, updatedAt: now })
       .where(eq(usersTable.id, userId));
 
     await tx.insert(ledgerEntriesTable).values({
-      id: randomUUID(),
-      userId,
-      amount: 0,
-      type: "SUBSCRIPTION",
+      id: randomUUID(), userId, amount: 0, type: "SUBSCRIPTION",
       referenceId: paymentId,
       description: `${plan.label} activated — expires ${expiresAt.toLocaleDateString()}`,
-    });
+    }).onConflictDoNothing();
   });
 }
 

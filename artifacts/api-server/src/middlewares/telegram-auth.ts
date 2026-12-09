@@ -31,9 +31,6 @@ function extractTelegramUserFields(initData: string): { isPremium: boolean; firs
   }
 }
 
-// Stable preview user ID for browser/sandbox access (no Telegram context)
-const PREVIEW_TELEGRAM_ID = 9_999_999_999;
-
 export async function requireTelegramAuth(
   req: Request,
   res: Response,
@@ -50,10 +47,10 @@ export async function requireTelegramAuth(
     // Development: always use dev user
     telegramUser = { id: 1234567890, username: "dev_user", first_name: "Dev" };
   } else if (!initData || initData.trim() === "") {
-    // Production with no initData: use a preview guest user
-    // This allows the app to be previewed in a browser without Telegram
-    console.warn("[Auth] No initData — serving preview guest user");
-    telegramUser = { id: PREVIEW_TELEGRAM_ID, username: "preview_user", first_name: "Preview" };
+    // Never create a production guest identity: private resources and purchases
+    // must be bound to a cryptographically verified Telegram account.
+    res.status(401).json({ error: "Telegram authentication required" });
+    return;
   } else {
     // Production with initData: validate against Telegram HMAC
     try {

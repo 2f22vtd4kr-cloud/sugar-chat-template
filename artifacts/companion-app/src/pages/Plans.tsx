@@ -71,6 +71,7 @@ export default function Plans() {
     priority_ai: t("plans.benefit_priority_ai"),
     half_images: t("plans.benefit_half_images"),
     premium_badge: t("plans.benefit_premium_badge"),
+    all_companion_galleries: "All companion private galleries",
   };
 
   return (

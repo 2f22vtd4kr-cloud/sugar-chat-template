@@ -89,7 +89,7 @@ function serializeCompanion(c: typeof companionsTable.$inferSelect) {
 // GET /api/companions
 router.get("/", async (_req, res) => {
   const companions = sortCompanions(await db.select().from(companionsTable));
-  res.json(companions.map(serializeCompanion));
+  res.json(companions.filter((companion) => companion.id === "vivienne-sterling").map(serializeCompanion));
 });
 
 // GET /api/companions/:id/gallery — previews are public; entitlement state is user-specific.
@@ -172,6 +172,7 @@ router.get("/:id/gallery/:imageId", requireTelegramAuth, async (req, res) => {
 
 // GET /api/companions/:id
 router.get("/:id", async (req, res) => {
+  if (String(req.params.id ?? "") !== "vivienne-sterling") { res.status(404).json({ error: "Companion not found" }); return; }
   const companion = await db.select().from(companionsTable)
     .where(eq(companionsTable.id, String(req.params.id ?? ""))).limit(1).then((rows) => rows[0]);
   if (!companion) { res.status(404).json({ error: "Companion not found" }); return; }

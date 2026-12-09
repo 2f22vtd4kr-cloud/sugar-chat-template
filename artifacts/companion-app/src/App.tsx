@@ -20,7 +20,6 @@ import { TelegramProvider } from "@/context/TelegramContext";
 import { NsfwModal } from "@/components/NsfwModal";
 import { useGetMe, getGetMeQueryKey } from "@workspace/api-client-react";
 import { applySugarTheme } from "@/lib/theme";
-import "@/matte-redesign.css";
 // Keep the protected opening gate and shared shell in the initial bundle;
 // load destination screens only when a user actually navigates to them.
 const NotFound = lazy(() => import("@/pages/not-found"));

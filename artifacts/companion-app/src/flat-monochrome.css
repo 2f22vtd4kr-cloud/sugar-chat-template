@@ -20,6 +20,7 @@
 .app-root *:not(img):not(video):not(canvas):not(svg):not(path):not(circle):not(line):not(polyline):not(rect):not(polygon) {
   box-shadow: none !important;
   text-shadow: none !important;
+  background-image: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -159,3 +160,8 @@
 .app-root .app-tab-bar__inner { background: #000 !important; background-image: none !important; border: 0 !important; }
 .app-root .app-tab-item { color: #a1a1a6 !important; background: transparent !important; }
 .app-root .app-tab-item.is-active { color: #fff !important; }
+
+/* Override the legacy page-specific gradient selectors with a higher-specificity flat-surface rule. */
+.app-root .app-route-content :is(.glass,.glass-card,.glass-card-deep,.glass-header,.glass-nav,.glass-panel,.glass-surface,.glass-gold,.glass-amethyst,.appearance-card,.tarot-guide-panel,[data-slot="card"],[class*="plaque"],[class*="panel"],[class*="sheet"],[class*="modal"],[class*="dialog"],[class*="popover"],[class*="banner"],[class*="purchase"],[class*="tile"],[class*="surface"],[class*="card"]) {
+ color:#ededed !important; background:#222224 !important; background-color:#222224 !important; background-image:none !important; border-color:#363638 !important; box-shadow:none !important; filter:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}

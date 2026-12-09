@@ -21,8 +21,8 @@ function CompanionAvatar({ src, name }: { src: string; name: string }) {
 
   if (failed) {
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-rose-950 via-black to-rose-900">
-        <div className="text-4xl font-serif font-bold text-white/90 drop-shadow-[0_0_18px_rgba(244,63,94,0.45)]">{initials}</div>
+      <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-[#242426]">
+        <div className="text-4xl font-serif font-bold text-white/90">{initials}</div>
         
       </div>
     );

@@ -75,7 +75,7 @@ export default function Settings() {
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: "linear-gradient(135deg, #3a3a3e, #222225)" }}>
+                  style={{ background: "#2b2b2d" }}>
                   <User className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -85,7 +85,7 @@ export default function Settings() {
                     </p>
                     {isPremium && (
                       <span className="flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full"
-                        style={{ background: "linear-gradient(135deg, #d4d4d8, #8b8b91)", color: "#111" }}>
+                        style={{ background: "#dedee0", color: "#111" }}>
                         <Sparkles className="w-2.5 h-2.5" /> Premium
                       </span>
                     )}
@@ -95,7 +95,7 @@ export default function Settings() {
                   </p>
                 </div>
               </div>
-              <div className="h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent)" }} />
+              <div className="h-px bg-white/15" />
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{t("settings.premium")}</span>
                 <span className={isPremium ? "text-yellow-400 font-medium" : "text-muted-foreground"}>

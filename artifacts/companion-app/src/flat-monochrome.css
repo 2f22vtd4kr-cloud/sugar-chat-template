@@ -165,3 +165,78 @@
 .app-root .app-route-content :is(.glass,.glass-card,.glass-card-deep,.glass-header,.glass-nav,.glass-panel,.glass-surface,.glass-gold,.glass-amethyst,.appearance-card,.tarot-guide-panel,[data-slot="card"],[class*="plaque"],[class*="panel"],[class*="sheet"],[class*="modal"],[class*="dialog"],[class*="popover"],[class*="banner"],[class*="purchase"],[class*="tile"],[class*="surface"],[class*="card"]) {
  color:#ededed !important; background:#222224 !important; background-color:#222224 !important; background-image:none !important; border-color:#363638 !important; box-shadow:none !important; filter:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
 }
+
+
+/* High-specificity final pass: neutralize legacy !important theme gradients. */
+html body #root .app-root .app-route-content :not(img):not(video):not(canvas):not(svg):not(path):not(circle):not(line):not(polyline):not(rect):not(polygon) {
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body #root .app-root .app-route-content [style*="linear-gradient"],
+html body #root .app-root .app-route-content [style*="radial-gradient"],
+html body #root .app-root .app-route-content [style*="conic-gradient"],
+html body #root .app-root .app-route-content button[class*="bg-primary"],
+html body #root .app-root .app-route-content .settings-language-choice.is-selected {
+  background-image: none !important;
+}
+html body #root .app-root .app-route-content :is(.glass-card,.glass-card-deep,.glass-panel,.glass-surface,.appearance-card,[data-slot="card"],[class*="plaque"],[class*="panel"],[class*="sheet"],[class*="modal"],[class*="dialog"],[class*="popover"],[class*="banner"],[class*="purchase"],[class*="tile"],[class*="surface"],[class*="card"]) {
+  background-color: #222224 !important;
+  background-image: none !important;
+  border-color: #38383b !important;
+  box-shadow: none !important;
+}
+html body #root .app-root .app-route-content :is(button,[role="button"],[role="tab"],input,textarea,select) {
+  border-color: #38383b !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html body #root .app-root .app-route-content button[class*="bg-primary"] {
+  color: #111 !important;
+  background-color: #dedee0 !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+html body #root .app-root .page-settings .settings-language-choice.is-selected {
+  color: #111 !important;
+  background-color: #dedee0 !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+html body #root .app-root .page-settings .settings-language-choice:not(.is-selected) {
+  color: #bcbcc0 !important;
+  background-color: #242426 !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+
+/* The age gate is outside .app-root; keep it in the same flat graphite system. */
+.age-gate {
+  background: #000 !important;
+  color: #f2f2f2 !important;
+}
+.age-gate__fallback,
+.age-gate__canvas {
+  filter: grayscale(1) contrast(1.08) brightness(.58) !important;
+}
+.age-gate__fallback::after {
+  background: rgba(0,0,0,.28) !important;
+}
+.age-gate__line {
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #f2f2f2 !important;
+  color: #f2f2f2 !important;
+  filter: none !important;
+  text-shadow: none !important;
+  animation: age-gate-rise 1.25s cubic-bezier(.16,1,.3,1) forwards !important;
+}
+.age-gate__yes {
+  color: #f2f2f2 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}

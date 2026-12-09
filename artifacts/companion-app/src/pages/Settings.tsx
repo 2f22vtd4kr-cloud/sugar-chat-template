@@ -85,7 +85,7 @@ export default function Settings() {
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: "linear-gradient(135deg, #456c82, #77609d)" }}>
+                  style={{ background: "linear-gradient(135deg, #3a3a3e, #222225)" }}>
                   <User className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -95,7 +95,7 @@ export default function Settings() {
                     </p>
                     {isPremium && (
                       <span className="flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full"
-                        style={{ background: "linear-gradient(135deg, #FFD700, #FFA500)", color: "#000" }}>
+                        style={{ background: "linear-gradient(135deg, #d4d4d8, #8b8b91)", color: "#111" }}>
                         <Sparkles className="w-2.5 h-2.5" /> Premium
                       </span>
                     )}
@@ -105,7 +105,7 @@ export default function Settings() {
                   </p>
                 </div>
               </div>
-              <div className="h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(138,111,183,0.35), transparent)" }} />
+              <div className="h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent)" }} />
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{t("settings.premium")}</span>
                 <span className={isPremium ? "text-yellow-400 font-medium" : "text-muted-foreground"}>
@@ -133,10 +133,10 @@ export default function Settings() {
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground">
-                  <span className="rounded-xl border border-teal-400/20 bg-teal-400/10 px-2.5 py-2">
+                  <span className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
                     {t("settings.bonus_energy", { count: bonuses.extraEnergyPerDay })}
                   </span>
-                  <span className="rounded-xl border border-violet-400/20 bg-violet-400/10 px-2.5 py-2">
+                  <span className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
                     {t("settings.bonus_images", { count: bonuses.dailyImageCredits })}
                   </span>
                 </div>
@@ -177,7 +177,6 @@ export default function Settings() {
                 onClick={handleSaveLanguage}
                 disabled={saving || selectedLang === (user?.language ?? "en")}
                 className="morph-press w-full h-10 rounded-xl font-semibold"
-                style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}
               >
                 {saving ? t("settings.save") + "..." : t("settings.save")}
               </Button>
@@ -230,7 +229,7 @@ export default function Settings() {
                   }}
                   className={cn(
                     "relative w-12 h-6 rounded-full transition-all duration-300 shrink-0",
-                    (user as any)?.dailyTarotEnabled !== false ? "bg-primary shadow-[0_0_12px_rgba(225,29,72,0.45)]" : "bg-white/10"
+                    (user as any)?.dailyTarotEnabled !== false ? "bg-primary" : "bg-white/10"
                   )}
                 >
                   <span className={cn(

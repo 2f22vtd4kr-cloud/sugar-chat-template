@@ -79,7 +79,7 @@ export function StreakProgressCard() {
               </p>
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full"
-              style={{ background: "rgba(225,29,72,0.12)", border: "1px solid rgba(225,29,72,0.25)" }}>
+              style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.14)" }}>
               <span className="text-base">🔥</span>
               <span className="font-bold text-sm text-white">{streak.streakDays}</span>
               <span className="text-[11px] text-white/40">{t("streak.days_unit")}</span>
@@ -98,19 +98,19 @@ export function StreakProgressCard() {
                 return (
                   <div key={i} className="flex flex-col items-center gap-1 flex-1">
                     <span className="text-[9px] font-medium"
-                      style={{ color: isClaimed ? "hsl(348 76% 55%)" : isCurrent ? "white" : "rgba(255,255,255,0.2)" }}>
+                      style={{ color: isClaimed ? "#d4d4d8" : isCurrent ? "white" : "rgba(255,255,255,0.2)" }}>
                       +{day.credits}
                     </span>
                     <motion.div
                       className="w-full h-2 rounded-full"
                       style={{
                         background: isClaimed
-                          ? "linear-gradient(90deg, hsl(348 76% 49%), hsl(330 80% 42%))"
+                          ? "linear-gradient(90deg, #a1a1aa, #52525b)"
                           : isCurrent
-                            ? day.isBonusDay ? "linear-gradient(90deg, #F59E0B, #EF4444)" : "rgba(225,29,72,0.5)"
+                            ? day.isBonusDay ? "linear-gradient(90deg, #a1a1aa, #52525b)" : "rgba(255,255,255,0.35)"
                             : "rgba(255,255,255,0.07)",
-                        boxShadow: isCurrent ? "0 0 8px rgba(225,29,72,0.5)" : "none",
-                        border: isCurrent ? "1px solid rgba(225,29,72,0.5)" : "none",
+                        boxShadow: "none",
+                        border: isCurrent ? "1px solid rgba(255,255,255,0.28)" : "none",
                       }}
                     />
                     <span className="text-[8px] text-white/25">{day.isBonusDay ? "⭐" : day.dayOffset}</span>
@@ -134,7 +134,7 @@ export function StreakProgressCard() {
                 style={{ background: "rgba(255,255,255,0.06)" }}>
                 <motion.div
                   className="absolute inset-y-0 left-0 rounded-full"
-                  style={{ background: "linear-gradient(90deg, hsl(348 76% 49%), hsl(330 80% 55%))" }}
+                  style={{ background: "linear-gradient(90deg, #a1a1aa, #52525b)" }}
                   initial={{ width: 0 }}
                   animate={{ width: `${progressPct}%` }}
                   transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
@@ -162,8 +162,8 @@ export function StreakProgressCard() {
                   transition={{ delay: 0.1 + i * 0.05 }}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl"
                   style={{
-                    background: m.achieved ? "rgba(225,29,72,0.08)" : "rgba(255,255,255,0.03)",
-                    border: m.achieved ? "1px solid rgba(225,29,72,0.2)" : "1px solid rgba(255,255,255,0.05)",
+                    background: m.achieved ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.03)",
+                    border: m.achieved ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(255,255,255,0.05)",
                   }}
                 >
                   <span className="text-base w-5 text-center">{m.emoji}</span>
@@ -174,7 +174,7 @@ export function StreakProgressCard() {
                     <p className="text-[10px] text-white/25">Day {m.days} · +{m.bonus} cr{m.hasGift ? " + 🎁 gift" : ""}</p>
                   </div>
                   {m.achieved ? (
-                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "hsl(348 76% 55%)" }} />
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "#d4d4d8" }} />
                   ) : (
                     <div className="w-4 h-4 rounded-full flex-shrink-0"
                       style={{ border: "1.5px solid rgba(255,255,255,0.15)" }} />

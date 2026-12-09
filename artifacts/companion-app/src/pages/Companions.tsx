@@ -2,7 +2,6 @@ import { useListCompanions, getListCompanionsQueryKey } from "@workspace/api-cli
 import { AppLayout } from "@/components/layout/AppLayout";
 import { motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { useState } from "react";
@@ -40,7 +39,6 @@ function CompanionAvatar({ src, name }: { src: string; name: string }) {
 }
 
 export default function Companions() {
-  const { t } = useTranslation();
   const { haptic } = useTelegram();
   const [, navigate] = useLocation();
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
@@ -57,7 +55,7 @@ export default function Companions() {
       <div className="page-companions p-4 pt-4 space-y-5">
         <div className="grid grid-cols-1 gap-4">
           {isLoading ? (
-            Array(4).fill(0).map((_, i) => (
+            Array(1).fill(0).map((_, i) => (
               <div key={i} className="companion-skeleton-card rounded-xl overflow-hidden">
                 <Skeleton className="h-44 w-full rounded-none bg-white/5" />
                 <div className="p-3 space-y-1.5">

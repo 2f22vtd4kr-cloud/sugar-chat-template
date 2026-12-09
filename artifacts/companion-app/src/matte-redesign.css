@@ -494,3 +494,50 @@ body:has(.app-root) #root,
   stroke: #dedee0 !important;
   fill: #dedee0 !important;
 }
+
+
+/* The black app theme is intentionally neutral. These shared tokens feed buttons,
+   drawers and sheets whose component styles use var(--sugar-action-fill).
+   This file is imported after index.css and theme-surfaces.css in main.tsx. */
+html[data-sugar-theme="black"] {
+  --sugar-action-fill: linear-gradient(135deg, #68686d 0%, #3d3d42 100%);
+  --sugar-action-shadow: none;
+  --sugar-sheet-bg: rgb(20 20 22 / .98);
+  --sugar-sheet-border: rgb(255 255 255 / .14);
+  --sugar-sheet-soft: rgb(255 255 255 / .06);
+  --sugar-sheet-soft-border: rgb(255 255 255 / .12);
+  --sugar-sheet-handle: rgb(255 255 255 / .28);
+}
+
+/* All app buttons use neutral graphite fills, including legacy utility classes. */
+.app-root button[class*="bg-primary"],
+.app-root button[class*="bg-rose"],
+.app-root button[class*="bg-pink"],
+.app-root button[class*="bg-red"],
+.app-root button[class*="bg-purple"],
+.app-root button[class*="bg-violet"],
+.app-root button[class*="bg-amber"],
+.app-root button[class*="bg-yellow"],
+.app-root button[class*="bg-gradient"],
+.app-root [role="button"][class*="bg-primary"],
+.app-root [role="button"][class*="bg-rose"],
+.app-root [role="button"][class*="bg-pink"],
+.app-root [role="button"][class*="bg-red"],
+.app-root [role="button"][class*="bg-purple"],
+.app-root [role="button"][class*="bg-violet"],
+.app-root [role="button"][class*="bg-amber"],
+.app-root [role="button"][class*="bg-yellow"] {
+  color: #f5f5f6 !important;
+  background: linear-gradient(135deg, #68686d 0%, #3d3d42 100%) !important;
+  border-color: #77777d !important;
+  box-shadow: none !important;
+}
+.app-root button[class*="border-rose"],
+.app-root button[class*="border-pink"],
+.app-root button[class*="border-red"],
+.app-root button[class*="border-purple"],
+.app-root button[class*="border-violet"],
+.app-root button[class*="border-amber"],
+.app-root button[class*="border-yellow"] {
+  border-color: #505055 !important;
+}

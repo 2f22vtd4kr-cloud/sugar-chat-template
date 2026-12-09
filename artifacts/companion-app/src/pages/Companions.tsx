@@ -60,10 +60,21 @@ export default function Companions() {
   const companionList = companionsForPreview(companions);
   const [search, setSearch] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const allTags = Array.from(new Set(companionList.flatMap((item) => ((item as typeof item & { tags?: string }).tags || "").split(",").map((tag) => tag.trim()).filter(Boolean)))).sort();
+  const tagsFor = (item: (typeof companionList)[number]) =>
+    ((item as typeof item & { tags?: string }).tags || "")
+      .split(",")
+      .map((tag) => tag.trim().toLowerCase())
+      .filter(Boolean);
+  const allTags = Array.from(new Set(companionList.flatMap(tagsFor))).sort((a, b) => a.localeCompare(b));
+  const normalizedSearch = search.trim().toLowerCase();
   const filteredCompanions = companionList.filter((item) => {
-    const tags = ((item as typeof item & { tags?: string }).tags || "").split(",").map((tag) => tag.trim());
-    const matchesSearch = !search || item.name.toLowerCase().includes(search.toLowerCase()) || item.personality.toLowerCase().includes(search.toLowerCase()) || tags.some((tag) => tag.includes(search.toLowerCase()));
+    const tags = tagsFor(item);
+    const extra = item as typeof item & { openingScenario?: string; scenario?: string };
+    const searchableText = [item.name, item.personality, item.greetingText, extra.openingScenario, extra.scenario, ...tags]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    const matchesSearch = !normalizedSearch || searchableText.includes(normalizedSearch);
     return matchesSearch && (!selectedTag || tags.includes(selectedTag));
   });
 
@@ -89,8 +100,8 @@ export default function Companions() {
             className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.045] px-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-rose-400/40"
           />
           {allTags.length > 0 && <div className="flex gap-2 overflow-x-auto pb-1">
-            <button type="button" onClick={() => setSelectedTag(null)} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-[10px] capitalize ${!selectedTag ? "border-rose-300/40 bg-rose-400/15 text-white" : "border-white/10 bg-white/[0.03] text-white/55"}`}>All traits</button>
-            {allTags.map((tag) => <button key={tag} type="button" onClick={() => setSelectedTag(selectedTag === tag ? null : tag)} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-[10px] capitalize ${selectedTag === tag ? "border-rose-300/40 bg-rose-400/15 text-white" : "border-white/10 bg-white/[0.03] text-white/55"}`}>{tag.replace(/-/g, " ")}</button>)}
+            <button type="button" aria-pressed={!selectedTag} onClick={() => setSelectedTag(null)} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-[10px] capitalize ${!selectedTag ? "border-white bg-white text-black" : "border-white/10 bg-white/[0.03] text-white/55"}`}>All traits</button>
+            {allTags.map((tag) => <button key={tag} type="button" aria-pressed={selectedTag === tag} onClick={() => setSelectedTag(selectedTag === tag ? null : tag)} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-[10px] capitalize ${selectedTag === tag ? "border-white bg-white text-black" : "border-white/10 bg-white/[0.03] text-white/55"}`}>{tag.replace(/-/g, " ")}</button>)}
           </div>}
         </div>
 
@@ -124,9 +135,9 @@ export default function Companions() {
               </motion.div>
             ))
           ) : (
-            <div className="col-span-2 rounded-xl border border-white/10 bg-white/[0.025] p-6 text-center">
+            <div className="col-span-2 rounded-xl border border-[#303034] bg-[#1c1c1e] p-6 text-center">
               <p className="text-sm leading-relaxed text-white/60">No companions match your search or selected traits.</p>
-              <button type="button" onClick={() => { setSearch(""); setSelectedTag(null); }} className="mt-3 rounded-full border border-rose-300/25 bg-rose-400/10 px-4 py-2 text-xs font-medium text-rose-100/85">
+              <button type="button" onClick={() => { setSearch(""); setSelectedTag(null); }} className="mt-3 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white/75">
                 Clear filters
               </button>
             </div>

@@ -21,6 +21,7 @@ const assetUrl = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, ""
 function PremiumGallery({ companionId, haptic, navigate }: { companionId: string; haptic: (type?: "light" | "medium" | "heavy" | "soft" | "rigid") => void; navigate: (path: string) => void }) {
   const [gallery, setGallery] = useState<GalleryResponse | null>(null);
   const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
+  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [buying, setBuying] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -31,6 +32,9 @@ function PremiumGallery({ companionId, haptic, navigate }: { companionId: string
     const objectUrls: string[] = [];
     async function load() {
       setLoading(true);
+      setGallery(null);
+      setImageUrls({});
+      setImageErrors({});
       try {
         const response = await fetch(assetUrl(`/api/companions/${companionId}/gallery`));
         if (!response.ok) throw new Error("Gallery status unavailable");
@@ -40,14 +44,21 @@ function PremiumGallery({ companionId, haptic, navigate }: { companionId: string
 
         const unlockedImages = data.images.filter((item) => item.unlocked && item.url);
         const entries = await Promise.all(unlockedImages.map(async (item) => {
-          const imageResponse = await fetch(assetUrl(item.url!));
-          if (!imageResponse.ok) throw new Error("Gallery image unavailable");
-          const blob = await imageResponse.blob();
-          const url = URL.createObjectURL(blob);
-          objectUrls.push(url);
-          return [item.id, url] as const;
+          try {
+            const imageResponse = await fetch(assetUrl(item.url!));
+            if (!imageResponse.ok) throw new Error("Gallery image unavailable");
+            const blob = await imageResponse.blob();
+            const url = URL.createObjectURL(blob);
+            objectUrls.push(url);
+            return [item.id, url] as const;
+          } catch {
+            return [item.id, null] as const;
+          }
         }));
-        if (active) setImageUrls(Object.fromEntries(entries));
+        if (active) {
+          setImageUrls(Object.fromEntries(entries.filter((entry): entry is readonly [string, string] => entry[1] !== null)));
+          setImageErrors(Object.fromEntries(entries.filter((entry) => entry[1] === null).map(([id]) => [id, true])));
+        }
       } catch {
         if (active) setGallery(null);
       } finally {
@@ -79,7 +90,12 @@ function PremiumGallery({ companionId, haptic, navigate }: { companionId: string
         tg.openInvoice(result.invoiceLink, (status: string) => {
           if (status === "paid") {
             haptic("heavy");
+            // Telegram can report "paid" before the bot's successful_payment
+            // update has committed the entitlement. Retry the read so the
+            // gallery does not remain visually locked after a valid payment.
             window.setTimeout(() => setRefreshKey((value) => value + 1), 1200);
+            window.setTimeout(() => setRefreshKey((value) => value + 1), 4000);
+            window.setTimeout(() => setRefreshKey((value) => value + 1), 8000);
           }
         });
       } else {
@@ -98,18 +114,24 @@ function PremiumGallery({ companionId, haptic, navigate }: { companionId: string
   return (
     <>
       {!gallery.vip && (
-        <button type="button" onClick={() => { haptic("medium"); navigate("/plans"); }} className="mt-4 flex w-full items-center gap-4 rounded-2xl border border-[#c8a5e8]/25 bg-gradient-to-br from-[#6c477f]/20 to-[#1c1723] p-4 text-left">
-          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-white/[0.06]"><Lock size={20} className="text-[#d8b9f3]" /></div>
+        <button type="button" onClick={() => { haptic("medium"); navigate("/plans"); }} className="mt-4 flex w-full items-center gap-4 rounded-2xl border border-[#303034] bg-[#1c1c1e] p-4 text-left">
+          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-[#29292d]"><Lock size={20} className="text-white/75" /></div>
           <div className="min-w-0 flex-1"><div className="flex items-center gap-2 text-sm font-semibold">Monthly VIP <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wider text-white/75">All galleries</span></div><p className="mt-1 text-xs leading-relaxed text-white/55">Unlock every companion's private gallery for {gallery.monthlyVipStars} Telegram Stars · {gallery.monthlyVipDays} days.</p></div>
-          <Crown size={18} className="flex-shrink-0 text-white/75" />
+          <Crown size={18} className="flex-shrink-0 text-white/70" />
         </button>
       )}
       {purchaseError && <p role="alert" className="mt-3 rounded-xl border border-rose-300/20 bg-rose-400/10 px-3 py-2 text-xs text-rose-100/85">{purchaseError}</p>}
       <div className="mt-3 grid grid-cols-2 gap-3">
         {gallery.images.map((item, index) => (
-          <div key={item.id} className="relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]">
-            {item.unlocked && imageUrls[item.id] ? (
-              <img src={imageUrls[item.id]} alt={`Vivienne Sterling private portrait ${index + 1}`} className="h-full w-full object-cover" />
+          <div key={item.id} className="relative aspect-[3/4] overflow-hidden rounded-xl border border-[#303034] bg-[#1c1c1e]">
+            {item.unlocked ? (
+              imageUrls[item.id] ? (
+                <img src={imageUrls[item.id]} alt={`Vivienne Sterling private portrait ${index + 1}`} className="h-full w-full object-cover" />
+              ) : (
+                <div role="status" className="flex h-full w-full items-center justify-center bg-[#1c1c1e] px-3 text-center text-[11px] leading-relaxed text-white/55">
+                  {imageErrors[item.id] ? "Your portrait is unlocked, but it could not be loaded. Please retry." : "Loading your portrait…"}
+                </div>
+              )
             ) : (
               <>
                 <img src={assetUrl(item.previewUrl)} alt="Blurred private portrait teaser" draggable={false} className="h-full w-full select-none object-cover" />
@@ -191,7 +213,7 @@ export default function CompanionProfile({ companionId }: { companionId: string 
         </section>
         <section ref={lorebookRef} className="scroll-mt-5 px-5 pb-8">
           <div className="mb-4 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Lorebook</h2><p className="mt-1 text-[11px] text-white/45">The world behind the conversation</p></div><BookOpen size={19} className="text-white/55" /></div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-4">
+          <div className="rounded-xl border border-[#303034] bg-[#1c1c1e] p-4">
             <div className="text-[10px] font-medium uppercase tracking-[0.12em] text-white/45">Opening chapter</div>
             <h3 className="mt-2 text-[15px] font-semibold">{companion.name}: The Sterling Archive</h3>
             <p className="mt-2 text-[12px] leading-relaxed text-white/65">{lore}</p>
@@ -200,7 +222,7 @@ export default function CompanionProfile({ companionId }: { companionId: string 
         </section>
         {companionId === "vivienne-sterling" && (
           <section className="px-5 pb-10">
-            <div className="mb-2 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Private album</h2><p className="mt-1 text-[11px] text-white/45">Exclusive portraits from Sterling House</p></div><Crown size={19} className="text-[#d8b9f3]" /></div>
+            <div className="mb-2 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Private album</h2><p className="mt-1 text-[11px] text-white/45">Exclusive portraits from Sterling House</p></div><Crown size={19} className="text-white/65" /></div>
             <PremiumGallery companionId={companionId} haptic={haptic} navigate={navigate} />
           </section>
         )}

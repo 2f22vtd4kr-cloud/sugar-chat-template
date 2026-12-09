@@ -28,23 +28,37 @@ function parseTelegramUser(initData: string): TelegramUser | null {
     const params = new URLSearchParams(initData);
     const userStr = params.get("user");
     if (!userStr) return null;
-    return JSON.parse(decodeURIComponent(userStr)) as TelegramUser;
+    // URLSearchParams.get already percent-decodes the value. Decoding again
+    // can corrupt valid JSON when a Telegram profile field contains a percent.
+    return JSON.parse(userStr) as TelegramUser;
   } catch {
     return null;
   }
 }
 
-// Inject initData header into every fetch request
+// Attach Telegram credentials only to this app's own API. The previous
+// blanket fetch override also sent signed initData to external origins.
 let _initData = "";
-const originalFetch = window.fetch;
+const originalFetch = window.fetch.bind(window);
 window.fetch = async (input, init) => {
   if (_initData) {
-    init = init ?? {};
-    const headers = new Headers(init.headers);
-    if (!headers.has("x-telegram-init-data")) {
-      headers.set("x-telegram-init-data", _initData);
+    let isSameOriginApi = false;
+    try {
+      const requestUrl = input instanceof Request ? input.url : String(input);
+      const target = new URL(requestUrl, window.location.href);
+      isSameOriginApi = target.origin === window.location.origin && /\/api(?:\/|$)/.test(target.pathname);
+    } catch {
+      // Invalid or non-URL fetch inputs receive no Telegram credentials.
     }
-    init.headers = headers;
+
+    if (isSameOriginApi) {
+      const headers = new Headers(input instanceof Request ? input.headers : undefined);
+      new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
+      if (!headers.has("x-telegram-init-data")) {
+        headers.set("x-telegram-init-data", _initData);
+      }
+      init = { ...init, headers };
+    }
   }
   return originalFetch(input, init);
 };

@@ -787,3 +787,25 @@ html body #root .app-root .tarot-stage-symbol svg {
   color: #c9c9cd !important;
   stroke: currentColor !important;
 }
+
+
+/* Keep Sugar's original yellow as the single UI accent; everything else stays monochrome. */
+html body #root .app-root {
+  --sugar-accent: #fae74d !important;
+  --sugar-highlight: #fae74d !important;
+  --ring: 55.4 94.8% 64.1% !important;
+  accent-color: #fae74d !important;
+}
+html body #root .app-root :is(.app-tab-item.is-active,[aria-selected="true"],[aria-current="page"],[data-state="active"]) {
+  color: #fae74d !important;
+  border-color: #fae74d !important;
+}
+html body #root .app-root :is(.tarot-yellow-mark,.tarot-eyebrow .tarot-yellow-mark) {
+  color: #fae74d !important;
+  background: #fae74d !important;
+}
+html body #root .app-root .tarot-focus-kicker::before {
+  color: #fae74d !important;
+  background: #fae74d !important;
+  border-color: #fae74d !important;
+}

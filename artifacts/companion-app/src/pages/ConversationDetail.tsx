@@ -34,7 +34,7 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
     >
       {!isUser && (
         <img src={avatarUrl} alt="companion"
-          className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border"
+          className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border object-[center_18%]"
           style={{ borderColor: "#303033" }} />
       )}
       <div
@@ -180,8 +180,8 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   }, []);
 
   return (
-    <AppLayout>
-    <div className="conversation-page min-h-[100dvh] flex flex-col max-w-md mx-auto relative overflow-hidden">
+    <AppLayout showNavigation={false}>
+    <div className="conversation-page h-[100dvh] min-h-0 flex flex-col max-w-md mx-auto relative overflow-hidden">
       {/* Milestone celebration overlay */}
       {celebratingMilestone !== null && conversation && (
         <MilestoneCelebration
@@ -228,7 +228,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
       </AnimatePresence>
 
       {/* Header */}
-      <header className="sticky top-0 z-40 flex items-center gap-3 px-4 py-3 border-b"
+      <header className="conversation-header sticky top-0 z-40 flex flex-shrink-0 items-center gap-3 px-4 py-3 border-b"
         style={{ background: "#000", backdropFilter: "none", WebkitBackdropFilter: "none", borderBottomColor: "#303033" }}>
         <button onClick={handleBack} className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-white/10 transition-colors">
           <ArrowLeft className="w-4 h-4 text-foreground" />
@@ -244,7 +244,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4a4a8]"
               onClick={() => { haptic("light"); setMoodBoardOpen(true); }} aria-label={`Open ${conversation?.companion.name} moodboard`}>
               <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt=""
-                className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033" }} />
+                className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033", objectPosition: "center 18%" }} />
             </button>
             <div className="flex-1 min-w-0">
               <h2 className="font-sans font-semibold text-sm text-foreground truncate">{conversation?.companion.name}</h2>
@@ -269,7 +269,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
       {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Preview: replies are disabled.</p>}
 
       {/* Messages */}
-      <main className="flex-1 overflow-y-auto px-4 py-4 pb-36 space-y-2">
+      <main className="conversation-messages flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 pb-6 space-y-2">
         {isLoading ? (
           <div className="space-y-4 pt-4">
             {Array(6).fill(0).map((_, i) => (
@@ -300,7 +300,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
       </main>
 
       {/* Footer — gifts + continue */}
-      <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-4 pt-3 pb-5 space-y-3"
+      <div className="conversation-footer fixed bottom-0 left-0 right-0 max-w-md mx-auto px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3"
         style={{ background: "#000", borderTop: "1px solid #303033" }}>
 
         {/* Gift panel */}

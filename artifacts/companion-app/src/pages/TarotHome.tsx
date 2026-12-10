@@ -18,7 +18,7 @@ export default function TarotHome() {
       <main className="tarot-home px-4 pt-5 pb-10">
         <section className="tarot-hero">
           <div>
-            <p className="tarot-eyebrow"><span className="tarot-yellow-mark" /> Tidewake Arcana · 21 of 22 cards ready</p>
+            <p className="tarot-eyebrow"><span className="tarot-yellow-mark" /> Tidewake Arcana · Complete 22-card Major Arcana</p>
             <h1>A quiet spread for the question you brought with you</h1>
             <p>Choose a theme, draw three or five cards, and explore the story they suggest.</p>
           </div>

@@ -371,7 +371,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         </div>
 
         {/* Native Mini App composer — uses the same authenticated AI text worker as Telegram. */}
-        {!isLoading && (conversation || !isPreviewConversation) && (
+        {(!isLoading || isPreviewConversation) && (conversation || !isPreviewConversation) && (
           <form onSubmit={handleSendMessage} className="flex items-center gap-2">
             <input
               type="text"

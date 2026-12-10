@@ -931,3 +931,28 @@ html body #root .app-root canvas {
   filter: none;
   -webkit-filter: none;
 }
+
+/* Scrollbars are interface chrome too: remove the legacy rose scrollbar tint. */
+html body,
+html body * {
+  scrollbar-color: #454549 #000000;
+}
+html body::-webkit-scrollbar,
+html body *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html body::-webkit-scrollbar-track,
+html body *::-webkit-scrollbar-track {
+  background: #000000;
+}
+html body::-webkit-scrollbar-thumb,
+html body *::-webkit-scrollbar-thumb {
+  background: #454549;
+  border: 1px solid #000000;
+  border-radius: 999px;
+}
+html body::-webkit-scrollbar-thumb:hover,
+html body *::-webkit-scrollbar-thumb:hover {
+  background: #6A6A70;
+}

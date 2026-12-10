@@ -42,394 +42,328 @@ float noise(vec2 p) {
              mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-// "cover" fit of the silhouette, anchÕÈZ®Ëkºwµçkz»§Â+a…æş
-Ş§ûZŠWè­û¥–‹­¦ëYÛÈHšYİ\™Hİ^\ÈÙ[™Y™XÌˆÛİ™\•]Š™XÌˆ]ŠHÂˆ›Ø]HHT™\ËÈT™\ËNÂˆ™XÌˆÈHHˆU^\ÜXİÈ™XÌŠKŒU^\ÜXİÈJHˆ™XÌŠHÈU^\ÜXİKŒ
-NÂˆ™]\›ˆ
-]ˆHJH
-ˆÈ
-ÈNÂŸB‚™XÌÈØÙ[™J™XÌˆ]ŠHÂˆ™]\›ˆ^\™L‘
-U^Û[\
-Ûİ™\•]Š]ŠKŒ‹NN
-JKœ™ØÂŸB‚›ÚYXZ[Š
-HÂˆ™XÌˆ]ˆHÛÑœ˜YĞÛÛÜ™HÈT™\ÎÂˆ]‹HHKŒH]‹NÂˆ›Ø]\ÜXİHT™\ËÈT™\ËNÂˆ›Ø]HU[YNÂ‚ˆËÈ8¥ 8¥ \]ZY[œÈ[™\ˆHÚ[\ˆ8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˆ™XÌˆH]ˆHTÚ[\ÂˆHÏH\ÜXİÈËÈYX\İ\™Y[ˆØÜ™Y[ˆÚYÂˆ›Ø]ˆH[™İ
-
-NÂˆ›Ø][œÔˆHÂˆ›Ø][œÈHKŒHÛ[Ûİİ\
-Œ[œÔ‹ŠNÂˆ[œÈ
-H[œÈ
-ˆS[œÎÈËÈœ›ØYÛÙ™Yœ˜Xİ[ÛˆÚ]›Èš\ÚX›H[œÈ›İ[™\Bˆ™XÌˆİ]ˆH]ˆH
-]ˆHTÚ[\ŠH
-ˆ[œÈ
-ˆŒLÈËÈ™[™ÈH›]\È[\Ù[™\Â‚ˆËÈ8¥ 8¥ ›]HÙ[ÛY]H8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˆ›Ø]Hİ]‹
-ˆQ›]\ÎÂˆ›Ø]YH›ÛÜŠ
-NÂˆ›Ø]Hœ˜Xİ
-
-NÂˆ›Ø]H\Ú
-Y
-ÈËŒ
-NÂˆ›Ø]ˆH\Ú
-Y
-ˆKÈ
-ÈLKŒ
-NÂˆ›Ø]ˆHHNÈËÈLK‹ŒHXÜ›ÜÜÈÛ™H›]Bˆ›Ø]İ\™HHˆ
-ˆ
-KŒ
-ÈKˆ
-ˆˆ
-ˆŠNÈËÈİY\\ˆİØ\™ÈHÚİ[\œÂ‚ˆËÈ8¥ 8¥ Ú]\È™Z[™HÛ\ÜÈ8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˆ™XÌˆ\ˆH
-TÚ[\ˆHJH
-ˆ™XÌŠLŒÌLŒN
-NÈËÈ\\˜[^ˆ™XÌˆİØ^HH™XÌŠˆÚ[Šİ]‹H
-ˆËŒH
-È
-ˆŠH
-ˆŒL
-ÈÚ[Šİ]‹H
-ˆËŒÈH
-ˆŒÌJH
-ˆŒŒ‹ˆÚ[Šİ]‹
-ˆ‹ŒÈ
-È
-ˆŒÊH
-ˆŒˆ
-NÂˆ›Ø]œ™X]HHKŒ
-ÈÚ[Š
-ˆMJH
-ˆŒÂˆ›Ø]œ›ÜİHZ^
-ËKŒT™]™X[
-H
-ÈQ^]
-ˆ‹NÂˆ›Ø]™YœˆH
-KŒH
-È
-ˆKŒ
-H
-ˆœ›ÜİÈQ›]\ÎÈËÈXXÚ›]HÛYX\œÈHØÙ[™HÚY]Ø^\Âˆ™XÌˆ˜\ÙHH™XÌŠ
-Y
-ÈJHÈQ›]\Ëİ]‹JNÂˆ˜\ÙHH
-˜\ÙHHJHÈœ™X]H
-ÈH
-È\ˆ
-ÈİØ^NÂˆ˜\ÙKH
-ÏH
-ˆHJH
-ˆŒLÂ‚ˆ™XÌÈÛÛH™XÌÊŒ
-NÂˆ›Ø]Üİ[HHŒÂˆ›Üˆ
-[HHLÎÈHHÎÈJÊÊHÂˆ›Ø]ÈH›Ø]
-JHÈËŒÂˆ›Ø]ÈHKŒHH
-ˆXœÊÊNÂˆ™XÌˆH˜\ÙH
-È™XÌŠİ\™H
-ˆ™Yœˆ
-ÈÈ
-ˆ™Yœˆ
-ˆ‹È
-ˆŒ
-ˆœ›Üİ
-NÂˆÛÛ
-ÏHØÙ[™J
-H
-ˆÎÂˆÜİ[H
-ÏHÎÂˆBˆÛÛÏHÜİ[NÂˆ›Ø][HHİ
-ÛÛ™XÌÊŒŒÌŒL
-JNÂ‚ˆËÈ8¥ 8¥ Ü˜YNˆY\\ˆ›XÚÜËİ\ˆ™YÈ8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˆÛÛHİÊÛÛ™XÌÊKŒŒ‹KLKL
-JNÂˆÛÛ
-H™XÌÊK‹KŒKKŒJNÂˆÛÛ
-ÏH™XÌÊLŒLŒÍJH
-ˆİÊ[K‹ŠNÈËÈ[X™\ˆ›ÛÛH[ˆH]Û\ÜÂ‚ˆËÈ8¥ 8¥ Û\ÜÈ›ÙH8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˆ›Ø]ÙX[HHÛ[Ûİİ\
-ŒŒK
-H
-ˆ
-KŒHÛ[Ûİİ\
-LËKŒ
-JNÂˆÛÛ
-HZ^
-ŒÌKŒÙX[JNÈËÈÜ›Ûİ™H™]ÙY[ˆ›]\ÂˆÛÛ
-H
-ÈŒÍ
-ˆ
-ˆ
-H
-È[JNÈËÈ[™]™[ˆ[™H[œÚ]BˆÛÛ
-HKŒHŒÍ
-ˆÛ[Ûİİ\
-ŒKKXœÊŠJH
-ˆ
-KŒH[JNÂ‚ˆËÈÙ^HYÚ˜]™[[™Èİ™\ˆHšXœÂˆ™XÌˆH
-]ˆHSYÚ
-H
-ˆ™XÌŠ\ÜXİKŒ
-NÂˆ›Ø]YÚ˜[H^
-Yİ
-
-H
-ˆ‹
-NÂˆ›Ø]ÚYHHÛ[\
+// "cover" fit of the silhouette, anchored so the figure stays centred
+vec2 coverUv(vec2 uv) {
+  float a = uRes.x / uRes.y;
+  vec2 s = a > uTexAspect ? vec2(1.0, uTexAspect / a) : vec2(a / uTexAspect, 1.0);
+  return (uv - 0.5) * s + 0.5;
+}
 
-SYÚH]‹
-H
-ˆ‹Œ‹L‹ŠNÂˆ›Ø]šXˆH^
-\İÊ
-ˆHÚYJH
-ˆ‹K‹Œ
-JNÂˆ›Ø]YÙHH^
-\İÊ
-HŒJH
-ˆ‹Œ‹Œ
-JH
-Èˆ
-ˆ^
-\İÊ
-HLJH
-ˆÌŒ‹Œ
-JNÂˆ›Ø]İ™XZÈHMH
-ÈH
-ˆ›Ú\ÙJ™XÌŠY
-ˆËËİ]‹H
-ˆKŒH
-ˆŒJJNÂ‚ˆËÈš[HÙˆ\]ZYÛY[™ÈİÛˆXXÚ›]Bˆ›Ø]›İÈH›Ú\ÙJ™XÌŠY
-ˆKŒKİ]‹H
-ˆ‹ˆH
-ˆ
-ŒL
-ÈŒM
-ˆŠJJNÂˆ›İÈHÛ[Ûİİ\
-L‹L‹›İÊNÂ‚ˆ™XÌÈİH™XÌÊKŒŒÌŒŒ
-NÂˆÛÛ
-ÏHİ
-ˆYÙH
-ˆİ™XZÈ
-ˆ
-ŒL
-ÈMH
-ˆ[H
-ˆ[H
-ÈŒÌ
-ˆYÚ˜[
-H
-ˆ
-H
-ÈÍH
-ˆŠNÂˆÛÛ
-ÏHİ
-ˆšXˆ
-ˆ
-ŒÍH
-ÈŒÌ
-ˆYÚ˜[
-H
-ˆ
-ŒÍH
-È[JNÂˆÛÛ
-ÏH™XÌÊKŒ‹ŒÌŠH
-ˆ›İÈ
-ˆYÙH
-ˆŒÌ
-ˆ
-ŒH
-È[JNÂˆÛÛ
-ÏH™XÌÊMKŒKŒ
-H
-ˆ›İÈ
-ˆŒNÂˆËÈZ\›[™HÛ[ÎˆHÛ\ÚY\ÙˆXXÚ›]HÛÙ\ÈÚ]KZİ[ˆHYÚˆ›Ø]Û[H^
-\İÊ
-HŒJH
-ˆŒŒ‹Œ
-JNÂˆÛÛ
-ÏH™XÌÊKŒÎ
-H
-ˆÛ[
-ˆİ™XZÈ
-ˆ
-MH
-ˆ[H
-ˆ[H
-ˆ[H
-ÈŒŒˆ
-ˆYÚ˜[
-ˆ[JNÂ‚ˆËÈH[œÈÛ›H™Yœ˜XİÈH›]\Ëˆ›Èš[KYÚYÚ›ÛÛHÜˆÚ\˜İ[\‚ˆËÈœšYÚ™\ÜÈYˆH[İš[™ÈÜ˜ˆ]Ù[ˆ]\İ™[XZ[ˆÛÛ\][H[š\ÚX›K‚‚ˆËÈ8¥ 8¥ š[š\Ú8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˆ™XÌˆœHH]ˆHNÂˆÛÛ
-HKŒHİ
-œKœJH
-ˆMNÈËÈšYÛ™]BˆÛÛ
-HZ^
-KŒÛ[Ûİİ\
-ŒŒM‹]‹JJNÈËÈÙ]HHÜYÙBˆÛÛ
-HNH
-ÈŒÈ
-ˆÚ[Š
-ˆ
-NÈËÈÛİÈ[ÙBˆÛÛ
-HZ^
-ŒKŒÛ[Ûİİ\
-ŒÍKT™]™X[
-JNÂˆÛÛ
-ÏH™XÌÊKŒŒM‹ŒLŠH
-ˆQ^]
-ˆQ^]
-ˆ
-MH
-ÈH
-ˆYÙH
-ÈH
-ˆ[JNÂˆÛÛ
-ÏH
-\ÚŠÛÑœ˜YĞÛÛÜ™H
-Èœ˜Xİ
-
-H
-ˆLKŒ
-HHJH
-ˆŒÈËÈš[HÜ˜Z[‚‚ˆÛÑœ˜YĞÛÛÜˆH™XÍ
-Û[\
-ÛÛŒKŒ
-KKŒ
-NÂŸB˜Â‚™[˜İ[ÛˆÛÛ\[JÛˆÙX‘Ó™[™\š[™ĞÛÛ^\Nˆ[X™\‹Ü˜Îˆİš[™ÊHÂˆÛÛœİÈHÛ˜Ü™X]TÚY\Š\JHNÂˆÛœÚY\”Ûİ\˜ÙJËÜ˜ÊNÂˆÛ˜ÛÛ\[TÚY\ŠÊNÂˆYˆ
-YÛ™Ù]ÚY\”\˜[Y]\ŠËÛÓÓTSWÔÕUTÊJHÂˆÛÛœİÙÈHÛ™Ù]ÚY\’[™›ÓÙÊÊNÂˆÛ™[]TÚY\ŠÊNÂˆ›İÈ™]È\œ›ÜŠÙÈÏÈœÚY\ˆÛÛ\[H˜Z[YŠNÂˆBˆ™]\›ˆÎÂŸB‚™^Ü[˜İ[ÛˆœÙÓ[Ù[
-ÈÛÛÛ™š\›HNˆœÙÓ[Ù[›ÜÊHÂˆÛÛœİ›Ûİ™YˆH\ÙT™YS]‘[[Y[Š[
-NÂˆÛÛœİØ[˜\Ô™YˆH\ÙT™YSØ[˜\Ñ[[Y[Š[
-NÂˆÛÛœİ^]™YˆH\ÙT™YŠ˜[ÙJNÂˆÛÛœİÛX]š[™ËÙ]X]š[™×HH\ÙTİ]J˜[ÙJNÂˆÛÛœİÙÛ™XYKÙ]Û™XYWHH\ÙTİ]J˜[ÙJNÂ‚ˆ\ÙQY™™Xİ
+vec3 scene(vec2 uv) {
+  return texture2D(uTex, clamp(coverUv(uv), 0.002, 0.998)).rgb;
+}
 
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  uv.y = 1.0 - uv.y;
+  float aspect = uRes.x / uRes.y;
+  float t = uTime;
 
-HOˆÂˆÛÛœİ›ÛİH›Ûİ™Y‹˜İ\œ™[ÂˆÛÛœİØ[˜\ÈHØ[˜\Ô™Y‹˜İ\œ™[ÂˆYˆ
-\›ÛİXØ[˜\ÊH™]\›Â‚ˆÛÛœİ™YXÙYHÚ[™İË›X]ÚYYXJŠ™Y™\œË\™YXÙY[[İ[Ûˆ™YXÙJHŠK›X]Ú\ÎÂˆÛÛœİÛHØ[˜\Ë™Ù]ÛÛ^
-ÙX™Û‹È[X[X\Îˆ˜[ÙK[Nˆ˜[ÙKİÙ\”™Y™\™[˜ÙNˆšYÚ\\™›Ü›X[˜ÙHˆJNÂˆYˆ
-YÛ
-H™]\›ÈËÈÔÔÈ˜[˜XÚÈİ^\Èš\ÚX›B‚ˆ]˜YˆHÂˆ]\ÜÜÙYH˜[ÙNÂˆ]›ÙÜ˜[NˆÙX‘Ó›ÙÜ˜[NÂˆHÂˆ›ÙÜ˜[HHÛ˜Ü™X]T›ÙÜ˜[J
-HNÂˆÛ˜]XÚÚY\Š›ÙÜ˜[KÛÛ\[JÛÛ•‘T•VÔÒQT‹‘T•
-JNÂˆÛ˜]XÚÚY\Š›ÙÜ˜[KÛÛ\[JÛÛ‘”QÓQS•ÔÒQT‹”QÊJNÂˆÛ›[šÔ›ÙÜ˜[J›ÙÜ˜[JNÂˆYˆ
-YÛ™Ù]›ÙÜ˜[T\˜[Y]\Š›ÙÜ˜[KÛ“S’×ÔÕUTÊJH›İÈ™]È\œ›ÜŠ›[šÈ˜Z[YŠNÂˆHØ]Ú
-\œŠHÂˆÛÛœÛÛKØ\›Š–ĞYÙQØ]WHÙX‘Ó[˜]˜Z[X›K\Ú[™Èİ]XÈÛ\ÜÈ‹\œŠNÂˆ™]\›ÂˆBˆÛ\ÙT›ÙÜ˜[J›ÙÜ˜[JNÂ‚ˆÛÛœİYˆHÛ˜Ü™X]PY™™\Š
-NÂˆÛ˜š[™Y™™\ŠÛT”VWĞ•Q‘‘T‹YŠNÂˆÛ˜Y™™\‘]JÛT”VWĞ•Q‘‘T‹™]È›Ø]Ì\œ˜^JËLKLKKLKLKKKWJKÛ”ÕUP×ÑUÊNÂˆÛÛœİTÜÈHÛ™Ù]]šX“ØØ][ÛŠ›ÙÜ˜[K˜TÜÈŠNÂˆÛ™[˜X›U™\^]šX\œ˜^JTÜÊNÂˆÛ™\^]šX”Ú[\ŠTÜË‹Û‘“ĞU˜[ÙK
-NÂ‚ˆÛÛœİHH
-˜[YNˆİš[™ÊHOˆÛ™Ù][šY›Ü›SØØ][ÛŠ›ÙÜ˜[K˜[YJNÂˆÛÛœİHHÂˆ™\ÎˆJT™\ÈŠK[YNˆJU[YHŠKÚ[\ˆJTÚ[\ˆŠKYÚˆJSYÚŠKˆ[œÎˆJS[œÈŠK™]™X[ˆJT™]™X[ŠK^]ˆJQ^]ŠK›]\ÎˆJQ›]\ÈŠKˆ^\ÜXİˆJU^\ÜXİŠKˆNÂ‚ˆÛÛœİ^HÛ˜Ü™X]U^\™J
-NÂˆÛ˜š[™^\™JÛ•VT‘WÌ‘^
-NÂˆÛ^\˜[Y]\šJÛ•VT‘WÌ‘Û•VT‘WÕÔTÔËÛÓSTÕ×ÑQÑJNÂˆÛ^\˜[Y]\šJÛ•VT‘WÌ‘Û•VT‘WÕÔTÕÛÓSTÕ×ÑQÑJNÂˆÛ^\˜[Y]\šJÛ•VT‘WÌ‘Û•VT‘WÓRS—Ñ’ST‹Û“S‘PTŠNÂˆÛ^\˜[Y]\šJÛ•VT‘WÌ‘Û•VT‘WÓPQ×Ñ’ST‹Û“S‘PTŠNÂ‚ˆËÈÚ[\ˆİ]H8 %\™Ù]œÈX\ÙYˆÛÛœİ\™Ù]HÈˆKNˆ‹[œÎˆNÂˆÛÛœİİ\ˆHÈˆKNˆ‹[œÎˆˆŒ‹NˆŒÈNÂˆ]\İ[œ]HLYNNÂˆ]™]™X[H™YXÙYÈHˆÂˆ]^]HÂˆ]İ\HÂˆ]™]ˆHÂˆ]›]\ÈHÂˆ]™[™\‘œ˜[YNˆ
+  // â”€â”€ liquid lens under the pointer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  vec2 d = uv - uPointer;
+  d.y /= aspect;                                       // measured in screen widths
+  float r = length(d);
+  float lensR = 0.46;
+  float lens = 1.0 - smoothstep(0.0, lensR, r);
+  lens *= lens * uLens;                                // broad, soft refraction with no visible lens boundary
+  vec2 guv = uv - (uv - uPointer) * lens * 0.10;       // bends the flutes themselves
 
-›İÎˆ[X™\ŠHOˆ›ÚY
-H[H[Â‚ˆÛÛœİ™\Ú^™HH
+  // â”€â”€ flute geometry â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  float fxp = guv.x * uFlutes;
+  float id = floor(fxp);
+  float fx = fract(fxp);
+  float h = hash(id + 3.0);
+  float h2 = hash(id * 1.7 + 11.0);
+  float n = fx - 0.5;                                  // -0.5..0.5 across one flute
+  float curve = n * (1.0 + 1.6 * n * n);               // steeper towards the shoulders
 
-HOˆÂˆÛÛœİˆHX]›Z[ŠÚ[™İË™]šXÙT^[˜][ÈKŠNÂˆÛÛœİÈH›Ûİ˜ÛY[ÚYH›Ûİ˜ÛY[ZYÚÂˆØ[˜\ËÚYHX]›X^
-KX]œ›İ[™
-È
-ˆŠJNÂˆØ[˜\ËšZYÚHX]›X^
-KX]œ›İ[™
-
-ˆŠJNÂˆÛšY]ÜÜ
-Ø[˜\ËÚYØ[˜\ËšZYÚ
-NÂˆËÈMIHÚY\ˆ›]\È[ˆH™]š[İ\ÈˆÈŒœ™X]Y[‚ˆ›]\ÈHX]œ›İ[™
-X]›X^
-ÈÈKŒÊJNÂˆYˆ
-™YXÙY	‰ˆ™[™\‘œ˜[YJH™[™\‘œ˜[YJ\™›Ü›X[˜ÙK››İÊ
-JNÂˆNÂˆÛÛœİ›ÈH™]È™\Ú^™SØœÙ\™\Š™\Ú^™JNÂˆ›Ë›ØœÙ\™J›Ûİ
-NÂˆ™\Ú^™J
-NÂ‚ˆÛÛœİÛ“[İ™HH
-NˆÚ[\‘]™[
-HOˆÂˆÛÛœİˆH›Ûİ™Ù]›İ[™[™ĞÛY[™Xİ
+  // â”€â”€ what is behind the glass â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  vec2 par = (uPointer - 0.5) * vec2(-0.030, -0.018);  // depth parallax
+  vec2 sway = vec2(
+    sin(guv.y * 3.1 + t * 0.42) * 0.0050 + sin(guv.y * 7.3 - t * 0.31) * 0.0022,
+    sin(guv.x * 2.3 + t * 0.27) * 0.0040
+  );
+  float breathe = 1.0 + sin(t * 0.55) * 0.006;
+  float frost = mix(3.4, 1.0, uReveal) + uExit * 2.5;
+  float refr = (1.1 + h * 1.0) * frost / uFlutes;     // each flute smears the scene sideways
+  vec2 base = vec2((id + 0.5) / uFlutes, guv.y);
+  base = (base - 0.5) / breathe + 0.5 + par + sway;
+  base.y += (h2 - 0.5) * 0.010;
 
-NÂˆ\™Ù]H
-K˜ÛY[H‹›Y
-HÈ‹ÚYÂˆ\™Ù]HH
-K˜ÛY[HH‹Ü
-HÈ‹šZYÚÂˆ\™Ù]›[œÈHNÂˆ\İ[œ]H\™›Ü›X[˜ÙK››İÊ
-NÂˆ›Ûİœİ[KœÙ]›Ü\J‹K\‹
-\™Ù]HJKÑš^Y
+  vec3 col = vec3(0.0);
+  float wsum = 0.0;
+  for (int i = -3; i <= 3; i++) {
+    float o = float(i) / 3.0;
+    float w = 1.0 - 0.45 * abs(o);
+    vec2 p = base + vec2(curve * refr + o * refr * 0.42, o * 0.004 * frost);
+    col += scene(p) * w;
+    wsum += w;
+  }
+  col /= wsum;
+  float lum = dot(col, vec3(0.60, 0.30, 0.10));
 
-JNÂˆ›Ûİœİ[KœÙ]›Ü\J‹K\H‹
-\™Ù]HHJKÑš^Y
+  // â”€â”€ grade: deeper blacks, hotter reds â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  col = pow(col, vec3(1.22, 1.50, 1.50));
+  col *= vec3(1.42, 1.05, 1.05);
+  col += vec3(0.50, 0.10, 0.035) * pow(lum, 2.6);      // ember bloom in the lit glass
 
-JNÂˆNÂˆÛÛœİÛ“X]™HH
+  // â”€â”€ glass body â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  float seam = smoothstep(0.0, 0.085, fx) * (1.0 - smoothstep(0.93, 1.0, fx));
+  col *= mix(0.30, 1.0, seam);                          // groove between flutes
+  col *= 0.80 + 0.34 * h * (0.5 + lum);                // uneven pane density
+  col *= 1.0 - 0.34 * smoothstep(0.05, 0.5, abs(n)) * (1.0 - lum);
 
-HOˆÂˆ\™Ù]›[œÈHÂˆ›Ûİœİ[KœÙ]›Ü\J‹K\‹ŒŠNÂˆ›Ûİœİ[KœÙ]›Ü\J‹K\H‹ŒŠNÂˆNÂˆ›Ûİ˜Y]™[\İ[™\ŠœÚ[\›[İ™H‹Û“[İ™JNÂˆ›Ûİ˜Y]™[\İ[™\ŠœÚ[\™İÛˆ‹Û“[İ™JNÂˆ›Ûİ˜Y]™[\İ[™\ŠœÚ[\\‹Û“X]™JNÂˆ›Ûİ˜Y]™[\İ[™\ŠœÚ[\˜Ø[˜Ù[‹Û“X]™JNÂˆ›Ûİ˜Y]™[\İ[™\ŠœÚ[\›X]™H‹Û“X]™JNÂ‚ˆÛÛœİœ˜[YHH
-›İÎˆ[X™\ŠHOˆÂˆYˆ
-\ÜÜÙY
-H™]\›ÂˆYˆ
-\İ\
-HÈİ\H›İÎÈ™]ˆH›İÎÈBˆÛÛœİHX]›Z[ŠŒK
-›İÈH™]ŠHÈL
-NÂˆ™]ˆH›İÎÂˆÛÛœİH
-›İÈHİ\
-HÈLÂ‚ˆËÈYNˆHYÚ[™H[œÈšYÛˆZ\ˆİÛ‚ˆÛÛœİYHH›İÈH\İ[œ]ˆŒÂˆÛÛœİ^H™YXÙYÈŒˆˆH
-ÈX]œÚ[Š
-ˆŒÌÊH
-ˆŒÌÂˆÛÛœİ^HH™YXÙYÈŒÌˆ
-ÈX]œÚ[Š
-ˆŒŒH
-ÈKŒÊH
-ˆŒÂˆÛÛœİH™YXÙYÈ^ˆYHÈ^ˆ\™Ù]ÂˆÛÛœİHH™YXÙYÈ^HˆYHÈ^Hˆ\™Ù]NÂˆÛÛœİH™YXÙYÈˆYHÈMHˆX]›X^
-\™Ù]›[œËMJNÂ‚ˆÛÛœİÈHHHX]™^
-Y
-ˆ
-YHÈKˆˆÊJNÂˆİ\‹
-ÏH
-Hİ\‹
-H
-ˆÎÂˆİ\‹H
-ÏH
-HHİ\‹JH
-ˆÎÂˆİ\‹›[œÈ
-ÏH
-Hİ\‹›[œÊH
-ˆ
-HHX]™^
-Y
-ˆ
-JNÂˆÛÛœİÛHHHX]™^
-Y
-ˆ‹ŒŠNÈËÈYÚ˜Z[ÈHš[™Ù\‚ˆİ\‹›
-ÏH
-Hİ\‹›
-H
-ˆÛÂˆİ\‹›H
-ÏH
-HHŒHİ\‹›JH
-ˆÛÂ‚ˆ™]™X[
-ÏH
-HH™]™X[
-H
-ˆ
-HHX]™^
-Y
-ˆKJJNÂˆYˆ
-^]™Y‹˜İ\œ™[
-H^]
-ÏH
-HH^]
-H
-ˆ
-HHX]™^
-Y
-ˆËŒŠJNÂ‚ˆÛ[šY›Ü›L™ŠKœ™\ËØ[˜\ËÚYØ[˜\ËšZYÚ
-NÂˆÛ[šY›Ü›LYŠK[YK™YXÙYÈˆ
-NÂˆÛ[šY›Ü›L™ŠKœÚ[\‹İ\‹İ\‹JNÂˆÛ[šY›Ü›L™ŠK›YÚİ\‹›İ\‹›JNÂˆÛ[šY›Ü›LYŠK›[œË™YXÙYÈˆİ\‹›[œÊNÂˆÛ[šY›Ü›LYŠKœ™]™X[™]™X[
-NÂˆÛ[šY›Ü›LYŠK™^]^]
-NÂˆÛ[šY›Ü›LYŠK™›]\Ë›]\ÊNÂˆÛ™˜]Ğ\œ˜^\ÊÛ•’PS‘ÓWÔÕ’T
-NÂˆYˆ
-\™YXÙY
-H˜YˆH™\]Y\İ[š[X][Û‘œ˜[YJœ˜[YJNÂˆNÂ‚ˆ™[™\‘œ˜[YHHœ˜[YNÂ‚ˆÛÛœİ[YÈH™]È[XYÙJ
-NÂˆ[YË›Û›ØYH
+  // key light travelling over the ribs
+  vec2 ld = (uv - uLight) * vec2(aspect, 1.0);
+  float lightFall = exp(-dot(ld, ld) * 2.4);
+  float side = clamp((uLight.x - uv.x) * 2.2, -0.42, 0.42);
+  float rib = exp(-pow((n - side) * 6.5, 2.0));
+  float edge = exp(-pow((fx - 0.085) * 26.0, 2.0)) + 0.6 * exp(-pow((fx - 0.925) * 30.0, 2.0));
+  float streak = 0.55 + 0.45 * noise(vec2(id * 3.7, guv.y * 5.0 - t * 0.05));
 
-HOˆÂˆYˆ
-\ÜÜÙY
-H™]\›ÂˆÛ˜š[™^\™JÛ•VT‘WÌ‘^
-NÂˆÛœ^[İÜ™ZJÛ•S”PÒ×Ñ“TÖWÕÑP‘Ó
-NÂˆÛ^[XYÙL‘
-Û•VT‘WÌ‘Û”‘Ğ‹Û”‘Ğ‹Û•S”ÒQÓ‘QĞ–UK[YÊNÂˆÛ[šY›Ü›LYŠK^\ÜXİ[YË›˜]\˜[ÚYÈ[YË›˜]\˜[ZYÚ
-NÂˆÙ]Û™XYJYJNÂˆYˆ
-™YXÙY
-Hœ˜[YJ\™›Ü›X[˜ÙK››İÊ
-JNÂˆ[ÙH˜YˆH™\]Y\İ[š[X][Û‘œ˜[YJœ˜[YJNÂˆNÂˆ[YËœÜ˜ÈHÒSÕQUWÕT“Â‚ˆ™]\›ˆ
+  // film of liquid sliding down each flute
+  float flow = noise(vec2(id * 9.1, guv.y * 2.6 - t * (0.10 + 0.14 * h2)));
+  flow = smoothstep(0.52, 0.92, flow);
 
-HOˆÂˆ\ÜÜÙYHYNÂˆØ[˜Ù[[š[X][Û‘œ˜[YJ˜YŠNÂˆ›Ë™\ØÛÛ›™Xİ
+  vec3 hot = vec3(1.0, 0.30, 0.20);
+  col += hot * edge * streak * (0.10 + 0.95 * lum * lum + 0.30 * lightFall) * (0.45 + 0.75 * h2);
+  col += hot * rib * (0.035 + 0.30 * lightFall) * (0.35 + lum);
+  col += vec3(1.0, 0.42, 0.32) * flow * edge * 0.30 * (0.25 + lum);
+  col += vec3(0.55, 0.05, 0.04) * flow * 0.05;
+  // hairline glints: the polished lip of each flute goes white-hot in the light
+  float glint = exp(-pow((fx - 0.085) * 60.0, 2.0));
+  col += vec3(1.0, 0.78, 0.68) * glint * streak * (0.55 * lum * lum * lum + 0.22 * lightFall * lum);
 
-NÂˆ›Ûİœ™[[İ™Q]™[\İ[™\ŠœÚ[\›[İ™H‹Û“[İ™JNÂˆ›Ûİœ™[[İ™Q]™[\İ[™\ŠœÚ[\™İÛˆ‹Û“[İ™JNÂˆ›Ûİœ™[[İ™Q]™[\İ[™\ŠœÚ[\\‹Û“X]™JNÂˆ›Ûİœ™[[İ™Q]™[\İ[™\ŠœÚ[\˜Ø[˜Ù[‹Û“X]™JNÂˆ›Ûİœ™[[İ™Q]™[\İ[™\ŠœÚ[\›X]™H‹Û“X]™JNÂˆNÂˆK×JNÂ‚ˆÛÛœİ[™PÛÛ™š\›HH\Ş[˜È
+  // The lens only refracts the flutes. No rim, highlight, bloom or circular
+  // brightness lift: the moving orb itself must remain completely invisible.
 
-HOˆÂˆYˆ
-X]š[™ÊH™]\›ÂˆÙ]X]š[™ÊYJNÂˆ^]™Y‹˜İ\œ™[HYNÂˆHÂˆ
-Ú[™İÈ\È[JK•[YÜ˜[OË•ÙX\Ë’\XÑ™YY˜XÚÏËš[\XİØØİ\œ™YËŠ›YY][HŠNÂˆHØ]ÚÈÊˆ\XÜÈ\™HÜ[Û˜[
-‹ÈBˆÛÛœİ™YXÙYHÚ[™İË›X]ÚYYXJŠ™Y™\œË\™YXÙY[[İ[Ûˆ™YXÙJHŠK›X]Ú\ÎÂˆËÈÛÛÛ™š\›H\ÛZ\ÜÙ\ÈHØ]KÛÈ]Û›H[œÈÛ˜ÙHH^]\È^YYˆHÂˆ]ØZ]™]È›ÛZ\ÙJ
-ŠHOˆÙ][Y[İ]
-‹™YXÙYÈÍLˆML
-JNÂˆ]ØZ]ÛÛÛ™š\›J
-NÂˆHš[˜[HÂˆËÈYˆHØ]H\Èİ[[İ[YHÛÛ™š\›X][ÛˆY›İÛÈ›İYÚˆ^]™Y‹˜İ\œ™[H˜[ÙNÂˆÙ]X]š[™Ê˜[ÙJNÂˆBˆNÂ‚ˆ™]\›ˆ
-ˆ]‚ˆ™Y^Ü›Ûİ™YŸBˆÛ\ÜÓ˜[YO^ØYÙKYØ]IÙÛ™XYHÈˆ\Ë[]™HˆˆˆŸIÛX]š[™ÈÈˆ\Ë[X]š[™ÈˆˆˆŸXBˆ›ÛOH™X[ÙÈ‚ˆ\šXK[[Ù[HYH‚ˆ\šXK[X™[YOH˜YÙKYØ]K]]H‚ˆ‚ˆ]ˆÛ\ÜÓ˜[YOH˜YÙKYØ]W×Ù˜[˜XÚÈˆİ[O^ŞÈ˜XÚÙÜ›İ[™[XYÙNˆ\›
-	ÔÒSÕQUWÕT“JX_H\šXKZY[HYHˆÏ‚ˆØ[˜\È™Y^ØØ[˜\Ô™YŸHÛ\ÜÓ˜[YOH˜YÙKYØ]W×ØØ[˜\Èˆ\šXKZY[HYHˆÏ‚‚ˆ]ˆÛ\ÜÓ˜[YOH˜YÙKYØ]W×ÜİYÙH‚ˆHYH˜YÙKYØ]K]]HˆÛ\ÜÓ˜[YOH˜YÙKYØ]W×İ]H‚ˆÜ[ˆÛ\ÜÓ˜[YOH˜YÙKYØ]W×Û[™HYÙKYØ]W×Û[™KK\ÛHT‘OÜÜ[‚ˆÜ[ˆÛ\ÜÓ˜[YOH˜YÙKYØ]W×Û[™HYÙKYØ]W×Û[™KK\ÛH–SÕOÜÜ[‚ˆÜ[ˆÛ\ÜÓ˜[YOH˜YÙKYØ]W×Û[™HYÙKYØ]W×Û[™KK[ÈŒN
-ÏÏÜÜ[‚ˆÚO‚ˆ]Ûˆ\OH˜]ÛˆˆÛ\ÜÓ˜[YOH˜YÙKYØ]W×ŞY\ÈˆÛÛXÚÏ^Ú[™PÛÛ™š\›_H\ØX›Y^ÛX]š[™ßO‚ˆQTÂˆØ]Û‚ˆÙ]‚ˆÙ]‚ˆ
-NÂŸB
+  // â”€â”€ finish â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  vec2 vq = uv - 0.5;
+  col *= 1.0 - dot(vq, vq) * 0.95;                      // vignette
+  col *= mix(0.80, 1.0, smoothstep(0.0, 0.16, uv.y));   // settle the top edge
+  col *= 0.985 + 0.03 * sin(t * 0.8);                   // slow pulse
+  col *= mix(0.0, 1.0, smoothstep(0.0, 0.75, uReveal));
+  col += vec3(1.0, 0.16, 0.12) * uExit * uExit * (0.55 + 0.9 * edge + 0.5 * lum);
+  col += (hash2(gl_FragCoord.xy + fract(t) * 91.0) - 0.5) * 0.028; // film grain
+
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;
+
+function compile(gl: WebGLRenderingContext, type: number, src: string) {
+  const s = gl.createShader(type)!;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(s);
+    gl.deleteShader(s);
+    throw new Error(log ?? "shader compile failed");
+  }
+  return s;
+}
+
+export function NsfwModal({ onConfirm }: NsfwModalProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const exitRef = useRef(false);
+  const [leaving, setLeaving] = useState(false);
+  const [glReady, setGlReady] = useState(false);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const canvas = canvasRef.current;
+    if (!root || !canvas) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" });
+    if (!gl) return; // CSS fallback stays visible
+
+    let raf = 0;
+    let disposed = false;
+    let program: WebGLProgram;
+    try {
+      program = gl.createProgram()!;
+      gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERT));
+      gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("link failed");
+    } catch (err) {
+      console.warn("[AgeGate] WebGL unavailable, using static glass", err);
+      return;
+    }
+    gl.useProgram(program);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(program, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const u = (name: string) => gl.getUniformLocation(program, name);
+    const U = {
+      res: u("uRes"), time: u("uTime"), pointer: u("uPointer"), light: u("uLight"),
+      lens: u("uLens"), reveal: u("uReveal"), exit: u("uExit"), flutes: u("uFlutes"),
+      texAspect: u("uTexAspect"),
+    };
+
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    // pointer state â€” target vs eased
+    const target = { x: 0.5, y: 0.42, lens: 0 };
+    const cur = { x: 0.5, y: 0.42, lens: 0, lx: 0.62, ly: 0.3 };
+    let lastInput = -1e9;
+    let reveal = reduced ? 1 : 0;
+    let exit = 0;
+    let start = 0;
+    let prev = 0;
+    let flutes = 40;
+    let renderFrame: ((now: number) => void) | null = null;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = root.clientWidth, h = root.clientHeight;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      // 15% wider flutes than the previous 46 / 22px treatment.
+      flutes = Math.round(Math.max(40, w / 25.3));
+      if (reduced && renderFrame) renderFrame(performance.now());
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(root);
+    resize();
+
+    const onMove = (e: PointerEvent) => {
+      const r = root.getBoundingClientRect();
+      target.x = (e.clientX - r.left) / r.width;
+      target.y = (e.clientY - r.top) / r.height;
+      target.lens = 1;
+      lastInput = performance.now();
+      root.style.setProperty("--px", (target.x - 0.5).toFixed(4));
+      root.style.setProperty("--py", (target.y - 0.5).toFixed(4));
+    };
+    const onLeave = () => {
+      target.lens = 0;
+      root.style.setProperty("--px", "0");
+      root.style.setProperty("--py", "0");
+    };
+    root.addEventListener("pointermove", onMove);
+    root.addEventListener("pointerdown", onMove);
+    root.addEventListener("pointerup", onLeave);
+    root.addEventListener("pointercancel", onLeave);
+    root.addEventListener("pointerleave", onLeave);
+
+    const frame = (now: number) => {
+      if (disposed) return;
+      if (!start) { start = now; prev = now; }
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      const t = (now - start) / 1000;
+
+      // idle: the light and the lens drift on their own
+      const idle = now - lastInput > 2600;
+      const ix = reduced ? 0.62 : 0.5 + Math.sin(t * 0.33) * 0.30;
+      const iy = reduced ? 0.30 : 0.40 + Math.sin(t * 0.21 + 1.3) * 0.24;
+      const tx = reduced ? ix : idle ? ix : target.x;
+      const ty = reduced ? iy : idle ? iy : target.y;
+      const tl = reduced ? 0 : idle ? 0.55 : Math.max(target.lens, 0.55);
+
+      const k = 1 - Math.exp(-dt * (idle ? 1.6 : 7));
+      cur.x += (tx - cur.x) * k;
+      cur.y += (ty - cur.y) * k;
+      cur.lens += (tl - cur.lens) * (1 - Math.exp(-dt * 4));
+      const kl = 1 - Math.exp(-dt * 2.2);          // light trails the finger
+      cur.lx += (tx - cur.lx) * kl;
+      cur.ly += (ty - 0.08 - cur.ly) * kl;
+
+      reveal += (1 - reveal) * (1 - Math.exp(-dt * 1.5));
+      if (exitRef.current) exit += (1 - exit) * (1 - Math.exp(-dt * 3.2));
+
+      gl.uniform2f(U.res, canvas.width, canvas.height);
+      gl.uniform1f(U.time, reduced ? 0 : t);
+      gl.uniform2f(U.pointer, cur.x, cur.y);
+      gl.uniform2f(U.light, cur.lx, cur.ly);
+      gl.uniform1f(U.lens, reduced ? 0 : cur.lens);
+      gl.uniform1f(U.reveal, reveal);
+      gl.uniform1f(U.exit, exit);
+      gl.uniform1f(U.flutes, flutes);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!reduced) raf = requestAnimationFrame(frame);
+    };
+
+    renderFrame = frame;
+
+    const img = new Image();
+    img.onload = () => {
+      if (disposed) return;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.uniform1f(U.texAspect, img.naturalWidth / img.naturalHeight);
+      setGlReady(true);
+      if (reduced) frame(performance.now());
+      else raf = requestAnimationFrame(frame);
+    };
+    img.src = SILHOUETTE_URL;
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      root.removeEventListener("pointermove", onMove);
+      root.removeEventListener("pointerdown", onMove);
+      root.removeEventListener("pointerup", onLeave);
+      root.removeEventListener("pointercancel", onLeave);
+      root.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
+  const handleConfirm = async () => {
+    if (leaving) return;
+    setLeaving(true);
+    exitRef.current = true;
+    try {
+      (window as any).Telegram?.WebApp?.HapticFeedback?.impactOccurred?.("medium");
+    } catch { /* haptics are optional */ }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // onConfirm dismisses the gate, so it only runs once the exit has played
+    try {
+      await new Promise((r) => setTimeout(r, reduced ? 350 : 950));
+      await onConfirm();
+    } finally {
+      // if the gate is still mounted the confirmation did not go through
+      exitRef.current = false;
+      setLeaving(false);
+    }
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      className={`age-gate${glReady ? " is-live" : ""}${leaving ? " is-leaving" : ""}`}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="age-gate-title"
+    >
+      <div className="age-gate__fallback" style={{ backgroundImage: `url(${SILHOUETTE_URL})` }} aria-hidden="true" />
+      <canvas ref={canvasRef} className="age-gate__canvas" aria-hidden="true" />
+
+      <div className="age-gate__stage">
+        <h1 id="age-gate-title" className="age-gate__title">
+          <span className="age-gate__line age-gate__line--sm">ARE</span>
+          <span className="age-gate__line age-gate__line--sm">YOU</span>
+          <span className="age-gate__line age-gate__line--lg">18+?</span>
+        </h1>
+        <button type="button" className="age-gate__yes" onClick={handleConfirm} disabled={leaving}>
+          YES
+        </button>
+      </div>
+    </div>
+  );
+}

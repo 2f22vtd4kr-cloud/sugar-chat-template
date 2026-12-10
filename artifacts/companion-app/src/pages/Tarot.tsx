@@ -71,7 +71,7 @@ function FanCard({ card, cardIndex, index, total, selectedIndex, onSelect }: { c
           ? { x: 0, y: -18, rotate: 0, scale: 1.12, opacity: 1, filter: "blur(0px)" }
           : { x: offset * (total === 5 ? 49 : 62), y: Math.abs(offset) * 12, rotate: offset * (total === 5 ? 7 : 9), scale: 1, opacity: 1, filter: "blur(0px)" }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay: selectedIndex === null ? index * 0.035 : 0 }}
-      style={{ zIndex: total - Math.abs(Math.round(offset)) + index }}
+      style={{ zIndex: total - Math.abs(Math.round(offset)) }}
       onClick={() => onSelect(cardIndex)}
     >
       <CardBack />

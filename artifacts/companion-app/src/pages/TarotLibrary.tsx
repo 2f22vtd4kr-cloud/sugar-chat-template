@@ -11,7 +11,7 @@ function CardDetail({ card, onClose }: { card: TarotCard; onClose: () => void })
   const longRead = getCardLongRead(card);
   return (
     <motion.aside initial={{ opacity: 0 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="tarot-detail-panel" aria-label={`${card.name} guide`}>
-      <div className="tarot-detail-banner"><div className="tarot-detail-art"><TarotArtwork card={card} /></div><div className="min-w-0"><p className="tarot-eyebrow">Card {String(card.number + 1).padStart(2, "0")} / 10</p><h2>{card.name}</h2></div><button className="tarot-icon-button" onClick={onClose} aria-label="Close card details"><X size={17} /></button></div>
+      <div className="tarot-detail-banner"><div className="tarot-detail-art"><TarotArtwork card={card} /></div><div className="min-w-0"><p className="tarot-eyebrow">Card {String(card.number + 1).padStart(2, "0")} / 21</p><h2>{card.name}</h2></div><button className="tarot-icon-button" onClick={onClose} aria-label="Close card details"><X size={17} /></button></div>
       <div className="tarot-detail-keywords">{card.keywords.map((word) => <span key={word}>{word}</span>)}</div>
       <div className="tarot-meaning-list">
         <section className="tarot-meaning-block"><p className="tarot-eyebrow">Upright</p><p>{card.meaningUpright}</p></section>

@@ -255,7 +255,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
                       <AnimatePresence mode="wait">
                         {revealedIndices.includes(selectedCardIndex) && <SelectedReading key={`copy-${selectedCard.slug}`} card={selectedCard} onNext={revealNext} isLast={allRevealed} onReset={reset} onChat={() => navigate(`/conversations/${companionId}`)} />}
                       </AnimatePresence>
-                      {isCardRevealed && <button type="button" className="tarot-focus-exit" onClick={() => { setSelectedCardIndex(null); setRevealedIndices([]); }}>Return to the spread</button>}
+                      {isCardRevealed && <button type="button" className="tarot-focus-exit" onClick={() => { setSelectedCardIndex(null); }}>Return to the spread</button>}
                     </div>
                   </motion.div>
                 ) : null}

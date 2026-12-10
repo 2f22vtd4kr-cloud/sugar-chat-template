@@ -5540,3 +5540,5 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
 .tarot-card-face-copy small { color: #a4a4a8; font-size: 9px; letter-spacing: .08em; }
 .tarot-page.is-card-focused { min-height: 100dvh; }
 .tarot-page.is-card-focused .tarot-experience-main { padding-top: 12px; padding-bottom: 20px; }
+
+@import "./tidewake-tarot.css";

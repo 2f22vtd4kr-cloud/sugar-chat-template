@@ -132,3 +132,47 @@ html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is
     border-radius: 0;
   }
 }
+
+
+/* Tidewake selected-card reveal: blur the spread behind a crisp, viewport-level reading. */
+html body #root .app-root .tarot-reading-stage { position: relative; }
+html body #root .app-root .tarot-focus-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 90 !important;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 0 !important;
+  max-height: 100dvh !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+  background: rgb(0 0 0 / 38%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  scrollbar-width: none;
+}
+html body #root .app-root .tarot-focus-content {
+  width: min(100%, 520px);
+  gap: 14px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+html body #root .app-root .tarot-focus-card {
+  width: min(60vw, 260px);
+  height: min(80vw, 346px);
+}
+/* Show Vivienne's complete portrait inside the circular frame instead of cropping it. */
+html body #root .app-root .companion-profile-avatar.is-vivienne img {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #222;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #root .app-root .tarot-focus-overlay {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

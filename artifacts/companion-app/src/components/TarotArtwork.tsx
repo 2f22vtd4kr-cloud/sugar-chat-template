@@ -8,7 +8,7 @@ const CARD_ASSETS: Record<string, string> = {
   "twin-lanterns": "IMG_6276.webp", "stormrunner": "IMG_6277.webp", "whale-singer": "IMG_6278.webp",
   "lighthouse-keeper": "IMG_6279.webp", "compass-rose": "IMG_6280.webp", "weigher-of-salt": "IMG_6281.webp",
   "drifting-diver": "IMG_6282.webp", "ebb-tide": "IMG_6283.webp", "rain-brewer": "IMG_6284.webp",
-  "broken-mast": "IMG_6286.webp", "north-star": "IMG_6287.webp", "fog-moon": "IMG_6288.webp",
+  "kraken": "IMG_6292.jpeg",\n  "broken-mast": "IMG_6286.webp", "north-star": "IMG_6287.webp", "fog-moon": "IMG_6288.webp",
   "dawn-gull": "IMG_6290.webp", "returning-fleet": "IMG_6291.webp", "far-shore": "IMG_6293.jpeg",
 };
 export function tarotArtworkSrc(card: TarotCard): string {

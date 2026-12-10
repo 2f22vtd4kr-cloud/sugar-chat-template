@@ -969,3 +969,17 @@ html body *::-webkit-scrollbar-thumb:hover {
     min-height: 0 !important;
   }
 }
+
+/* Settings language selection is nested under a page-specific legacy rule. */
+html body #root .app-root .page-settings .settings-language-choice.is-selected {
+  color: #111 !important;
+  background: #FAE74D !important;
+  background-color: #FAE74D !important;
+  background-image: none !important;
+  border-color: #FAE74D !important;
+}
+html body #root .app-root .page-settings .settings-language-choice.is-selected :is(span,svg) {
+  color: #111 !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}

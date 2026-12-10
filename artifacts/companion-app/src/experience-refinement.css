@@ -114,7 +114,7 @@ html body #root .app-root .conversation-header img,
 html body #root .app-root .conversation-messages img.rounded-full {
   object-position: center 0%;
 }
-html body #root .app-root .companion-profile-wall > img {
+html body #root .app-root .companion-profile-wall > img.is-mirrored {
   transform: scaleX(-1);
   transform-origin: center;
 }
@@ -124,7 +124,7 @@ html body #root .app-root .companion-profile-wall > div:not(.companion-profile-a
 html body #root .app-root .companion-profile-wall > .companion-profile-avatar {
   z-index: 3 !important;
 }
-html body #root .app-root .companion-profile-wall > .companion-profile-avatar img {
+html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is-vivienne img {
   object-position: center 0% !important;
 }
 @media (min-width: 768px) {

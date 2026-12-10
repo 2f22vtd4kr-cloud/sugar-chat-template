@@ -34,7 +34,7 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
     >
       {!isUser && (
         <img src={avatarUrl} alt="companion"
-          className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border object-[center_18%]"
+          className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border object-[center_0%]"
           style={{ borderColor: "#303033" }} />
       )}
       <div
@@ -244,7 +244,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4a4a8]"
               onClick={() => { haptic("light"); setMoodBoardOpen(true); }} aria-label={`Open ${conversation?.companion.name} moodboard`}>
               <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt=""
-                className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033", objectPosition: "center 18%" }} />
+                className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033", objectPosition: "center 0%" }} />
             </button>
             <div className="flex-1 min-w-0">
               <h2 className="font-sans font-semibold text-sm text-foreground truncate">{conversation?.companion.name}</h2>

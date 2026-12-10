@@ -248,7 +248,7 @@ html body #root .app-root {
   --sugar-surface: #242426;
   --sugar-raised: #242426;
   --sugar-control: #e4e4e6;
-  --sugar-accent: #fae74d;
+  --sugar-accent: #a4a4a8;
   --sugar-text: #f4f4f4;
   --sugar-muted: #a4a4a8;
   color: var(--sugar-text) !important;
@@ -325,7 +325,7 @@ html body #root .app-root :is(.shop-item-card,.companion-matte-card,.conversatio
   box-shadow: none !important;
 }
 html body #root .app-root .shop-art-surface {
-  background-color: #f1dfe2 !important;
+  background-color: #242426 !important;
   background-image: none !important;
 }
 html body #root .app-root :is(.tarot-card-back,.tarot-card-face,.tarot-card-face-modern) {
@@ -339,8 +339,8 @@ html body #root .app-root :is(.tarot-card-face::before,.tarot-card-back::before,
   display: none !important;
   box-shadow: none !important;
 }
-html body #root .app-root :is(.tarot-yellow-mark,.tarot-focus-kicker::before) { color: #fae74d !important; }
-html body #root .app-root .tarot-yellow-mark { background: #fae74d !important; }
+html body #root .app-root :is(.tarot-yellow-mark,.tarot-focus-kicker::before) { color: #a4a4a8 !important; }
+html body #root .app-root .tarot-yellow-mark { background: #a4a4a8 !important; }
 html body #root .app-root .home-wordmark-row { display: flex; justify-content: center; align-items: center; }
 html body #root .app-root .home-wordmark-row img { display: block; width: 132px; height: auto; }
 /* Remove oversized page-name headers; keep navigation and in-context section labels. */
@@ -356,7 +356,7 @@ html body #root .app-root :is(.shop-page,.page-plans,.page-settings) :is(.text-r
 html body #root .app-root :is(.shop-page,.page-plans,.page-settings) :is(.border-rose-300,.border-pink-300,.border-red-300,.border-purple-300,.border-violet-300,.border-indigo-300) { border-color: transparent !important; }
 html body #root .app-root :is(.shop-purchase-overlay) { background: rgb(0 0 0 / .82) !important; backdrop-filter: none !important; }
 html body #root .app-root :is(.shop-purchase-sheet) { background: #242426 !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
-html body #root .app-root :is(.app-tab-item.is-active,.tarot-eyebrow .tarot-yellow-mark) { color: #fae74d !important; }
+html body #root .app-root :is(.app-tab-item.is-active,.tarot-eyebrow .tarot-yellow-mark) { color: #fff !important; }
 @media (prefers-reduced-motion: reduce) {
   html body #root .app-root *, html body #root .app-root *::before, html body #root .app-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -432,7 +432,7 @@ html body #root .app-root [style*="rgba(139,92,246"] { background: #242426 !impo
 html body #root .app-root :is(.animate-pulse,.animate-ping) { animation: none !important; }
 html body #root .app-root [class*="transition-all"] { transition-property: color,background-color,border-color,opacity,transform !important; transition-duration: 160ms !important; }
 html body #root .app-root svg.lucide { stroke-width: 1.5 !important; }
-html body #root .app-root :is(.app-tab-item.is-active,.tarot-yellow-mark) { color: #fae74d !important; }
+html body #root .app-root :is(.app-tab-item.is-active,.tarot-yellow-mark) { color: #fff !important; }
 html body #root .app-root .tarot-yellow-mark { background: #fae74d !important; }
 html body #root .app-root :is(.page-inventory > header h1,.page-conversations > header h1,.page-plans > header h1,.page-settings > header h1) { display: none !important; }
 
@@ -734,4 +734,36 @@ html body #root .app-root .shop-art-image {
 @media (min-width: 640px) {
   .shop-purchase-overlay { align-items: center !important; padding: 24px !important; }
   .shop-purchase-sheet { border: 1px solid #38383b !important; border-radius: 24px !important; }
+}
+
+
+/* Strictly monochrome UI chrome: keep user/character/product artwork untouched. */
+html body #root .app-root {
+  --sugar-accent: #a4a4a8 !important;
+  --sugar-highlight: #a4a4a8 !important;
+  --ring: 0 0% 58% !important;
+  --primary: 0 0% 88% !important;
+  --accent: 0 0% 18% !important;
+}
+html body #root .app-root :is(button,a,[role="tab"],[role="button"],.app-tab-item,.tarot-icon-button,.tarot-secondary-button):not(:disabled) {
+  accent-color: #a4a4a8 !important;
+}
+html body #root .app-root svg.lucide {
+  color: #a4a4a8 !important;
+  stroke: currentColor !important;
+}
+html body #root .app-root :is(.app-tab-item.is-active,[aria-selected="true"],[aria-current="page"]) {
+  color: #fff !important;
+  border-color: #77777d !important;
+}
+html body #root .app-root :is(.tarot-icon-button,.tarot-secondary-button,.tarot-focus-kicker,.tarot-yellow-mark) {
+  background-color: transparent !important;
+  border-color: #55555a !important;
+  color: #c9c9cd !important;
+}
+html body #root .app-root .tarot-yellow-mark {
+  background: #a4a4a8 !important;
+}
+html body #root .app-root .shop-art-surface {
+  background: #242426 !important;
 }

@@ -63,7 +63,7 @@ export default function Companions() {
   return (
     <AppLayout>
       <div className="page-companions p-4 pt-4 space-y-4">
-        <div className="home-wordmark-row"><img src={`${import.meta.env.BASE_URL}neversleep-wordmark.svg`} alt="SUGAR" width="176" height="42" /></div>
+        <div className="home-wordmark-row"><img src={`${import.meta.env.BASE_URL}neversleep-wordmark.svg`} alt="SUGAR" width="176" height="50" /></div>
         <div className="companion-discovery-tools">
           <label className="companion-search" aria-label="Search companions by name or trait">
             <Search size={17} strokeWidth={1.5} className="text-muted-foreground" />

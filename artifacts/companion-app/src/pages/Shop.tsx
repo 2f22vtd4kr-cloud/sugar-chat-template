@@ -101,7 +101,6 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
       animate={{ opacity: 1 }}
       whileTap={{ opacity: 0.98 }}
       onClick={onClick}
-      aria-label={item.name}
       className="shop-item-card group relative w-full overflow-hidden rounded-xl text-left"
       style={{ background: "#242426", border: "0" }}
     >

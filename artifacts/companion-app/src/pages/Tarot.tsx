@@ -38,7 +38,7 @@ function makeLocalReading(companionId: string, topicId: TarotTopicId, count: 3 |
 }
 
 function CardBack() {
-  return <img className="tarot-card-back-art" src={tarotCardBackSrc()} alt="SUGAR tarot card back" draggable={false} />;
+  return <img className="tarot-card-back-art" src={tarotCardBackSrc()} alt="Tidewake Arcana card back" draggable={false} />;
 }
 
 function CardFace({ card, position }: { card: DrawnCard; position: string }) {

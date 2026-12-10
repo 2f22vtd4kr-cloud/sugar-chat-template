@@ -341,7 +341,8 @@ html body #root .app-root :is(.tarot-card-face::before,.tarot-card-back::before,
 }
 html body #root .app-root :is(.tarot-yellow-mark,.tarot-focus-kicker::before) { color: #fae74d !important; }
 html body #root .app-root .tarot-yellow-mark { background: #fae74d !important; }
-html body #root .app-root .home-wordmark-row img { display: block; width: 176px; height: auto; }
+html body #root .app-root .home-wordmark-row { display: flex; justify-content: center; align-items: center; }
+html body #root .app-root .home-wordmark-row img { display: block; width: 132px; height: auto; }
 /* Remove oversized page-name headers; keep navigation and in-context section labels. */
 html body #root .app-root :is(.page-settings > header,.page-settings > h1,.page-plans > header,.page-companions > header) { display: none !important; }
 html body #root .app-root :is(.page-settings,.page-plans,.page-credits,.page-companions) { padding-top: 16px !important; }

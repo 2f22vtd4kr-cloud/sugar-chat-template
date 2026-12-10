@@ -144,7 +144,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const handleSendMessage = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const content = draftMessage.trim();
-    if (!content || sendingMessage || isPreviewConversation || !conversation) return;
+    if (!content || sendingMessage || isPreviewConversation) return;
 
     setSendingMessage(true);
     setSendError("");
@@ -280,11 +280,11 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           <>
             <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4a4a8]"
               onClick={() => { haptic("light"); setMoodBoardOpen(true); }} aria-label={`Open ${conversation?.companion.name} moodboard`}>
-              <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt=""
+              <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : companionId === "vivienne-sterling" ? companionPortraitUrl(companionId, "/companions/vivienne-sterling.webp") : ""} alt=""
                 className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033", objectPosition: "center 0%" }} />
             </button>
             <div className="flex-1 min-w-0">
-              <h2 className="font-sans font-semibold text-sm text-foreground truncate">{conversation?.companion.name}</h2>
+              <h2 className="font-sans font-semibold text-sm text-foreground truncate">{conversation?.companion.name ?? (companionId === "vivienne-sterling" ? "Vivienne Sterling" : "Companion")}</h2>
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-xs text-[#a4a4a8]">Age 40</span>
                 <div className="h-1 w-14 rounded-full overflow-hidden" style={{ background: "#303033" }}>
@@ -304,6 +304,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
       {manageAction && <div className="conversation-manage-confirmation"><p>{manageAction === "restart" ? "Restart this conversation? Its messages and connection progress will be reset." : "Delete this conversation and its entire message history?"}</p>{manageError && <p role="alert" className="mt-2">{manageError}</p>}<div className="mt-3 flex justify-end gap-2"><button type="button" onClick={() => setManageAction(null)} disabled={manageBusy}>Cancel</button><button type="button" onClick={() => void runManageAction()} disabled={manageBusy}>{manageBusy ? "Working…" : manageAction === "restart" ? "Restart" : "Delete chat"}</button></div></div>}
 
       {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Preview: replies are disabled.</p>}
+      {!isLoading && !conversation && !isPreviewConversation && <p className="mx-4 mt-2 text-center text-[11px] text-muted-foreground">Messaging is not connected in this static preview. The live Mini App uses the authenticated chat service.</p>}
 
       {/* Messages */}
       <main className="conversation-messages flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 pb-6 space-y-2">
@@ -370,7 +371,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         </div>
 
         {/* Native Mini App composer — uses the same authenticated AI text worker as Telegram. */}
-        {!isLoading && conversation && !isPreviewConversation && (
+        {!isLoading && !isPreviewConversation && (
           <form onSubmit={handleSendMessage} className="flex items-center gap-2">
             <input
               type="text"

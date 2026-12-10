@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
 import { db, tarotReadingsTable, conversationsTable, usersTable, companionsTable } from "@workspace/db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { drawCards, TAROT_TOPICS } from "../tarot/cards.js";
 
@@ -17,7 +17,7 @@ router.get("/topics", (_req, res) => {
 // POST /api/tarot/reading
 router.post("/reading", async (req, res) => {
   const userId = req.dbUserId!;
-  const { companionId, topic, spreadType = "three_card", birthDate } = req.body as {
+  const { companionId, topic, spreadType = "three_card", birthDate } = (req.body ?? {}) as {
     companionId: string;
     topic: string;
     spreadType?: "three_card" | "five_card";
@@ -26,10 +26,22 @@ router.post("/reading", async (req, res) => {
 
   if (companionId !== "vivienne-sterling") { res.status(404).json({ error: "Companion not found" }); return; }
 
-  if (!companionId || !topic) {
-    res.status(400).json({ error: "companionId and topic are required" });
+  if (typeof topic !== "string" || !TAROT_TOPICS.some((item) => item.id === topic)) {
+    res.status(400).json({ error: "Choose a valid reading topic." });
     return;
   }
+  if (spreadType !== "three_card" && spreadType !== "five_card") {
+    res.status(400).json({ error: "Choose a three-card or five-card spread." });
+    return;
+  }
+  if (birthDate !== undefined && (typeof birthDate !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(birthDate) || Number.isNaN(Date.parse(birthDate)) || new Date(birthDate).toISOString().slice(0, 10) !== birthDate || new Date(birthDate) > new Date())) {
+    res.status(400).json({ error: "Enter a valid birth date." });
+    return;
+  }
+  const user = await db.select({ adultConfirmed: usersTable.adultConfirmed })
+    .from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
+  if (!user) { res.status(401).json({ error: "User account not found." }); return; }
+  if (!user.adultConfirmed) { res.status(403).json({ error: "Confirm your age before requesting a reading." }); return; }
 
   const companion = await db
     .select()
@@ -67,32 +79,24 @@ router.post("/reading", async (req, res) => {
 
   const readingId = randomUUID();
 
-  await db.insert(tarotReadingsTable).values({
-    id: readingId,
-    userId,
-    companionId,
-    topic,
-    spreadType,
-    cards: drawnCards as any,
-    readingText,
-    affinityGain: spreadType === "five_card" ? 4 : 2,
+  const affinityGain = spreadType === "five_card" ? 4 : 2;
+  await db.transaction(async (tx) => {
+    await tx.insert(tarotReadingsTable).values({
+      id: readingId,
+      userId,
+      companionId,
+      topic,
+      spreadType,
+      cards: drawnCards as any,
+      readingText,
+      affinityGain,
+    });
+
+    // Atomic increment avoids lost updates when two readings finish together.
+    await tx.update(conversationsTable)
+      .set({ affinity: sql`LEAST(${conversationsTable.affinity} + ${affinityGain}, 100)`, updatedAt: new Date() })
+      .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)));
   });
-
-  // Boost conversation affinity
-  const conv = await db
-    .select()
-    .from(conversationsTable)
-    .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)))
-    .limit(1)
-    .then((r) => r[0]);
-
-  if (conv) {
-    const gain = spreadType === "five_card" ? 4 : 2;
-    await db
-      .update(conversationsTable)
-      .set({ affinity: conv.affinity + gain, updatedAt: new Date() })
-      .where(eq(conversationsTable.id, conv.id));
-  }
 
   res.json({
     id: readingId,
@@ -103,7 +107,7 @@ router.post("/reading", async (req, res) => {
     spreadType,
     cards: drawnCards,
     readingText,
-    affinityGain: spreadType === "five_card" ? 4 : 2,
+    affinityGain,
     createdAt: new Date().toISOString(),
   });
 });
@@ -112,6 +116,12 @@ router.post("/reading", async (req, res) => {
 router.get("/history", async (req, res) => {
   const userId = req.dbUserId!;
   const { companionId, limit = "10" } = req.query as { companionId?: string; limit?: string };
+  const parsedLimit = Number(limit);
+  if (!Number.isInteger(parsedLimit) || parsedLimit < 1) {
+    res.status(400).json({ error: "Limit must be a positive integer." });
+    return;
+  }
+  const safeLimit = Math.min(parsedLimit, 50);
 
   if (companionId && companionId !== "vivienne-sterling") { res.status(404).json({ error: "Companion not found" }); return; }
   const where = and(eq(tarotReadingsTable.userId, userId), eq(tarotReadingsTable.companionId, "vivienne-sterling"));
@@ -121,7 +131,7 @@ router.get("/history", async (req, res) => {
     .from(tarotReadingsTable)
     .where(where)
     .orderBy(desc(tarotReadingsTable.createdAt))
-    .limit(Number(limit));
+    .limit(safeLimit);
 
   res.json(readings);
 });

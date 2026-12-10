@@ -26,7 +26,7 @@ const topicMarks: LucideIcon[] = [Heart, Flame, BriefcaseBusiness, Compass, GitB
 function isStaticPreviewHost(): boolean {
   if (typeof window === "undefined") return false;
   const host = window.location.hostname.toLowerCase();
-  return (host.includes("-git-") && host.endsWith(".vercel.app")) || /^deploy-preview-\\d+--.+\\.netlify\\.app$/.test(host);
+  return (host.includes("-git-") && host.endsWith(".vercel.app")) || /^deploy-preview-[0-9]+--.+[.]netlify[.]app$/.test(host);
 }
 
 function makeLocalReading(companionId: string, topicId: TarotTopicId, count: 3 | 5, recent: Set<string>): TarotReadingResult {

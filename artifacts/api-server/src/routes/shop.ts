@@ -18,6 +18,8 @@ import { bot } from "../bot/engine.js";
 
 const router = Router();
 router.use(requireTelegramAuth);
+const ACTIVE_SHOP_ITEM_IDS = new Set(["blush_aura_massager", "noir_curve_massager", "lavender_duo_trainer", "lavender_cascade_trainer", "crystal_touch_wand", "rose_arc_wearable", "petal_curve_massager", "sculpted_glow_massager", "rose_lace_babydoll", "blush_satin_chemise"]);
+const isActiveShopItem = (id: string) => ACTIVE_SHOP_ITEM_IDS.has(id);
 
 export interface ShopItem {
   id: string;
@@ -27,398 +29,239 @@ export interface ShopItem {
   creditsCost: number;
   starsCost?: number;
   category: "romantic" | "spicy" | "kinky" | "luxury" | "playful";
-  gradient: string;
   affinityGain: number;
 }
 
 export const SHOP_ITEMS: ShopItem[] = [
-  { id: "rose_bouquet",   name: "Rose Bouquet",    emoji: "ğŸŒ¹", description: "A lush arrangement of crimson roses â€” nothing says devotion like fresh-cut beauty.",                          creditsCost: 12,  affinityGain: 3,  category: "romantic", gradient: "135deg, #7f1d1d, #991b1b" },
-  { id: "wine_bottle",    name: "Wine Bottle",      emoji: "ğŸ·", description: "A bottle of velvety red wine, perfect for an intimate evening together.",                                    creditsCost: 15,  affinityGain: 3,  category: "romantic", gradient: "135deg, #450a0a, #7f1d1d" },
-  { id: "plane_ticket",   name: "Plane Ticket",     emoji: "âœˆï¸", description: "A surprise getaway for two. Where shall we escape to together?",                                             creditsCost: 25,  affinityGain: 5,  category: "romantic", gradient: "135deg, #1e1b4b, #312e81" },
-  { id: "silk_pajamas",   name: "Silk Pajamas",     emoji: "ğŸ©·", description: "Whisper-soft silk, worn just for you on lazy Sunday mornings.",                                              creditsCost: 20,  affinityGain: 4,  category: "romantic", gradient: "135deg, #831843, #9d174d" },
-  { id: "diamond_ring",   name: "Diamond Ring",     emoji: "ğŸ’", description: "A stunning diamond solitaire â€” a pledge carved in forever.",                                                  creditsCost: 55,  affinityGain: 12, category: "luxury",   gradient: "135deg, #0c4a6e, #075985" },
-  { id: "vip_pass",       name: "VIP Pass",         emoji: "ğŸ‘‘", description: "Exclusive VIP access â€” red-carpet treatment, reserved just for you.",                                        creditsCost: 40,  affinityGain: 8,  category: "luxury",   gradient: "135deg, #713f12, #92400e" },
-  { id: "control_ball",   name: "Control Orb",      emoji: "ğŸ”®", description: "A captivating crystal orb â€” symbol of delicious surrender and power exchange.",                              creditsCost: 300, affinityGain: 30, category: "luxury",   gradient: "135deg, #4c1d95, #7c3aed" },
-  { id: "piercing_set",   name: "Piercing Set",     emoji: "âœ¨", description: "Delicate surgical-steel body jewelry for a bold new statement.",                                              creditsCost: 165, affinityGain: 18, category: "luxury",   gradient: "135deg, #0c4a6e, #164e63" },
-  { id: "body_lotion",    name: "Body Lotion",      emoji: "ğŸ§´", description: "Silky smooth premium lotion â€” slide it over every curve with care.",                                         creditsCost: 20,  affinityGain: 4,  category: "playful",  gradient: "135deg, #14532d, #166534" },
-  { id: "cat_ears",       name: "Cat Ears",         emoji: "ğŸ±", description: "Mischievous velvet cat ears that hint at a playful alter ego.",                                              creditsCost: 22,  affinityGain: 5,  category: "playful",  gradient: "135deg, #581c87, #6b21a8" },
-  { id: "lace_lingerie",  name: "Lace Lingerie",    emoji: "ğŸ‘™", description: "Sheer black lace lingerie â€” designed to be appreciated and removed slowly.",                                 creditsCost: 75,  affinityGain: 15, category: "spicy",    gradient: "135deg, #1c1917, #292524" },
-  { id: "bondage_rope",   name: "Bondage Rope",     emoji: "ğŸª¢", description: "Soft shibari rope â€” trust woven into every knot.",                                                          creditsCost: 35,  affinityGain: 8,  category: "kinky",    gradient: "135deg, #7c2d12, #9a3412" },
-  { id: "dildo",          name: "Pleasure Wand",    emoji: "ğŸ’œ", description: "A smooth, premium pleasure wand â€” for moments when imagination needs company.",                              creditsCost: 35,  affinityGain: 8,  category: "kinky",    gradient: "135deg, #4c1d95, #5b21b6" },
-  { id: "anal_plug",      name: "Jewel Plug",       emoji: "ğŸ’", description: "A polished stainless plug with a glittering jewel base â€” beauty meets sensation.",                           creditsCost: 45,  affinityGain: 10, category: "kinky",    gradient: "135deg, #0f172a, #1e293b" },
-  { id: "lubricant",      name: "Lubricant",        emoji: "ğŸ«§", description: "Premium silicone-based lubricant â€” silky, long-lasting, never sticky.",                                     creditsCost: 18,  affinityGain: 4,  category: "kinky",    gradient: "135deg, #065f46, #047857" },
-  { id: "rose_pulse_wand", name: "Rose Pulse Wand", emoji: "ğŸŒ¸", description: "A sculpted blush-pink massager with a soft-touch finish and intuitive controls â€” a polished addition to a private self-care ritual.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky", gradient: "135deg, #8f5366, #d99aa6" },
-  { id: "duo_arc_massager", name: "Duo Arc Massager", emoji: "ğŸ’—", description: "A sleek dual-ended design in muted rose, finished with a smooth matte surface and a refined metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 14, category: "kinky", gradient: "135deg, #945a70, #e3a3ad" },
-  { id: "blush_hour_corset", name: "Blush Hour Corset", emoji: "ğŸ€", description: "A sheer blush corset with structured cups, delicate seams and a softly sculpted silhouette â€” romantic tailoring with a modern finish.", creditsCost: 0, starsCost: 240, affinityGain: 15, category: "spicy", gradient: "135deg, #986778, #e4b0b5" },
-  { id: "afterglow_stockings", name: "Afterglow Lace Stockings", emoji: "ğŸ©°", description: "Translucent rose-taupe stockings topped with intricate floral lace and satin bows â€” an elegant finishing touch.", creditsCost: 0, starsCost: 120, affinityGain: 8, category: "spicy", gradient: "135deg, #916c73, #d8aeb0" },
-  { id: "midnight_muse_bodysuit", name: "Midnight Muse Bodysuit", emoji: "ğŸŒ¹", description: "A delicate lace-and-mesh bodysuit with floral detailing, refined straps and a graceful, sculpted fit.", creditsCost: 0, starsCost: 260, affinityGain: 16, category: "spicy", gradient: "135deg, #79505f, #c88d9b" },
-  { id: "blush_aura_massager", name: "Blush Aura Massager", emoji: "ğŸŒ¸", description: "A sculptural blush-pink personal massager with a soft-touch body, rounded contours and a refined rose-gold detail.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky", gradient: "135deg, #8e6574, #d5a4ad" },
-  { id: "noir_curve_massager", name: "Noir Curve Massager", emoji: "ğŸ–¤", description: "A sleek charcoal personal massager with a gently curved profile and a discreet, minimalist finish.", creditsCost: 0, starsCost: 160, affinityGain: 11, category: "kinky", gradient: "135deg, #30343a, #65616a" },
-  { id: "lavender_duo_trainer", name: "Lavender Duo Trainer", emoji: "ğŸ’œ", description: "A pair of connected, softly ribbed lavender training weights with a flexible loop for comfortable handling.", creditsCost: 0, starsCost: 150, affinityGain: 10, category: "kinky", gradient: "135deg, #8b729b, #c6a9c9" },
-  { id: "lavender_cascade_trainer", name: "Lavender Cascade Trainer", emoji: "ğŸª»", description: "A graduated set of four softly textured lavender training weights, linked by a flexible handle and finished with a subtle metallic accent.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky", gradient: "135deg, #897397, #c6a9cb" },
-  { id: "crystal_touch_wand", name: "Crystal Touch Wand", emoji: "âœ¨", description: "A transparent, sculpted glass wand with a polished rounded tip and a faceted handle that catches the light.", creditsCost: 0, starsCost: 190, affinityGain: 13, category: "kinky", gradient: "135deg, #8d7480, #d7b5bf" },
-  { id: "rose_arc_wearable", name: "Rose Arc Wearable", emoji: "ğŸ’—", description: "A flexible U-shaped wearable massager in muted rose, designed with a smooth silicone finish and a discreet metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 15, category: "kinky", gradient: "135deg, #956c7b, #d8a5b0" },
-  { id: "petal_curve_massager", name: "Petal Curve Massager", emoji: "ğŸŒ·", description: "A streamlined blush-pink massager with an ergonomic curved handle, soft-touch finish and understated metallic trim.", creditsCost: 0, starsCost: 190, affinityGain: 13, category: "kinky", gradient: "135deg, #986b7a, #d8a7af" },
-  { id: "sculpted_glow_massager", name: "Sculpted Glow Massager", emoji: "ğŸ©·", description: "A softly sculpted body massager with a contoured central surface, delicate metallic edging and a smooth blush finish.", creditsCost: 0, starsCost: 210, affinityGain: 14, category: "kinky", gradient: "135deg, #986d7c, #d9aab3" },
-  { id: "rose_lace_babydoll", name: "Rose Lace Babydoll Set", emoji: "ğŸ€", description: "A romantic rose-toned babydoll set with floral lace cups, delicate adjustable straps, a flowing sheer silhouette and matching briefs.", creditsCost: 0, starsCost: 220, affinityGain: 15, category: "spicy", gradient: "135deg, #936d78, #d7a9ac" },
-  { id: "blush_satin_chemise", name: "Blush Satin Chemise", emoji: "ğŸŒ¹", description: "A fluid blush satin chemise with fine shoulder straps, a softly draped silhouette and intricate lace along the neckline and hem.", creditsCost: 0, starsCost: 200, affinityGain: 14, category: "spicy", gradient: "135deg, #956d78, #d9aeb0" },
-];
+  { id: "rose_bouquet",   name: "Rose Bouquet",    emoji: "ğŸŒ¹", description: "A lush arrangement of crimson roses â€” nothing says devotion like fresh-cut beauty.",                          creditsCost: 12,  affinityGain: 3,  category: "romantic" },
+  { id: "wine_bottlÕÈZ®Ëkºwµçkz»§Â+a…æş
+Ş§ûZŠWè­û¥–‹­¦ëRQ
 
-// Fulfil Stars-priced shop items after Telegram confirms payment. The unique ledger referenceId makes webhook retries idempotent.
-export async function fulfillStarsShopPurchase(userId: string, itemId: string, paymentId: string, paidStars: number): Promise<{ item: ShopItem; duplicate: boolean }> {
-  const item = SHOP_ITEMS.find((candidate) => candidate.id === itemId && candidate.starsCost);
-  if (!item || !item.starsCost || paidStars !== item.starsCost) throw new Error("Shop item or Telegram Stars amount did not match the invoice");
-  const existing = await db.select({ id: ledgerEntriesTable.id }).from(ledgerEntriesTable).where(eq(ledgerEntriesTable.referenceId, paymentId)).limit(1).then((rows) => rows[0]);
-  if (existing) return { item, duplicate: true };
-  try {
-    await db.transaction(async (tx) => {
-      await tx.insert(ledgerEntriesTable).values({ id: randomUUID(), userId, amount: 0, type: "SHOP_STARS_PURCHASE", referenceId: paymentId, description: item.emoji + " " + item.name + " â€” " + item.starsCost + " Telegram Stars" });
-      await tx.insert(shopInventoryTable).values({ id: randomUUID(), userId, itemId: item.id, itemName: item.name, creditsCost: 0 });
-    });
-  } catch (error) {
-    const duplicate = await db.select({ id: ledgerEntriesTable.id }).from(ledgerEntriesTable).where(eq(ledgerEntriesTable.referenceId, paymentId)).limit(1).then((rows) => rows[0]);
-    if (!duplicate) throw error;
-    return { item, duplicate: true };
-  }
-  return { item, duplicate: false };
-}
+K\Ù\’Y][RYˆ][KšY][S˜[YNˆ][K›˜[YKÜ™Y]ĞÛÜİˆJNÂˆJNÂˆHØ]Ú
+\œ›ÜŠHÂˆÛÛœİ\XØ]HH]ØZ]‹œÙ[Xİ
+ÈYˆYÙ\‘[šY\ÕX›KšYJK™œ›ÛJYÙ\‘[šY\ÕX›JKÚ\™J\JYÙ\‘[šY\ÕX›Kœ™Y™\™[˜ÙRY^[Y[Y
+JK›[Z]
+JK[Š
+›İÜÊHOˆ›İÜÖÌJNÂˆYˆ
+Y\XØ]JH›İÈ\œ›ÜÂˆ™]\›ˆÈ][K\XØ]NˆYHNÂˆBˆ™]\›ˆÈ][K\XØ]Nˆ˜[ÙHNÂŸB‚‹ËÈ8¥ 8¥ [˜[ZXÈšXÚ[™ÈX]š^8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ‹ËÈÙ[˜[ZXÈHØ˜\ÙH0åÈ
+H
+È3¬H0åÈ×ÜÜ[™
+H0åÈ
+H8¢$ˆ3¬ˆ0åÈWØY™š[š]JH0åÈ
+H8¢$ˆ3¬È0åÈWÙ›\Ú
+B‹ËÈ3¬HHŒMH
+Ú[H\ØØ[][ÛŠK3¬ˆHŒŒ
+Y™š[š]HŞX[JK3¬ÈHŒMH
+›\Ú\ØÛİ[
+B‚˜ÛÛœİSHHŒMNÂ˜ÛÛœİ‘UHHŒŒÂ˜ÛÛœİĞSSPHHŒMNÂ‚˜\Ş[˜È[˜İ[ÛˆÙ]Xİ]™Q›\ÚØ[J
+Nˆ›ÛZ\ÙOÈXİ]™Nˆ›ÛÛX[È\ØÛİ[İˆ[X™\ˆOˆÂˆHÂˆÛÛœİ›İÈH™]È]J
+NÂˆÛÛœİØ[HH]ØZ]‚ˆœÙ[Xİ
 
-// â”€â”€ Dynamic Pricing Matrix â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// P_dynamic = P_base Ã— (1 + Î± Ã— S_spend) Ã— (1 âˆ’ Î² Ã— A_affinity) Ã— (1 âˆ’ Î³ Ã— M_flash)
-// Î± = 0.15 (whale escalation), Î² = 0.20 (affinity loyalty), Î³ = 0.15 (flash discount)
+Bˆ™œ›ÛJ›\ÚØ[\ÕX›JBˆÚ\™J[™
+\J›\ÚØ[\ÕX›K˜Xİ]™KYJKİJ›\ÚØ[\ÕX›K™^\™\Ğ]›İÊJJBˆ›[Z]
+JBˆ[Š
+ŠHOˆ–ÌJNÂˆ™]\›ˆØ[HÈÈXİ]™NˆYK\ØÛİ[İˆØ[K™\ØÛİ[İHˆÈXİ]™Nˆ˜[ÙK\ØÛİ[İˆNÂˆHØ]ÚÂˆ™]\›ˆÈXİ]™Nˆ˜[ÙK\ØÛİ[İˆNÂˆBŸB‚˜\Ş[˜È[˜İ[ÛˆÛÛ\]Q[˜[ZXÔšXÙJˆ˜\ÙTšXÙNˆ[X™\‹ˆ\Ù\’Yˆİš[™ËˆÛÛ\[š[Û’YÎˆİš[™ÂŠNˆ›ÛZ\ÙOÈš[˜[šXÙNˆ[X™\È›\ÚXİ]™Nˆ›ÛÛX[È\ØÛİ[İˆ[X™\ˆOˆÂˆËÈ×ÜÜ[™ˆ›Ü›X[^™Y\İÜšXØ[Ü[™
+Œ8 $ÈKŒ
+Bˆ]İ[Ü[™\İ[HÂˆHÂˆÛÛœİ™\İ[H]ØZ]‚ˆœÙ[Xİ
+Èİ[ˆİ[JYÙ\‘[šY\ÕX›K˜[[İ[
+HJBˆ™œ›ÛJYÙ\‘[šY\ÕX›JBˆÚ\™J[™
+\JYÙ\‘[šY\ÕX›K\Ù\’Y\Ù\’Y
+K\JYÙ\‘[šY\ÕX›K\K”ÒÔÔTÒTÑHŠJJBˆ[Š
+ŠHOˆ–ÌJNÂˆİ[Ü[™\İ[HX]˜XœÊ[X™\Š™\İ[Ëİ[ÏÈ
+JNÂˆHØ]ÚÈÊˆ›ÈÜ[™\İÜH
+‹ÈBˆÛÛœİ×ÜÜ[™HX]›Z[Šİ[Ü[™\İ[ÈLKŒ
+NÂ‚ˆËÈWØY™š[š]Nˆ›Ü›X[^™YÛÛ\[š[ÛˆY™š[š]H
+Œ8 $ÈKŒ
+Bˆ]WØY™š[š]HHŒÂˆYˆ
+ÛÛ\[š[Û’Y
+HÂˆHÂˆÛÛœİÛÛˆH]ØZ]‚ˆœÙ[Xİ
+ÈY™š[š]NˆÛÛ™\œØ][ÛœÕX›K˜Y™š[š]HJBˆ™œ›ÛJÛÛ™\œØ][ÛœÕX›JBˆÚ\™J[™
+\JÛÛ™\œØ][ÛœÕX›K\Ù\’Y\Ù\’Y
+K\JÛÛ™\œØ][ÛœÕX›K˜ÛÛ\[š[Û’YÛÛ\[š[Û’Y
+JJBˆ›[Z]
+JBˆ[Š
+ŠHOˆ–ÌJNÂˆWØY™š[š]HH
+ÛÛË˜Y™š[š]HÏÈ
+HÈLÂˆHØ]ÚÈÊˆ›ÈÛÛ™\œØ][Ûˆ
+‹ÈBˆB‚ˆËÈWÙ›\ÚˆXİ]™H›\ÚØ[BˆÛÛœİ›\ÚH]ØZ]Ù]Xİ]™Q›\ÚØ[J
+NÂˆÛÛœİWÙ›\ÚH›\Ú˜Xİ]™HÈ›\Ú™\ØÛİ[İˆÂ‚ˆÛÛœİš[˜[šXÙHHX]›X^
+ˆKˆX]œ›İ[™
+˜\ÙTšXÙH
+ˆ
+H
+ÈSH
+ˆ×ÜÜ[™
+H
+ˆ
+HH‘UH
+ˆWØY™š[š]JH
+ˆ
+HHWÙ›\Ú
+JBˆ
+NÂ‚ˆ™]\›ˆÈš[˜[šXÙK›\ÚXİ]™Nˆ›\Ú˜Xİ]™K\ØÛİ[İˆWÙ›\ÚNÂŸB‚‹ËÈ8¥ 8¥ ÑUØ\KÜÚÜÚ][\È8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ œ›İ]\‹™Ù]
+‹Ú][\È‹\Ş[˜È
+™\K™\ÊHOˆÂˆÛÛœİ\Ù\’YH™\K™•\Ù\’YNÂˆÛÛœİÛÛ\[š[Û’YH™\Kœ]Y\VÈ˜ÛÛ\[š[Û’Y—H\Èİš[™È[™Yš[™YÂˆÛÛœİ›\ÚH]ØZ]Ù]Xİ]™Q›\ÚØ[J
+NÂ‚ˆÛÛœİ][\ÕÚ][˜[ZXÈH]ØZ]›ÛZ\ÙK˜[
+ˆÒÔÒUSTË™š[\Š
+][JHOˆ\ĞXİ]™TÚÜ][J][KšY
+JK›X\
+\Ş[˜È
+][JHOˆÂˆÛÛœİÈš[˜[šXÙHHH][Kœİ\œĞÛÜİÈÈš[˜[šXÙNˆHˆ]ØZ]ÛÛ\]Q[˜[ZXÔšXÙJ][K˜Ü™Y]ĞÛÜİ\Ù\’YÛÛ\[š[Û’Y
+NÂˆ™]\›ˆÂˆYˆ][KšYˆ˜[YNˆ][K›˜[YKˆ\ØÜš\[Ûˆ][K™\ØÜš\[Û‹ˆØ]YÛÜNˆ][K˜Ø]YÛÜKˆİ\œĞÛÜİˆ][Kœİ\œĞÛÜİˆÜ™Y]ĞÛÜİˆ[X™\Šš[˜[šXÙJH][K˜Ü™Y]ĞÛÜİˆ˜\ÙPÜ™Y]ĞÛÜİˆ[X™\Š][K˜Ü™Y]ĞÛÜİ
+HˆY™š[š]QØZ[ˆ[X™\Š][K˜Y™š[š]QØZ[ŠHˆ›\ÚØ[PXİ]™Nˆ›\Ú˜Xİ]™HÏÈ˜[ÙKˆ›\Ú\ØÛİ[İˆ[X™\Š›\Ú™\ØÛİ[İ
+Hˆš[Üš]S][\Y\ˆKŒˆÜ[™][\Y\ˆKŒˆY™š[š]Q\ØÛİ[ˆŒˆ›\ÚØ[P\YYˆ›\Ú˜Xİ]™HÏÈ˜[ÙKˆNÂˆJBˆ
+NÂ‚ˆ™\ËšœÛÛŠ][\ÕÚ][˜[ZXÊNÂŸJNÂ‚‹ËÈ8¥ 8¥ ÔÕØ\KÜÚÜÜİ\œËZ[›ÚXÙH8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ œ›İ]\‹œÜİ
+‹Üİ\œËZ[›ÚXÙH‹\Ş[˜È
+™\K™\ÊHOˆÂˆÛÛœİÈ][RYHH™\K˜›ÙH\ÈÈ][RYˆİš[™ÈNÂˆÛÛœİ][HHÒÔÒUSTË™š[™
 
-const ALPHA = 0.15;
-const BETA  = 0.20;
-const GAMMA = 0.15;
+Ø[™Y]JHOˆ\ĞXİ]™TÚÜ][JØ[™Y]KšY
+H	‰ˆØ[™Y]KšYOOH][RY	‰ˆØ[™Y]Kœİ\œĞÛÜİ
+NÂˆYˆ
+Z][OËœİ\œĞÛÜİ
+HÈ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ”İ\œË\šXÙY][H›İ›İ[™ˆJNÈ™]\›ÈBˆHÂˆÛÛœİ[›ÚXÙS[šÈH]ØZ]›İ[YÜ˜[K˜Ü™X]R[›ÚXÙS[šÊÈ]Nˆ][K›˜[YK\ØÜš\[Ûˆ][K™\ØÜš\[Û‹^[ØYˆœÚÜˆˆ
+È][KšYİ\œ™[˜ŞNˆ–ˆ‹šXÙ\ÎˆŞÈX™[ˆ][K›˜[YK[[İ[ˆ][Kœİ\œĞÛÜİWK›İšY\—İÚÙ[ˆˆˆJNÂˆ™\ËšœÛÛŠÈ[›ÚXÙS[šËİ\œÎˆ][Kœİ\œĞÛÜİJNÂˆHØ]Ú
+\œˆ[JHÂˆÛÛœÛÛK™\œ›ÜŠ–Ôİ\œ×H˜Z[YÈÜ™X]HÚÜ[›ÚXÙNˆ‹\œË›Y\ÜØYÙJNÂˆ™\Ëœİ]\ÊL
+KšœÛÛŠÈ\œ›Üˆ‘˜Z[YÈÜ™X]Hİ\œÈ[›ÚXÙHˆJNÂˆBŸJNÂ‚‹ËÈ8¥ 8¥ ÑUØ\KÜÚÜÚ[™[ÜH8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ œ›İ]\‹™Ù]
+‹Ú[™[ÜH‹\Ş[˜È
+™\K™\ÊHOˆÂˆÛÛœİ\Ù\’YH™\K™•\Ù\’YNÂˆÛÛœİ][\ÈH]ØZ]‚ˆœÙ[Xİ
 
-async function getActiveFlashSale(): Promise<{ active: boolean; discountPct: number }> {
-  try {
-    const now = new Date();
-    const sale = await db
-      .select()
-      .from(flashSalesTable)
-      .where(and(eq(flashSalesTable.active, true), gte(flashSalesTable.expiresAt, now)))
-      .limit(1)
-      .then((r) => r[0]);
-    return sale ? { active: true, discountPct: sale.discountPct } : { active: false, discountPct: 0 };
-  } catch {
-    return { active: false, discountPct: 0 };
-  }
-}
+Bˆ™œ›ÛJÚÜ[™[ÜUX›JBˆÚ\™J\JÚÜ[™[ÜUX›K\Ù\’Y\Ù\’Y
+JBˆ›Ü™\J\ØÊÚÜ[™[ÜUX›K˜Ü™X]Y]
+JBˆ›[Z]
+L
+NÂˆ™\ËšœÛÛŠ][\Ë›X\
 
-async function computeDynamicPrice(
-  basePrice: number,
-  userId: string,
-  companionId?: string
-): Promise<{ finalPrice: number; flashActive: boolean; discountPct: number }> {
-  // S_spend: normalized historical spend (0.0 â€“ 1.0)
-  let totalSpentResult = 0;
-  try {
-    const result = await db
-      .select({ total: sum(ledgerEntriesTable.amount) })
-      .from(ledgerEntriesTable)
-      .where(and(eq(ledgerEntriesTable.userId, userId), eq(ledgerEntriesTable.type, "SHOP_PURCHASE")))
-      .then((r) => r[0]);
-    totalSpentResult = Math.abs(Number(result?.total ?? 0));
-  } catch { /* no spend history */ }
-  const S_spend = Math.min(totalSpentResult / 1000, 1.0);
+[™[ÜR][JHOˆ
+Âˆ‹‹š[™[ÜR][Kˆİ\œĞÛÜİˆÒÔÒUSTË™š[™
 
-  // A_affinity: normalized companion affinity (0.0 â€“ 1.0)
-  let A_affinity = 0.0;
-  if (companionId) {
-    try {
-      const conv = await db
-        .select({ affinity: conversationsTable.affinity })
-        .from(conversationsTable)
-        .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)))
-        .limit(1)
-        .then((r) => r[0]);
-      A_affinity = (conv?.affinity ?? 0) / 100;
-    } catch { /* no conversation */ }
-  }
+][JHOˆ][KšYOOH[™[ÜR][Kš][RY
+OËœİ\œĞÛÜİˆJJJNÂŸJNÂ‚‹ËÈ8¥ 8¥ ÔÕØ\KÜÚÜØÚXÚÛİ]Z[[8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ‹ËÈØ[YÚ[ˆ\Ù\ˆÜ[œÈ][H]Z[8 %İ\ÈMK[Z[ˆÚ[H™XÛİ™\H[Y\‚œ›İ]\‹œÜİ
+‹ØÚXÚÛİ]Z[[‹\Ş[˜È
+™\K™\ÊHOˆÂˆÛÛœİ\Ù\’YH™\K™•\Ù\’YNÂˆÛÛœİÈ][RY[YÜ˜[PÚ]YHH™\K˜›ÙH\ÈÈ][RYˆİš[™ÎÈ[YÜ˜[PÚ]YÎˆ[X™\ˆNÂ‚ˆÛÛœİ][HHÒÔÒUSTË™š[™
 
-  // M_flash: active flash sale
-  const flash = await getActiveFlashSale();
-  const M_flash = flash.active ? flash.discountPct : 0;
+JHOˆ\ĞXİ]™TÚÜ][JKšY
+H	‰ˆKšYOOH][RY
+NÂˆYˆ
+Z][JHÈ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ’][H›İ›İ[™ˆJNÈ™]\›ÈBˆYˆ
+][Kœİ\œĞÛÜİ
+HÈ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ•\È][H]\İ™H\˜Ú\ÙYÚ][YÜ˜[Hİ\œÈˆJNÈ™]\›ÈB‚ˆËÈØ[˜Ù[[H^\İ[™È[™[™È[Y\ˆ›Üˆ\È\Ù\ˆ
+^HÚ[™ÙY][JBˆHÂˆÛÛœİ^\İ[™ÈH]ØZ]‚ˆœÙ[Xİ
 
-  const finalPrice = Math.max(
-    1,
-    Math.round(basePrice * (1 + ALPHA * S_spend) * (1 - BETA * A_affinity) * (1 - M_flash))
-  );
+Bˆ™œ›ÛJX˜[™Û™YÚXÚÛİ]ÕX›JBˆÚ\™J[™
+\JX˜[™Û™YÚXÚÛİ]ÕX›K\Ù\’Y\Ù\’Y
+K\JX˜[™Û™YÚXÚÛİ]ÕX›K˜ÛÛ™\Y][\È[JJJBˆ›Ü™\J\ØÊX˜[™Û™YÚXÚÛİ]ÕX›K˜Ü™X]Y]
+JBˆ›[Z]
+JBˆ[Š
+ŠHOˆ–ÌJNÂ‚ˆYˆ
+^\İ[™ÏËšY
+HÂˆØ[˜Ù[Ú[R›ØŠ^\İ[™ËšY
+NÂˆBˆHØ]ÚÈÊˆÚ[[
+‹ÈB‚ˆÛÛœİ^\™\Ğ]H™]È]J]K››İÊ
+H
+ÈMH
+ˆŒ
+ˆL
+NÂˆÛÛœİÚXÚÛİ]YH˜[™ÛUURQ
 
-  return { finalPrice, flashActive: flash.active, discountPct: M_flash };
-}
+NÂ‚ˆËÈ\œÚ\İX˜[™Û™YÚXÚÛİ]™XÛÜ™ˆHÂˆ]ØZ]‹š[œÙ\
+X˜[™Û™YÚXÚÛİ]ÕX›JK˜[Y\ÊÂˆYˆÚXÚÛİ]Yˆ\Ù\’Yˆ][RYˆ][S˜[YNˆ][K›˜[YKˆ˜\ÙTšXÙNˆ][K˜Ü™Y]ĞÛÜİˆ[›Ø’Yˆ[ˆ^\™\Ğ]ˆJNÂˆHØ]ÚÈÊˆÚ[[8 %›Û‹XÜš]XØ[
+‹ÈB‚ˆËÈØÚY[H[‹[Y[[ÜH™XÛİ™\H[Y\ˆ
+MHZ[ŠH8 %›È™Y\È™YYYˆØÚY[UÚ[T™XÛİ™\JÈ\Ù\’Y][RY][S˜[YNˆ][K›˜[YK˜\ÙTšXÙNˆ][K˜Ü™Y]ĞÛÜİ[YÜ˜[PÚ]YÚXÚÛİ]YJNÂ‚ˆ™\ËšœÛÛŠÈÚÎˆYKÚXÚÛİ]Y^\™\Ğ]ˆ^\™\Ğ]ÒTÓÔİš[™Ê
+HJNÂŸJNÂ‚‹ËÈ8¥ 8¥ ÔÕØ\KÜÚÜÙÚYZ][H8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ‹ËÈÙ[™[ˆİÛ™Y[™[ÜH][H\ÈHÚY[ÈHÛÛ™\œØ][Û‚œ›İ]\‹œÜİ
+‹ÙÚYZ][H‹\Ş[˜È
+™\K™\ÊHOˆÂˆÛÛœİ\Ù\’YH™\K™•\Ù\’YNÂˆÛÛœİÈ[™[ÜRYÛÛ\[š[Û’YHH™\K˜›ÙH\ÈÈ[™[ÜRYˆİš[™ÎÈÛÛ\[š[Û’Yˆİš[™ÈNÂ‚ˆÛÛœİ[™[ÜR][HH]ØZ]‚ˆœÙ[Xİ
 
-// â”€â”€ GET /api/shop/items â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-router.get("/items", async (req, res) => {
-  const userId = req.dbUserId!;
-  const companionId = req.query["companionId"] as string | undefined;
-  const flash = await getActiveFlashSale();
+Bˆ™œ›ÛJÚÜ[™[ÜUX›JBˆÚ\™J[™
+\JÚÜ[™[ÜUX›KšY[™[ÜRY
+K\JÚÜ[™[ÜUX›K\Ù\’Y\Ù\’Y
+JJBˆ›[Z]
+JBˆ[Š
+ŠHOˆ–ÌJNÂ‚ˆYˆ
+Z[™[ÜR][JHÈ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ’][H›İ›İ[™[ˆ[™[ÜHˆJNÈ™]\›ÈBˆYˆ
+[™[ÜR][Kš\ÑÚYY
+HÈ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ’][H[™XYHÚYYˆJNÈ™]\›ÈB‚ˆËÈÙ]ÛÛ™\œØ][ÛˆYˆÛÛœİÛÛˆH]ØZ]‚ˆœÙ[Xİ
 
-  const itemsWithDynamic = await Promise.all(
-    SHOP_ITEMS.map(async (item) => {
-      const { finalPrice } = item.starsCost ? { finalPrice: 0 } : await computeDynamicPrice(item.creditsCost, userId, companionId);
-      return {
-        ...item,
-        creditsCost:       Number(finalPrice)          || item.creditsCost,
-        baseCreditsCost:   Number(item.creditsCost)    || 0,
-        affinityGain:      Number(item.affinityGain)   || 0,
-        flashSaleActive:   flash.active                ?? false,
-        flashDiscountPct:  Number(flash.discountPct)   || 0,
-        priorityMultiplier: 1.0,
-        spendMultiplier:    1.0,
-        affinityDiscount:   0.0,
-        flashSaleApplied:   flash.active               ?? false,
-      };
-    })
-  );
+Bˆ™œ›ÛJÛÛ™\œØ][ÛœÕX›JBˆÚ\™J[™
+\JÛÛ™\œØ][ÛœÕX›K\Ù\’Y\Ù\’Y
+K\JÛÛ™\œØ][ÛœÕX›K˜ÛÛ\[š[Û’YÛÛ\[š[Û’Y
+JJBˆ›[Z]
+JBˆ[Š
+ŠHOˆ–ÌJNÂ‚ˆYˆ
+XÛÛŠHÈ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ“›ÈÛÛ™\œØ][Ûˆ›İ[™Ú]\ÈÛÛ\[š[ÛˆˆJNÈ™]\›ÈB‚ˆËÈÙ]HÚÜ][HYš[š][Ûˆ›ÜˆY™š[š]HØZ[‚ˆÛÛœİÚÜ][HHÒÔÒUSTË™š[™
 
-  res.json(itemsWithDynamic);
-});
+JHOˆKšYOOH[™[ÜR][Kš][RY
+NÂˆÛÛœİY™š[š]QØZ[ˆHÚÜ][OË˜Y™š[š]QØZ[ˆÏÈÎÂ‚ˆ]ØZ]‹˜[œØXİ[ÛŠ\Ş[˜È
+
+HOˆÂˆËÈX\šÈ][H\ÈÚYYˆ]ØZ]ˆ\]JÚÜ[™[ÜUX›JBˆœÙ]
+È\ÑÚYYˆYKÚYYĞÛÛ\[š[Û’YˆÛÛ\[š[Û’YÚYY]ˆ™]È]J
+HJBˆÚ\™J\JÚÜ[™[ÜUX›KšY[™[ÜRY
+JNÂ‚ˆËÈ›ÛÜİY™š[š]Bˆ]ØZ]ˆ\]JÛÛ™\œØ][ÛœÕX›JBˆœÙ]
+ÂˆY™š[š]NˆÜ[PTÕ
+	ØÛÛ™\œØ][ÛœÕX›K˜Y™š[š]_H
+È	ØY™š[š]QØZ[ŸKL
+Xˆ\]Y]ˆ™]È]J
+KˆJBˆÚ\™J\JÛÛ™\œØ][ÛœÕX›KšYÛÛ‹šY
+JNÂ‚ˆËÈ[š™XİÚYY]Y]H[ÈÛÛ™\œØ][Ûˆ\ÈHŞ\İ[HY\ÜØYÙBˆ]ØZ]š[œÙ\
+Y\ÜØYÙ\ÕX›JK˜[Y\ÊÂˆYˆ˜[™ÛUURQ
 
-// â”€â”€ POST /api/shop/stars-invoice â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-router.post("/stars-invoice", async (req, res) => {
-  const { itemId } = req.body as { itemId: string };
-  const item = SHOP_ITEMS.find((candidate) => candidate.id === itemId && candidate.starsCost);
-  if (!item?.starsCost) { res.status(404).json({ error: "Stars-priced item not found" }); return; }
-  try {
-    const invoiceLink = await bot.telegram.createInvoiceLink({ title: item.name, description: item.description, payload: "shop:" + item.id, currency: "XTR", prices: [{ label: item.name, amount: item.starsCost }], provider_token: "" });
-    res.json({ invoiceLink, stars: item.starsCost });
-  } catch (err: any) {
-    console.error("[Stars] Failed to create shop invoice:", err?.message);
-    res.status(500).json({ error: "Failed to create Stars invoice" });
-  }
-});
+KˆÛÛ™\œØ][Û’YˆÛÛ‹šYˆÙ[™\ˆ\Ù\ˆ‹ˆ\Nˆ^‹ˆÛÛ[ˆÑÚYÙ[ˆ	Ú[™[ÜR][Kš][S˜[Y_WH<'ã XˆJNÂˆJNÂ‚ˆÛÛœİ\]YÛÛˆH]ØZ]‚ˆœÙ[Xİ
+ÈY™š[š]NˆÛÛ™\œØ][ÛœÕX›K˜Y™š[š]HJBˆ™œ›ÛJÛÛ™\œØ][ÛœÕX›JBˆÚ\™J\JÛÛ™\œØ][ÛœÕX›KšYÛÛ‹šY
+JBˆ›[Z]
+JBˆ[Š
+ŠHOˆ–ÌJNÂ‚ˆ™\ËšœÛÛŠÈÚÎˆYKY™š[š]QØZ[‹™]ĞY™š[š]Nˆ\]YÛÛË˜Y™š[š]HÏÈ][S˜[YNˆ[™[ÜR][Kš][S˜[YHJNÂŸJNÂ‚‹ËÈ8¥ 8¥ ÔÕØ\KÜÚÜÜ\˜Ú\ÙH8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ œ›İ]\‹œÜİ
+‹Ü\˜Ú\ÙH‹\Ş[˜È
+™\K™\ÊHOˆÂˆÛÛœİ\Ù\’YH™\K™•\Ù\’YNÂˆÛÛœİÈ][RYÛÛ\[š[Û’YÚXÚÛİ]YHH™\K˜›ÙH\ÈÂˆ][RYˆİš[™ÎÂˆÛÛ\[š[Û’YÎˆİš[™ÎÂˆÚXÚÛİ]YÎˆİš[™ÎÂˆNÂ‚ˆÛÛœİ][HHÒÔÒUSTË™š[™
 
-// â”€â”€ GET /api/shop/inventory â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-router.get("/inventory", async (req, res) => {
-  const userId = req.dbUserId!;
-  const items = await db
-    .select()
-    .from(shopInventoryTable)
-    .where(eq(shopInventoryTable.userId, userId))
-    .orderBy(desc(shopInventoryTable.createdAt))
-    .limit(100);
-  res.json(items.map((inventoryItem) => ({
-    ...inventoryItem,
-    starsCost: SHOP_ITEMS.find((item) => item.id === inventoryItem.itemId)?.starsCost,
-  })));
-});
+JHOˆ\ĞXİ]™TÚÜ][JKšY
+H	‰ˆKšYOOH][RY
+NÂˆYˆ
+Z][JHÈ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ’][H›İ›İ[™ˆJNÈ™]\›ÈBˆYˆ
+][Kœİ\œĞÛÜİ
+HÈ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ•\È][H]\İ™H\˜Ú\ÙYÚ][YÜ˜[Hİ\œÈˆJNÈ™]\›ÈB‚ˆËÈÛÛ\]H[˜[ZXÈšXÙBˆÛÛœİÈš[˜[šXÙK›\ÚXİ]™K\ØÛİ[İHH]ØZ]ÛÛ\]Q[˜[ZXÔšXÙJˆ][K˜Ü™Y]ĞÛÜİˆ\Ù\’YˆÛÛ\[š[Û’Yˆ
+NÂ‚ˆËÈ8¥ 8¥ ]ÛZXÈİX›K\Ü[™™]™[[Ûˆ8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˆËÈÚ[™ÛHTUH]]ÛZXØ[HÚXÚÜÈS‘YXİÈÜ™Y]È[ˆÛ™Hİ][Y[‚ˆËÈYˆÜ™Y]Èš[˜[šXÙKHÒT‘HÛ]\ÙH˜Z[È8¡¤ˆ›İÜÈ\]Y8¡¤ˆÙH™]\›ˆ‚ˆÛÛœİ\˜Ú\ÙT™Y’YH˜[™ÛUURQ
 
-// â”€â”€ POST /api/shop/checkout-intent â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// Called when user opens item detail â€” starts 15-min whale recovery timer
-router.post("/checkout-intent", async (req, res) => {
-  const userId = req.dbUserId!;
-  const { itemId, telegramChatId } = req.body as { itemId: string; telegramChatId?: number };
+NÂˆÛÛœİ\˜Ú\ÙRYH˜[™ÛUURQ
 
-  const item = SHOP_ITEMS.find((i) => i.id === itemId);
-  if (!item) { res.status(404).json({ error: "Item not found" }); return; }
-  if (item.starsCost) { res.status(400).json({ error: "This item must be purchased with Telegram Stars" }); return; }
+NÂ‚ˆÛÛœİ\]YH]ØZ]‚ˆ\]J\Ù\œÕX›JBˆœÙ]
+ÂˆÜ™Y]ÎˆÜ[	İ\Ù\œÕX›K˜Ü™Y]ßHH	Ùš[˜[šXÙ_Xˆİ[Ü[ˆÜ[	İ\Ù\œÕX›Kİ[Ü[H
+È	Ùš[˜[šXÙ_Xˆ\]Y]ˆ™]È]J
+KˆJBˆÚ\™Jˆ[™
+ˆ\J\Ù\œÕX›KšY\Ù\’Y
+KˆİJ\Ù\œÕX›K˜Ü™Y]Ëš[˜[šXÙJHËÈ]ÛZXÈİX\™8 %™]™[ÈİX›K\Ü[™ˆ
+Bˆ
+Bˆœ™]\›š[™ÊÈ™]ĞÜ™Y]Îˆ\Ù\œÕX›K˜Ü™Y]ÈJNÂ‚ˆYˆ
+]\]Y›[™İ
+HÂˆ™\Ëœİ]\Ê
+KšœÛÛŠÈ\œ›Üˆ’[œİY™šXÚY[Ü™Y]È‹™\]Z\™Yˆš[˜[šXÙHJNÂˆ™]\›ÂˆB‚ˆËÈ™XÛÜ™[ˆYÙ\ˆÚ]šXÚ[™ÈY]Y]Bˆ]ØZ]‹š[œÙ\
+YÙ\‘[šY\ÕX›JK˜[Y\ÊÂˆYˆ˜[™ÛUURQ
 
-  // Cancel any existing pending timer for this user (they changed item)
-  try {
-    const existing = await db
-      .select()
-      .from(abandonedCheckoutsTable)
-      .where(and(eq(abandonedCheckoutsTable.userId, userId), eq(abandonedCheckoutsTable.convertedAt, null as any)))
-      .orderBy(desc(abandonedCheckoutsTable.createdAt))
-      .limit(1)
-      .then((r) => r[0]);
+Kˆ\Ù\’Yˆ[[İ[ˆYš[˜[šXÙKˆ\Nˆ”ÒÔÔTÒTÑH‹ˆ™Y™\™[˜ÙRYˆ\˜Ú\ÙT™Y’Yˆ\ØÜš\[Ûˆ	Ú][K›˜[Y_H8 %	Ùš[˜[šXÙ_HÜ™Y]ÉÙ›\ÚXİ]™HÈˆ
+›\ÚØ[JHˆˆˆŸXˆ[˜[ZXÔšXÙP\YYˆš[˜[šXÙKˆ˜\ÙTšXÙTÛ˜\Úİˆ][K˜Ü™Y]ĞÛÜİˆJNÂ‚ˆËÈYÈ[™[ÜBˆ]ØZ]‹š[œÙ\
+ÚÜ[™[ÜUX›JK˜[Y\ÊÂˆYˆ\˜Ú\ÙRYˆ\Ù\’Yˆ][RYˆ][KšYˆ][S˜[YNˆ][K›˜[YKˆÜ™Y]ĞÛÜİˆš[˜[šXÙKˆJNÂ‚ˆËÈØ[˜Ù[Ú[H™XÛİ™\H›ØˆYˆ™\Ù[
+\Ù\ˆÛÛ™\YJBˆYˆ
+ÚXÚÛİ]Y
+HÂˆHÂˆÛÛœİÚXÚÛİ]H]ØZ]‚ˆœÙ[Xİ
 
-    if (existing?.id) {
-      cancelWhaleJob(existing.id);
-    }
-  } catch { /* silent */ }
-
-  const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
-  const checkoutId = randomUUID();
-
-  // Persist abandoned checkout record
-  try {
-    await db.insert(abandonedCheckoutsTable).values({
-      id: checkoutId,
-      userId,
-      itemId,
-      itemName: item.name,
-      basePrice: item.creditsCost,
-      bullJobId: null,
-      expiresAt,
-    });
-  } catch { /* silent â€” non-critical */ }
-
-  // Schedule in-memory recovery timer (15 min) â€” no Redis needed
-  scheduleWhaleRecovery({ userId, itemId, itemName: item.name, basePrice: item.creditsCost, telegramChatId, checkoutId });
-
-  res.json({ ok: true, checkoutId, expiresAt: expiresAt.toISOString() });
-});
-
-// â”€â”€ POST /api/shop/gift-item â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// Send an owned inventory item as a gift into a conversation
-router.post("/gift-item", async (req, res) => {
-  const userId = req.dbUserId!;
-  const { inventoryId, companionId } = req.body as { inventoryId: string; companionId: string };
-
-  const inventoryItem = await db
-    .select()
-    .from(shopInventoryTable)
-    .where(and(eq(shopInventoryTable.id, inventoryId), eq(shopInventoryTable.userId, userId)))
-    .limit(1)
-    .then((r) => r[0]);
-
-  if (!inventoryItem) { res.status(404).json({ error: "Item not found in inventory" }); return; }
-  if (inventoryItem.isGifted) { res.status(400).json({ error: "Item already gifted" }); return; }
-
-  // Get conversation id
-  const conv = await db
-    .select()
-    .from(conversationsTable)
-    .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)))
-    .limit(1)
-    .then((r) => r[0]);
-
-  if (!conv) { res.status(404).json({ error: "No conversation found with this companion" }); return; }
-
-  // Get the shop item definition for affinity gain
-  const shopItem = SHOP_ITEMS.find((i) => i.id === inventoryItem.itemId);
-  const affinityGain = shopItem?.affinityGain ?? 3;
-
-  await db.transaction(async (tx) => {
-    // Mark item as gifted
-    await tx
-      .update(shopInventoryTable)
-      .set({ isGifted: true, giftedToCompanionId: companionId, giftedAt: new Date() })
-      .where(eq(shopInventoryTable.id, inventoryId));
-
-    // Boost affinity
-    await tx
-      .update(conversationsTable)
-      .set({
-        affinity: sql`LEAST(${conversationsTable.affinity} + ${affinityGain}, 100)`,
-        updatedAt: new Date(),
-      })
-      .where(eq(conversationsTable.id, conv.id));
-
-    // Inject gift metadata into conversation as a system message
-    await tx.insert(messagesTable).values({
-      id: randomUUID(),
-      conversationId: conv.id,
-      sender: "user",
-      type: "text",
-      content: `[Gift sent: ${inventoryItem.itemName}] ğŸ`,
-    });
-  });
-
-  const updatedConv = await db
-    .select({ affinity: conversationsTable.affinity })
-    .from(conversationsTable)
-    .where(eq(conversationsTable.id, conv.id))
-    .limit(1)
-    .then((r) => r[0]);
-
-  res.json({ ok: true, affinityGain, newAffinity: updatedConv?.affinity ?? 0, itemName: inventoryItem.itemName });
-});
-
-// â”€â”€ POST /api/shop/purchase â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-router.post("/purchase", async (req, res) => {
-  const userId = req.dbUserId!;
-  const { itemId, companionId, checkoutId } = req.body as {
-    itemId: string;
-    companionId?: string;
-    checkoutId?: string;
-  };
-
-  const item = SHOP_ITEMS.find((i) => i.id === itemId);
-  if (!item) { res.status(404).json({ error: "Item not found" }); return; }
-  if (item.starsCost) { res.status(400).json({ error: "This item must be purchased with Telegram Stars" }); return; }
-
-  // Compute dynamic price
-  const { finalPrice, flashActive, discountPct } = await computeDynamicPrice(
-    item.creditsCost,
-    userId,
-    companionId
-  );
-
-  // â”€â”€ Atomic double-spend prevention â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-  // Single UPDATE that atomically checks AND deducts credits in one statement.
-  // If credits < finalPrice, the WHERE clause fails â†’ 0 rows updated â†’ we return 400.
-  const purchaseRefId = randomUUID();
-  const purchaseId    = randomUUID();
-
-  const updated = await db
-    .update(usersTable)
-    .set({
-      credits:    sql`${usersTable.credits} - ${finalPrice}`,
-      totalSpent: sql`${usersTable.totalSpent} + ${finalPrice}`,
-      updatedAt:  new Date(),
-    })
-    .where(
-      and(
-        eq(usersTable.id, userId),
-        gte(usersTable.credits, finalPrice)   // atomic guard â€” prevents double-spend
-      )
-    )
-    .returning({ newCredits: usersTable.credits });
-
-  if (!updated.length) {
-    res.status(400).json({ error: "Insufficient credits", required: finalPrice });
-    return;
-  }
-
-  // Record in ledger with pricing metadata
-  await db.insert(ledgerEntriesTable).values({
-    id: randomUUID(),
-    userId,
-    amount: -finalPrice,
-    type: "SHOP_PURCHASE",
-    referenceId: purchaseRefId,
-    description: `${item.emoji} ${item.name} â€” ${finalPrice} credits${flashActive ? " (flash sale)" : ""}`,
-    dynamicPriceApplied: finalPrice,
-    basePriceSnapshot: item.creditsCost,
-  });
-
-  // Add to inventory
-  await db.insert(shopInventoryTable).values({
-    id: purchaseId,
-    userId,
-    itemId: item.id,
-    itemName: item.name,
-    creditsCost: finalPrice,
-  });
-
-  // Cancel whale recovery job if present (user converted!)
-  if (checkoutId) {
-    try {
-      const checkout = await db
-        .select()
-        .from(abandonedCheckoutsTable)
-        .where(eq(abandonedCheckoutsTable.id, checkoutId))
-        .limit(1)
-        .then((r) => r[0]);
-
-      if (checkout?.id) {
-        cancelWhaleJob(checkout.id);
-      }
-      await db
-        .update(abandonedCheckoutsTable)
-        .set({ convertedAt: new Date() })
-        .where(eq(abandonedCheckoutsTable.id, checkoutId));
-    } catch { /* silent */ }
-  }
-
-  res.json({
-    success: true,
-    item: { ...item, creditsCost: finalPrice },
-    newCreditBalance: updated[0]!.newCredits,
-    purchaseId,
-    flashSaleApplied: flashActive,
-    discountPct,
-  });
-});
-
-// â”€â”€ GET /api/shop/flash-sale â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-router.get("/flash-sale", async (_req, res) => {
-  const flash = await getActiveFlashSale();
-  res.json(flash);
-});
-
-export default router;
+Bˆ™œ›ÛJX˜[™Û™YÚXÚÛİ]ÕX›JBˆÚ\™J\JX˜[™Û™YÚXÚÛİ]ÕX›KšYÚXÚÛİ]Y
+JBˆ›[Z]
+JBˆ[Š
+ŠHOˆ–ÌJNÂ‚ˆYˆ
+ÚXÚÛİ]ËšY
+HÂˆØ[˜Ù[Ú[R›ØŠÚXÚÛİ]šY
+NÂˆBˆ]ØZ]‚ˆ\]JX˜[™Û™YÚXÚÛİ]ÕX›JBˆœÙ]
+ÈÛÛ™\Y]ˆ™]È]J
+HJBˆÚ\™J\JX˜[™Û™YÚXÚÛİ]ÕX›KšYÚXÚÛİ]Y
+JNÂˆHØ]ÚÈÊˆÚ[[
+‹ÈBˆB‚ˆ™\ËšœÛÛŠÂˆİXØÙ\ÜÎˆYKˆ][NˆÈ‹‹š][KÜ™Y]ĞÛÜİˆš[˜[šXÙHKˆ™]ĞÜ™Y]˜[[˜ÙNˆ\]YÌHK›™]ĞÜ™Y]Ëˆ\˜Ú\ÙRYˆ›\ÚØ[P\YYˆ›\ÚXİ]™Kˆ\ØÛİ[İˆJNÂŸJNÂ‚‹ËÈ8¥ 8¥ ÑUØ\KÜÚÜÙ›\Ú\Ø[H8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ œ›İ]\‹™Ù]
+‹Ù›\Ú\Ø[H‹\Ş[˜È
+Ü™\K™\ÊHOˆÂˆÛÛœİ›\ÚH]ØZ]Ù]Xİ]™Q›\ÚØ[J
+NÂˆ™\ËšœÛÛŠ›\Ú
+NÂŸJNÂ‚™^ÜY˜][›İ]\Â

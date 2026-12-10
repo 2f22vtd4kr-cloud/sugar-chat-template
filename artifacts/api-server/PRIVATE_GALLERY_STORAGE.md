@@ -1,22 +1,41 @@
 # Private companion gallery storage
 
-Paid gallery originals are stored in this repository only as AES-256-GCM encrypted files:
+The four supplied Vivienne gallery JPEGs are preserved byte-for-byte and encrypted with AES-256-GCM. The encrypted originals are outside the companion app's public static directory:
 
-- `private/companions/vivienne-sterling/portrait-01.webp.enc` — `Unknown 6.jpeg`
-- `private/companions/vivienne-sterling/portrait-02.webp.enc` — `Unknown.jpeg`
-- `private/companions/vivienne-sterling/portrait-03.webp.enc` — `Unknown 2.jpeg`
-- `private/companions/vivienne-sterling/portrait-04.webp.enc` — `Unknown 4.jpeg`
+```text
+artifacts/api-server/private/companions/vivienne-sterling/
+  portrait-01.jpeg.enc
+  portrait-02.jpeg.enc
+  portrait-03.jpeg.enc
+  portrait-04.jpeg.enc
+  assets-manifest.json
+```
 
-The free profile portrait (`Unknown 5.jpeg`) and four genuinely blurred teaser derivatives are public companion-app assets. A locked card references only its matching blurred WebP file; CSS is not used to disguise an original.
+The manifest records the main portrait source (`Unknown 4.jpeg`, SHA-256 and byte length) as well as each gallery source filename, source SHA-256, encrypted filename, byte lengths, content type, and matching public preview URL.
 
-## API delivery
+| Image ID | Supplied original | Public teaser |
+| --- | --- | --- |
+| `portrait-01` | `Unknown 6.jpeg` | `/companions/vivienne-gallery-01-preview.webp` |
+| `portrait-02` | `Unknown.jpeg` | `/companions/vivienne-gallery-02-preview.webp` |
+| `portrait-03` | `Unknown 2.jpeg` | `/companions/vivienne-gallery-03-preview.webp` |
+| `portrait-04` | `Unknown 5.jpeg` | `/companions/vivienne-gallery-04-preview.webp` |
 
-`GET /api/companions/:id/gallery/:imageId` requires validated Telegram Mini App init data and checks either an active Monthly VIP subscription or a non-revoked per-image entitlement before reading and decrypting the original. The API decrypts in memory and responds with `Cache-Control: private, no-store`. The private directory is not mounted as static content.
+The main public profile portrait is the optimized `vivienne-sterling.webp`, derived from `Unknown 4.jpeg`. It is not one of the four private gallery originals.
 
-The encrypted file format is `12-byte nonce || 16-byte AES-GCM authentication tag || ciphertext`. The API runtime requires `GALLERY_ASSET_ENCRYPTION_KEY`, exactly 64 hexadecimal characters (32 bytes). Configure it in the hosting provider's secret manager (Replit Secrets for the current API artifact); never commit it, place it in frontend variables, or paste it into source files. Missing or malformed key deliberately fails closed with HTTP 503. Confirm the runtime key matches the key used to encrypt these four files before testing entitled delivery. If a key has ever been exposed, rotate it and re-encrypt all four assets together.
+## Encryption and runtime
 
-The API bundle runs from `artifacts/api-server/dist/index.mjs` and resolves the private directory as `artifacts/api-server/private/companions`. Verify that the deployment package includes this sibling directory alongside `dist`; a dist-only deployment will not contain the encrypted files.
+- `GALLERY_ASSET_ENCRYPTION_KEY` is a 64-character hexadecimal AES-256 key. It must exist only in the API runtime's secret environment; never commit it or expose it to the frontend.
+- Encrypted files use the byte layout `12-byte nonce | 16-byte authentication tag | ciphertext`.
+- `artifacts/api-server/build.mjs` copies `private/` into `dist/private` beside the bundled API. The API reads `PRIVATE_GALLERY_ROOT` when configured, otherwise `dist/private/companions`.
+- A sensitive Preview-only copy of the key exists on the `sugar-chat-template` Vercel project. That project is a Vite frontend and the repository contains no API deployment configuration, so this does **not** prove the API process has the key. Configure the same secret on the actual API host before testing original delivery. Production is not configured.
+- If the key is missing, malformed, or decryption fails, original delivery fails closed with HTTP 503.
 
-## Repository visibility
+## Delivery controls
 
-The repository remains public during development at the user's direction. Current working-tree assets contain encrypted paid originals only, but public Git history and cached/unreachable GitHub objects cannot be treated as confidential. Before selling gallery access, make the repository private and preferably move paid originals to private object storage with authenticated delivery. Making the repository private later cannot revoke copies or caches made while it was public.
+- Public clients receive only the four pre-generated Gaussian-blurred WebP teaser derivatives.
+- `GET /api/companions/:companionId/gallery/:imageId` requires Telegram authentication and checks either the individual image entitlement or an active Monthly VIP entitlement before reading/decrypting the original.
+- The route decrypts in memory and streams the original JPEG with `Content-Type: image/jpeg` and private/no-store caching.
+- The API server does not mount its `dist/private` directory as static content. The only public image assets are the main profile portrait, dithered profile banner, and blurred teaser derivatives.
+- The Vercel frontend Preview project must never receive the key through a `VITE_`-prefixed variable.
+
+Before launch, move the originals to private object storage with authenticated delivery, set the key in the actual API runtime, make the repository private, and assess any exposure that occurred while it was public. Changing repository visibility does not erase previously public Git history or copies.

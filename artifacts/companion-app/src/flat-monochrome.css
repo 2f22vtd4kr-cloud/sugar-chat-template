@@ -39,204 +39,43 @@
   box-shadow: none !important;
   filter: none !important;
   -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-.app-root :is(button, [role="button"], [role="tab"], input, textarea, select) {
-  color: #ededed !important;
-  background-color: #29292b !important;
-  background-image: none !important;
-  border: 0 !important;
-  outline-color: #77777b !important;
-  box-shadow: none !important;
-  filter: none !important;
-}
-.app-root :is(button, [role="button"], [role="tab"]):is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
-  background-color: #353537 !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-.app-root :is(button, [role="button"], [role="tab"]):focus-visible,
-.app-root a:focus-visible,
-.app-root input:focus-visible,
-.app-root textarea:focus-visible,
-.app-root select:focus-visible {
-  outline: 2px solid #8a8a8e !important;
-  outline-offset: 2px;
-  box-shadow: none !important;
-}
-.app-root .settings-language-choice.is-selected,
-.app-root .shop-purchase-confirm,
-.app-root .app-primary-action,
-.app-root .tarot-primary-button {
-  color: #111 !important;
-  background: #e4e4e6 !important;
-  background-color: #e4e4e6 !important;
-  background-image: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-.app-root .settings-language-choice:not(.is-selected) {
-  color: #bcbcc0 !important;
-  background: #242426 !important;
-  background-image: none !important;
-  border: 0 !important;
-}
-.app-root [class*="text-rose"], .app-root [class*="text-pink"],
-.app-root [class*="text-red"], .app-root [class*="text-purple"],
-.app-root [class*="text-violet"], .app-root [class*="text-indigo"],
-.app-root [class*="text-blue"], .app-root [class*="text-cyan"],
-.app-root [class*="text-sky"], .app-root [class*="text-green"],
-.app-root [class*="text-emerald"], .app-root [class*="text-yellow"],
-.app-root [class*="text-amber"], .app-root [class*="text-orange"] {
-  color: #c9c9cd !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-.app-root [class*="bg-rose"], .app-root [class*="bg-pink"],
-.app-root [class*="bg-red"], .app-root [class*="bg-purple"],
-.app-root [class*="bg-violet"], .app-root [class*="bg-indigo"],
-.app-root [class*="bg-blue"], .app-root [class*="bg-cyan"],
-.app-root [class*="bg-sky"], .app-root [class*="bg-green"],
-.app-root [class*="bg-emerald"], .app-root [class*="bg-yellow"],
-.app-root [class*="bg-amber"], .app-root [class*="bg-orange"] {
-  color: #ededed !important;
-  background: #29292b !important;
-  background-image: none !important;
-}
-.app-root [class*="border-rose"], .app-root [class*="border-pink"],
-.app-root [class*="border-red"], .app-root [class*="border-purple"],
-.app-root [class*="border-violet"], .app-root [class*="border-indigo"],
-.app-root [class*="border-blue"], .app-root [class*="border-cyan"],
-.app-root [class*="border-green"], .app-root [class*="border-emerald"],
-.app-root [class*="border-yellow"], .app-root [class*="border-amber"] {
-  border-color: #363638 !important;
-}
-/* Remove the page-title bands and reclaim their vertical space. */
-.app-root .page-settings > header,
-.app-root .page-companions > header { display: none !important; }
-.app-root .page-settings,
-.app-root .page-companions { padding-top: 16px !important; }
-/* The single remaining companion gets a full-width portrait and real copy space. */
-.app-root .page-companions > .grid { grid-template-columns: minmax(0, 1fr) !important; }
-.app-root .companion-matte-card {
-  width: 100%;
-  border: 0 !important;
-  border-radius: 18px;
-  background: #222224 !important;
-  background-image: none !important;
-}
-.app-root .companion-matte-card__portrait {
-  aspect-ratio: 1.2 / 1;
-  background: #29292b !important;
-}
-.app-root .companion-matte-card__copy {
-  min-height: 158px;
-  padding: 18px 18px 20px !important;
-  background: #222224 !important;
-  background-image: none !important;
-}
-.app-root .companion-matte-card__copy h3 {
-  margin-bottom: 10px;
-  font-size: 18px;
-}
-.app-root .companion-matte-card__meta {
-  display: block;
-}
-.app-root .companion-matte-card__meta span {
-  display: inline-block;
-  margin-bottom: 8px;
-  font-size: 12px;
-}
-.app-root .companion-matte-card__meta p {
-  display: -webkit-box;
-  font-size: 13px;
-  line-height: 1.55;
-  -webkit-line-clamp: 4;
-}
-.app-root .companion-matte-card__copy .mt-1 { margin-top: 12px !important; }
-.app-root .companion-matte-card:focus-visible { outline: 2px solid #77777b !important; }
-/* Profile hero: generated artwork is an image, never a CSS gradient. */
-.app-root .page-companions + * { background-image: none !important; }
-.app-root .app-tab-bar,
-.app-root .app-tab-bar__inner { background: #000 !important; background-image: none !important; border: 0 !important; }
-.app-root .app-tab-item { color: #a1a1a6 !important; background: transparent !important; }
-.app-root .app-tab-item.is-active { color: #fff !important; }
-
-/* Override the legacy page-specific gradient selectors with a higher-specificity flat-surface rule. */
-.app-root .app-route-content :is(.glass,.glass-card,.glass-card-deep,.glass-header,.glass-nav,.glass-panel,.glass-surface,.glass-gold,.glass-amethyst,.appearance-card,.tarot-guide-panel,[data-slot="card"],[class*="plaque"],[class*="panel"],[class*="sheet"],[class*="modal"],[class*="dialog"],[class*="popover"],[class*="banner"],[class*="purchase"],[class*="tile"],[class*="surface"],[class*="card"]) {
- color:#ededed !important; background:#222224 !important; background-color:#222224 !important; background-image:none !important; border-color:#363638 !important; box-shadow:none !important; filter:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
-}
-
-
-/* High-specificity final pass: neutralize legacy !important theme gradients. */
-html body #root .app-root .app-route-content :not(img):not(video):not(canvas):not(svg):not(path):not(circle):not(line):not(polyline):not(rect):not(polygon) {
-  background-image: none !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-html body #root .app-root .app-route-content [style*="linear-gradient"],
-html body #root .app-root .app-route-content [style*="radial-gradient"],
-html body #root .app-root .app-route-content [style*="conic-gradient"],
-html body #root .app-root .app-route-content button[class*="bg-primary"],
-html body #root .app-root .app-route-content .settings-language-choice.is-selected {
-  background-image: none !important;
-}
-html body #root .app-root .app-route-content :is(.glass-card,.glass-card-deep,.glass-panel,.glass-surface,.appearance-card,[data-slot="card"],[class*="plaque"],[class*="panel"],[class*="sheet"],[class*="modal"],[class*="dialog"],[class*="popover"],[class*="banner"],[class*="purchase"],[class*="tile"],[class*="surface"],[class*="card"]) {
-  background-color: #222224 !important;
-  background-image: none !important;
-  border-color: #38383b !important;
-  box-shadow: none !important;
-}
-html body #root .app-root .app-route-content :is(button,[role="button"],[role="tab"],input,textarea,select) {
-  border-color: #38383b !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-}
-html body #root .app-root .app-route-content button[class*="bg-primary"] {
-  color: #111 !important;
-  background-color: #dedee0 !important;
-  background-image: none !important;
-  border: 0 !important;
-}
-html body #root .app-root .page-settings .settings-language-choice.is-selected {
-  color: #111 !important;
-  background-color: #dedee0 !important;
-  background-image: none !important;
-  border: 0 !important;
-}
-html body #root .app-root .page-settings .settings-language-choice:not(.is-selected) {
-  color: #bcbcc0 !important;
-  background-color: #242426 !important;
-  background-image: none !important;
-  border: 0 !important;
-}
-
-/* The age gate is outside .app-root; keep it in the same flat graphite system. */
-.age-gate {
-  background: #000 !important;
-  color: #f2f2f2 !important;
-}
-.age-gate__fallback,
-.age-gate__canvas {
-  filter: grayscale(1) contrast(1.08) brightness(.58) !important;
-}
-.age-gate__fallback::after {
-  background: rgba(0,0,0,.28) !important;
-}
-.age-gate__line {
-  background: none !important;
-  background-image: none !important;
-  -webkit-text-fill-color: #f2f2f2 !important;
-  color: #f2f2f2 !important;
-  filter: none !important;
-  text-shadow: none !important;
-  animation: age-gate-rise 1.25s cubic-bezier(.16,1,.3,1) forwards !important;
-}
-.age-gate__yes {
-  color: #f2f2f2 !important;
-  -webkit-text-stroke: 0 !important;
-  text-shadow: none !important;
-  filter: none !important;
-}
+  backdÕÈZ®Ëkºwµçkz»§Â+a…æş
+Ş§ûZŠWè­û¥–‹­¦ëLÈX\™Ú[‹Z[›[™Nˆ]]ÎÈBˆ[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÛÛ™\œØ][ÛœÈÈX^]ÚYˆLÈX\™Ú[‹Z[›[™Nˆ]]ÎÈY[™ÎˆÌœLLœZ[\Ü[ÈBˆ[›ÙHÜ›Ûİ˜\\›ÛİœYÙKZ[™[ÜHÈX^]ÚYˆLÈX\™Ú[‹Z[›[™Nˆ]]ÎÈBˆ[›ÙHÜ›Ûİ˜\\›ÛİœYÙKZ[™[ÜH™ÜšY™ÜšYXÛÛËLˆÈÜšY][\]KXÛÛ[[œÎˆ™\X]
+Z[›X^
+YœŠJHZ[\Ü[ÈØ\ˆŒZ[\Ü[ÈBˆ[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÜ™Y]ÈÈX^]ÚYˆÈX\™Ú[‹Z[›[™Nˆ]]ÎÈY[™ÎˆÌœLLœZ[\Ü[ÈBˆ[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÜ™Y]ÈˆÙXİ[Û™š\œİ[Ù‹]\H™ÜšYÈÜšY][\]KXÛÛ[[œÎˆ™\X]
+ËZ[›X^
+YœŠJNÈBˆ[›ÙHÜ›Ûİ˜\\›ÛİœYÙK\[œÈÈY[™ÎˆÌœLLœZ[\Ü[ÈBˆ[›ÙHÜ›Ûİ˜\\›ÛİœYÙK\[œÈˆ]›\İ[Ù‹]\HÈ\Ü^NˆÜšYÈÜšY][\]KXÛÛ[[œÎˆ™\X]
+‹Z[›X^
+YœŠJNÈØ\ˆŒÈBˆ[›ÙHÜ›Ûİ˜\\›Ûİ\›İ[Xœ˜\KYÜšYÈÜšY][\]KXÛÛ[[œÎˆ™\X]
+KZ[›X^
+YœŠJHZ[\Ü[ÈØ\ˆNZ[\Ü[ÈBˆ[›ÙHÜ›Ûİ˜\\›Ûİ\›İZÛYHÈ\Ü^NˆÜšYÈÜšY][\]KXÛÛ[[œÎˆ™\X]
+‹Z[›X^
+YœŠJNÈØ\ˆÈY[™ÎˆÌœLLœZ[\Ü[ÈBˆ[›ÙHÜ›Ûİ˜\\›Ûİ\›İZÛYKZ[›ÈÈÜšYXÛÛ[[ˆHÈLNÈBˆ[›ÙHÜ›Ûİ˜\\›Ûİ\›İZÛYHˆ]Z[ÈÈÜšYXÛÛ[[ˆNÈX\™Ú[‹]ÜˆZ[\Ü[ÈBˆ[›ÙHÜ›Ûİ˜\\›Ûİ\›İZÛYHˆÙXİ[ÛˆÈÜšYXÛÛ[[ˆÈX\™Ú[‹]ÜˆZ[\Ü[ÈBŸB‚‹ÊˆÛÛ\[š[Ûˆ\ØÛİ™\HÛÛ›ÛÈ\ÙHHØ[YHX]HÜ˜\]HŞ\İ[H\ÈH™\İÙˆH\ˆ
+‹Âš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹Y\ØÛİ™\K]ÛÛÈÈ\Ü^NˆÜšYÈØ\ˆLœÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹\ÙX\˜ÚÈ\Ü^Nˆ›^È[YÛ‹Z][\ÎˆÙ[\ÈØ\ˆLÈZ[‹ZZYÚˆÈY[™ÎˆMÈ›Ü™\‹\˜Y]\ÎˆLœÈ˜XÚÙÜ›İ[™ˆÌÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹\ÙX\˜Ú[œ]È›^ˆNÈZ[‹]ÚYˆÈY[™ÎˆÈ›Ü™\ˆZ[\Ü[Èİ][™Nˆ›Û™NÈ˜XÚÙÜ›İ[™ˆ˜[œÜ\™[Z[\Ü[ÈÛÛÜˆÙZ[\Ü[È›Û\Ú^™NˆLÜÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹\ÙX\˜Ú[œ]œXÙZÛ\ˆÈÛÛÜˆÎNNLÎÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹\ÙX\˜Ú]ÛˆÈ\Ü^Nˆ›^È[YÛ‹Z][\ÎˆÙ[\È\İYKXÛÛ[ˆÙ[\ÈÚYˆÈZYÚˆÈY[™ÎˆÈ˜XÚÙÜ›İ[™ˆ˜[œÜ\™[Z[\Ü[ÈÛÛÜˆØMMNZ[\Ü[ÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹]YËYš[\œÈÈ\Ü^Nˆ›^ÈØ\ˆÈİ™\™›İË^ˆ]]ÎÈY[™Îˆ\ÈØÜ›Û˜\‹]ÚYˆ›Û™NÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹]YËYš[\œÎ‹]ÙXšÚ]\ØÜ›Û˜\ˆÈ\Ü^Nˆ›Û™NÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹]YËYš[\œÈ]ÛˆÈ›^ˆ]]ÎÈZ[‹ZZYÚˆÌœÈY[™ÎˆLÜÈ›Ü™\‹\˜Y]\ÎˆNN\È˜XÚÙÜ›İ[™ˆÌˆZ[\Ü[ÈÛÛÜˆØMMNZ[\Ü[È›Û\Ú^™NˆLœÈ›Û]ÙZYÚˆLÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹]YËYš[\œÈ]Û‹š\ËXXİ]™HÈ˜XÚÙÜ›İ[™ˆÙMMMˆZ[\Ü[ÈÛÛÜˆÌLLHZ[\Ü[ÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹]YË[X™[ÈY[™ÎˆÈ›Ü™\‹\˜Y]\ÎˆNN\È˜XÚÙÜ›İ[™ˆÌÌÌÌÎÈÛÛÜˆØ™˜ÌÍÈ›Û\Ú^™NˆLÈ[™KZZYÚˆKŒÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹[›Ë\™\İ[ÈÈ\Ü^NˆÜšYÈ\İYKZ][\ÎˆÙ[\ÈØ\ˆLœÈY[™ÎˆÈ›Ü™\‹\˜Y]\ÎˆMÈ˜XÚÙÜ›İ[™ˆÌÈ^X[YÛˆÙ[\ÈBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹[›Ë\™\İ[È]ÛˆÈY[™Îˆ\MÈ›Ü™\‹\˜Y]\ÎˆÈ˜XÚÙÜ›İ[™ˆÙMMMˆZ[\Ü[ÈÛÛÜˆÌLLHZ[\Ü[È›Û\Ú^™NˆLœÈBYYXH
+Z[‹]ÚYˆÍ
+HÈ[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÛÛ\[š[ÛœÈ˜ÛÛ\[š[Û‹Y\ØÛİ™\K]ÛÛÈÈX^]ÚYˆÍŒÈHBš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ\[š[Û‹[X]KXØ\™×ÜÜ˜Z][YÈÈØš™Xİ\ÜÚ][ÛˆÙ[\ˆM	HZ[\Ü[ÈB‚‹ÊˆØ\™›\Ú[È\™HX]HÛÎÈ›ÈÛÜÜŞH\š[Y]\ˆÜˆ›ÜÚYİËˆ
+‹Âš[›ÙHÜ›Ûİ˜\\›Ûİ\›İY›\\ÚYHÂˆ›Ü™\ˆZ[\Ü[Âˆ›Ş\ÚYİÎˆ›Û™HZ[\Ü[Âˆİ][™NˆZ[\Ü[ÂŸBš[›ÙHÜ›Ûİ˜\\›Ûİ\›İY›Øİ\ËXØ\™Âˆš[\ˆ›Û™HZ[\Ü[ÂŸB‚‹Êˆš\œİ\[ˆÛ˜›Ø\™[™È\È\ÙˆHØ[YHX]H[Û›ØÚ›ÛYH^\šY[˜ÙKˆ
+‹Âš[›ÙH›Û˜›Ø\™[™Ë\YÙHÈZ[‹ZZYÚŒLšÈ˜XÚÙÜ›İ[™ˆÌZ[\Ü[ÈÛÛÜˆÙZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™Ë\Ú[ÈÚY›Z[ŠL	KMŒ
+NÈX^]ÚYMŒÈY[™ÎŒX^
+[ŠØY™KX\™XKZ[œÙ]X›İÛJJNÈX\™Ú[‹Z[›[™N˜]]ÎÈBš[›ÙH›Û˜›Ø\™[™Ë]Ü˜\ˆÈZ[‹ZZYÚœÈBš[›ÙH›Û˜›Ø\™[™ËXœ˜[™×Ø]˜]\ˆÈ˜XÚÙÜ›İ[™ˆÌÍLÍLÍÈZ[\Ü[È›Ü™\ŒZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÜ™Y]È˜XÚÙÜ›İ[™ˆÌˆZ[\Ü[È˜XÚÙÜ›İ[™Z[XYÙN››Û™HZ[\Ü[ÈÛÛÜˆÙMMMˆZ[\Ü[È›Ü™\ŒZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[È˜XÚÙ›ÜYš[\››Û™HZ[\Ü[È]ÙXšÚ]X˜XÚÙ›ÜYš[\››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÜ™Y]İ™ÈÈÛÛÜˆØMMNZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™Ë]Ù[ÛÛYHÈØ\ŒŒœÈBš[›ÙH›Û˜›Ø\™[™ËYØ[\HÈ\Ü^N˜›ØÚÎÈÚYŒL	NÈX^]ÚYLŒÈZYÚ˜Û[\
+š
+NÈX\™Ú[‹Z[›[™N˜]]ÎÈ˜XÚÙÜ›İ[™ˆÌÈ›Ü™\‹\˜Y]\ÎŒNÈİ™\™›İÎšY[ÈBš[›ÙH›Û˜›Ø\™[™ËYØ[\W×ÜÜ˜Z]ÈÜÚ][Û˜XœÛÛ]NÈ[œÙ]ŒÈ›Ü™\ŒZ[\Ü[È›Ü™\‹\˜Y]\ÎŒNZ[\Ü[È˜XÚÙÜ›İ[™ˆÌˆZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËYØ[\W×ÜÜ˜Z][YÈÈÚYŒL	NÈZYÚŒL	NÈØš™XİYš]˜Ûİ™\ÈØš™Xİ\ÜÚ][Û˜Ù[\ˆM	NÈBš[›ÙH›Û˜›Ø\™[™ËYØ[\W×ÜÜ˜Z]˜Y\ˆÈ˜XÚÙÜ›İ[™œ™Ø˜JŒLŠHZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËYØ[\W×Ùœ˜[YK[›ÙH›Û˜›Ø\™[™ËYØ[\W×ØØ\[ÛˆÈ\Ü^N››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËY^YXœ›İÈÈÛÛÜˆØMMNZ[\Ü[È›Û\Ú^™NŒL\È›Û]ÙZYÚLÈ]\‹\ÜXÚ[™ÎŒÈ^]˜[œÙ›Ü›N››Û™NÈBš[›ÙH›Û˜›Ø\™[™Ë]]HÈÛÛÜˆÙZ[\Ü[È›ÛY˜[Z[N˜\ŠKX\Y›Û\Ø[œÊHZ[\Ü[È›Û]ÙZYÚŒÈ]\‹\ÜXÚ[™Î‹KŒÍY[NÈBš[›ÙH›Û˜›Ø\™[™ËY\ØÜš\[ÛˆÈÛÛÜˆØMMNZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û‹XÛİ[ÈÛÛÜˆØMMNZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™Ë\İ]\ËYİÈ˜XÚÙÜ›İ[™ˆØMMNZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™Ë\š[X\HÈZ[‹ZZYÚÈ›Ü™\ŒZ[\Ü[È›Ü™\‹\˜Y]\ÎŒLZ[\Ü[È˜XÚÙÜ›İ[™ˆÙMMMˆZ[\Ü[È˜XÚÙÜ›İ[™Z[XYÙN››Û™HZ[\Ü[ÈÛÛÜˆÌLLHZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[È›Û]ÙZYÚLÈBš[›ÙH›Û˜›Ø\™[™Ë\š[X\Nšİ™\ˆÈš[\››Û™NÈ˜XÚÙÜ›İ[™ˆÙ™™ˆZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™Ë]ÛÜ™X\šÈÈÛÛÜˆÍÍÍÍÍÙZ[\Ü[È]\‹\ÜXÚ[™ÎŒÈ^]˜[œÙ›Ü›N››Û™NÈBš[›ÙH›Û˜›Ø\™[™Ë\XÚÙ\ˆÈX^]ÚYÈÚYŒL	NÈX\™Ú[‹Z[›[™N˜]]ÎÈBš[›ÙH›Û˜›Ø\™[™ËX˜XÚÈÈ˜XÚÙÜ›İ[™ˆÌˆZ[\Ü[È›Ü™\ŒZ[\Ü[ÈÛÛÜˆØÎXÎXÙZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËYÜšYÈÜšY][\]KXÛÛ[[œÎ›Z[›X^
+YœŠNÈX^]ÚYLŒÈÚYŒL	NÈX\™Ú[‹Z[›[™N˜]]ÎÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[ÛˆÈ›Ü™\ŒZ[\Ü[È›Ü™\‹\˜Y]\ÎŒMœZ[\Ü[È˜XÚÙÜ›İ[™ˆÌˆZ[\Ü[ÈÛÛÜˆÙZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Ûšİ™\ˆÈ˜[œÙ›Ü›N››Û™NÈ˜XÚÙÜ›İ[™ˆÌÌÌÌÈZ[\Ü[È›Ü™\ŒZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×Ú[XYÙHÈ\ÜXİ\˜][ÎŒKŒMNÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×ÜÚYHÈ˜XÚÙÜ›İ[™œ™Ø˜JŠHZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×Û˜[YHÈ›ÛY˜[Z[N˜\ŠKX\Y›Û\Ø[œÊHZ[\Ü[È›Û]ÙZYÚŒÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×ØYÙHÈÛÛÜˆÙÈ›Û\Ú^™NŒL\ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×Ü\œÛÛ˜[]HÈÛÛÜˆØXX˜NÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×ØXİ[ÛˆÈ˜XÚÙÜ›İ[™ˆÌÍLÍLÍÈZ[\Ü[È›Ü™\ŒZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[È˜XÚÙ›ÜYš[\››Û™HZ[\Ü[È]ÙXšÚ]X˜XÚÙ›ÜYš[\››Û™HZ[\Ü[ÈÛÛÜˆÙMMMˆZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×ØÛÜİÈÛÛÜˆØMMNZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×ØÛÜİİ™ÈÈÛÛÜˆØMMNZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×Ù˜[˜XÚË[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û‹\ÚÙ[]ÛˆÈ˜XÚÙÜ›İ[™ˆÌÌÌÌÈZ[\Ü[È›Ü™\ŒZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×ÛØY[™ÈÈ˜XÚÙÜ›İ[™œ™Ø˜JMJHZ[\Ü[È˜XÚÙ›ÜYš[\››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËXÛÛ\[š[Û—×ÛØY[™Î˜Y\ˆÈ›Ü™\‹XÛÛÜˆÍÍÍÍÍÙÈ›Ü™\‹]ÜXÛÛÜˆÙMMMÈ[š[X][Û››Û™HZ[\Ü[ÈBš[›ÙH›Û˜›Ø\™[™ËY[\HÈÛÛÜˆØMMNZ[\Ü[ÈBYYXH
+Z[‹]ÚYÍ
+HÂˆ[›ÙH›Û˜›Ø\™[™Ë]Ù[ÛÛYHÈ\Ü^N™ÜšYÈÜšY][\]KXÛÛ[[œÎ›Z[›X^
+YœŠHZ[›X^
+YœŠNÈ[YÛ‹Z][\Î˜Ù[\ÈØ\ÈBˆ[›ÙH›Û˜›Ø\™[™ËYØ[\HÈÜšYXÛÛ[[ŒNÈÜšY\›İÎŒHÈÜ[ˆÎÈZYÚ›Z[ŠšM
+NÈX^]ÚYÈBˆ[›ÙH›Û˜›Ø\™[™Ë]Ù[ÛÛYW×ØÛÜK[›ÙH›Û˜›Ø\™[™Ë]Ù[ÛÛYW×Ù›Ûİ\ˆÈÜšYXÛÛ[[ŒÈBˆ[›ÙH›Û˜›Ø\™[™Ë]Ù[ÛÛYW×ØÛÜHÈ[YÛ‹\Ù[™[™ÈBˆ[›ÙH›Û˜›Ø\™[™Ë]Ù[ÛÛYW×Ù›Ûİ\ˆÈ[YÛ‹\Ù[œİ\ÈBˆ[›ÙH›Û˜›Ø\™[™ËYÜšYÈÜšY][\]KXÛÛ[[œÎ›Z[›X^
+YœŠNÈBŸB‚‹ÊˆYZ[ˆ]][XØ][ÛˆÚ]Èİ]ÚYH\^[İ]ÛÈ]™XÙZ]™\ÈHØ[YH[]H^XÚ]Kˆ
+‹Âš[›ÙH˜YZ[‹[ÙÚ[‹\ØÜ™Y[ˆÈ˜XÚÙÜ›İ[™ˆÌZ[\Ü[ÈÛÛÜˆÙZ[\Ü[ÈBš[›ÙH˜YZ[‹[ÙÚ[‹\ØÜ™Y[ˆˆ]ˆÈ˜XÚÙÜ›İ[™ˆÌˆZ[\Ü[È˜XÚÙÜ›İ[™Z[XYÙN››Û™HZ[\Ü[È›Ü™\ŒZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[È˜XÚÙ›ÜYš[\››Û™HZ[\Ü[È]ÙXšÚ]X˜XÚÙ›ÜYš[\››Û™HZ[\Ü[ÈBš[›ÙH˜YZ[‹[ÙÚ[‹\ØÜ™Y[ˆ[œ]È˜XÚÙÜ›İ[™ˆÌÌÌÌÈZ[\Ü[È›Ü™\ŒZ[\Ü[ÈÛÛÜˆÙZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[ÈBš[›ÙH˜YZ[‹[ÙÚ[‹\ØÜ™Y[ˆ[œ]™›Øİ\ÈÈİ][™NŒ\ÛÛYÍÍÍÍÍÙZ[\Ü[Èİ][™K[Ù™œÙ]Œ\ÈBš[›ÙH˜YZ[‹[ÙÚ[‹\ØÜ™Y[ˆ]ÛˆÈ˜XÚÙÜ›İ[™ˆÙMMMˆZ[\Ü[È˜XÚÙÜ›İ[™Z[XYÙN››Û™HZ[\Ü[ÈÛÛÜˆÌLLHZ[\Ü[È›Ü™\ŒZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[ÈB‚‹Êˆ\ÙÜ˜\H\ÜÎˆÙ[[˜ÙKXØ\ÙHX™[È[™™\İ˜Z[™YÙZYÚÈ›İYÚİ]H\ˆ
+‹Âš[›ÙHÜ›Ûİ˜\\›ÛİØÛ\ÜßH\\˜Ø\ÙH—HÂˆ^]˜[œÙ›Ü›Nˆ›Û™HZ[\Ü[Âˆ]\‹\ÜXÚ[™ÎˆZ[\Ü[ÂŸBš[›ÙHÜ›Ûİ˜\\›ÛİØÛ\ÜßH™›ÛX›Û—Kš[›ÙHÜ›Ûİ˜\\›ÛİØÛ\ÜßH™›ÛY^˜X›Û—Kš[›ÙHÜ›Ûİ˜\\›ÛİØÛ\ÜßH™›ÛX›XÚÈ—HÂˆ›Û]ÙZYÚˆŒZ[\Ü[ÂŸBš[›ÙHÜ›Ûİ˜\\›Ûİ\›İY^YXœ›İÈÂˆÛÛÜˆØMMNZ[\Ü[Âˆ›Û\Ú^™NˆLœZ[\Ü[Âˆ›Û]ÙZYÚˆLZ[\Ü[Âˆ]\‹\ÜXÚ[™ÎˆZ[\Ü[Âˆ[™KZZYÚˆKZ[\Ü[Âˆ^]˜[œÙ›Ü›Nˆ›Û™HZ[\Ü[ÂŸB‚‹ÊˆØ\™È\™HX]Hİ\™˜XÙ\ÎÈØY[™È[™İ™\ˆ™X]Y[Èİ^H]ZY]ˆ
+‹Âš[›ÙH˜\\›ÛİÙ]K\ÛİH˜Ø\™—K[›ÙH˜\\›Ûİ™Û\ÜËXØ\™È˜XÚÙÜ›İ[™ˆÌˆZ[\Ü[È˜XÚÙÜ›İ[™Z[XYÙN››Û™HZ[\Ü[È›Ü™\ŒZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[È˜XÚÙ›ÜYš[\››Û™HZ[\Ü[È]ÙXšÚ]X˜XÚÙ›ÜYš[\››Û™HZ[\Ü[ÈBš[›ÙH˜\\›Ûİ˜[š[X]K\[ÙK[›ÙH˜\\›Ûİ˜[š[X]K\Ü[‹[›ÙH˜\\›Ûİ˜[š[X]K\[™Ë[›ÙH˜\\›Ûİ˜[š[X]KX›İ[˜ÙHÈ[š[X][Û››Û™HZ[\Ü[ÈBš[›ÙH˜\\›Ûİ˜[œÚ][Û‹X[È˜[œÚ][Û‹\›Ü\N˜ÛÛÜ‹˜XÚÙÜ›İ[™XÛÛÜ‹›Ü™\‹XÛÛÜ‹ÜXÚ]K˜[œÙ›Ü›HZ[\Ü[È˜[œÚ][Û‹Y\˜][ÛŒMŒ\ÈZ[\Ü[ÈB‚‹ÊˆÛÛ™\œØ][Ûˆ[™[™[ÜHXY\œÈÙ\™HYØXŞH[YÛ\ÜÈİ\™˜XÙ\Ëˆ
+‹Âš[›ÙHÜ›Ûİ˜\\›Ûİ˜ÛÛ™\œØ][Û‹\YÙHˆXY\‹š[›ÙHÜ›Ûİ˜\\›ÛİœYÙKZ[™[ÜHˆXY\ˆÂˆ˜XÚÙÜ›İ[™ˆÌZ[\Ü[Âˆ˜XÚÙÜ›İ[™XÛÛÜˆÌZ[\Ü[Âˆ˜XÚÙÜ›İ[™Z[XYÙNˆ›Û™HZ[\Ü[Âˆ›Ü™\‹XÛÛÜˆÌÌÌÌÈZ[\Ü[Âˆ›Ş\ÚYİÎˆ›Û™HZ[\Ü[Âˆ]ÙXšÚ]X˜XÚÙ›ÜYš[\ˆ›Û™HZ[\Ü[Âˆ˜XÚÙ›ÜYš[\ˆ›Û™HZ[\Ü[ÂŸB‹˜\\›ÛİœÚÜY›\Ú[X™[È˜XÚÙÜ›İ[™ˆÌÍLÍLÍÈZ[\Ü[ÈÛÛÜˆÙMMMˆZ[\Ü[È›Ü™\ŒZ[\Ü[È›Ş\ÚYİÎ››Û™HZ[\Ü[È^]˜[œÙ›Ü›N››Û™HZ[\Ü[È]\‹\ÜXÚ[™ÎŒZ[\Ü[ÈBYYXH
+X^]ÚYˆ
+HÂˆ˜\\›ÛİØÛ\ÜÊH^VÎ\H—K˜\\›ÛİØÛ\ÜÊH^VÌLH—HÈ›Û\Ú^™NŒL\Z[\Ü[È[™KZZYÚŒKZ[\Ü[ÈBŸB‚‹ÊˆÜ™Y]È˜[[˜ÙH[X™\ˆ[š\š]Y[ˆÛ›ÜÙHXY[™È[NÈÙY\]™]]˜[ˆ
+‹Âš[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÜ™Y]ÈHÂˆÛÛÜˆÙZ[\Ü[Âˆ]ÙXšÚ]]^Yš[XÛÛÜˆÙZ[\Ü[Âˆ˜XÚÙÜ›İ[™ˆ›Û™HZ[\Ü[Âˆ˜XÚÙÜ›İ[™Z[XYÙNˆ›Û™HZ[\Ü[Âˆ^\ÚYİÎˆ›Û™HZ[\Ü[ÂŸBš[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÜ™Y]ÈXY\ˆİ™Ëš[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÜ™Y]È^^Y[İËMš[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÜ™Y]È^X[X™\‹LŒš[›ÙHÜ›Ûİ˜\\›ÛİœYÙK\[œÈ^^Y[İËMÂˆÛÛÜˆØÎXÎXÙZ[\Ü[Âˆš[ˆØÎXÎXÙZ[\Ü[ÂŸBš[›ÙHÜ›Ûİ˜\\›ÛİœYÙKXÜ™Y]È™š[^Y[İËMš[›ÙHÜ›Ûİ˜\\›ÛİœYÙK\[œÈ™š[^Y[İËMÂˆš[ˆØÎXÎXÙZ[\Ü[ÂŸB‚‹ÊˆÙY\Hš]™K]Xˆ˜]šYØ][ÛˆÜš^›Û[]]™\HšY]ÜÜÚYˆ
+‹Âš[›ÙHÜ›Ûİ˜\\›Ûİ˜\]X‹X˜\—×Ú[›™\ˆÂˆ\Ü^Nˆ›^Z[\Ü[ÂˆÚYˆL	NÂˆX^]ÚYˆÌÂˆZYÚˆÌœÂˆ[YÛ‹Z][\ÎˆÙ[\Âˆ\İYKXÛÛ[ˆÜXÙKX™]ÙY[ÂˆØ\ˆNÂˆX\™Ú[ˆ]]ÎÂŸBš[›ÙHÜ›Ûİ˜\\›Ûİ˜\]X‹Z][HÂˆ\Ü^NˆÜšYZ[\Ü[Âˆ›^ˆœÂˆÚYˆœZ[\Ü[ÂˆZYÚˆœZ[\Ü[ÂˆXÙKZ][\ÎˆÙ[\Âˆ^YXÛÜ˜][Ûˆ›Û™NÂŸBš[›ÙHÜ›Ûİ˜\\›Ûİ˜\]X‹Z][W×ÚXÛÛ‹š[›ÙHÜ›Ûİ˜\\›Ûİœ›Ùš[KX]˜]\‹š[›ÙHÜ›Ûİ˜\\›Ûİœ›Ùš[KX]˜]\ˆˆ[YËš[›ÙHÜ›Ûİ˜\\›Ûİœ›Ùš[KX]˜]\ˆˆİ™ÈÂˆ\Ü^Nˆ›ØÚÎÂˆÚYˆŒÜÂˆZYÚˆŒÜÂˆØš™XİYš]ˆÛİ™\ÂŸBš[›ÙHÜ›Ûİ˜\\›Ûİœ›Ùš[KX]˜]\ˆÈİ™\™›İÎˆY[È›Ü™\ˆÈ›Ü™\‹\˜Y]\ÎˆL	NÈ˜XÚÙÜ›İ[™ˆ˜[œÜ\™[ÈBYYXH
+Z[‹]ÚYˆÍ
+HÂˆ[›ÙHÜ›Ûİ˜\\›Ûİ˜\]X‹X˜\—×Ú[›™\ˆÈ\Ü^Nˆ›^Z[\Ü[ÈBŸB‚‹ÊˆHİ™\›\[™ÈØ\™\ÛÜšÈ]\İ™]™\ˆİX[\Èœ›ÛH]È\™[Ø\™]Û‹ˆ
+‹Âš[›ÙHÜ›Ûİ˜\\›Ûİ\›İY˜[‹XØ\™ˆ
+ˆÈÚ[\‹Y]™[Îˆ›Û™HZ[\Ü[ÈB

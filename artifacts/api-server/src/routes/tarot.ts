@@ -24,6 +24,8 @@ router.post("/reading", async (req, res) => {
     birthDate?: string;
   };
 
+  if (companionId !== "vivienne-sterling") { res.status(404).json({ error: "Companion not found" }); return; }
+
   if (!companionId || !topic) {
     res.status(400).json({ error: "companionId and topic are required" });
     return;
@@ -111,9 +113,8 @@ router.get("/history", async (req, res) => {
   const userId = req.dbUserId!;
   const { companionId, limit = "10" } = req.query as { companionId?: string; limit?: string };
 
-  const where = companionId
-    ? and(eq(tarotReadingsTable.userId, userId), eq(tarotReadingsTable.companionId, companionId))
-    : eq(tarotReadingsTable.userId, userId);
+  if (companionId && companionId !== "vivienne-sterling") { res.status(404).json({ error: "Companion not found" }); return; }
+  const where = and(eq(tarotReadingsTable.userId, userId), eq(tarotReadingsTable.companionId, "vivienne-sterling"));
 
   const readings = await db
     .select()

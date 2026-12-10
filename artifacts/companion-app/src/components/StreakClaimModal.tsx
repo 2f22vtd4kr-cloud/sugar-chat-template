@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
-import { Zap, X, Gift } from "lucide-react";
+import { Zap, X, Gift, Flame, AlertCircle, CheckCircle2, Star } from "lucide-react";
 
 interface WeekDay {
   dayOffset: number;
@@ -92,20 +92,16 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[200] flex items-end justify-center sm:items-center"
-      style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(0,0,0,0.82)", backdropFilter: "none" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <motion.div
-        initial={{ y: 80, opacity: 0, scale: 0.95 }}
-        animate={{ y: 0, opacity: 1, scale: 1 }}
-        exit={{ y: 80, opacity: 0, scale: 0.95 }}
-        transition={{ type: "spring", stiffness: 340, damping: 30 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ y: 8, opacity: 0 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-sm mx-4 mb-4 sm:mb-0 rounded-3xl overflow-hidden"
-        style={{
-          background: "linear-gradient(180deg, #1a0508 0%, #0d0305 100%)",
-          border: "1px solid rgba(225,29,72,0.25)",
-          boxShadow: "0 -4px 60px rgba(225,29,72,0.2), 0 40px 80px rgba(0,0,0,0.6)",
-        }}
+        style={{ background: "#242426", border: "0", boxShadow: "none" }}
       >
         {/* Dismiss button */}
         <button
@@ -115,19 +111,12 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
           <X className="w-4 h-4 text-white/60" />
         </button>
 
-        {/* Glow bar at top */}
-        <div className="h-1 w-full" style={{ background: "linear-gradient(90deg, transparent, hsl(348 76% 49%), hsl(330 80% 55%), transparent)" }} />
+        <div className="h-px w-full" style={{ background: "#38383b" }} />
 
         <div className="p-5 space-y-5">
           {/* Header */}
           <div className="text-center space-y-1 pr-6">
-            <motion.div
-              animate={{ rotate: [-5, 5, -5], scale: [1, 1.12, 1] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="text-4xl mx-auto w-fit"
-            >
-              🔥
-            </motion.div>
+            <Flame size={24} strokeWidth={1.5} className="mx-auto text-muted-foreground" />
             <h2 className="font-serif font-bold text-xl text-white mt-2">
               {t("streak.modal_title")}
             </h2>
@@ -141,13 +130,13 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
           {/* Streak reset notice */}
           {wasReset && (
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               className="flex items-center gap-2 px-3 py-2 rounded-xl"
-              style={{ background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.25)" }}
+              style={{ background: "#303033", border: "0" }}
             >
-              <span className="text-base flex-shrink-0">💔</span>
-              <p className="text-[11px] text-yellow-300/80 leading-snug">
+              <AlertCircle size={16} strokeWidth={1.5} className="flex-shrink-0 text-muted-foreground" />
+              <p className="text-[11px] text-muted-foreground leading-snug">
                 {t("streak.broken_reset", { count: streak.streakDays })}
               </p>
             </motion.div>
@@ -158,10 +147,12 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
             {/* Connecting line */}
             <div className="absolute top-5 left-5 right-5 h-0.5" style={{ background: "rgba(255,255,255,0.1)" }}>
               <div
-                className="h-full transition-all duration-500"
+                className="absolute inset-y-0 left-0 h-full"
                 style={{
-                  width: `${(schedule.filter(d => d.claimed || d.isToday).length / 7) * 100}%`,
-                  background: "linear-gradient(90deg, hsl(348 76% 49%), hsl(330 80% 55%))",
+                  width: "100%",
+                  transform: `scaleX(${schedule.filter(d => d.claimed || d.isToday).length / 7})`,
+                  transformOrigin: "left center",
+                  background: "#a4a4a8",
                 }}
               />
             </div>
@@ -174,45 +165,20 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
 
                 return (
                   <div key={i} className="flex flex-col items-center gap-1.5">
-                    <motion.div
-                      initial={{ scale: 0.8 }}
-                      animate={{
-                        scale: isCurrent ? [1, 1.1, 1] : 1,
-                      }}
-                      transition={isCurrent ? { duration: 1.5, repeat: Infinity, ease: "easeInOut" } : {}}
-                      className="relative w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold"
-                      style={{
-                        background: isClaimed
-                          ? "linear-gradient(135deg, hsl(348 76% 49%), hsl(330 80% 42%))"
-                          : isCurrent
-                            ? day.isBonusDay
-                              ? "linear-gradient(135deg, #F59E0B, #EF4444)"
-                              : "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))"
-                            : "rgba(255,255,255,0.06)",
-                        border: isCurrent ? `2px solid ${day.isBonusDay ? "#FCD34D" : "hsl(348 76% 65%)"}` : "2px solid rgba(255,255,255,0.08)",
-                        boxShadow: isCurrent ? `0 0 16px ${day.isBonusDay ? "rgba(245,158,11,0.5)" : "rgba(225,29,72,0.5)"}` : "none",
-                        opacity: isFuture ? 0.45 : 1,
-                      }}
+                    <div
+                      className="relative w-10 h-10 rounded-lg flex items-center justify-center text-xs font-medium"
+                      style={{ background: isClaimed || isCurrent ? "#e4e4e6" : "#353537", color: isClaimed || isCurrent ? "#111" : "#a4a4a8", border: "0", boxShadow: "none", opacity: isFuture ? 0.55 : 1 }}
                     >
                       {isClaimed ? (
-                        <span className="text-white text-lg">✓</span>
+                        <CheckCircle2 size={17} strokeWidth={1.5} />
                       ) : (
-                        <span className={isFuture ? "text-white/40" : day.isBonusDay ? "text-yellow-300" : "text-white"}>
-                          {day.credits}
-                        </span>
+                        <span>{day.credits}</span>
                       )}
-                      {isCurrent && !claimed && (
-                        <motion.div
-                          className="absolute inset-[-3px] rounded-full border-2 border-primary/50"
-                          animate={{ scale: [1, 1.25, 1], opacity: [0.8, 0, 0.8] }}
-                          transition={{ duration: 1.5, repeat: Infinity }}
-                        />
-                      )}
-                    </motion.div>
+                    </div>
 
                     <div className="text-center">
-                      <div className={`text-[9px] font-bold ${isCurrent ? (day.isBonusDay ? "text-yellow-400" : "text-primary") : isClaimed ? "text-white/60" : "text-white/25"}`}>
-                        {day.isBonusDay ? "⭐" : <Zap className="w-2 h-2 mx-auto" />}
+                      <div className="text-[9px] text-muted-foreground">
+                        {day.isBonusDay ? <Star size={11} className="mx-auto" strokeWidth={1.5} /> : <Zap className="w-2 h-2 mx-auto" strokeWidth={1.5} />}
                       </div>
                       <div className={`text-[9px] leading-tight ${isCurrent ? "text-white/80" : "text-white/30"}`}>
                         {t("streak.day_n", { n: day.dayOffset })}
@@ -233,7 +199,7 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
                 exit={{ scale: 0, opacity: 0 }}
                 className="text-center space-y-1"
               >
-                <p className="text-3xl">🎉</p>
+                <CheckCircle2 size={26} className="mx-auto text-muted-foreground" strokeWidth={1.5} />
                 <p className="font-serif font-bold text-white">{t("streak.claimed_success", { count: streak.nextRewardCredits })}</p>
               </motion.div>
             )}
@@ -246,18 +212,18 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
               className="flex items-center gap-2 px-3 py-2 rounded-xl"
-              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ background: "#303033", border: "0" }}
             >
-              <span className="text-lg">{streak.nextMilestone.emoji}</span>
+              {streak.nextMilestone.hasGift ? <Gift size={16} strokeWidth={1.5} className="text-muted-foreground" /> : <Star size={16} strokeWidth={1.5} className="text-muted-foreground" />}
               <div className="flex-1">
-                <p className="text-[11px] text-white/40 uppercase tracking-wider">{t("streak.next_milestone")}</p>
+                <p className="text-[11px] text-muted-foreground">{t("streak.next_milestone")}</p>
                 <p className="text-xs text-white/70 font-medium">
                   {streak.nextMilestone.label} — {t("streak.days_left", { count: streak.nextMilestone.daysLeft })}
-                  {streak.nextMilestone.hasGift && <span className="ml-1 text-primary">🎁</span>}
+                  {streak.nextMilestone.hasGift && <Gift size={12} className="inline ml-1" strokeWidth={1.5} />}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs font-bold" style={{ color: "hsl(348 76% 65%)" }}>+{streak.nextMilestone.creditsBonus} cr</p>
+                <p className="text-xs font-medium text-muted-foreground">+{streak.nextMilestone.creditsBonus} credits</p>
               </div>
             </motion.div>
           )}
@@ -265,29 +231,21 @@ export function StreakClaimModal({ onClose, onClaimed }: StreakClaimModalProps) 
           {/* Claim button */}
           {!claimed && (
             <motion.button
-              whileTap={{ scale: 0.97 }}
+              whileTap={{ scale: 0.98 }}
               onClick={handleClaim}
               disabled={claiming || !streak.canClaimToday}
-              className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-2 transition-all"
-              style={{
-                background: isSpecial
-                  ? "linear-gradient(135deg, #F59E0B, #EF4444)"
-                  : "linear-gradient(135deg, hsl(348 76% 49%), hsl(330 80% 42%))",
-                boxShadow: isSpecial
-                  ? "0 0 30px rgba(245,158,11,0.4), 0 4px 16px rgba(0,0,0,0.4)"
-                  : "0 0 30px rgba(225,29,72,0.4), 0 4px 16px rgba(0,0,0,0.4)",
-                opacity: (!streak.canClaimToday || claiming) ? 0.6 : 1,
-              }}
+              className="w-full py-3 rounded-lg font-medium text-base text-[#111] flex items-center justify-center gap-2 transition-colors"
+              style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none", opacity: (!streak.canClaimToday || claiming) ? 0.6 : 1 }}
             >
               {claiming ? (
-                <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                <div className="w-2 h-2 rounded-full bg-[#77777d]" />
               ) : !streak.canClaimToday ? (
                 <>{t("streak.already_claimed")}</>
               ) : (
                 <>
-                  {isSpecial && <span className="text-lg">⭐</span>}
+                  {isSpecial && <Star size={16} strokeWidth={1.5} />}
                   {t("streak.claim", { count: streak.nextRewardCredits })}
-                  {isSpecial && <span className="text-xs opacity-80">{streak.isMonthlyBonus ? t("streak.monthly_bonus") : t("streak.weekly_bonus")}</span>}
+                  {isSpecial && <span className="text-xs opacity-70">{streak.isMonthlyBonus ? t("streak.monthly_bonus") : t("streak.weekly_bonus")}</span>}
                 </>
               )}
             </motion.button>

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Star, Check, Sparkles, Crown } from "lucide-react";
+import { Star, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useToast } from "@/hooks/use-toast";
@@ -47,7 +47,7 @@ export default function Plans() {
         tg.openInvoice(invoiceLink, (status: string) => {
           if (status === "paid") {
             haptic("heavy");
-            toast({ title: "Subscription activated! ⭐", description: "Your plan is now active." });
+            toast({ title: "Subscription activated", description: "Your plan is now active" });
             setTimeout(() => refetch(), 2000);
           } else if (status === "cancelled") {
             toast({ title: t("credits.cancelled", "Cancelled") });
@@ -77,26 +77,13 @@ export default function Plans() {
   return (
     <AppLayout>
       <div className="page-plans p-4 pt-8 space-y-6 pb-8">
-        <motion.header
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-1 text-center"
-        >
-          <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-3 shadow-xl border border-white/20"
-            style={{ background: "linear-gradient(135deg, #7861a8, #d3a16d)" }}>
-            <Crown className="w-7 h-7 text-white" />
-          </div>
-          <h1 className="text-3xl font-serif text-gradient-red">{t("plans.title")}</h1>
-          
-        </motion.header>
-
         {/* Active sub */}
         {!subLoading && activeSub && (
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }}>
             <div className="rounded-2xl p-4 text-center space-y-1"
-              style={{ background: "linear-gradient(125deg, rgba(108,150,155,.18), rgba(116,85,153,.16), rgba(215,177,112,.12))", border: "1px solid rgba(190,170,220,.25)" }}>
+              style={{ background: "#242426", border: "0", boxShadow: "none" }}>
               <p className="text-xs text-primary uppercase tracking-widest font-medium">{t("plans.active_plan")}</p>
-              <p className="font-serif text-xl font-bold text-foreground">{activeSub.plan?.label}</p>
+              <p className="font-sans text-xl font-semibold text-foreground">{activeSub.plan?.label}</p>
               <p className="text-xs text-muted-foreground">
                 {t("plans.expires")} {format(new Date(activeSub.expiresAt), "MMM d, yyyy")}
               </p>
@@ -110,32 +97,25 @@ export default function Plans() {
             Array(2).fill(0).map((_, i) => <Skeleton key={i} className="h-52 w-full rounded-2xl bg-card/50" />)
           ) : (
             plans?.map((plan, i) => {
-              const isMonthly = plan.id === "monthly";
               const isActive = activeSub?.planId === plan.id;
-              const accentColor = isMonthly ? "#d7b5ef" : "#8fd6c7";
+              const accentColor = "#bfc0c4";
               return (
                 <motion.div
                   key={plan.id}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ delay: 0.15 + i * 0.1 }}
                 >
-                  <Card className="glass-card rounded-2xl overflow-hidden border-0 relative"
-                    style={{ border: "1px solid " + accentColor + "55", background: isMonthly ? "linear-gradient(145deg, rgba(113,82,151,.18), rgba(255,255,255,.025))" : "linear-gradient(145deg, rgba(70,139,132,.16), rgba(255,255,255,.025))", boxShadow: "0 16px 34px rgba(0,0,0,.16)" }}>
-                    {isMonthly && (
-                      <div className="absolute top-3 right-3 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full"
-                        style={{ background: "linear-gradient(135deg, #8063aa, #c08bb0)" }}>
-                        <Sparkles className="w-3 h-3" /> {t("plans.most_popular")}
-                      </div>
-                    )}
+                  <Card className="rounded-2xl overflow-hidden border-0 relative"
+                    style={{ border: "0", background: "#242426", boxShadow: "none" }}>
                     <CardContent className="p-5 space-y-4">
                       <div>
-                        <h3 className="font-serif text-xl font-bold">{plan.label}</h3>
+                        <h3 className="font-sans text-xl font-semibold">{plan.label}</h3>
                         <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>
                       </div>
                       <div className="flex items-baseline gap-1">
-                        <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                        <span className="text-3xl font-bold font-serif">{plan.stars}</span>
+                        <Star className="w-5 h-5 text-[#a4a4a8]" strokeWidth={1.5} />
+                        <span className="text-3xl font-semibold font-sans">{plan.stars}</span>
                         <span className="text-muted-foreground text-sm">
                           {plan.id === "weekly" ? t("plans.per_week") : t("plans.per_month")}
                         </span>
@@ -151,11 +131,11 @@ export default function Plans() {
                       <Button
                         onClick={() => handleSubscribe(plan.id)}
                         disabled={loading !== null || isActive}
-                        className="morph-press w-full h-11 rounded-xl font-semibold text-base gap-2"
-                        style={{ background: isMonthly ? "linear-gradient(135deg, #8063aa, #c08bb0)" : "rgba(90,160,150,.15)", color: isMonthly ? "#fff" : "#9de0d2", border: "1px solid " + accentColor + "66", boxShadow: isMonthly ? "0 12px 24px rgba(128,99,170,.18)" : "none" }}
+                        className="w-full h-11 rounded-lg font-medium text-base gap-2"
+                        style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none" }}
                       >
                         {loading === plan.id ? (
-                          <span className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />
+                          <span className="w-2 h-2 rounded-full bg-[#a4a4a8]" />
                         ) : isActive ? (
                           <><Check className="w-4 h-4" /> {t("plans.active_plan")}</>
                         ) : (

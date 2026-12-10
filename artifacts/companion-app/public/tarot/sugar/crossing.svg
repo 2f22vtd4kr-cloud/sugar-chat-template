@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Original SUGAR tarot scene: The Crossing">
+<rect width="600" height="800" fill="#121b45"/>
+<rect x="24" y="24" width="552" height="752" rx="18" fill="#f3ecd9"/>
+<rect x="40" y="40" width="520" height="720" rx="11" fill="#ec5d43"/>
+<path d="M56 90H544M56 710H544" stroke="#f3ecd9" stroke-width="5" opacity=".8"/>
+<path d="M70 60l18 20-18 20-18-20ZM530 60l18 20-18 20-18-20ZM70 700l18 20-18 20-18-20ZM530 700l18 20-18 20-18-20Z" fill="#edb42e"/>
+<path d="M40 230Q175 130 300 230Q425 130 560 230V740H40Z" fill="#ec5d43"/><path d="M0 575Q150 500 300 580Q450 655 600 570V800H0Z" fill="#1e9caa"/><path d="M70 740Q170 570 280 545Q385 520 520 740" fill="none" stroke="#f3ecd9" stroke-width="30"/><circle cx="300" cy="255" r="90" fill="#edb42e"/><g transform="translate(165 520)"><circle cx="0" cy="-55" r="25" fill="#f3ecd9"/><path d="M-38 60Q-45-5 0-12Q45-5 38 60Z" fill="#121b45"/><path d="M-25 5L-70 50M20 5L62 48" stroke="#121b45" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(435 520)"><circle cx="0" cy="-55" r="25" fill="#f3ecd9"/><path d="M-38 60Q-45-5 0-12Q45-5 38 60Z" fill="#edb42e"/><path d="M-25 5L-70 50M20 5L62 48" stroke="#121b45" stroke-width="16" stroke-linecap="round"/></g><path d="M165 495Q300 380 435 495" fill="none" stroke="#f3ecd9" stroke-width="9" stroke-dasharray="13 17"/>
+<path d="M56 90H544M56 710H544" stroke="#f3ecd9" stroke-width="5" opacity=".85"/>
+</svg>

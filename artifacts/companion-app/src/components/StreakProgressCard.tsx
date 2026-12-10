@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Flame, Gift, CheckCircle2 } from "lucide-react";
+import { Flame, Gift, CheckCircle2, Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
 
@@ -64,31 +64,30 @@ export function StreakProgressCard() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ delay: 0.18 }}
     >
-      <Card className="glass-card rounded-2xl overflow-hidden border-0">
+      <Card className="rounded-2xl overflow-hidden border-0" style={{ background: "#242426", boxShadow: "none" }}>
         <CardContent className="p-4 space-y-4">
           {/* Header row */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Flame className="w-4 h-4 text-primary" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
+              <p className="text-xs font-medium text-[#a4a4a8]">
                 {t("streak.progress_title")}
               </p>
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full"
-              style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.14)" }}>
-              <span className="text-base">🔥</span>
-              <span className="font-bold text-sm text-white">{streak.streakDays}</span>
-              <span className="text-[11px] text-white/40">{t("streak.days_unit")}</span>
+              style={{ background: "#353537", border: "0", boxShadow: "none" }}>
+              <span className="font-medium text-sm text-foreground">{streak.streakDays}</span>
+              <span className="text-xs text-[#a4a4a8]">{t("streak.days_unit")}</span>
             </div>
           </div>
 
           {/* 7-day weekly cycle dots */}
           <div>
-            <p className="text-[11px] text-white/40 mb-2">{t("streak.this_week")}</p>
+            <p className="text-xs text-[#a4a4a8] mb-2">{t("streak.this_week")}</p>
             <div className="flex justify-between items-end gap-1">
               {schedule.map((day, i) => {
                 const isClaimed = day.claimed;
@@ -97,7 +96,7 @@ export function StreakProgressCard() {
 
                 return (
                   <div key={i} className="flex flex-col items-center gap-1 flex-1">
-                    <span className="text-[9px] font-medium"
+                    <span className="text-[11px] font-medium"
                       style={{ color: isClaimed ? "#d4d4d8" : isCurrent ? "white" : "rgba(255,255,255,0.2)" }}>
                       +{day.credits}
                     </span>
@@ -105,15 +104,15 @@ export function StreakProgressCard() {
                       className="w-full h-2 rounded-full"
                       style={{
                         background: isClaimed
-                          ? "linear-gradient(90deg, #a1a1aa, #52525b)"
+                          ? "#a4a4a8"
                           : isCurrent
-                            ? day.isBonusDay ? "linear-gradient(90deg, #a1a1aa, #52525b)" : "rgba(255,255,255,0.35)"
+                            ? day.isBonusDay ? "#a4a4a8" : "rgba(255,255,255,0.35)"
                             : "rgba(255,255,255,0.07)",
                         boxShadow: "none",
                         border: isCurrent ? "1px solid rgba(255,255,255,0.28)" : "none",
                       }}
                     />
-                    <span className="text-[8px] text-white/25">{day.isBonusDay ? "⭐" : day.dayOffset}</span>
+                    <span className="text-[11px] text-[#a4a4a8]">{day.isBonusDay ? <Star size={10} strokeWidth={1.5} /> : day.dayOffset}</span>
                   </div>
                 );
               })}
@@ -124,27 +123,21 @@ export function StreakProgressCard() {
           {streak.nextMilestone && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <p className="text-[11px] text-white/40">{t("streak.next_milestone")}</p>
+                <p className="text-xs text-[#a4a4a8]">{t("streak.next_milestone")}</p>
                 <div className="flex items-center gap-1">
-                  <span className="text-sm">{streak.nextMilestone.emoji}</span>
-                  <span className="text-xs font-bold text-white/70">{streak.nextMilestone.label}</span>
+                  {streak.nextMilestone.hasGift ? <Gift size={14} strokeWidth={1.5} className="text-muted-foreground" /> : <Star size={14} strokeWidth={1.5} className="text-muted-foreground" />}
+                  <span className="text-xs font-bold text-[#e4e4e6]">{streak.nextMilestone.label}</span>
                 </div>
               </div>
               <div className="relative h-2 rounded-full overflow-hidden"
-                style={{ background: "rgba(255,255,255,0.06)" }}>
-                <motion.div
-                  className="absolute inset-y-0 left-0 rounded-full"
-                  style={{ background: "linear-gradient(90deg, #a1a1aa, #52525b)" }}
-                  initial={{ width: 0 }}
-                  animate={{ width: `${progressPct}%` }}
-                  transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-                />
+                style={{ background: "#303033" }}>
+                <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${progressPct}%`, background: "#bfc0c4" }} />
               </div>
-              <div className="flex justify-between text-[10px] text-white/30">
+              <div className="flex justify-between text-[11px] text-[#a4a4a8]">
                 <span>{streak.streakDays} {t("streak.days_unit")}</span>
                 <span>
                   {streak.nextMilestone.daysLeft} {t("streak.days_away")}
-                  {streak.nextMilestone.hasGift && <span className="ml-1">🎁</span>}
+                  {streak.nextMilestone.hasGift && <Gift size={12} className="inline ml-1" strokeWidth={1.5} />}
                 </span>
               </div>
             </div>
@@ -152,7 +145,7 @@ export function StreakProgressCard() {
 
           {/* Milestone checklist */}
           <div>
-            <p className="text-[11px] text-white/40 mb-2">{t("streak.milestones")}</p>
+            <p className="text-xs text-[#a4a4a8] mb-2">{t("streak.milestones")}</p>
             <div className="space-y-1.5">
               {visibleMilestones.map((m, i) => (
                 <motion.div
@@ -166,12 +159,12 @@ export function StreakProgressCard() {
                     border: m.achieved ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(255,255,255,0.05)",
                   }}
                 >
-                  <span className="text-base w-5 text-center">{m.emoji}</span>
+                  <span className="w-5 flex justify-center text-muted-foreground">{m.hasGift ? <Gift size={14} strokeWidth={1.5} /> : <Star size={14} strokeWidth={1.5} />}</span>
                   <div className="flex-1">
-                    <p className={`text-xs font-medium ${m.achieved ? "text-white" : "text-white/40"}`}>
+                    <p className={`text-xs font-medium ${m.achieved ? "text-white" : "text-[#a4a4a8]"}`}>
                       {m.label}
                     </p>
-                    <p className="text-[10px] text-white/25">Day {m.days} · +{m.bonus} cr{m.hasGift ? " + 🎁 gift" : ""}</p>
+                    <p className="text-[11px] text-[#a4a4a8]">Day {m.days} · +{m.bonus} credits{m.hasGift ? " · gift" : ""}</p>
                   </div>
                   {m.achieved ? (
                     <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "#d4d4d8" }} />

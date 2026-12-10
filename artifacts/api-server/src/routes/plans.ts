@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
 import { db, subscriptionsTable, ledgerEntriesTable, usersTable } from "@workspace/db";
-import { eq, and, gte, desc } from "drizzle-orm";
+import { eq, and, gte, lte, desc } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { sql } from "drizzle-orm";
 import { bot } from "../bot/engine.js";
@@ -38,6 +38,7 @@ router.get("/active", requireTelegramAuth, async (req, res) => {
       and(
         eq(subscriptionsTable.userId, req.dbUserId!),
         eq(subscriptionsTable.status, "active"),
+        lte(subscriptionsTable.startsAt, new Date()),
         gte(subscriptionsTable.expiresAt, new Date())
       )
     )

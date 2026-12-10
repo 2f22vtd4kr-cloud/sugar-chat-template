@@ -15,6 +15,8 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
+import { AlertCircle } from "lucide-react";
+import { MotionConfig } from "framer-motion";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { TelegramProvider } from "@/context/TelegramContext";
 import { NsfwModal } from "@/components/NsfwModal";
@@ -73,13 +75,14 @@ class AppErrorBoundary extends Component<
             <div
               className="inline-flex w-16 h-16 rounded-3xl items-center justify-center mb-4"
               style={{
-                background: "rgba(225,29,72,0.12)",
-                border: "1px solid rgba(225,29,72,0.25)",
+                background: "#242426",
+                border: "0",
+                boxShadow: "none",
               }}
             >
-              <span className="text-3xl">💔</span>
+              <AlertCircle size={28} strokeWidth={1.5} className="text-muted-foreground" />
             </div>
-            <h2 className="font-serif font-bold text-xl text-foreground">
+            <h2 className="font-sans font-semibold text-xl text-foreground">
               Something went wrong
             </h2>
             <p className="text-sm text-muted-foreground mt-2 max-w-xs">
@@ -91,12 +94,8 @@ class AppErrorBoundary extends Component<
               this.setState({ hasError: false, error: null });
               window.location.reload();
             }}
-            className="px-8 py-3 rounded-2xl text-sm font-semibold text-white"
-            style={{
-              background:
-                "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))",
-              boxShadow: "0 0 20px rgba(225,29,72,0.35)",
-            }}
+            className="px-8 py-3 rounded-lg text-sm font-medium"
+            style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none" }}
           >
             Reload App
           </button>
@@ -214,7 +213,7 @@ function RouteLoading() {
       role="status"
       aria-label="Loading screen"
     >
-      <span className="h-2.5 w-2.5 rounded-full bg-primary animate-pulse" />
+      <span className="h-2.5 w-2.5 rounded-full bg-[#a4a4a8]" />
     </div>
   );
 }
@@ -265,21 +264,21 @@ function App() {
     <AppErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
+          <MotionConfig transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
           <TelegramProvider>
-            <NsfwGate>
-              <Suspense fallback={<RouteLoading />}>
-                <OnboardingGate>
-                  <WouterRouter
-                    base={import.meta.env.BASE_URL.replace(/\/$/, "")}
-                  >
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <NsfwGate>
+                <Suspense fallback={<RouteLoading />}>
+                  <OnboardingGate>
                     <AppErrorBoundary>
                       <Router />
                     </AppErrorBoundary>
-                  </WouterRouter>
-                </OnboardingGate>
-              </Suspense>
-            </NsfwGate>
+                  </OnboardingGate>
+                </Suspense>
+              </NsfwGate>
+            </WouterRouter>
           </TelegramProvider>
+          </MotionConfig>
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>

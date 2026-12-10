@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Original SUGAR tarot scene: The Voyager">
+<rect width="600" height="800" fill="#141b46"/>
+<rect x="24" y="24" width="552" height="752" rx="18" fill="#f8f0dd"/>
+<rect x="40" y="40" width="520" height="720" rx="11" fill="#147f9a"/>
+<path d="M56 90H544M56 710H544" stroke="#f8f0dd" stroke-width="5" opacity=".8"/>
+<path d="M70 60l18 20-18 20-18-20ZM530 60l18 20-18 20-18-20ZM70 700l18 20-18 20-18-20ZM530 700l18 20-18 20-18-20Z" fill="#e55343"/>
+<circle cx="440" cy="215" r="105" fill="#efb12c"/><path d="M0 510Q130 440 270 520Q430 610 600 490V800H0Z" fill="#147f9a"/><path d="M0 610Q150 545 300 630Q450 715 600 600" fill="none" stroke="#f8f0dd" stroke-width="18"/><path d="M90 635L510 635L450 760H150Z" fill="#141b46"/><path d="M305 230V635" stroke="#f8f0dd" stroke-width="18"/><path d="M292 260L150 565H292Z" fill="#e55343"/><path d="M322 290L478 565H322Z" fill="#f8f0dd"/><path d="M260 470Q320 430 370 470L350 535H280Z" fill="#efb12c"/><circle cx="305" cy="415" r="33" fill="#f8f0dd"/><path d="M245 455L180 510M365 455L430 510" stroke="#f8f0dd" stroke-width="16" stroke-linecap="round"/><path d="M70 320q30-35 60 0q-30-10-60 0ZM115 285q20-25 40 0q-20-8-40 0Z" fill="#f8f0dd"/>
+<path d="M56 90H544M56 710H544" stroke="#f8f0dd" stroke-width="5" opacity=".85"/>
+</svg>

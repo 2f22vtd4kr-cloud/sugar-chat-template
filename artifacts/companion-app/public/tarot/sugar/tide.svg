@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Original SUGAR tarot scene: The Tide">
+<rect width="600" height="800" fill="#f5edda"/>
+<rect x="24" y="24" width="552" height="752" rx="18" fill="#e1a42a"/>
+<rect x="40" y="40" width="520" height="720" rx="11" fill="#16a7ba"/>
+<path d="M56 90H544M56 710H544" stroke="#e1a42a" stroke-width="5" opacity=".8"/>
+<path d="M70 60l18 20-18 20-18-20ZM530 60l18 20-18 20-18-20ZM70 700l18 20-18 20-18-20ZM530 700l18 20-18 20-18-20Z" fill="#e54b43"/>
+<circle cx="430" cy="190" r="86" fill="#171e4b"/><path d="M0 590Q115 475 245 570Q360 660 600 520V800H0Z" fill="#16a7ba"/><path d="M0 680Q150 570 300 690Q450 790 600 650" fill="none" stroke="#e1a42a" stroke-width="20"/><g transform="translate(250 440)"><circle cy="-35" r="28" fill="#e1a42a"/><path d="M-48 80Q-45 0 0 0Q45 0 48 80Z" fill="#f5edda"/><path d="M-30 20L-95-40M30 20L105-75" stroke="#f5edda" stroke-width="18" stroke-linecap="round"/><path d="M88-90Q145-135 157-90L135-40L94-45Z" fill="#e54b43"/><path d="M134-40Q160-10 146 20" fill="none" stroke="#171e4b" stroke-width="10"/></g><path d="M50 270q70-100 140 0q-70-28-140 0Z" fill="#e1a42a"/><circle cx="105" cy="210" r="15" fill="#e54b43"/>
+<path d="M56 90H544M56 710H544" stroke="#e1a42a" stroke-width="5" opacity=".85"/>
+</svg>

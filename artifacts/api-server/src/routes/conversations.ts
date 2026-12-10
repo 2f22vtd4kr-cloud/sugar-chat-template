@@ -6,6 +6,7 @@ import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 const router = Router();
+const ACTIVE_COMPANION_ID = "vivienne-sterling";
 
 const GIFTS = {
   rose:    { creditsCost: 2,  affinityGain: 3,  emoji: "🌹", reaction: "Oh, a rose for me? You're so thoughtful... 🌹 My heart skips a beat when I look at it." },
@@ -45,7 +46,7 @@ router.get("/", requireTelegramAuth, async (req, res) => {
     })
     .from(conversationsTable)
     .innerJoin(companionsTable, eq(conversationsTable.companionId, companionsTable.id))
-    .where(eq(conversationsTable.userId, userId))
+    .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, ACTIVE_COMPANION_ID)))
     .orderBy(desc(conversationsTable.updatedAt));
 
   const result = await Promise.all(
@@ -68,6 +69,7 @@ router.get("/", requireTelegramAuth, async (req, res) => {
 router.get("/:companionId", requireTelegramAuth, async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Companion not found" }); return; }
 
   const companion = await db.select().from(companionsTable).where(eq(companionsTable.id, companionId)).limit(1).then((r) => r[0]);
   if (!companion) { res.status(404).json({ error: "Companion not found" }); return; }
@@ -99,6 +101,7 @@ router.get("/:companionId", requireTelegramAuth, async (req, res) => {
 router.post("/:companionId/gift", requireTelegramAuth, async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
   const { giftType } = req.body as { giftType: string };
 
   const gift = GIFTS[giftType as keyof typeof GIFTS];
@@ -149,6 +152,7 @@ router.post("/:companionId/gift", requireTelegramAuth, async (req, res) => {
 router.get("/:companionId/milestones", requireTelegramAuth, async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
 
   const conversation = await db.select().from(conversationsTable)
     .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)))

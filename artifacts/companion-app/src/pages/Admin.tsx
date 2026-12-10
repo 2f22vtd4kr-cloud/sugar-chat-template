@@ -3,6 +3,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
 } from "recharts";
+import { Lock } from "lucide-react";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -21,9 +22,10 @@ function StatCard({ label, value, sub }: { label: string; value: string | number
     <div
       className="rounded-2xl p-4 flex flex-col gap-1"
       style={{
-        background: "rgba(225,29,72,0.08)",
-        border: "1px solid rgba(225,29,72,0.18)",
-        backdropFilter: "blur(12px)",
+        background: "#242426",
+        border: "0",
+        boxShadow: "none",
+        backdropFilter: "none",
       }}
     >
       <span className="text-xs text-muted-foreground uppercase tracking-wider">{label}</span>
@@ -33,388 +35,106 @@ function StatCard({ label, value, sub }: { label: string; value: string | number
   );
 }
 
-// â”€â”€ Section heading â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="mt-6">
-      <h2 className="text-sm font-semibold uppercase tracking-widest text-rose-400 mb-3">{title}</h2>
-      {children}
-    </div>
-  );
-}
+// â”€â”€ Section heading â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€âÕÈZ®Ëkºwµçkz»§Â+a…æş
+Ş§ûZŠWè­û¥–‹­¦ë]^VÈÙMMM—HÜ^[ØYÌOË˜[YHÏÈHY\ÜØYÙ\ÏÜ‚ˆÛ\ÜÓ˜[YOH^VÈØÎXÎXÙH]™ÈY™š[š]HÜ^[ØYÌWOË˜[YHÏÈOÜ‚ˆÙ]‚ˆ
+NÂŸB‚‹ËÈ8¥ 8¥ XZ[ˆ\Ú›Ø\™8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ™[˜İ[Ûˆ\Ú›Ø\™
+ÈÚÙ[ˆNˆÈÚÙ[ˆİš[™ÈJHÂˆÛÛœİÜİ]ËÙ]İ]×HH\ÙTİ]O[OŠ[
+NÂˆÛÛœİØÛÛ\[š[ÛœËÙ]ÛÛ\[š[Ûœ×HH\ÙTİ]O[V×OŠ×JNÂˆÛÛœİİÚ[\ËÙ]Ú[\×HH\ÙTİ]O[V×OŠ×JNÂˆÛÛœİİ˜[œØXİ[ÛœËÙ]˜[œØXİ[Ûœ×HH\ÙTİ]O[V×OŠ×JNÂˆÛÛœİÜ™]™[YPÚ\Ù]™]™[YPÚ\HH\ÙTİ]O[V×OŠ×JNÂˆÛÛœİÛØY[™ËÙ]ØY[™×HH\ÙTİ]JYJNÂˆÛÛœİİX‹Ù]X—HH\ÙTİ]O›İ™\šY]Èˆ˜ÛÛ\[š[ÛœÈˆÚ[\Èˆ˜[œØXİ[ÛœÈŠ›İ™\šY]ÈŠNÂ‚ˆÛÛœİØYH\ÙPØ[˜XÚÊ\Ş[˜È
 
-// â”€â”€ Login screen â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function LoginScreen({ onLogin }: { onLogin: (t: string) => void }) {
-  const [pass, setPass] = useState("");
-  const [err, setErr] = useState(false);
+HOˆÂˆÙ]ØY[™ÊYJNÂˆHÂˆÛÛœİÜËËË˜×HH]ØZ]›ÛZ\ÙK˜[
+Âˆ\Q™]Ú
+œİ]È‹ÚÙ[ŠKˆ\Q™]Ú
+˜ÛÛ\[š[ÛœÈ‹ÚÙ[ŠKˆ\Q™]Ú
+Ú[\È‹ÚÙ[ŠKˆ\Q™]Ú
+˜[œØXİ[ÛœÈ‹ÚÙ[ŠKˆ\Q™]Ú
+œ™]™[YKXÚ\‹ÚÙ[ŠKˆJNÂˆÙ]İ]ÊÊNÂˆÙ]ÛÛ\[š[ÛœÊÊNÂˆÙ]Ú[\ÊÊNÂˆÙ]˜[œØXİ[ÛœÊ
+NÂˆÙ]™]™[YPÚ\
+˜ÊNÂˆHØ]ÚÂˆÙ\ÜÚ[Û”İÜ˜YÙKœ™[[İ™R][J˜YZ[—İÚÙ[ˆŠNÂˆÚ[™İË›ØØ][Û‹œ™[ØY
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      await apiFetch("stats", pass);
-      sessionStorage.setItem("admin_token", pass);
-      onLogin(pass);
-    } catch {
-      setErr(true);
-    }
-  };
+NÂˆHš[˜[HÂˆÙ]ØY[™Ê˜[ÙJNÂˆBˆKİÚÙ[—JNÂ‚ˆ\ÙQY™™Xİ
 
-  return (
-    <div className="admin-login-screen min-h-screen flex items-center justify-center px-6">
-      <div
-        className="w-full max-w-sm rounded-3xl p-8 flex flex-col gap-5"
-        style={{
-          background: "rgba(225,29,72,0.07)",
-          border: "1px solid rgba(225,29,72,0.2)",
-          backdropFilter: "blur(20px)",
-        }}
-      >
-        <div className="text-center">
-          <div className="text-4xl mb-2">ğŸ”’</div>
-          <h1 className="text-xl font-bold text-foreground">Admin Dashboard</h1>
-          <p className="text-sm text-muted-foreground mt-1">Sugar Chat v8</p>
-        </div>
-        <form onSubmit={submit} className="flex flex-col gap-3">
-          <input
-            type="password"
-            placeholder="Admin password"
-            value={pass}
-            onChange={(e) => { setPass(e.target.value); setErr(false); }}
-            className="w-full rounded-xl px-4 py-3 text-sm bg-black/30 border text-foreground outline-none focus:ring-2"
-            style={{
-              borderColor: err ? "hsl(0 84% 60%)" : "rgba(225,29,72,0.25)",
-              "--tw-ring-color": "rgba(225,29,72,0.4)",
-            } as React.CSSProperties}
-            autoFocus
-          />
-          {err && <p className="text-xs text-red-400 text-center">Incorrect password</p>}
-          <button
-            type="submit"
-            className="w-full py-3 rounded-xl text-sm font-semibold text-white"
-            style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}
-          >
-            Sign In
-          </button>
-        </form>
-      </div>
-    </div>
-  );
-}
 
-// â”€â”€ Revenue chart tooltip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function RevenueTooltip({ active, payload, label }: any) {
-  if (!active || !payload?.length) return null;
-  return (
-    <div className="rounded-xl px-3 py-2 text-xs" style={{ background: "rgba(15,0,10,0.9)", border: "1px solid rgba(225,29,72,0.3)" }}>
-      <p className="font-semibold text-rose-300">{label}</p>
-      <p className="text-white">{payload[0].value} â­ revenue</p>
-      <p className="text-muted-foreground">{payload[1]?.value ?? 0} transactions</p>
-    </div>
-  );
-}
+HOˆÈØY
 
-// â”€â”€ Companion tooltip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function CompanionTooltip({ active, payload, label }: any) {
-  if (!active || !payload?.length) return null;
-  return (
-    <div className="rounded-xl px-3 py-2 text-xs" style={{ background: "rgba(15,0,10,0.9)", border: "1px solid rgba(225,29,72,0.3)" }}>
-      <p className="font-semibold text-rose-300">{label}</p>
-      <p className="text-white">{payload[0]?.value ?? 0} messages</p>
-      <p className="text-rose-200">Avg affinity {payload[1]?.value ?? 0}</p>
-    </div>
-  );
-}
+NÈKÛØYJNÂ‚ˆËÈ]]Ë\™Yœ™\Ú]™\HÌÂˆ\ÙQY™™Xİ
 
-// â”€â”€ Main dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function Dashboard({ token }: { token: string }) {
-  const [stats, setStats] = useState<any>(null);
-  const [companions, setCompanions] = useState<any[]>([]);
-  const [whales, setWhales] = useState<any[]>([]);
-  const [transactions, setTransactions] = useState<any[]>([]);
-  const [revenueChart, setRevenueChart] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<"overview" | "companions" | "whales" | "transactions">("overview");
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const [s, c, w, t, rc] = await Promise.all([
-        apiFetch("stats", token),
-        apiFetch("companions", token),
-        apiFetch("whales", token),
-        apiFetch("transactions", token),
-        apiFetch("revenue-chart", token),
-      ]);
-      setStats(s);
-      setCompanions(c);
-      setWhales(w);
-      setTransactions(t);
-      setRevenueChart(rc);
-    } catch {
-      sessionStorage.removeItem("admin_token");
-      window.location.reload();
-    } finally {
-      setLoading(false);
-    }
-  }, [token]);
+HOˆÂˆÛÛœİYHÙ][\˜[
+ØYÌÌ
+NÂˆ™]\›ˆ
 
-  useEffect(() => { load(); }, [load]);
+HOˆÛX\’[\˜[
+Y
+NÂˆKÛØYJNÂ‚ˆYˆ
+ØY[™ÊHÂˆ™]\›ˆ
+ˆ]ˆÛ\ÜÓ˜[YOH˜YZ[‹Y\Ú›Ø\™Z[‹Z\ØÜ™Y[ˆ›^][\ËXÙ[\ˆ\İYKXÙ[\ˆ‚ˆ]ˆÛ\ÜÓ˜[YOHËL‹HL‹H›İ[™YY[ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆØMMNˆ_HÏ‚ˆÙ]‚ˆ
+NÂˆB‚ˆÛÛœİXœÈHÂˆÈYˆ›İ™\šY]È‹X™[ˆ“İ™\šY]ÈˆKˆÈYˆ˜ÛÛ\[š[ÛœÈ‹X™[ˆÛÛ\[š[ÛœÈˆKˆÈYˆÚ[\È‹X™[ˆ•Ú[\ÈˆKˆÈYˆ˜[œØXİ[ÛœÈ‹X™[ˆ•˜[œØXİ[ÛœÈˆKˆH\ÈÛÛœİÂ‚ˆ™]\›ˆ
+ˆ]ˆÛ\ÜÓ˜[YOH˜YZ[‹Y\Ú›Ø\™Z[‹Z\ØÜ™Y[ˆ‹LŒ‚ˆËÊˆXY\ˆ
+‹ßBˆ]‚ˆÛ\ÜÓ˜[YOHœİXÚŞHÜL‹LLMKLÈ›^][\ËXÙ[\ˆ\İYKX™]ÙY[ˆ‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌ‹˜XÚÙ›Üš[\ˆ››Û™H‹›Ü™\›İÛNˆŒ\ÛÛYÌÌÌÌÈˆ_Bˆ‚ˆ]‚ˆÛ\ÜÓ˜[YOH^^È^[]]YY›Ü™YÜ›İ[™”İYØ\ˆÚ]0­È]™OÜ‚ˆÙ]‚ˆ]Û‚ˆÛÛXÚÏ^ÛØYBˆÛ\ÜÓ˜[YOH^^ÈLÈKLKH›İ[™Y[È›Û[YY][H‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹ÛÛÜˆˆØÎXÎXÙ‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™Hˆ_Bˆ‚ˆ8¡®È™Yœ™\ÚˆØ]Û‚ˆÙ]‚‚ˆ]ˆÛ\ÜÓ˜[YOHœM‚ˆËÊˆXœÈ
+‹ßBˆ]ˆÛ\ÜÓ˜[YOH™›^Ø\Lˆ]Mİ™\™›İË^X]]È‹LH‚ˆİXœË›X\
 
-  // Auto-refresh every 30s
-  useEffect(() => {
-    const id = setInterval(load, 30_000);
-    return () => clearInterval(id);
-  }, [load]);
+
+HOˆ
+ˆ]Û‚ˆÙ^O^İšYBˆÛÛXÚÏ^Ê
+HOˆÙ]XŠšY
+_BˆÛ\ÜÓ˜[YOHÚ]\ÜXÙK[›İÜ˜\^^ÈLÈKLKH›İ[™YY[›Û[YY][H˜[œÚ][Û‹XÛÛÜœÈ‚ˆİ[O^ÂˆXˆOOHšYˆÈÈ˜XÚÙÜ›İ[™ˆˆÙMMMˆ‹ÛÛÜˆˆÌLLH‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™HˆBˆˆÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹ÛÛÜˆˆØMMN‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™HˆBˆBˆ‚ˆİ›X™[BˆØ]Û‚ˆ
+J_BˆÙ]‚‚ˆËÊˆ8¥ 8¥ İ™\šY]È8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 
+‹ßBˆİXˆOOH›İ™\šY]Èˆ	‰ˆİ]È	‰ˆ
+ˆ‚ˆÙXİ[Ûˆ]OH”™]™[YH
+İ\œÊH‚ˆ]ˆÛ\ÜÓ˜[YOH™ÜšYÜšYXÛÛËLˆØ\LÈ‚ˆİ]Ø\™X™[H•İ[ˆ˜[YO^Üİ]Ëœ™]™[YKİ[ÓØØ[Tİš[™Ê
+_HÏ‚ˆİ]Ø\™X™[H“\İˆ˜[YO^Üİ]Ëœ™]™[YK›\İÓØØ[Tİš[™Ê
+_HÏ‚ˆİ]Ø\™X™[H“\İÙˆ˜[YO^Üİ]Ëœ™]™[YK›\İÙÓØØ[Tİš[™Ê
+_HÏ‚ˆİ]Ø\™X™[H“\İÌˆ˜[YO^Üİ]Ëœ™]™[YK›\İÌÓØØ[Tİš[™Ê
+_HÏ‚ˆÙ]‚ˆÔÙXİ[Û‚‚ˆÙXİ[Ûˆ]OH•\Ù\œÈ‚ˆ]ˆÛ\ÜÓ˜[YOH™ÜšYÜšYXÛÛËLÈØ\LÈ‚ˆİ]Ø\™X™[H•İ[ˆ˜[YO^Üİ]Ë\Ù\œËİ[ÓØØ[Tİš[™Ê
+_HÏ‚ˆİ]Ø\™X™[H“™]ÈÙ^Hˆ˜[YO^Üİ]Ë\Ù\œË›™]ÕÙ^KÓØØ[Tİš[™Ê
+_HÏ‚ˆİ]Ø\™X™[HXİ]™HÙˆ˜[YO^Üİ]Ë\Ù\œË˜Xİ]™MÙÓØØ[Tİš[™Ê
+_HÏ‚ˆÙ]‚ˆÔÙXİ[Û‚‚ˆÙXİ[Ûˆ]OH‘[™ØYÙ[Y[‚ˆ]ˆÛ\ÜÓ˜[YOH™ÜšYÜšYXÛÛËLˆØ\LÈ‚ˆİ]Ø\™X™[H•İ[Y\ÜØYÙ\Èˆ˜[YO^Üİ]Ë›Y\ÜØYÙ\Ëİ[ÓØØ[Tİš[™Ê
+_HÏ‚ˆİ]Ø\™X™[H“Y\ÜØYÙ\Èˆ˜[YO^Üİ]Ë›Y\ÜØYÙ\Ë›\İÓØØ[Tİš[™Ê
+_HÏ‚ˆİ]Ø\™X™[HXİ]™HİXœÈˆ˜[YO^Üİ]ËœİXœØÜš\[ÛœË˜Xİ]™KÓØØ[Tİš[™Ê
+_HİX^ØÙˆ	Üİ]ËœİXœØÜš\[ÛœËİ[Hİ[HÏ‚ˆİ]Ø\™ˆX™[HØ\™XÛİ™\H‚ˆ˜[YO^Ø	Üİ]Ë˜X˜[™Û™YÚXÚÛİ]Ë˜ÛÛ™\œÚ[Û”˜]_IXBˆİX^Ø	Üİ]Ë˜X˜[™Û™YÚXÚÛİ]Ë˜ÛÛ™\YKÉÜİ]Ë˜X˜[™Û™YÚXÚÛİ]Ëİ[H™XÛİ™\™YBˆÏ‚ˆÙ]‚ˆÔÙXİ[Û‚‚ˆÜ™]™[YPÚ\›[™İˆ	‰ˆ
+ˆÙXİ[Ûˆ]OH”™]™[YH8 %\İÌ^\È‚ˆ]‚ˆÛ\ÜÓ˜[YOHœ›İ[™YLM‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™Hˆ_Bˆ‚ˆ™\ÜÛœÚ]™PÛÛZ[™\ˆÚYHŒL	HˆZYÚ^ÌNO‚ˆ˜\Ú\]O^Ü™]™[YPÚ\H˜\Ø]YÛÜQØ\HŒÌ	H‚ˆØ\\ÚX[‘ÜšYİ›ÚÙQ\Ú\œ˜^OHŒÈÈˆİ›ÚÙOHœ™Ø˜JMKMKMKŒJHˆ™\XØ[^Ù˜[Ù_HÏ‚ˆ^\Âˆ]RÙ^OH™^H‚ˆXÚÏ^ŞÈ›ÛÚ^™NˆLKš[ˆˆØMMNˆ_BˆXÚÑ›Ü›X]\^ÊŠHOˆ‹œÛXÙJJ_Bˆ^\Ó[™O^Ù˜[Ù_BˆXÚÓ[™O^Ù˜[Ù_BˆÏ‚ˆP^\ÈXÚÏ^ŞÈ›ÛÚ^™NˆLKš[ˆˆØMMNˆ_H^\Ó[™O^Ù˜[Ù_HXÚÓ[™O^Ù˜[Ù_HÚY^ÌHÏ‚ˆÛÛ\ÛÛ[^Ï™]™[YUÛÛ\ÏŸHÏ‚ˆ˜\ˆ]RÙ^OHœ™]™[YHˆš[HˆØMMNˆ˜Y]\Ï^ÖÍ_HÏ‚ˆ˜\ˆ]RÙ^OHÛİ[ˆš[HˆÍMMMMXHˆ˜Y]\Ï^ÖÍ_HÏ‚ˆĞ˜\Ú\‚ˆÔ™\ÜÛœÚ]™PÛÛZ[™\‚ˆÙ]‚ˆÔÙXİ[Û‚ˆ
+_BˆÏ‚ˆ
+_B‚ˆËÊˆ8¥ 8¥ ÛÛ\[š[ÛœÈ8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 
+‹ßBˆİXˆOOH˜ÛÛ\[š[ÛœÈˆ	‰ˆ
+ˆ‚ˆØÛÛ\[š[ÛœË›[™İˆ	‰ˆ
+ˆÙXİ[Ûˆ]OH“Y\ÜØYÙ\È\ˆÛÛ\[š[Ûˆ‚ˆ]‚ˆÛ\ÜÓ˜[YOHœ›İ[™YLMX‹M‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™Hˆ_Bˆ‚ˆ™\ÜÛœÚ]™PÛÛZ[™\ˆÚYHŒL	HˆZYÚ^ÌŒŒO‚ˆ˜\Ú\]O^ØÛÛ\[š[ÛœËœÛXÙJLŠ_H^[İ]H™\XØ[ˆ˜\Ø]YÛÜQØ\HŒIH‚ˆØ\\ÚX[‘ÜšYİ›ÚÙQ\Ú\œ˜^OHŒÈÈˆİ›ÚÙOHœ™Ø˜JMKMKMKŒJHˆÜš^›Û[^Ù˜[Ù_HÏ‚ˆ^\È\OH›[X™\ˆˆXÚÏ^ŞÈ›ÛÚ^™NˆLKš[ˆˆØMMNˆ_H^\Ó[™O^Ù˜[Ù_HXÚÓ[™O^Ù˜[Ù_HÏ‚ˆP^\Âˆ\OH˜Ø]YÛÜH‚ˆ]RÙ^OH›˜[YH‚ˆXÚÏ^ŞÈ›ÛÚ^™NˆLKš[ˆˆØMMNˆ_BˆÚY^ÎLBˆ^\Ó[™O^Ù˜[Ù_BˆXÚÓ[™O^Ù˜[Ù_BˆXÚÑ›Ü›X]\^ÊŠHOˆ‹œÜ]
+ˆŠVÌ_BˆÏ‚ˆÛÛ\ÛÛ[^ÏÛÛ\[š[Û•ÛÛ\ÏŸHÏ‚ˆ˜\ˆ]RÙ^OH›Y\ÜØYÙ\Èˆš[HˆØMMNˆ˜Y]\Ï^ÖÌ_HÏ‚ˆ˜\ˆ]RÙ^OH˜]™ĞY™š[š]Hˆš[HˆÍMMMMXHˆ˜Y]\Ï^ÖÌ_HÏ‚ˆĞ˜\Ú\‚ˆÔ™\ÜÛœÚ]™PÛÛZ[™\‚ˆÙ]‚ˆÔÙXİ[Û‚ˆ
+_B‚ˆÙXİ[Ûˆ]OH[ÛÛ\[š[ÛœÈ‚ˆ]ˆÛ\ÜÓ˜[YOH™›^›^XÛÛØ\Lˆ‚ˆØÛÛ\[š[ÛœË™š[\Š
+ÊHOˆË˜ÛÛ\[š[Û’YOOHš]šY[›™K\İ\›[™ÈŠK›X\
 
-  if (loading) {
-    return (
-      <div className="admin-dashboard min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: "hsl(348 76% 49%)", borderTopColor: "transparent" }} />
-      </div>
-    );
-  }
+ÊHOˆ
+ˆ]‚ˆÙ^O^ØË˜ÛÛ\[š[Û’YBˆÛ\ÜÓ˜[YOHœ›İ[™Y^MKLÈ›^][\ËXÙ[\ˆ\İYKX™]ÙY[ˆ‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™Hˆ_Bˆ‚ˆ]‚ˆÛ\ÜÓ˜[YOH^\ÛH›Û\Ù[ZX›Û^Y›Ü™YÜ›İ[™ØË›˜[Y_OÜ‚ˆÛ\ÜÓ˜[YOH^^È^[]]YY›Ü™YÜ›İ[™ØË˜ÛÛ™\œØ][ÛœßHÛÛ™\œØ][ÛœÈ0­È]™\˜YÙHY™š[š]HØË˜]™ĞY™š[š]_OÜ‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH^\šYÚ‚ˆÛ\ÜÓ˜[YOH^\ÛH›ÛX›Û^VÈØMMNHØË›Y\ÜØYÙ\ËÓØØ[Tİš[™Ê
+_OÜ‚ˆÛ\ÜÓ˜[YOH^^È^[]]YY›Ü™YÜ›İ[™›Y\ÜØYÙ\ÏÜ‚ˆÙ]‚ˆÙ]‚ˆ
+J_BˆÙ]‚ˆÔÙXİ[Û‚ˆÏ‚ˆ
+_B‚ˆËÊˆ8¥ 8¥ Ú[\È8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 
+‹ßBˆİXˆOOHÚ[\Èˆ	‰ˆ
+ˆÙXİ[Ûˆ]OH•ÜÜ[™\œÈ‚ˆ]ˆÛ\ÜÓ˜[YOH™›^›^XÛÛØ\Lˆ‚ˆİÚ[\Ë›[™İOOH	‰ˆ
+ˆÛ\ÜÓ˜[YOH^\ÛH^[]]YY›Ü™YÜ›İ[™^XÙ[\ˆKN“›È\˜Ú\Ù\ÈY]Ü‚ˆ
+_BˆİÚ[\Ë›X\
 
-  const tabs = [
-    { id: "overview", label: "Overview" },
-    { id: "companions", label: "Companions" },
-    { id: "whales", label: "ğŸ‹ Whales" },
-    { id: "transactions", label: "Transactions" },
-  ] as const;
+ËJHOˆ
+ˆ]‚ˆÙ^O^İË\Ù\’YBˆÛ\ÜÓ˜[YOHœ›İ[™Y^MKLÈ›^][\ËXÙ[\ˆØ\LÈ‚ˆİ[O^ŞÂˆ˜XÚÙÜ›İ[™ˆˆÌˆ‹ˆ›Ü™\ˆŒ‹ˆ›ŞÚYİÎˆ››Û™H‹ˆ_Bˆ‚ˆÜ[ˆÛ\ÜÓ˜[YOH^X˜\ÙH›ÛX›Û^[]]YY›Ü™YÜ›İ[™ËMˆ^XÙ[\ˆ‚ˆÚH
+È_BˆÜÜ[‚ˆ]ˆÛ\ÜÓ˜[YOH™›^LHZ[‹]ËL‚ˆÛ\ÜÓ˜[YOH^\ÛH›Û\Ù[ZX›Û^Y›Ü™YÜ›İ[™[˜Ø]H‚ˆİË™š\œİ˜[YHÏÈË\Ù\›˜[YHÏÈ\Ù\ˆ	İË[YÜ˜[RYœÛXÙJM
+_XBˆİË\Ù\›˜[YH	‰ˆÜ[ˆÛ\ÜÓ˜[YOH^^È^[]]YY›Ü™YÜ›İ[™[LHİË\Ù\›˜[Y_OÜÜ[ŸBˆÜ‚ˆÛ\ÜÓ˜[YOH^^È^[]]YY›Ü™YÜ›İ[™‚ˆİ™XZÈİËœİ™XZÑ^\ßH^\È0­ÈİË˜Ü™Y]ßHÜ™Y]ÈYˆÜ‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH^\šYÚÚš[šËL‚ˆÛ\ÜÓ˜[YOH^\ÛH›ÛX›Û^VÈØMMNHİËİ[Ü[ÓØØ[Tİš[™Ê
+_Hİ\œÏÜ‚ˆÛ\ÜÓ˜[YOH^^È^[]]YY›Ü™YÜ›İ[™œÜ[Ü‚ˆÙ]‚ˆÙ]‚ˆ
+J_BˆÙ]‚ˆÔÙXİ[Û‚ˆ
+_B‚ˆËÊˆ8¥ 8¥ ˜[œØXİ[ÛœÈ8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 
+‹ßBˆİXˆOOH˜[œØXİ[ÛœÈˆ	‰ˆ
+ˆÙXİ[Ûˆ]OH”™XÙ[˜[œØXİ[ÛœÈ‚ˆ]ˆÛ\ÜÓ˜[YOH™›^›^XÛÛØ\Lˆ‚ˆİ˜[œØXİ[ÛœË›[™İOOH	‰ˆ
+ˆÛ\ÜÓ˜[YOH^\ÛH^[]]YY›Ü™YÜ›İ[™^XÙ[\ˆKN“›È˜[œØXİ[ÛœÈY]Ü‚ˆ
+_Bˆİ˜[œØXİ[ÛœË›X\
 
-  return (
-    <div className="admin-dashboard min-h-screen pb-20">
-      {/* Header */}
-      <div
-        className="sticky top-0 z-10 px-4 py-3 flex items-center justify-between"
-        style={{ background: "rgba(5,0,10,0.85)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(225,29,72,0.15)" }}
-      >
-        <div>
-          <h1 className="text-lg font-bold text-foreground">Admin</h1>
-          <p className="text-xs text-muted-foreground">Sugar Chat v8 Â· Live</p>
-        </div>
-        <button
-          onClick={load}
-          className="text-xs px-3 py-1.5 rounded-lg font-medium"
-          style={{ background: "rgba(225,29,72,0.15)", color: "hsl(348 76% 65%)", border: "1px solid rgba(225,29,72,0.25)" }}
-        >
-          â†» Refresh
-        </button>
-      </div>
+
+HOˆ
+ˆ]‚ˆÙ^O^İšYBˆÛ\ÜÓ˜[YOHœ›İ[™Y^MKLÈ›^][\ËXÙ[\ˆ\İYKX™]ÙY[ˆ‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™Hˆ_Bˆ‚ˆ]ˆÛ\ÜÓ˜[YOH›Z[‹]ËL›^LH‚ˆÛ\ÜÓ˜[YOH^\ÛH›Û[YY][H^Y›Ü™YÜ›İ[™[˜Ø]Hİ™\ØÜš\[ÛŸOÜ‚ˆÛ\ÜÓ˜[YOH^^È^[]]YY›Ü™YÜ›İ[™‚ˆİ™š\œİ˜[YHÏÈ\Ù\›˜[YHÏÈ˜[›ÛˆŸH0­ŞÈˆŸBˆÛ™]È]J˜Ü™X]Y]
+KÓØØ[Tİš[™Ê×KÈ[ÛˆœÚÜ‹^Nˆ›[Y\šXÈ‹İ\ˆŒ‹YYÚ]‹Z[]NˆŒ‹YYÚ]ˆJ_BˆÜ‚ˆİ™[˜[ZXÔšXÙP\YYOH[	‰ˆ
+ˆÛ\ÜÓ˜[YOH^^È^VÈØMMNKÍÌ™[˜[ZXÈ0åŞÓ[X™\Š™[˜[ZXÔšXÙP\YY
+KÑš^Y
+Š_OÜ‚ˆ
+_BˆÙ]‚ˆÜ[‚ˆÛ\ÜÓ˜[YOH^\ÛH›ÛX›ÛÚš[šËL[LÈ‚ˆİ[O^ŞÈÛÛÜˆˆØÎXÎXÙˆ_Bˆ‚ˆİ˜[[İ[ˆÈŠÈˆˆˆŸ^İ˜[[İ[BˆÜÜ[‚ˆÙ]‚ˆ
+J_BˆÙ]‚ˆÔÙXİ[Û‚ˆ
+_BˆÙ]‚ˆÙ]‚ˆ
+NÂŸB‚‹ËÈ8¥ 8¥ ^Ü8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ™^ÜY˜][[˜İ[ÛˆYZ[”YÙJ
+HÂˆÛÛœİİÚÙ[‹Ù]ÚÙ[—HH\ÙTİ]Oİš[™È[Š
 
-      <div className="px-4">
-        {/* Tabs */}
-        <div className="flex gap-2 mt-4 overflow-x-auto pb-1">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className="whitespace-nowrap text-xs px-3 py-1.5 rounded-full font-medium transition-all"
-              style={
-                tab === t.id
-                  ? { background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", color: "#fff" }
-                  : { background: "rgba(225,29,72,0.1)", color: "hsl(348 76% 65%)", border: "1px solid rgba(225,29,72,0.2)" }
-              }
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        {/* â”€â”€ Overview â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-        {tab === "overview" && stats && (
-          <>
-            <Section title="Revenue (â­ Stars)">
-              <div className="grid grid-cols-2 gap-3">
-                <StatCard label="Total" value={`â­ ${stats.revenue.total.toLocaleString()}`} />
-                <StatCard label="Last 24h" value={`â­ ${stats.revenue.last24h.toLocaleString()}`} />
-                <StatCard label="Last 7d" value={`â­ ${stats.revenue.last7d.toLocaleString()}`} />
-                <StatCard label="Last 30d" value={`â­ ${stats.revenue.last30d.toLocaleString()}`} />
-              </div>
-            </Section>
-
-            <Section title="Users">
-              <div className="grid grid-cols-3 gap-3">
-                <StatCard label="Total" value={stats.users.total.toLocaleString()} />
-                <StatCard label="New Today" value={stats.users.newToday.toLocaleString()} />
-                <StatCard label="Active 7d" value={stats.users.active7d.toLocaleString()} />
-              </div>
-            </Section>
-
-            <Section title="Engagement">
-              <div className="grid grid-cols-2 gap-3">
-                <StatCard label="Total Messages" value={stats.messages.total.toLocaleString()} />
-                <StatCard label="Messages 24h" value={stats.messages.last24h.toLocaleString()} />
-                <StatCard label="Active Subs" value={stats.subscriptions.active.toLocaleString()} sub={`of ${stats.subscriptions.total} total`} />
-                <StatCard
-                  label="Cart Recovery"
-                  value={`${stats.abandonedCheckouts.conversionRate}%`}
-                  sub={`${stats.abandonedCheckouts.converted}/${stats.abandonedCheckouts.total} recovered`}
-                />
-              </div>
-            </Section>
-
-            {revenueChart.length > 0 && (
-              <Section title="Revenue â€” Last 30 Days">
-                <div
-                  className="rounded-2xl p-4"
-                  style={{ background: "rgba(225,29,72,0.06)", border: "1px solid rgba(225,29,72,0.15)" }}
-                >
-                  <ResponsiveContainer width="100%" height={180}>
-                    <BarChart data={revenueChart} barCategoryGap="30%">
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                      <XAxis
-                        dataKey="day"
-                        tick={{ fontSize: 9, fill: "rgba(255,255,255,0.4)" }}
-                        tickFormatter={(v) => v.slice(5)}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <YAxis tick={{ fontSize: 9, fill: "rgba(255,255,255,0.4)" }} axisLine={false} tickLine={false} width={28} />
-                      <Tooltip content={<RevenueTooltip />} />
-                      <Bar dataKey="revenue" fill="hsl(348 76% 49%)" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="txCount" fill="rgba(225,29,72,0.3)" radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </Section>
-            )}
-          </>
-        )}
-
-        {/* â”€â”€ Companions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-        {tab === "companions" && (
-          <>
-            {companions.length > 0 && (
-              <Section title="Messages per Companion">
-                <div
-                  className="rounded-2xl p-4 mb-4"
-                  style={{ background: "rgba(225,29,72,0.06)", border: "1px solid rgba(225,29,72,0.15)" }}
-                >
-                  <ResponsiveContainer width="100%" height={220}>
-                    <BarChart data={companions.slice(0, 12)} layout="vertical" barCategoryGap="25%">
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false} />
-                      <XAxis type="number" tick={{ fontSize: 9, fill: "rgba(255,255,255,0.4)" }} axisLine={false} tickLine={false} />
-                      <YAxis
-                        type="category"
-                        dataKey="name"
-                        tick={{ fontSize: 9, fill: "rgba(255,255,255,0.55)" }}
-                        width={90}
-                        axisLine={false}
-                        tickLine={false}
-                        tickFormatter={(v) => v.split(" ")[0]}
-                      />
-                      <Tooltip content={<CompanionTooltip />} />
-                      <Bar dataKey="messages" fill="hsl(348 76% 49%)" radius={[0, 4, 4, 0]} />
-                      <Bar dataKey="avgAffinity" fill="rgba(225,29,72,0.3)" radius={[0, 4, 4, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </Section>
-            )}
-
-            <Section title="All Companions">
-              <div className="flex flex-col gap-2">
-                {companions.map((c) => (
-                  <div
-                    key={c.companionId}
-                    className="rounded-xl px-4 py-3 flex items-center justify-between"
-                    style={{ background: "rgba(225,29,72,0.07)", border: "1px solid rgba(225,29,72,0.15)" }}
-                  >
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">{c.name}</p>
-                      <p className="text-xs text-muted-foreground">{c.conversations} convos Â· avg â¤ï¸ {c.avgAffinity}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm font-bold text-rose-400">{c.messages.toLocaleString()}</p>
-                      <p className="text-xs text-muted-foreground">messages</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Section>
-          </>
-        )}
-
-        {/* â”€â”€ Whales â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-        {tab === "whales" && (
-          <Section title="Top Spenders">
-            <div className="flex flex-col gap-2">
-              {whales.length === 0 && (
-                <p className="text-sm text-muted-foreground text-center py-8">No purchases yet</p>
-              )}
-              {whales.map((w, i) => (
-                <div
-                  key={w.userId}
-                  className="rounded-xl px-4 py-3 flex items-center gap-3"
-                  style={{
-                    background: i < 3 ? "rgba(225,29,72,0.12)" : "rgba(225,29,72,0.05)",
-                    border: `1px solid ${i < 3 ? "rgba(225,29,72,0.3)" : "rgba(225,29,72,0.12)"}`,
-                  }}
-                >
-                  <span className="text-base font-bold text-muted-foreground w-6 text-center">
-                    {i === 0 ? "ğŸ¥‡" : i === 1 ? "ğŸ¥ˆ" : i === 2 ? "ğŸ¥‰" : `${i + 1}`}
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground truncate">
-                      {w.firstName ?? w.username ?? `User ${w.telegramId.slice(-4)}`}
-                      {w.username && <span className="text-xs text-muted-foreground ml-1">@{w.username}</span>}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      ğŸ”¥ {w.streakDays}d streak Â· ğŸ’ {w.credits} credits left
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-sm font-bold text-rose-400">â­ {w.totalSpent.toLocaleString()}</p>
-                    <p className="text-xs text-muted-foreground">spent</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Section>
-        )}
-
-        {/* â”€â”€ Transactions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-        {tab === "transactions" && (
-          <Section title="Recent Transactions">
-            <div className="flex flex-col gap-2">
-              {transactions.length === 0 && (
-                <p className="text-sm text-muted-foreground text-center py-8">No transactions yet</p>
-              )}
-              {transactions.map((tx) => (
-                <div
-                  key={tx.id}
-                  className="rounded-xl px-4 py-3 flex items-center justify-between"
-                  style={{ background: "rgba(225,29,72,0.06)", border: "1px solid rgba(225,29,72,0.13)" }}
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-foreground truncate">{tx.description}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {tx.firstName ?? tx.username ?? "anon"} Â·{" "}
-                      {new Date(tx.createdAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
-                    </p>
-                    {tx.dynamicPriceApplied != null && (
-                      <p className="text-xs text-rose-400/70">dynamic Ã—{Number(tx.dynamicPriceApplied).toFixed(2)}</p>
-                    )}
-                  </div>
-                  <span
-                    className="text-sm font-bold shrink-0 ml-3"
-                    style={{ color: tx.amount > 0 ? "hsl(142 71% 50%)" : "hsl(348 76% 60%)" }}
-                  >
-                    {tx.amount > 0 ? "+" : ""}{tx.amount}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Section>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// â”€â”€ Export â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-export default function AdminPage() {
-  const [token, setToken] = useState<string | null>(() => sessionStorage.getItem("admin_token"));
-
-  return <AppLayout>{token ? <Dashboard token={token} /> : <LoginScreen onLogin={setToken} />}</AppLayout>;
-}
+HOˆÙ\ÜÚ[Û”İÜ˜YÙK™Ù]][J˜YZ[—İÚÙ[ˆŠJNÂ‚ˆ™]\›ˆ\^[İ]İÚÙ[ˆÈ\Ú›Ø\™ÚÙ[^İÚÙ[ŸHÏˆˆÙÚ[”ØÜ™Y[ˆÛ“ÙÚ[^ÜÙ]ÚÙ[ŸHÏŸOĞ\^[İ]ÂŸB

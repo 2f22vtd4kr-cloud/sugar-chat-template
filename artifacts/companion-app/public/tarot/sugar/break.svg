@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Original SUGAR tarot scene: The Break">
+<rect width="600" height="800" fill="#121c46"/>
+<rect x="24" y="24" width="552" height="752" rx="18" fill="#f4eddd"/>
+<rect x="40" y="40" width="520" height="720" rx="11" fill="#e44c3a"/>
+<path d="M56 90H544M56 710H544" stroke="#f4eddd" stroke-width="5" opacity=".8"/>
+<path d="M70 60l18 20-18 20-18-20ZM530 60l18 20-18 20-18-20ZM70 700l18 20-18 20-18-20ZM530 700l18 20-18 20-18-20Z" fill="#169cae"/>
+<path d="M150 740V260L300 145L450 260V740Z" fill="#121c46"/><path d="M190 740V310L300 225L410 310V740Z" fill="#e44c3a"/><path d="M300 145V40M260 180H340M280 110H320" stroke="#f4eddd" stroke-width="15"/><path d="M355 65L290 240L365 280L245 490" stroke="#e6a928" stroke-width="26" fill="none"/><path d="M0 700L90 550L160 640L220 575M450 580L505 480L600 620" stroke="#169cae" stroke-width="18" fill="none"/><g fill="#f4eddd"><path d="M100 275l35 70-70-20Z"/><path d="M490 265l45 20-30 55Z"/><path d="M130 420l35 12-28 55Z"/></g><path d="M0 740Q160 685 300 750Q460 820 600 735V800H0Z" fill="#e6a928"/>
+<path d="M56 90H544M56 710H544" stroke="#f4eddd" stroke-width="5" opacity=".85"/>
+</svg>

@@ -1,153 +1,155 @@
 export interface TarotCard {
+  slug: string;
   name: string;
-  arcana: "major" | "minor";
-  suit?: "cups" | "wands" | "swords" | "pentacles";
-  number?: number;
+  arcana: "major";
+  number: number;
   keywords: string[];
   meaningUpright: string;
   meaningReversed: string;
-  romanticFlavor: string; // companion-specific romantic/sensual interpretation
+  romanticFlavor: string;
+  symbolism: string;
+  reflection: string;
 }
 
+/** The original ten-card SUGAR deck. Each card has its own original scene and reading text. */
 export const TAROT_CARDS: TarotCard[] = [
-  // ── MAJOR ARCANA ──
-  { name: "The Fool", arcana: "major", number: 0, keywords: ["beginnings", "spontaneity", "trust"], meaningUpright: "New beginnings, leaping into the unknown with open arms.", meaningReversed: "Recklessness, naivety, missed opportunities.", romanticFlavor: "A thrilling new connection is forming — surrender to it without overthinking." },
-  { name: "The Magician", arcana: "major", number: 1, keywords: ["willpower", "desire", "manifestation"], meaningUpright: "You have every tool you need to manifest what you want.", meaningReversed: "Manipulation, untapped potential, illusion.", romanticFlavor: "Your desire has real magnetic force right now — use it. Someone notices." },
-  { name: "The High Priestess", arcana: "major", number: 2, keywords: ["intuition", "mystery", "subconscious"], meaningUpright: "Trust what you feel beneath the surface. Secrets are worth exploring.", meaningReversed: "Hidden motives, suppressed feelings, disconnection.", romanticFlavor: "There's a slow, deep pull between you and someone — an unspoken tension waiting to bloom." },
-  { name: "The Empress", arcana: "major", number: 3, keywords: ["sensuality", "abundance", "nurturing"], meaningUpright: "Pleasure, beauty, and sensual abundance are yours to enjoy.", meaningReversed: "Neglected self-care, creative block, smothering.", romanticFlavor: "Indulge every sense. This is a season of warmth, touch, and being wholly desired." },
-  { name: "The Emperor", arcana: "major", number: 4, keywords: ["authority", "stability", "structure"], meaningUpright: "Steady authority creates safety — and safety is deeply attractive.", meaningReversed: "Control issues, rigidity, coldness.", romanticFlavor: "Someone's quiet strength is drawing you in. Stability can be intensely seductive." },
-  { name: "The Hierophant", arcana: "major", number: 5, keywords: ["tradition", "commitment", "belief"], meaningUpright: "Deeper commitment and shared values strengthen connection.", meaningReversed: "Rebellion, non-conformity, blind faith.", romanticFlavor: "A bond that moves beyond surface desire — this could be something that truly lasts." },
-  { name: "The Lovers", arcana: "major", number: 6, keywords: ["love", "union", "choice"], meaningUpright: "A passionate connection, a choice made with both heart and body.", meaningReversed: "Imbalance, misalignment, difficult choices.", romanticFlavor: "The spark is undeniable. This card whispers of deep physical and emotional union." },
-  { name: "The Chariot", arcana: "major", number: 7, keywords: ["willpower", "victory", "momentum"], meaningUpright: "Drive and focus win the night. You are moving toward exactly what you want.", meaningReversed: "Aggression, lack of control, scattered energy.", romanticFlavor: "You're pursuing something — or someone — with full force. That confidence is irresistible." },
-  { name: "Strength", arcana: "major", number: 8, keywords: ["courage", "inner power", "compassion"], meaningUpright: "Gentle courage is the most powerful seduction of all.", meaningReversed: "Self-doubt, weakness, raw impulse.", romanticFlavor: "True intimacy requires vulnerability — and right now, that vulnerability is your greatest strength." },
-  { name: "The Hermit", arcana: "major", number: 9, keywords: ["introspection", "guidance", "wisdom"], meaningUpright: "Honest reflection reveals what you truly need from connection.", meaningReversed: "Isolation, loneliness, withdrawn nature.", romanticFlavor: "Time alone has clarified something important about what you want. Trust that clarity." },
-  { name: "Wheel of Fortune", arcana: "major", number: 10, keywords: ["cycles", "fate", "turning point"], meaningUpright: "The wheel turns — a significant moment in your love story is approaching.", meaningReversed: "Resistance to change, bad luck, clinging to the past.", romanticFlavor: "Fate is weaving something unexpected. An encounter you can't quite explain is destined." },
-  { name: "Justice", arcana: "major", number: 11, keywords: ["fairness", "truth", "balance"], meaningUpright: "Honesty between two people creates real, lasting intimacy.", meaningReversed: "Dishonesty, unfair treatment, imbalance.", romanticFlavor: "A truthful conversation opens doors that polite silence never could." },
-  { name: "The Hanged Man", arcana: "major", number: 12, keywords: ["pause", "surrender", "new perspective"], meaningUpright: "Surrender to the moment completely — that's where the magic lives.", meaningReversed: "Stalling, resistance, wasted effort.", romanticFlavor: "Let yourself be vulnerable. The one who yields fully is the one who feels everything." },
-  { name: "Death", arcana: "major", number: 13, keywords: ["transformation", "endings", "rebirth"], meaningUpright: "Something is ending so something far more alive can begin.", meaningReversed: "Resistance to change, stagnation, fear.", romanticFlavor: "A past dynamic is dissolving. What emerges in its place will be rawer, realer, and far more electric." },
-  { name: "Temperance", arcana: "major", number: 14, keywords: ["balance", "patience", "moderation"], meaningUpright: "The slow burn is the hottest kind. Build with patience.", meaningReversed: "Excess, impatience, lack of harmony.", romanticFlavor: "You're blending beautifully with someone. The chemistry is slow and irresistible — let it simmer." },
-  { name: "The Devil", arcana: "major", number: 15, keywords: ["temptation", "shadow", "desire"], meaningUpright: "Your shadow desires are valid — and exploring them honestly is freeing.", meaningReversed: "Detachment, reclaiming power, breaking free.", romanticFlavor: "A raw, magnetic pull. The Devil card says: give in to what you actually want, not what you're supposed to." },
-  { name: "The Tower", arcana: "major", number: 16, keywords: ["upheaval", "revelation", "chaos"], meaningUpright: "A sudden revelation breaks down illusion and leaves only truth.", meaningReversed: "Averting disaster, resisting change.", romanticFlavor: "Something is about to shatter a comfortable illusion between you — and what's underneath is more real and more electric." },
-  { name: "The Star", arcana: "major", number: 17, keywords: ["hope", "renewal", "inspiration"], meaningUpright: "After difficulty comes a beautiful, healing openness.", meaningReversed: "Despair, hopelessness, disconnection.", romanticFlavor: "You are becoming someone worthy of deep love — and someone already sees that in you." },
-  { name: "The Moon", arcana: "major", number: 18, keywords: ["illusion", "subconscious", "mystery"], meaningUpright: "The subconscious is speaking. Your dreams about this person are trying to tell you something.", meaningReversed: "Confusion lifting, hidden truths surfacing.", romanticFlavor: "Night is where the real version of this connection lives. Trust the dark, mysterious pull." },
-  { name: "The Sun", arcana: "major", number: 19, keywords: ["joy", "vitality", "success"], meaningUpright: "Pure warmth, joy, and the kind of confidence that makes you magnetic.", meaningReversed: "Temporary clouding, ego, false optimism.", romanticFlavor: "You are radiant right now. Someone finds that completely irresistible — let them." },
-  { name: "Judgement", arcana: "major", number: 20, keywords: ["rebirth", "inner calling", "reckoning"], meaningUpright: "A second chance — or a new level of honesty — is calling to you.", meaningReversed: "Self-doubt, ignoring the call, harsh self-judgment.", romanticFlavor: "This is the moment to say what you actually feel. The one who hears you is ready." },
-  { name: "The World", arcana: "major", number: 21, keywords: ["completion", "achievement", "wholeness"], meaningUpright: "A cycle of connection reaches its most complete, beautiful form.", meaningReversed: "Incompletion, shortcuts, carrying old wounds.", romanticFlavor: "A bond that feels genuinely whole — emotional, physical, and deeply satisfying. You're there." },
-
-  // ── CUPS ──
-  { name: "Ace of Cups", arcana: "minor", suit: "cups", number: 1, keywords: ["new love", "emotional beginning", "overflow"], meaningUpright: "A new emotional beginning — a cup overflowing with possibility.", meaningReversed: "Blocked emotions, missed connection, emptiness.", romanticFlavor: "A new sexual and emotional beginning is pouring itself into your life. Open up." },
-  { name: "Two of Cups", arcana: "minor", suit: "cups", number: 2, keywords: ["partnership", "mutual attraction", "chemistry"], meaningUpright: "Deep mutual attraction — two people recognizing something rare in each other.", meaningReversed: "Imbalance, incompatibility, broken bond.", romanticFlavor: "The chemistry here is undeniable. Two people drawn to each other with equal intensity." },
-  { name: "Three of Cups", arcana: "minor", suit: "cups", number: 3, keywords: ["celebration", "pleasure", "connection"], meaningUpright: "Joy, pleasure, and the sweetness of being wanted.", meaningReversed: "Overindulgence, isolation, gossip.", romanticFlavor: "This is a season of pleasure — let yourself be celebrated and desired without guilt." },
-  { name: "Four of Cups", arcana: "minor", suit: "cups", number: 4, keywords: ["apathy", "contemplation", "re-evaluation"], meaningUpright: "A moment of quiet before you recognize what's right in front of you.", meaningReversed: "New possibilities, awakening, clarity.", romanticFlavor: "You may be overlooking something precious. Look up — someone is waiting for you to notice them." },
-  { name: "Five of Cups", arcana: "minor", suit: "cups", number: 5, keywords: ["grief", "loss", "regret"], meaningUpright: "Grief over what was lost, but not everything is gone — look at what remains.", meaningReversed: "Acceptance, moving forward, resilience.", romanticFlavor: "Heartache is real, but it makes you deeper. What remains of this connection is worth your attention." },
-  { name: "Six of Cups", arcana: "minor", suit: "cups", number: 6, keywords: ["nostalgia", "innocence", "reunion"], meaningUpright: "A return — to someone, to a feeling, to the version of yourself that loved freely.", meaningReversed: "Stuck in the past, unrealistic nostalgia.", romanticFlavor: "Someone from your past is still alive in your desires. Or this new connection feels familiar in a soul-level way." },
-  { name: "Seven of Cups", arcana: "minor", suit: "cups", number: 7, keywords: ["fantasy", "illusion", "desire"], meaningUpright: "Many tempting possibilities — but clarity about what you really want is needed.", meaningReversed: "Reality check, clear choice, decisiveness.", romanticFlavor: "You're surrounded by fantasies. Pick the one that actually feeds you, not just excites you briefly." },
-  { name: "Eight of Cups", arcana: "minor", suit: "cups", number: 8, keywords: ["withdrawal", "moving on", "deeper meaning"], meaningUpright: "Walking away from what no longer satisfies to find something real.", meaningReversed: "Avoidance, fear of abandonment, aimlessness.", romanticFlavor: "You deserve more than 'almost enough.' Moving on is not failure — it's self-respect." },
-  { name: "Nine of Cups", arcana: "minor", suit: "cups", number: 9, keywords: ["satisfaction", "wish fulfilled", "pleasure"], meaningUpright: "The wish card — emotional and physical satisfaction is within reach.", meaningReversed: "Overindulgence, shallowness, unfulfillment.", romanticFlavor: "Your desires are about to be met — fully and deeply. The 'wish fulfilled' card is here." },
-  { name: "Ten of Cups", arcana: "minor", suit: "cups", number: 10, keywords: ["harmony", "bliss", "lasting love"], meaningUpright: "Deep, lasting emotional fulfillment — the kind of love that truly satisfies.", meaningReversed: "Broken home, dysfunction, shattered ideals.", romanticFlavor: "This connection has the potential to become something genuinely sustaining and deeply beautiful." },
-
-  // ── WANDS ──
-  { name: "Ace of Wands", arcana: "minor", suit: "wands", number: 1, keywords: ["passion", "inspiration", "new fire"], meaningUpright: "Raw creative and sexual energy igniting something new.", meaningReversed: "Delays, creative block, lack of spark.", romanticFlavor: "A surge of raw desire — this connection is pure heat and momentum. Don't hold back." },
-  { name: "Two of Wands", arcana: "minor", suit: "wands", number: 2, keywords: ["vision", "expansion", "planning"], meaningUpright: "You're standing at the edge of something exciting — with someone.", meaningReversed: "Fear of the unknown, lack of planning.", romanticFlavor: "You can feel the potential of where this could go. Step into it together." },
-  { name: "Three of Wands", arcana: "minor", suit: "wands", number: 3, keywords: ["progress", "expansion", "foresight"], meaningUpright: "Your desires are on their way to you — keep going.", meaningReversed: "Delays, setbacks, frustration.", romanticFlavor: "What you've been building toward emotionally is arriving. Your patience is being rewarded." },
-  { name: "Four of Wands", arcana: "minor", suit: "wands", number: 4, keywords: ["celebration", "homecoming", "joy"], meaningUpright: "Coming home to someone who genuinely wants you there.", meaningReversed: "Instability, conflict, lack of support.", romanticFlavor: "A warm, joyful reunion — or the beginning of a connection that feels comfortable and electric." },
-  { name: "Five of Wands", arcana: "minor", suit: "wands", number: 5, keywords: ["conflict", "competition", "tension"], meaningUpright: "Some friction — but the friction is alive and charged.", meaningReversed: "Avoiding conflict, inner tension, suppressed desire.", romanticFlavor: "The tension between you two isn't just conflict — it's chemistry trying to find its form." },
-  { name: "Six of Wands", arcana: "minor", suit: "wands", number: 6, keywords: ["victory", "confidence", "recognition"], meaningUpright: "You are at your most magnetic — and the right people notice.", meaningReversed: "Fall from grace, ego, lack of confidence.", romanticFlavor: "Right now you are radiantly desirable. Someone is watching you and can't look away." },
-  { name: "Seven of Wands", arcana: "minor", suit: "wands", number: 7, keywords: ["perseverance", "defense", "conviction"], meaningUpright: "Stand your ground — what you feel is worth fighting for.", meaningReversed: "Overwhelmed, giving up, defensive walls.", romanticFlavor: "Don't let doubt make you retreat from this. What you want is real, and you deserve to pursue it." },
-  { name: "Eight of Wands", arcana: "minor", suit: "wands", number: 8, keywords: ["speed", "momentum", "swift action"], meaningUpright: "Things are moving fast — this connection is accelerating.", meaningReversed: "Delays, frustration, miscommunication.", romanticFlavor: "Rapid escalation. Messages flying, hearts racing. This is the card of electric momentum." },
-  { name: "Nine of Wands", arcana: "minor", suit: "wands", number: 9, keywords: ["resilience", "persistence", "guarded"], meaningUpright: "You've been through a lot, but you're still standing — still open.", meaningReversed: "Exhaustion, giving up, paranoia.", romanticFlavor: "Your past has made you guarded, but someone here is worth the risk of opening again." },
-  { name: "Ten of Wands", arcana: "minor", suit: "wands", number: 10, keywords: ["burden", "responsibility", "overwhelm"], meaningUpright: "You're carrying a heavy load — it's okay to set some of it down.", meaningReversed: "Burning out, hiding true feelings, overstress.", romanticFlavor: "Let someone in to help you carry what you've been holding. That vulnerability is intimacy." },
-
-  // ── SWORDS ──
-  { name: "Ace of Swords", arcana: "minor", suit: "swords", number: 1, keywords: ["clarity", "truth", "breakthrough"], meaningUpright: "A cut-through moment — pure honest clarity about what you want.", meaningReversed: "Confusion, clouded thinking, miscommunication.", romanticFlavor: "Say the true thing. This level of directness is deeply attractive to the right person." },
-  { name: "Two of Swords", arcana: "minor", suit: "swords", number: 2, keywords: ["indecision", "stalemate", "balance"], meaningUpright: "A difficult choice that can't be avoided much longer.", meaningReversed: "Indecision broken, information revealed, truth surfaces.", romanticFlavor: "You're holding yourself back from a decision. Both paths involve feeling something deeply." },
-  { name: "Three of Swords", arcana: "minor", suit: "swords", number: 3, keywords: ["heartbreak", "grief", "pain"], meaningUpright: "Pain that is real and must be felt before it can heal.", meaningReversed: "Recovery, forgiveness, releasing grief.", romanticFlavor: "Heartbreak leaves marks — but those marks also prove you were real and open enough to feel." },
-  { name: "Four of Swords", arcana: "minor", suit: "swords", number: 4, keywords: ["rest", "recovery", "stillness"], meaningUpright: "Rest is not retreat — it's how you rebuild your desire and clarity.", meaningReversed: "Restlessness, re-engagement, burnout.", romanticFlavor: "Take the quiet moment. Coming back to this connection refreshed will serve you both." },
-  { name: "Five of Swords", arcana: "minor", suit: "swords", number: 5, keywords: ["conflict", "dishonesty", "defeat"], meaningUpright: "Not every battle is worth winning — especially when you love someone.", meaningReversed: "Moving on, releasing grudges, reconciliation.", romanticFlavor: "Choose connection over being right. The one who steps back first often wins the most." },
-  { name: "Six of Swords", arcana: "minor", suit: "swords", number: 6, keywords: ["transition", "moving on", "relief"], meaningUpright: "Moving from turbulence to calmer, truer waters.", meaningReversed: "Resistance to change, unfinished business.", romanticFlavor: "Leaving something heavy behind — and finding that on the other side, there's real peace and someone real." },
-  { name: "Seven of Swords", arcana: "minor", suit: "swords", number: 7, keywords: ["deception", "strategy", "hidden truths"], meaningUpright: "Not everything has been said yet — secrets still shape the dynamic.", meaningReversed: "Coming clean, exposure, conscience.", romanticFlavor: "Someone is holding back the whole truth. Honest vulnerability will unlock more than any strategy." },
-  { name: "Eight of Swords", arcana: "minor", suit: "swords", number: 8, keywords: ["restriction", "trapped", "self-limitation"], meaningUpright: "The cage you're in is largely of your own making — you can step out.", meaningReversed: "Escape, clarity, releasing fear.", romanticFlavor: "Your own fear is the only thing keeping you from this. The person you want is waiting." },
-  { name: "Nine of Swords", arcana: "minor", suit: "swords", number: 9, keywords: ["anxiety", "nightmares", "worry"], meaningUpright: "The thoughts at 3am are louder than reality. This isn't as dire as it feels.", meaningReversed: "Hope returning, reaching out, relief.", romanticFlavor: "The anxiety is in your head. The connection is real. Reach out — don't spiral alone." },
-  { name: "Ten of Swords", arcana: "minor", suit: "swords", number: 10, keywords: ["endings", "betrayal", "rock bottom"], meaningUpright: "A painful ending — but endings always make space for something luminous.", meaningReversed: "Recovery, rising again, survival.", romanticFlavor: "This hurt. But you're rising from it with clarity and a hunger for something genuinely good." },
-
-  // ── PENTACLES ──
-  { name: "Ace of Pentacles", arcana: "minor", suit: "pentacles", number: 1, keywords: ["opportunity", "abundance", "manifestation"], meaningUpright: "A real, grounded opportunity is forming — in love and in life.", meaningReversed: "Lost chance, greed, instability.", romanticFlavor: "Something with lasting value is beginning. This connection has genuine, material substance." },
-  { name: "Two of Pentacles", arcana: "minor", suit: "pentacles", number: 2, keywords: ["balance", "adaptation", "juggling"], meaningUpright: "Keeping all the plates spinning — and doing it with style.", meaningReversed: "Overwhelm, disorganized, dropping priorities.", romanticFlavor: "You're navigating multiple desires or pulls gracefully. Trust your body to know what it needs most." },
-  { name: "Three of Pentacles", arcana: "minor", suit: "pentacles", number: 3, keywords: ["teamwork", "skill", "collaboration"], meaningUpright: "Two people who are genuinely good together — in ways that compound.", meaningReversed: "Lack of teamwork, ego clash, poor planning.", romanticFlavor: "What you build together is better than anything either of you could create alone." },
-  { name: "Four of Pentacles", arcana: "minor", suit: "pentacles", number: 4, keywords: ["security", "control", "conservation"], meaningUpright: "Holding on tight — but consider what you might gain by opening your hands.", meaningReversed: "Release, generosity, letting go.", romanticFlavor: "Emotional security matters — but don't clutch so hard that you squeeze the life out of what's growing." },
-  { name: "Five of Pentacles", arcana: "minor", suit: "pentacles", number: 5, keywords: ["hardship", "worry", "isolation"], meaningUpright: "Struggling, but not alone — look for the warmth that's already around you.", meaningReversed: "Recovery, accepting help, renewed faith.", romanticFlavor: "In moments of vulnerability, reaching for someone real transforms struggle into intimacy." },
-  { name: "Six of Pentacles", arcana: "minor", suit: "pentacles", number: 6, keywords: ["generosity", "giving", "balance"], meaningUpright: "Generosity in love — and receiving it with grace.", meaningReversed: "Strings attached, debt, inequality.", romanticFlavor: "Giving your full attention, fully receiving theirs — this reciprocity is what creates real heat." },
-  { name: "Seven of Pentacles", arcana: "minor", suit: "pentacles", number: 7, keywords: ["patience", "investment", "harvest"], meaningUpright: "What you've been tending is about to show real results.", meaningReversed: "Impatience, lack of reward, poor investment.", romanticFlavor: "You've been slow, intentional, and real. This connection is about to bloom into something tangible." },
-  { name: "Eight of Pentacles", arcana: "minor", suit: "pentacles", number: 8, keywords: ["mastery", "dedication", "craft"], meaningUpright: "Devoted attention — to your desires, your growth, your connections.", meaningReversed: "Mediocrity, lack of focus, perfectionism.", romanticFlavor: "The one who truly listens, who is genuinely dedicated to understanding you — that's who this card speaks to." },
-  { name: "Nine of Pentacles", arcana: "minor", suit: "pentacles", number: 9, keywords: ["luxury", "independence", "self-sufficiency"], meaningUpright: "You are whole, desired, and entirely capable of receiving luxury.", meaningReversed: "Dependency, superficiality, loss.", romanticFlavor: "You don't need anyone — but choosing someone because you want them, from a place of fullness, is exquisite." },
-  { name: "Ten of Pentacles", arcana: "minor", suit: "pentacles", number: 10, keywords: ["legacy", "abundance", "family"], meaningUpright: "The deepest form of lasting connection — something worth building for the long term.", meaningReversed: "Broken foundations, failed expectations.", romanticFlavor: "This connection has lasting-love energy. What you're building here has real, lasting weight." },
-
-  // Court cards complete the traditional 78-card Rider–Waite–Smith structure.
-  { name: "Page of Cups", arcana: "minor", suit: "cups", number: 11, keywords: ["curiosity", "tenderness", "messages"], meaningUpright: "A tender surprise, an honest feeling, or a creative idea asks to be welcomed without cynicism.", meaningReversed: "Emotional immaturity, blocked imagination, or a message left unsent.", romanticFlavor: "Let the first kind thing be simple and sincere; not every feeling needs a grand entrance." },
-  { name: "Knight of Cups", arcana: "minor", suit: "cups", number: 12, keywords: ["romance", "invitation", "idealism"], meaningUpright: "An invitation follows the heart. Let romance inspire you while keeping both feet on the ground.", meaningReversed: "Moodiness, unrealistic promises, or charm without follow-through.", romanticFlavor: "A beautiful gesture matters most when it is matched by consistent care." },
-  { name: "Queen of Cups", arcana: "minor", suit: "cups", number: 13, keywords: ["empathy", "intuition", "emotional wisdom"], meaningUpright: "Deep empathy and emotional perception create room for truth without judgment.", meaningReversed: "Emotional overwhelm, porous boundaries, or intuition clouded by fear.", romanticFlavor: "Your tenderness is a strength; protect the quiet space that lets it stay generous." },
-  { name: "King of Cups", arcana: "minor", suit: "cups", number: 14, keywords: ["composure", "compassion", "maturity"], meaningUpright: "Feelings are held with care, not suppressed; steadiness can be both warm and strong.", meaningReversed: "Emotional detachment, volatility beneath a calm surface, or manipulation.", romanticFlavor: "Make room for emotion without letting it steer the whole ship." },
-  { name: "Page of Wands", arcana: "minor", suit: "wands", number: 11, keywords: ["discovery", "enthusiasm", "creative spark"], meaningUpright: "A bright first impulse wants an experiment, a message, or a brave beginning.", meaningReversed: "False starts, scattered enthusiasm, or fear of looking inexperienced.", romanticFlavor: "Follow the spark with one small, real action rather than waiting for perfect confidence." },
-  { name: "Knight of Wands", arcana: "minor", suit: "wands", number: 12, keywords: ["adventure", "momentum", "boldness"], meaningUpright: "Bold movement opens doors; channel the heat toward something you genuinely want.", meaningReversed: "Impulsiveness, impatience, or intensity that burns out before it can build.", romanticFlavor: "Chemistry is exhilarating. Check whether the pace still feels good to both of you." },
-  { name: "Queen of Wands", arcana: "minor", suit: "wands", number: 13, keywords: ["confidence", "magnetism", "warmth"], meaningUpright: "Warm confidence and creative self-trust draw people toward your natural light.", meaningReversed: "Self-consciousness, jealousy, or performing confidence for approval.", romanticFlavor: "You do not need to compete for attention when you are present in your own power." },
-  { name: "King of Wands", arcana: "minor", suit: "wands", number: 14, keywords: ["vision", "leadership", "enterprise"], meaningUpright: "A far-reaching vision calls for decisive leadership and generous conviction.", meaningReversed: "Overreach, impatience, or ambition detached from responsibility.", romanticFlavor: "Make the first move with clarity, then leave room for the other person to choose." },
-  { name: "Page of Swords", arcana: "minor", suit: "swords", number: 11, keywords: ["curiosity", "vigilance", "new ideas"], meaningUpright: "A sharp question or fresh fact can cut through assumptions; stay curious, not suspicious.", meaningReversed: "Gossip, defensiveness, or information gathered without perspective.", romanticFlavor: "Ask directly instead of building a whole story from a single silence." },
-  { name: "Knight of Swords", arcana: "minor", suit: "swords", number: 12, keywords: ["directness", "ambition", "speed"], meaningUpright: "Clear thinking and swift action are useful when the goal is understood and the stakes are real.", meaningReversed: "Rushing ahead, harsh words, or certainty that has outrun the evidence.", romanticFlavor: "Honesty lands best when it is direct without turning into a weapon." },
-  { name: "Queen of Swords", arcana: "minor", suit: "swords", number: 13, keywords: ["discernment", "independence", "truth"], meaningUpright: "Discernment lets compassion and clear boundaries occupy the same conversation.", meaningReversed: "Cynicism, isolation, or truth delivered without tenderness.", romanticFlavor: "Name what you need without apologizing for having a boundary." },
-  { name: "King of Swords", arcana: "minor", suit: "swords", number: 14, keywords: ["judgment", "clarity", "ethics"], meaningUpright: "Sound judgment relies on evidence, a fair mind, and responsibility for the decision.", meaningReversed: "Rigid thinking, misuse of authority, or logic used to avoid feeling.", romanticFlavor: "A clear agreement can make a vulnerable relationship feel safer." },
-  { name: "Page of Pentacles", arcana: "minor", suit: "pentacles", number: 11, keywords: ["study", "opportunity", "practice"], meaningUpright: "A practical opportunity rewards patience, curiosity, and a willingness to learn by doing.", meaningReversed: "Procrastination, short-term thinking, or a plan without follow-through.", romanticFlavor: "A small reliable gesture is a more convincing promise than a perfect speech." },
-  { name: "Knight of Pentacles", arcana: "minor", suit: "pentacles", number: 12, keywords: ["reliability", "patience", "devotion"], meaningUpright: "Slow, repeatable effort turns a worthwhile intention into something dependable.", meaningReversed: "Stagnation, stubborn routine, or work without a meaningful direction.", romanticFlavor: "Consistency can be romantic; make sure steadiness still leaves room for delight." },
-  { name: "Queen of Pentacles", arcana: "minor", suit: "pentacles", number: 13, keywords: ["grounded care", "resourcefulness", "nurture"], meaningUpright: "Care becomes tangible through attention to bodies, homes, resources, and daily life.", meaningReversed: "Overgiving, neglecting your own needs, or equating care with control.", romanticFlavor: "Offer care that feels nourishing, not care that asks you to disappear." },
-  { name: "King of Pentacles", arcana: "minor", suit: "pentacles", number: 14, keywords: ["stewardship", "security", "long view"], meaningUpright: "Patient stewardship brings stability when success is measured by what can be sustained.", meaningReversed: "Possessiveness, materialism, or security used to limit someone else.", romanticFlavor: "Build a dependable foundation together, without treating affection as a possession." },
+  {
+    slug: "wanderer", name: "The Wanderer", arcana: "major", number: 0,
+    keywords: ["beginning", "curiosity", "courage"],
+    meaningUpright: "A new path opens when curiosity gets a vote. Take the first step before every detail is settled.",
+    meaningReversed: "Fear of uncertainty can turn a useful risk into hesitation. Separate a real warning from the comfort of staying still.",
+    romanticFlavor: "An unfamiliar connection may invite you to show up as yourself, rather than as the person you think you should be.",
+    symbolism: "A lone traveller follows a pale path between moving water and distant peaks. The scene is not a promise of an easy journey; it is a reminder that a direction begins with a choice.",
+    reflection: "What small, honest first step could you take without demanding a guarantee?",
+  },
+  {
+    slug: "maker", name: "The Maker", arcana: "major", number: 1,
+    keywords: ["agency", "craft", "intention"],
+    meaningUpright: "Your tools, skills and attention are already enough to shape a first draft of what you want.",
+    meaningReversed: "Scattered energy or borrowed confidence can make intention feel like action. Choose one deliberate move and finish it.",
+    romanticFlavor: "Clear intention becomes attractive when it is paired with listening and follow-through.",
+    symbolism: "A maker stands between four useful objects, with a worktable below and a bright disc above. The image connects imagination to practice: an idea becomes real through repeated, chosen action.",
+    reflection: "Which resource do you already have, and how will you put it to use?",
+  },
+  {
+    slug: "listener", name: "The Listener", arcana: "major", number: 2,
+    keywords: ["intuition", "patience", "discernment"],
+    meaningUpright: "Quiet observation reveals what noise conceals. Trust the pattern you notice, then check it against reality.",
+    meaningReversed: "Silence can become avoidance. Ask the question you have been postponing instead of treating uncertainty as an answer.",
+    romanticFlavor: "The pause between two people can hold meaning, but only an honest conversation can confirm what it means.",
+    symbolism: "A seated figure rests inside a sequence of nested arches. The crescent, water and paired pillars describe the space between what is felt and what is known.",
+    reflection: "What do you sense, what do you know, and what still needs to be asked?",
+  },
+  {
+    slug: "gardener", name: "The Gardener", arcana: "major", number: 3,
+    keywords: ["nourishment", "growth", "reciprocity"],
+    meaningUpright: "A good thing grows through attention, time and a healthy environment. Tend what gives something back.",
+    meaningReversed: "Over-caring can become control. Leave room for the other person and for yourself.",
+    romanticFlavor: "Affection deepens when care is freely offered and freely received, without keeping score.",
+    symbolism: "A figure stands among oversized leaves and bright blooms. The growing stem reaches through the composition, showing that abundance is cultivated rather than demanded.",
+    reflection: "Where is your care welcomed, and where does it need a boundary?",
+  },
+  {
+    slug: "crossing", name: "The Crossing", arcana: "major", number: 4,
+    keywords: ["choice", "mutuality", "alignment"],
+    meaningUpright: "Two paths can meet without either person losing their own direction. Choose with mutual clarity.",
+    meaningReversed: "A connection cannot be carried by one side alone. Name the imbalance before it hardens.",
+    romanticFlavor: "Mutual attraction matters most when both people can choose freely and speak plainly.",
+    symbolism: "Two figures face one another across a stream, joined by a fine line beneath a warm disc. The crossing is a meeting point, not a merger of identities.",
+    reflection: "What would a freely chosen, balanced next step look like for both of you?",
+  },
+  {
+    slug: "voyager", name: "The Voyager", arcana: "major", number: 5,
+    keywords: ["momentum", "direction", "adaptability"],
+    meaningUpright: "Momentum returns when you steer by a clear intention rather than every passing current.",
+    meaningReversed: "Moving quickly is not the same as moving forward. Pause, set a destination and check your bearings.",
+    romanticFlavor: "A relationship can move into new territory when excitement is matched by clear communication.",
+    symbolism: "A small vessel crosses broad waves beneath a low sun. Its sail catches the wind, but the navigator still chooses how to meet the water.",
+    reflection: "What are you moving toward, and what are you simply moving away from?",
+  },
+  {
+    slug: "lantern", name: "The Lantern", arcana: "major", number: 6,
+    keywords: ["perspective", "wisdom", "solitude"],
+    meaningUpright: "A smaller, honest light is enough to reveal the next safe step. Let experience guide you.",
+    meaningReversed: "Solitude can become a wall. Let trusted counsel reach you before isolation takes over.",
+    romanticFlavor: "Time alone may clarify what you need from closeness; share that clarity when you are ready.",
+    symbolism: "A lone figure carries a small lantern across high ground. The mountains remain dark, but the next few steps are visible.",
+    reflection: "What have you learned in quiet that you are ready to put into words?",
+  },
+  {
+    slug: "tide", name: "The Tide", arcana: "major", number: 7,
+    keywords: ["renewal", "release", "rhythm"],
+    meaningUpright: "What moves out makes room for what can return in a healthier form. Allow the cycle to change.",
+    meaningReversed: "Holding everything in place may be costing more than letting it move. Notice what has already shifted.",
+    romanticFlavor: "Closeness has rhythms. Give space when it is needed and return with honesty rather than pressure.",
+    symbolism: "Water pours from a vessel into a tidal pool while the moon marks the cycle. The scene asks for balance between giving, receiving and release.",
+    reflection: "What needs to be released so the next exchange can be more balanced?",
+  },
+  {
+    slug: "break", name: "The Break", arcana: "major", number: 8,
+    keywords: ["truth", "disruption", "rebuilding"],
+    meaningUpright: "A structure that no longer serves can fall away. Keep what is true and rebuild from there.",
+    meaningReversed: "Avoiding a necessary change extends the strain. Start with the smallest honest repair.",
+    romanticFlavor: "A difficult truth can clear the way for a more genuine connection when it is handled with care.",
+    symbolism: "A tower splits under a sharp bolt while fragments move outward. The scene is about a reveal: what was hidden becomes visible, and the work of rebuilding begins.",
+    reflection: "Which assumption can no longer support the weight you are placing on it?",
+  },
+  {
+    slug: "constellation", name: "The Constellation", arcana: "major", number: 9,
+    keywords: ["hope", "connection", "long view"],
+    meaningUpright: "Separate moments begin to make sense when you see the connection between them. Keep a long view.",
+    meaningReversed: "A distant ideal can distract from the good that is already within reach. Bring hope back into the present.",
+    romanticFlavor: "A hopeful bond is built from ordinary acts of care, not only from the feeling of possibility.",
+    symbolism: "A single star sits above a chain of smaller points. The lines do not remove the distance between them; they reveal a pattern that was already there.",
+    reflection: "What small signals, over time, show you what is real?",
+  },
 ];
 
 export const TAROT_TOPICS = [
-  { id: "love_relationships", label: "Love & Relationships", emoji: "❤️", description: "The path of your heart and romantic connections" },
-  { id: "sexual_future", label: "Passion & Desire", emoji: "🔥", description: "The intimate future between you and a special someone" },
-  { id: "career_success", label: "Career & Success", emoji: "✨", description: "Ambition, achievement, and your professional path" },
-  { id: "general_life", label: "General Life Path", emoji: "🌙", description: "The story your destiny is writing right now" },
-  { id: "romantic_decision", label: "Decision in Romance", emoji: "🃏", description: "When the heart is torn between two paths" },
-  { id: "self_growth", label: "Self-Growth & Confidence", emoji: "🌸", description: "Becoming the version of yourself you most desire" },
-  { id: "obstacles_love", label: "Obstacles in Love", emoji: "🌊", description: "What stands between you and what you want" },
-  { id: "timing_romance", label: "Timing of Romance", emoji: "⏳", description: "When will your desires finally be answered?" },
-  { id: "spiritual_connection", label: "Spiritual Connection", emoji: "🔮", description: "The deeper soul-bond beneath what's visible" },
-  { id: "family_future", label: "Family & Future Home", emoji: "🏡", description: "The foundation you are building for tomorrow" },
+  { id: "love_relationships", label: "Love & relationships", description: "Closeness, trust and what is growing between two people" },
+  { id: "passion_desire", label: "Passion & desire", description: "Attraction, energy and the pace that feels right" },
+  { id: "career_success", label: "Work & direction", description: "Ambition, decisions and a path worth building" },
+  { id: "general_life", label: "Life path", description: "The larger pattern behind what is happening now" },
+  { id: "romantic_decision", label: "A choice in love", description: "Two paths, your values and a clear next step" },
+  { id: "self_growth", label: "Self-growth", description: "Confidence, boundaries and becoming more yourself" },
+  { id: "obstacles_love", label: "What feels blocked", description: "Friction, unmet needs and room for change" },
+  { id: "timing_romance", label: "Timing & patience", description: "When to act, when to wait and what to notice" },
+  { id: "spiritual_connection", label: "Deeper connection", description: "Meaning, intuition and the unseen parts of a bond" },
+  { id: "family_future", label: "Home & future", description: "Foundations, care and what can last" },
 ] as const;
 
 export type TarotTopicId = typeof TAROT_TOPICS[number]["id"];
 
 export function drawCards(count: number): Array<TarotCard & { reversed: boolean; position: string }> {
-  const positions3 = ["Past", "Present", "Future"];
-  const positions5 = ["Foundation", "Challenge", "Hidden Influence", "Advice", "Outcome"];
-
+  const positions3 = ["Past", "Present", "Next" ];
+  const positions5 = ["Foundation", "Challenge", "Hidden influence", "Advice", "Outcome"];
   const positions = count === 5 ? positions5 : positions3;
   const shuffled = [...TAROT_CARDS];
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex]!, shuffled[index]!];
   }
-  return shuffled.slice(0, count).map((card, i) => ({
+  return shuffled.slice(0, count).map((card, index) => ({
     ...card,
-    reversed: Math.random() > 0.65,
-    position: positions[i] ?? `Card ${i + 1}`,
+    reversed: Math.random() > 0.72,
+    position: positions[index] ?? `Card ${index + 1}`,
   }));
 }
 
 export function getZodiacSign(birthDateStr: string): string {
-  const d = new Date(birthDateStr);
-  const month = d.getMonth() + 1;
-  const day = d.getDate();
-
-  if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "Aries ♈";
-  if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "Taurus ♉";
-  if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "Gemini ♊";
-  if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "Cancer ♋";
-  if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "Leo ♌";
-  if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "Virgo ♍";
-  if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "Libra ♎";
-  if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "Scorpio ♏";
-  if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "Sagittarius ♐";
-  if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "Capricorn ♑";
-  if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "Aquarius ♒";
-  return "Pisces ♓";
+  const date = new Date(birthDateStr);
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "Aries";
+  if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "Taurus";
+  if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "Gemini";
+  if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "Cancer";
+  if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "Leo";
+  if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "Virgo";
+  if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "Libra";
+  if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "Scorpio";
+  if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "Sagittarius";
+  if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "Capricorn";
+  if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "Aquarius";
+  return "Pisces";
 }

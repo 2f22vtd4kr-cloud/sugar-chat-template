@@ -103,7 +103,7 @@ function FocusedCard({ card, onRevealed }: { card: DrawnCard; onRevealed: () => 
       <motion.div
         className="tarot-flip-inner"
         animate={{ rotateY: readyToFlip ? 180 : 0 }}
-        transition={reduceMotion ? { duration: 0.01 } : { duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+        transition={reduceMotion ? { duration: 0.01 } : { duration: 1.05, ease: [0.2, 0.82, 0.2, 1] }}
         onAnimationComplete={() => {
           if (readyToFlip && !didReveal.current) {
             didReveal.current = true;
@@ -154,7 +154,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
   useEffect(() => {
     if (selectedCardIndex === null) { setFocusReady(false); return; }
     setFocusReady(false);
-    const timer = window.setTimeout(() => setFocusReady(true), 440);
+    const timer = window.setTimeout(() => setFocusReady(true), 560);
     return () => window.clearTimeout(timer);
   }, [selectedCardIndex]);
   const allRevealed = Boolean(result && revealedIndices.length >= result.cards.length);
@@ -248,9 +248,9 @@ export default function TarotPage({ companionId }: { companionId: string }) {
                     {selectedCardIndex === null && <p className="tarot-reveal-hint">Choose a card to reveal it</p>}
                   </motion.div>
                 ) : selectedCard ? (
-                  <motion.div key={`focus-${selectedCard.slug}`} className="tarot-focus-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }}>
+                  <motion.div key={`focus-${selectedCard.slug}`} className="tarot-focus-overlay" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.99 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
                     <div className="tarot-focus-content">
-                      {isCardRevealed && <p className="tarot-focus-kicker">Sugar tarot · {String(selectedCardIndex + 1).padStart(2, "0")} / {result.cards.length}</p>}
+                      {isCardRevealed && <p className="tarot-focus-kicker">Tidewake Arcana · {String(selectedCardIndex + 1).padStart(2, "0")} / {result.cards.length}</p>}
                       <FocusedCard key={selectedCard.slug} card={selectedCard} onRevealed={() => setRevealedIndices((current) => current.includes(selectedCardIndex) ? current : [...current, selectedCardIndex])} />
                       <AnimatePresence mode="wait">
                         {revealedIndices.includes(selectedCardIndex) && <SelectedReading key={`copy-${selectedCard.slug}`} card={selectedCard} onNext={revealNext} isLast={allRevealed} onReset={reset} onChat={() => navigate(`/conversations/${companionId}`)} />}

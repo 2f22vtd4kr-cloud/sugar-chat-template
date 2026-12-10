@@ -8,14 +8,14 @@ html[data-theme] {
   --foreground: 0 0% 96%;
   --border: 0 0% 22%;
   --input: 0 0% 22%;
-  --ring: 0 0% 72%;
+  --ring: 54.55 94.54% 64.12%;
   --card: 0 0% 11%;
   --card-foreground: 0 0% 96%;
   --card-border: 0 0% 22%;
   --popover: 0 0% 11%;
   --popover-foreground: 0 0% 96%;
   --popover-border: 0 0% 22%;
-  --primary: 0 0% 88%;
+  --primary: 54.55 94.54% 64.12%;
   --primary-foreground: 0 0% 7%;
   --secondary: 0 0% 19%;
   --secondary-foreground: 0 0% 94%;
@@ -44,7 +44,9 @@ html[data-theme] {
   --sugar-sheet-soft: #242426;
   --sugar-sheet-soft-border: #38383b;
   --sugar-sheet-handle: #77777d;
-  --sugar-action-fill: #e5e5e5;
+  --sugar-action-fill: #FAE74D;
+  --sugar-accent: #FAE74D;
+  --sugar-highlight: #FAE74D;
   --sugar-action-shadow: none;
   --glow-red: none;
   --glow-red-lg: none;
@@ -176,5 +178,6 @@ body #root,
   border-color: #29292c !important;
   box-shadow: none !important;
 }
-.app-root .app-tab-item.is-active { color: #fff !important; }
+.app-root .app-tab-item.is-active { color: #FAE74D !important; }
+.app-root .app-tab-item.is-active svg { color: #FAE74D !important; stroke: currentColor !important; }
 .app-root :is(svg, svg *) { filter: none; }

@@ -377,21 +377,21 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
               type="text"
               value={draftMessage}
               onChange={(event) => setDraftMessage(event.target.value)}
-              placeholder="Write a message…"
+              placeholder={isPreviewConversation ? "Preview — replies disabled" : "Write a message…"}
               aria-label="Write a message"
               autoComplete="off"
               enterKeyHint="send"
               maxLength={1000}
-              disabled={sendingMessage}
+              disabled={sendingMessage || isPreviewConversation}
               className="min-w-0 flex-1 h-12 rounded-2xl px-4 text-sm"
               style={{ background: "#171719", border: "1px solid #303033", color: "#f5f5f7", outline: "none" }}
             />
             <Button
               type="submit"
               aria-label="Send message"
-              disabled={!draftMessage.trim() || sendingMessage}
+              disabled={isPreviewConversation || !draftMessage.trim() || sendingMessage}
               className="h-12 w-12 shrink-0 rounded-2xl p-0"
-              style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none", opacity: !draftMessage.trim() || sendingMessage ? 0.45 : 1 }}
+              style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none", opacity: isPreviewConversation || !draftMessage.trim() || sendingMessage ? 0.45 : 1 }}
             >
               {sendingMessage ? <span className="h-4 w-4 rounded-full border-2 border-[#777] border-t-transparent animate-spin" /> : <Send className="h-4 w-4" />}
             </Button>

@@ -725,7 +725,12 @@ html body #root .app-root .tarot-fan-card > * { pointer-events: none !important;
   border-color: #3a3a3d !important;
 }
 .shop-art-surface { background: #29292b !important; }
-.shop-art-image { filter: grayscale(1) saturate(0) !important; }
+/* Product photography is content: preserve each supplied asset's original colour. */
+html body #root .app-root .shop-art-image {
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+}
 @media (min-width: 640px) {
   .shop-purchase-overlay { align-items: center !important; padding: 24px !important; }
   .shop-purchase-sheet { border: 1px solid #38383b !important; border-radius: 24px !important; }

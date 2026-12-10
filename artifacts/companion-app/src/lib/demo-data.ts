@@ -8,7 +8,7 @@ function canUsePreviewData(): boolean {
   if (import.meta.env.DEV) return true;
   if (typeof window === "undefined") return false;
   const host = window.location.hostname.toLowerCase();
-  return (host.includes("-git-") && host.endsWith(".vercel.app")) || /^deploy-preview-\\d+--.+\\.netlify\\.app$/.test(host);
+  return (host.includes("-git-") && host.endsWith(".vercel.app")) || /^deploy-preview-\d+--.+\.netlify\.app$/.test(host);
 }
 
 export function companionsForPreview(data: unknown): Companion[] {

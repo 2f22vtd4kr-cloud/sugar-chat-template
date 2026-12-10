@@ -63,3 +63,69 @@ html body #root .app-root main.page-conversations > .conversation-card-grid.conv
   outline: 0 !important;
   padding: 0 !important;
 }
+
+
+/* Conversation detail: use the full viewport rather than sitting underneath the global tab bar. */
+html body #root .app-root .app-route-content:has(.conversation-page) {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+html body #root .app-root .app-route-content:has(.conversation-page) > * {
+  height: 100%;
+  min-height: 0;
+}
+html body #root .app-root .app-shell:has(.conversation-page) > main {
+  height: 100dvh;
+  min-height: 0;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+html body #root .app-root .conversation-page {
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 0;
+  background: #000;
+}
+html body #root .app-root .conversation-header {
+  flex: 0 0 auto;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+html body #root .app-root .conversation-messages {
+  min-height: 0;
+  flex: 1 1 auto;
+  padding-bottom: 18px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+html body #root .app-root .conversation-footer {
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
+  background: #000;
+  border-top: 1px solid #303033;
+  z-index: 10;
+}
+html body #root .app-root .conversation-header img,
+html body #root .app-root .conversation-messages img.rounded-full {
+  object-position: center 18%;
+}
+html body #root .app-root .companion-profile-wall > img {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+html body #root .app-root .companion-profile-wall > div {
+  z-index: 2;
+}
+html body #root .app-root .companion-profile-wall > div img {
+  object-position: center 18% !important;
+}
+@media (min-width: 768px) {
+  html body #root .app-root .conversation-footer {
+    border-radius: 0;
+  }
+}

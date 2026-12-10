@@ -767,3 +767,23 @@ html body #root .app-root .tarot-yellow-mark {
 html body #root .app-root .shop-art-surface {
   background: #242426 !important;
 }
+
+
+/* Tarot reading chrome follows the same neutral palette as the reference UI. */
+html body #root .app-root .tarot-experience-header {
+  background: #1c1c1e !important;
+  background-color: #1c1c1e !important;
+  border-color: #38383b !important;
+  box-shadow: none !important;
+}
+html body #root .app-root .tarot-stage-symbol {
+  color: #c9c9cd !important;
+  background: #242426 !important;
+  background-color: #242426 !important;
+  border: 1px solid #55555a !important;
+  box-shadow: none !important;
+}
+html body #root .app-root .tarot-stage-symbol svg {
+  color: #c9c9cd !important;
+  stroke: currentColor !important;
+}

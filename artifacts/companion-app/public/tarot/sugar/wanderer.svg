@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Original SUGAR tarot scene: The Wanderer">
+<rect width="600" height="800" fill="#101a43"/>
+<rect x="24" y="24" width="552" height="752" rx="18" fill="#f9f0df"/>
+<rect x="40" y="40" width="520" height="720" rx="11" fill="#f3b329"/>
+<path d="M56 90H544M56 710H544" stroke="#f9f0df" stroke-width="5" opacity=".8"/>
+<path d="M70 60l18 20-18 20-18-20ZM530 60l18 20-18 20-18-20ZM70 700l18 20-18 20-18-20ZM530 700l18 20-18 20-18-20Z" fill="#e34d37"/>
+<circle cx="408" cy="230" r="150" fill="#f3b329"/><path d="M30 560L165 380 256 470 355 345 476 480 575 360V790H30Z" fill="#17aec3"/><path d="M30 640L168 495 260 578 390 455 575 610V790H30Z" fill="#101a43"/><path d="M235 790C260 690 326 640 342 560S395 455 460 432" fill="none" stroke="#f9f0df" stroke-width="36"/><path d="M235 790C260 690 326 640 342 560S395 455 460 432" fill="none" stroke="#e34d37" stroke-width="7"/><g fill="#f9f0df"><path d="M130 215q35-45 70 0q-35-15-70 0Z"/><path d="M215 170q27-34 54 0q-27-12-54 0Z"/></g><g transform="translate(260 520)"><path d="M-38 48Q-48 3-12-25L15-30Q48 4 35 48Z" fill="#e34d37"/><circle cx="0" cy="-55" r="23" fill="#f9f0df"/><path d="M-34 48L-55 135M27 48L45 130M-8-5L-60 48M20-8L68 35" stroke="#101a43" stroke-width="18" stroke-linecap="round"/><path d="M68 35L102-120" stroke="#f9f0df" stroke-width="8" stroke-linecap="round"/><path d="M-25 5Q-5 35 30 5" fill="none" stroke="#101a43" stroke-width="6"/></g><circle cx="510" cy="170" r="18" fill="#e34d37"/>
+<path d="M56 90H544M56 710H544" stroke="#f9f0df" stroke-width="5" opacity=".85"/>
+</svg>

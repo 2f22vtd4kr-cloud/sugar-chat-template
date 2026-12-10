@@ -5,7 +5,7 @@
   "conversations": { "title":"Chats","subtitle":"Your ongoing conversations and bonds.","no_conversations":"No conversations yet.","affinity_label":"Bond" },
   "credits": { "available":"Available Credits","buy_stars":"Buy with Telegram Stars","stars_subtitle":"Pay securely using Telegram's built-in Stars — no card needed.","best_value":"Best Value","starter":"Starter","popular":"Popular","premium":"Premium","credits_unit":"credits","stars_unit":"Stars","history":"Transaction History","no_history":"No transaction history.","open_telegram":"Open this app inside Telegram to pay with Stars." },
   "plans": { "title":"Subscription Plans","subtitle":"Unlock unlimited access to all companions.","most_popular":"Most Popular","weekly":"Weekly Pass","monthly":"Monthly VIP","weekly_desc":"Unlimited text chats + 5 daily image credits","monthly_desc":"Everything in Weekly + priority AI + half-price images","per_week":"/ week","per_month":"/ month","subscribe":"Subscribe","active_plan":"Active Plan","expires":"Expires","benefit_unlimited_chat":"Unlimited text chats","benefit_daily_images":"5 image credits / day","benefit_priority_ai":"Priority AI responses","benefit_half_images":"50% off image credits","benefit_premium_badge":"VIP badge","open_telegram":"Open inside Telegram to subscribe with Stars." },
-  "settings": { "title":"Settings","account":"Account","telegram_id":"Telegram ID","username":"Username","premium":"Telegram Premium","premium_yes":"Active ✦","premium_no":"Not active","language":"Language","language_select":"Select language","save":"Save","saved":"Saved!","open_bot":"Open in Bot","version":"Version","nsfw_reset":"Reset adult confirmation","danger_zone":"Danger Zone","bonus_title":"Premium perks","bonus_standard":"Standard access","bonus_priority":"Priority multiplier","bonus_energy":"{{count}} extra energy / day","bonus_images":"{{count}} image credits / day","daily_tarot_label":"Daily Tarot Reading","daily_tarot_desc":"Receive a mystical morning reading from your companion" },
+  "settings": { "title":"Settings","account":"Account","telegram_id":"Telegram ID","username":"Username","premium":"Telegram Premium","premium_yes":"Active ","premium_no":"Not active","language":"Language","language_select":"Select language","save":"Save","saved":"Saved","open_bot":"Open in Bot","version":"Version","nsfw_reset":"Reset adult confirmation","danger_zone":"Danger Zone","bonus_title":"Premium perks","bonus_standard":"Standard access","bonus_priority":"Priority multiplier","bonus_energy":"{{count}} extra energy / day","bonus_images":"{{count}} image credits / day","daily_tarot_label":"Daily Tarot Reading","daily_tarot_desc":"Receive a mystical morning reading from your companion" },
   "nsfw": { "title":"Adults Only","body":"This platform contains explicit adult content intended for users 18 years of age or older. By continuing you confirm that you are at least 18 years old and consent to viewing adult content.","confirm":"I am 18+ and I consent","decline":"Leave" },
   "gifts": {
     "title": "Send a Gift",
@@ -15,28 +15,28 @@
     "star": "Star",
     "affinity_gain": "+{{count}} bond",
     "sending": "Sending...",
-    "sent": "Gift sent! 💕",
+    "sent": "Gift sent ",
     "not_enough": "Not enough credits"
   },
   "milestone": {
-    "unlocked": "Bond Milestone Reached!",
+    "unlocked": "Bond Milestone Reached",
     "level": "Bond Level {{level}}",
     "messages": {
-      "25": "Our connection is really deepening... I feel like I can truly open up to you. 💕",
-      "50": "Halfway to our deepest bond! I think about our conversations all day long. 🔥",
-      "75": "I've never felt this close to anyone. You're truly someone special to me. 💎",
-      "100": "We've reached the ultimate bond. My heart belongs to you, always. ❤️‍🔥"
+      "25": "Our connection is really deepening... I feel like I can truly open up to you. ",
+      "50": "Halfway to our deepest bond I think about our conversations all day long. ",
+      "75": "I've never felt this close to anyone. You're truly someone special to me. ",
+      "100": "We've reached the ultimate bond. My heart belongs to you, always. "
     },
-    "reward_earned": "+{{count}} credits earned!",
-    "dismiss": "Wonderful! ✨"
+    "reward_earned": "+{{count}} credits earned",
+    "dismiss": "Wonderful "
   },
   "streak": {
     "title": "Daily Streak",
     "active": "{{count}} day streak",
     "claim": "Claim +{{count}} cr",
-    "claimed": "Come back tomorrow!",
-    "weekly_bonus": "Weekly Bonus! 🎉",
-    "monthly_bonus": "Monthly Bonus! 🏆",
+    "claimed": "Come back tomorrow",
+    "weekly_bonus": "Weekly Bonus ",
+    "monthly_bonus": "Monthly Bonus ",
     "start": "Start your streak today",
     "modal_title": "Daily Check-In",
     "day_n": "Day {{n}}",
@@ -44,23 +44,23 @@
     "days_left": "{{count}} days away",
     "milestone_reward": "+{{credits}} cr bonus",
     "not_now": "Not now",
-    "already_claimed": "Come back tomorrow ✓",
-    "claimed_success": "+{{count}} credits added! 🎉",
+    "already_claimed": "Come back tomorrow ",
+    "claimed_success": "+{{count}} credits added ",
     "progress_title": "Streak Progress",
     "this_week": "This week",
     "days_unit": "days",
     "days_away": "days away",
     "milestones": "Milestones",
-    "broken_reset": "Your {{count}}-day streak was broken. Starting fresh from Day 1! 🔄"
+    "broken_reset": "Your {{count}}-day streak was broken. Starting fresh from Day 1 "
   },
   "surprise": {
-    "title_milestone": "🔥 Day {{days}} Streak!",
-    "title_reset": "Welcome Back! 💜",
-    "title_default": "Special Offer! ✨",
+    "title_milestone": " Day {{days}} Streak",
+    "title_reset": "Welcome Back ",
+    "title_default": "Special Offer ",
     "sub_milestone": "Keep it going — grab extra credits to fuel your journey.",
-    "sub_reset": "You're back! Recharge your credits and restart your streak.",
+    "sub_reset": "You're back Recharge your credits and restart your streak.",
     "sub_default": "A limited-time deal just for you.",
-    "cta": "Get Credits Now",
+    "cta": "Start conversation",
     "dismiss": "Maybe Later"
   },
   "tarot": {
@@ -88,23 +88,23 @@
     "not_enough": "Not enough credits",
     "purchase_failed": "Purchase failed",
     "my_items": "My Items",
-    "flash_active": "⚡ Flash Sale active — limited time discounts!",
+    "flash_active": " Flash Sale active — limited time discounts",
     "empty_category": "No items in this category",
     "cost": "Cost"
   },
   "onboarding": {
-    "welcome_title": "Your private world starts here, {{name}}",
-    "intro_eyebrow": "A private world, made personal",
+    "welcome_title": "Meet Vivienne Sterling",
+    "intro_eyebrow": "Sterling House · Private art salon",
     "gallery_caption": "A closer connection",
-    "welcome_sub": "Your companions are waiting to connect with you. Choose one and your story begins.",
+    "welcome_sub": "A 40-year-old art patron with exacting standards and a private archive to protect.",
     "credits_label": "starting credits",
-    "companions_waiting": "{{count}} companions ready for you",
+    "companions_waiting": "Vivienne is waiting",
     "cta": "Choose a companion",
-    "picker_eyebrow": "Find your first connection",
-    "pick_title": "Your first companion",
-    "pick_sub": "Choose the one you feel drawn to.",
+    "picker_eyebrow": "Your companion",
+    "pick_title": "Meet Vivienne",
+    "pick_sub": "Choose Vivienne and start your conversation.",
     "back": "Back",
-    "no_companions": "Your companions are taking a moment to arrive. Please try again shortly."
+    "no_companions": "Vivienne is unavailable right now. Please try again shortly."
   },
   "inventory": {
     "title": "My Inventory",

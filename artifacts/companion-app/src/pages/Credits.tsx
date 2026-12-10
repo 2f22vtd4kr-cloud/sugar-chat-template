@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { Coins, Sparkles, Receipt, Star } from "lucide-react";
+import { Coins, Receipt, Star } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
@@ -46,8 +46,8 @@ export default function Credits() {
         tg.openInvoice(invoiceLink, (status: string) => {
           if (status === "paid") {
             toast({
-              title: "Payment successful! ⭐",
-              description: "Your credits have been added. It may take a moment to reflect.",
+              title: "Payment successful",
+              description: "Your credits have been added. It may take a moment to reflect",
             });
             setTimeout(() => {
               queryClient.invalidateQueries({ queryKey: getGetMeQueryKey() });
@@ -78,17 +78,17 @@ export default function Credits() {
     <AppLayout>
       <div className="page-credits p-4 pt-8 space-y-8">
         {/* Balance header */}
-        <header className="relative overflow-hidden rounded-[28px] border border-white/15 p-6 space-y-2 text-center bg-gradient-to-br from-slate-800 via-violet-900/60 to-rose-900/60">
+        <header className="relative overflow-hidden rounded-2xl p-6 space-y-2 text-center" style={{ background: "#242426", border: "0", boxShadow: "none" }}>
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="w-16 h-16 bg-white/15 border border-white/25 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg"
+            className="w-12 h-12 rounded-xl mx-auto flex items-center justify-center mb-3" style={{ background: "#353537", border: "0", boxShadow: "none" }}
           >
             <Coins className="w-8 h-8 text-amber-200" />
           </motion.div>
           <motion.h1
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             className="text-5xl font-serif font-bold text-white tracking-tight"
           >
             {userLoading ? <Skeleton className="h-10 w-24 mx-auto" /> : user?.credits}
@@ -97,7 +97,7 @@ export default function Credits() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.1 }}
-            className="text-white/75 text-[10px] font-semibold uppercase tracking-[.24em]"
+            className="text-muted-foreground text-xs font-medium"
           >
             Available Credits
           </motion.p>
@@ -130,7 +130,7 @@ export default function Credits() {
                   }`}
                 >
                   {pkg.popular && (
-                    <div className="absolute -right-12 top-4 rotate-45 bg-yellow-400 text-black text-[10px] font-bold uppercase tracking-wider py-1 w-40 text-center shadow-lg">
+                    <div className="absolute -right-12 top-4 rotate-45 text-[10px] font-medium py-1 w-40 text-center" style={{ background: "#e4e4e6", color: "#111", boxShadow: "none" }}>
                       Best Value
                     </div>
                   )}
@@ -138,7 +138,7 @@ export default function Credits() {
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="font-serif font-medium text-base">{pkg.label}</h3>
-                        {pkg.popular && <Sparkles className="w-3.5 h-3.5 text-yellow-400" />}
+
                       </div>
                       <p className="text-sm text-muted-foreground flex items-center gap-1">
                         <Coins className="w-3.5 h-3.5" />
@@ -148,14 +148,10 @@ export default function Credits() {
                     <Button
                       onClick={() => handleStarsPurchase(pkg.id)}
                       disabled={loadingPackage !== null}
-                      className={`morph-press min-w-28 gap-1.5 font-semibold ${
-                        pkg.popular
-                          ? "bg-yellow-400 text-black hover:bg-yellow-300"
-                          : "bg-white/10 text-foreground hover:bg-white/20"
-                      }`}
+                      className="app-primary-action morph-press min-w-28 gap-1.5 font-medium"
                     >
                       {loadingPackage === pkg.id ? (
-                        <span className="animate-pulse">...</span>
+                        <span className="text-[#a4a4a8]">Loading</span>
                       ) : (
                         <>
                           <Star className="w-3.5 h-3.5 fill-current" />
@@ -194,8 +190,8 @@ export default function Credits() {
               ledgerEntries.map((entry, i) => (
                 <motion.div
                   key={entry.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ delay: 0.5 + i * 0.05 }}
                   className="flex items-center justify-between p-3 rounded-xl bg-card/30 border border-white/5"
                 >

@@ -4,17 +4,18 @@ import { readFile } from "node:fs/promises";
 import { createDecipheriv } from "node:crypto";
 
 import { db, companionsTable, subscriptionsTable, galleryEntitlementsTable } from "@workspace/db";
-import { and, eq, gte, isNull } from "drizzle-orm";
+import { and, eq, gte, lte, isNull } from "drizzle-orm";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
 import { DEFAULT_COMPANIONS } from "../lib/companion-catalog.js";
 import { bot } from "../bot/engine.js";
+import { SUBSCRIPTION_PLANS } from "./plans.js";
+import { GALLERY_COMPANION_ID, GALLERY_IMAGE_IDS, GALLERY_PRICE_STARS, canDeliverGalleryOriginal, isGalleryImageId, isMonthlyVipActive } from "../lib/gallery-contract.mjs";
 
 const router = Router();
 const companionOrder = new Map(DEFAULT_COMPANIONS.map((companion, index) => [companion.id, index]));
 const galleryImages: Record<string, string[]> = {
-  "vivienne-sterling": ["portrait-01", "portrait-02", "portrait-03", "portrait-04"],
+  [GALLERY_COMPANION_ID]: [...GALLERY_IMAGE_IDS],
 };
-const GALLERY_PRICE_STARS = 49;
 
 function sortCompanions<T extends { id: string }>(companions: T[]): T[] {
   return companions.sort((a, b) => (companionOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (companionOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER));
@@ -22,15 +23,16 @@ function sortCompanions<T extends { id: string }>(companions: T[]): T[] {
 
 async function hasVipGalleryEntitlement(userId: string): Promise<boolean> {
   const now = new Date();
-  const subscription = await db.select({ id: subscriptionsTable.id })
+  const subscription = await db.select({ status: subscriptionsTable.status, startsAt: subscriptionsTable.startsAt, expiresAt: subscriptionsTable.expiresAt })
     .from(subscriptionsTable)
     .where(and(
       eq(subscriptionsTable.userId, userId),
       eq(subscriptionsTable.planId, "monthly"),
       eq(subscriptionsTable.status, "active"),
+      lte(subscriptionsTable.startsAt, now),
       gte(subscriptionsTable.expiresAt, now),
     )).limit(1).then((rows) => rows[0] ?? null);
-  return subscription !== null;
+  return isMonthlyVipActive(subscription, now);
 }
 
 async function hasImageEntitlement(userId: string, companionId: string, imageId: string): Promise<boolean> {
@@ -59,8 +61,8 @@ async function serializeGallery(userId: string, companionId: string, imageIds: s
     vip,
     unlocked: vip || imageIds.every((id) => owned.has(id)),
     requiredPlan: "monthly",
-    monthlyVipStars: 175,
-    monthlyVipDays: 30,
+    monthlyVipStars: SUBSCRIPTION_PLANS.monthly.stars,
+    monthlyVipDays: SUBSCRIPTION_PLANS.monthly.daysValid,
     imageCount: imageIds.length,
     individualPriceStars: GALLERY_PRICE_STARS,
     images: imageIds.map((id, index) => {
@@ -104,7 +106,7 @@ router.get("/:id/gallery", requireTelegramAuth, async (req, res) => {
 router.post("/:id/gallery/:imageId/invoice", requireTelegramAuth, async (req, res) => {
   const companionId = String(req.params.id ?? "");
   const imageId = String(req.params.imageId ?? "");
-  if (!galleryImages[companionId]?.includes(imageId)) { res.status(404).json({ error: "Image not found" }); return; }
+  if (companionId !== GALLERY_COMPANION_ID || !isGalleryImageId(imageId)) { res.status(404).json({ error: "Image not found" }); return; }
 
   const hasVip = await hasVipGalleryEntitlement(req.dbUserId!);
   const alreadyOwned = await hasImageEntitlement(req.dbUserId!, companionId, imageId);
@@ -146,8 +148,8 @@ router.get("/:id/gallery/:imageId", requireTelegramAuth, async (req, res) => {
   }
 
   try {
-    const privateGalleryRoot = path.resolve(__dirname, "../private/companions");
-    const imagePath = path.resolve(privateGalleryRoot, companionId, `${imageId}.webp.enc`);
+    const privateGalleryRoot = path.resolve(process.env.PRIVATE_GALLERY_ROOT ?? path.resolve(__dirname, "private/companions"));
+    const imagePath = path.resolve(privateGalleryRoot, companionId, `${imageId}.jpeg.enc`);
     const payload = await readFile(imagePath);
     // AES-256-GCM payload layout: 12-byte nonce | 16-byte auth tag | ciphertext.
     if (payload.length <= 28) throw new Error("Encrypted gallery asset is malformed");
@@ -162,8 +164,8 @@ router.get("/:id/gallery/:imageId", requireTelegramAuth, async (req, res) => {
     res.setHeader("Pragma", "no-cache");
     res.setHeader("Vary", "x-telegram-init-data");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Content-Disposition", `inline; filename="${imageId}.webp"`);
-    res.type("image/webp").status(200).send(image);
+    res.setHeader("Content-Disposition", `inline; filename="${imageId}.jpg"`);
+    res.type("image/jpeg").status(200).send(image);
   } catch (error) {
     console.error("[Gallery] Private image delivery failed:", error instanceof Error ? error.message : error);
     if (!res.headersSent) res.status(404).json({ error: "Gallery image unavailable" });

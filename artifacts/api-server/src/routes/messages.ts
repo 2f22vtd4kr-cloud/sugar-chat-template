@@ -4,11 +4,13 @@ import { db, messagesTable, conversationsTable } from "@workspace/db";
 import { eq, and, desc } from "drizzle-orm";
 
 const router = Router();
+const ACTIVE_COMPANION_ID = "vivienne-sterling";
 
 // GET /api/conversations/:companionId/messages
 router.get("/:companionId/messages", requireTelegramAuth, async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
 
   const conversation = await db
     .select()

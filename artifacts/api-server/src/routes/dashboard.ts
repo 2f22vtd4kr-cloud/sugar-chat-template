@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
 import { db, usersTable, conversationsTable, messagesTable, companionsTable } from "@workspace/db";
-import { eq, count, desc } from "drizzle-orm";
+import { eq, count, desc, and } from "drizzle-orm";
 
 const router = Router();
 
@@ -22,14 +22,14 @@ router.get("/summary", requireTelegramAuth, async (req, res) => {
       })
       .from(conversationsTable)
       .innerJoin(companionsTable, eq(conversationsTable.companionId, companionsTable.id))
-      .where(eq(conversationsTable.userId, userId))
+      .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, "vivienne-sterling")))
       .orderBy(desc(conversationsTable.updatedAt))
       .limit(5),
     db
       .select({ total: count() })
       .from(messagesTable)
       .innerJoin(conversationsTable, eq(messagesTable.conversationId, conversationsTable.id))
-      .where(eq(conversationsTable.userId, userId))
+      .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, "vivienne-sterling")))
       .then((r) => Number(r[0]?.total ?? 0)),
   ]);
 

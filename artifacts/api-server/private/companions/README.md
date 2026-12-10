@@ -1,13 +1,7 @@
-# Private companion gallery assets
+# Encrypted private companion assets
 
-Full-resolution gallery originals are stored as AES-256-GCM encrypted `.webp.enc` files.
-The binary format is `12-byte nonce || 16-byte authentication tag || ciphertext`.
+This directory contains the four byte-preserved JPEG originals for Vivienne's private gallery. Each source file is encrypted with AES-256-GCM and stored as `<image-id>.jpeg.enc`; `assets-manifest.json` maps source names, SHA-256 hashes, image IDs, and public teaser paths.
 
-The API decrypts an original only after Telegram authentication and a current individual-image
-or Monthly VIP entitlement check. The decryption key must be configured as the API runtime
-secret `GALLERY_ASSET_ENCRYPTION_KEY` (exactly 64 hexadecimal characters / 32 bytes). It must
-never be committed to Git, included in the frontend build, or exposed to the browser.
+The encryption key is supplied through `GALLERY_ASSET_ENCRYPTION_KEY` to the API runtime only. Never commit the key, place it in a frontend variable, or expose encrypted originals through static hosting. The authenticated gallery route reads the encrypted JPEG files from this private sibling directory at runtime; the API build does not publish or mount it as static content.
 
-If the key is missing or invalid, original delivery fails closed with HTTP 503. Locked gallery
-cards load only the separately generated blurred preview files from the companion app's public
-assets. Copying or downloading one of those preview files yields only the blurred derivative.
+The public companion app contains only the separately generated blurred teaser WebPs. Full-resolution originals are returned byte-for-byte as JPEG only after server-side Telegram authentication and entitlement checks. The encrypted WebP copies are retained as optimized private derivatives but are not the canonical originals.

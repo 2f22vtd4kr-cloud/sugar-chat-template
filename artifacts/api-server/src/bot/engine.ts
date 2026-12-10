@@ -9,15 +9,43 @@ import {
   ledgerEntriesTable,
   conversationCheckpointsTable,
   galleryEntitlementsTable,
+  subscriptionsTable,
 } from "@workspace/db";
-import { eq, and, desc, lt, isNull, or } from "drizzle-orm";
+import { eq, and, desc, lt, isNull, or, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { processTextJob } from "../queues/text-queue.js";
 import { processImageJob } from "../queues/image-queue.js";
 import { sql } from "drizzle-orm";
 import { DEFAULT_COMPANIONS } from "../lib/companion-catalog.js";
+import { GALLERY_COMPANION_ID, GALLERY_PRICE_STARS, galleryPaymentDecision, isValidGalleryInvoice, isMonthlyVipActive } from "../lib/gallery-contract.mjs";
 
 export const bot = new Telegraf(config.telegramBotToken);
+
+async function hasActiveMonthlyVip(userId: string, now = new Date()): Promise<boolean> {
+  const active = await db.select({ status: subscriptionsTable.status, startsAt: subscriptionsTable.startsAt, expiresAt: subscriptionsTable.expiresAt })
+    .from(subscriptionsTable)
+    .where(and(
+      eq(subscriptionsTable.userId, userId),
+      eq(subscriptionsTable.planId, "monthly"),
+      eq(subscriptionsTable.status, "active"),
+      lte(subscriptionsTable.startsAt, now),
+      gte(subscriptionsTable.expiresAt, now),
+    )).orderBy(desc(subscriptionsTable.expiresAt)).limit(1).then((rows) => rows[0]);
+  return isMonthlyVipActive(active, now);
+}
+
+async function refundTelegramStars(ctx: Context, telegramUserId: number, chargeId: string): Promise<boolean> {
+  try {
+    await (ctx.telegram as any).callApi("refundStarPayment", {
+      user_id: telegramUserId,
+      telegram_payment_charge_id: chargeId,
+    });
+    return true;
+  } catch (error) {
+    console.error("[Gallery] Telegram Stars refund failed:", error instanceof Error ? error.message : "unknown error");
+    return false;
+  }
+}
 
 // ── Telegram Stars credit packages ──────────────────────────────────────────
 export const STARS_PACKAGES: Record<
@@ -64,17 +92,17 @@ function sortCompanions<T extends { id: string }>(companions: T[]): T[] {
 // ── i18n welcome strings ─────────────────────────────────────────────────────
 const WELCOME_MESSAGES: Record<string, (name: string, credits: number) => string> = {
   en: (name, credits) =>
-    `🌙 Welcome back, ${name}!\n\nYour companions have been waiting for you.\n\n⚡ Energy: ${credits} credits\n\nChoose a companion and let the fantasy begin…`,
+    `Welcome back, ${name}.\n\nVivienne is ready to continue your conversation.\n\nEnergy: ${credits} credits\n\nOpen Vivienne's profile to begin.`,
   es: (name, credits) =>
-    `🌙 ¡Bienvenido de vuelta, ${name}!\n\nTus compañeras te han estado esperando.\n\n⚡ Energía: ${credits} créditos\n\nElige una compañera y que comience la fantasía…`,
+    `Bienvenido de vuelta, ${name}.\n\nVivienne está lista para continuar la conversación.\n\nEnergía: ${credits} créditos\n\nAbre el perfil de Vivienne para comenzar.`,
   uk: (name, credits) =>
-    `🌙 З поверненням, ${name}!\n\nТвої подруги чекали на тебе.\n\n⚡ Енергія: ${credits} кредитів\n\nОбери подругу та поринь у фантазію…`,
+    `З поверненням, ${name}.\n\nВів'єн готова продовжити вашу розмову.\n\nЕнергія: ${credits} кредитів\n\nВідкрий профіль Вів'єн, щоб почати.`,
   de: (name, credits) =>
-    `🌙 Willkommen zurück, ${name}!\n\nDeine Companions haben auf dich gewartet.\n\n⚡ Energie: ${credits} Credits\n\nWähle eine Begleiterin und lass die Fantasie beginnen…`,
+    `Willkommen zurück, ${name}.\n\nVivienne ist bereit, euer Gespräch fortzusetzen.\n\nEnergie: ${credits} Credits\n\nÖffne Viviennes Profil, um zu beginnen.`,
   it: (name, credits) =>
-    `🌙 Bentornato, ${name}!\n\nLe tue compagne ti stavano aspettando.\n\n⚡ Energia: ${credits} crediti\n\nScegli una compagna e lasciati andare alla fantasia…`,
+    `Bentornato, ${name}.\n\nVivienne è pronta a continuare la conversazione.\n\nEnergia: ${credits} crediti\n\nApri il profilo di Vivienne per iniziare.`,
   ru: (name, credits) =>
-    `🌙 С возвращением, ${name}!\n\nТвои подруги ждали тебя.\n\n⚡ Энергия: ${credits} кредитов\n\nВыбери подругу и начни фантазию…`,
+    `С возвращением, ${name}.\n\nВивьен готова продолжить разговор.\n\nЭнергия: ${credits} кредитов\n\nОткрой профиль Вивьен, чтобы начать.`,
 };
 
 function getWelcomeMessage(
@@ -163,7 +191,7 @@ bot.start(async (ctx) => {
         });
 
         await ctx.reply(
-          `✨ Conversation resumed with ${companion.name}.\n\nAffinity: ${conv.affinity}/100\n\nSend a message to continue. Use /cancel to exit.`
+          `Conversation resumed with ${companion.name}.\n\nAffinity: ${conv.affinity}/100\n\nSend a message to continue. Use /cancel to exit.`
         );
         return;
       }
@@ -187,9 +215,9 @@ bot.start(async (ctx) => {
   await ctx.reply(
     welcomeText,
     Markup.inlineKeyboard([
-      [Markup.button.webApp("💜 Open App", MINI_APP_BASE)],
+      [Markup.button.webApp("Open app", MINI_APP_BASE)],
       [
-        Markup.button.webApp("👑 Premium", MINI_APP_BASE),
+        Markup.button.webApp("Premium", MINI_APP_BASE),
         Markup.button.webApp("⚙️ Settings", MINI_APP_BASE),
       ],
     ])
@@ -202,7 +230,7 @@ bot.command("help", async (ctx) => {
     `🆘 *Sugar Chat — Help Guide*\n\n` +
       `Here's everything you can do:\n\n` +
       `🔮 */start* — Open the main menu & choose a companion\n` +
-      `⚡ */energy* — Check your current credit balance\n` +
+      `*/energy* — Check your current credit balance\n` +
       `💾 */savechat* — Save your current conversation context\n` +
       `🤝 */affiliate* — Get your referral link & earn free credits\n` +
       `🖼️ */prompt* — Customize your dialogue settings\n` +
@@ -210,16 +238,16 @@ bot.command("help", async (ctx) => {
       `*How credits work:*\n` +
       `• 1 credit per text message\n` +
       `• 3 credits per AI-generated image\n` +
-      `• Buy more with Telegram Stars ⭐\n\n` +
+      `• Buy more with Telegram Stars\n\n` +
       `Need more help? Tap the button below.`,
     {
       parse_mode: "Markdown",
       ...Markup.inlineKeyboard([
         [
           Markup.button.webApp("📱 Open Mini App", MINI_APP_BASE),
-          Markup.button.callback("⭐ Buy Credits", "buy_menu"),
+          Markup.button.callback("Buy credits", "buy_menu"),
         ],
-        [Markup.button.webApp("👑 Get Subscription", MINI_APP_BASE)],
+        [Markup.button.webApp("Get subscription", MINI_APP_BASE)],
       ]),
     }
   );
@@ -264,7 +292,7 @@ bot.command("savechat", async (ctx) => {
         `Companion: ${session.companionName}\n` +
         `Messages in memory: ${messageCount}\n` +
         `Last message: _${preview}_\n\n` +
-        `Your conversation is safely stored. Continue anytime! 🌙`,
+        `Your conversation is saved. Continue anytime.`,
       { parse_mode: "Markdown" }
     );
   } catch (err) {
@@ -332,7 +360,7 @@ bot.command("checkpoint", async (ctx) => {
         `Companion: *${session.companionName}*\n` +
         `Bond level: ${conv?.affinity ?? 0}/100\n` +
         `Messages backed up: ${messageCount}\n\n` +
-        `Your relationship context is securely stored. Switch devices or clear history anytime — your bond will be restored. 🌙`,
+        `Your relationship context is saved. Switch devices or clear history anytime; your bond will be restored.`,
       { parse_mode: "Markdown" }
     );
   } catch (err) {
@@ -355,7 +383,7 @@ bot.command("give_me_energy", async (ctx) => {
   if (energyEarned <= 0) {
     const nextClaimMinutes = 10 - (minutesElapsed % 10);
     await ctx.reply(
-      `⚡ *Energy not ready yet*\n\n` +
+      `*Energy not ready yet*\n\n` +
         `Your energy regenerates 1 credit every 10 minutes.\n` +
         `⏳ Next energy available in: *${nextClaimMinutes} minute${nextClaimMinutes === 1 ? "" : "s"}*\n\n` +
         `Current balance: *${user.credits}* credits`,
@@ -380,7 +408,7 @@ bot.command("give_me_energy", async (ctx) => {
       amount: energyEarned,
       type: "ENERGY_REGEN",
       referenceId: randomUUID(),
-      description: `⚡ Passive energy — ${minutesElapsed} min × 0.1 cr/min`,
+      description: `Passive energy — ${minutesElapsed} min × 0.1 credits per minute`,
     });
   });
 
@@ -394,7 +422,7 @@ bot.command("give_me_energy", async (ctx) => {
   const energyBar = buildEnergyBar(updatedUser.credits);
 
   await ctx.reply(
-    `⚡ *Energy claimed!*\n\n` +
+    `*Energy claimed*\n\n` +
       `You accumulated *+${energyEarned} credits* over ${minutesElapsed} minutes.\n\n` +
       `${energyBar}\n` +
       `New balance: *${updatedUser.credits}* credits\n\n` +
@@ -402,8 +430,8 @@ bot.command("give_me_energy", async (ctx) => {
     {
       parse_mode: "Markdown",
       ...Markup.inlineKeyboard([
-        [Markup.button.webApp("💜 Start Chatting", MINI_APP_BASE)],
-        [Markup.button.callback("⭐ Buy More Credits", "buy_menu")],
+        [Markup.button.webApp("Start chatting", MINI_APP_BASE)],
+        [Markup.button.callback("Buy more credits", "buy_menu")],
       ]),
     }
   );
@@ -432,16 +460,16 @@ bot.command("energy", async (ctx) => {
   const energyBar = buildEnergyBar(user.credits);
 
   await ctx.reply(
-    `⚡ *Energy Balance*\n\n` +
+    `*Energy balance*\n\n` +
       `${energyBar}\n` +
       `Current credits: *${user.credits}*\n\n` +
       (activityLines ? `*Recent activity:*\n${activityLines}\n\n` : "") +
-      `Top up to keep the fire going 🔥`,
+      `Top up to continue the conversation`,
     {
       parse_mode: "Markdown",
       ...Markup.inlineKeyboard([
-        [Markup.button.callback("⭐ Buy Credits with Stars", "buy_menu")],
-        [Markup.button.webApp("💎 Full Ledger", MINI_APP_BASE)],
+        [Markup.button.callback("Buy credits with Stars", "buy_menu")],
+        [Markup.button.webApp("Full ledger", MINI_APP_BASE)],
       ]),
     }
   );
@@ -451,7 +479,7 @@ function buildEnergyBar(credits: number): string {
   const max = 200;
   const filled = Math.min(Math.round((credits / max) * 10), 10);
   const empty = 10 - filled;
-  return `[${"█".repeat(filled)}${"░".repeat(empty)}] ${credits}⚡`;
+  return `[${"█".repeat(filled)}${"░".repeat(empty)}] ${credits}`;
 }
 
 // ── /affiliate ───────────────────────────────────────────────────────────────
@@ -468,7 +496,7 @@ bot.command("affiliate", async (ctx) => {
       `Share this link and earn *10 free credits* for every friend who joins!\n\n` +
       `\`${referralLink}\`\n\n` +
       `🔑 Your referral code: \`${refCode}\`\n\n` +
-      `Every new user who signs up through your link grants both of you bonus credits. Start sharing now! 💜`,
+      `Every new user who signs up through your link grants both of you bonus credits. Start sharing now.`,
     {
       parse_mode: "Markdown",
       ...Markup.inlineKeyboard([
@@ -501,15 +529,15 @@ bot.command("prompt", async (ctx) => {
       ...Markup.inlineKeyboard([
         [
           Markup.button.callback("💬 Playful & Teasing", `prompt:playful:${session.conversationId}`),
-          Markup.button.callback("🔥 Intense & Bold", `prompt:intense:${session.conversationId}`),
+          Markup.button.callback("Intense & bold", `prompt:intense:${session.conversationId}`),
         ],
         [
-          Markup.button.callback("💜 Romantic & Deep", `prompt:romantic:${session.conversationId}`),
-          Markup.button.callback("😈 Dark & Dominant", `prompt:dark:${session.conversationId}`),
+          Markup.button.callback("Romantic & deep", `prompt:romantic:${session.conversationId}`),
+          Markup.button.callback("Dark & dominant", `prompt:dark:${session.conversationId}`),
         ],
         [
-          Markup.button.callback("🌸 Sweet & Gentle", `prompt:sweet:${session.conversationId}`),
-          Markup.button.callback("⚡ Wild & Spontaneous", `prompt:wild:${session.conversationId}`),
+          Markup.button.callback("Sweet & gentle", `prompt:sweet:${session.conversationId}`),
+          Markup.button.callback("Wild & spontaneous", `prompt:wild:${session.conversationId}`),
         ],
       ]),
     }
@@ -533,11 +561,6 @@ bot.action(/^prompt:([^:]+):(.+)$/, async (ctx) => {
   };
 
   const injection = PROMPT_INJECTIONS[mode] ?? "";
-  const modeEmojis: Record<string, string> = {
-    playful: "💬", intense: "🔥", romantic: "💜", dark: "😈", sweet: "🌸", wild: "⚡",
-  };
-  const emoji = modeEmojis[mode] ?? "✨";
-
   // Store mode injection as a system message in the conversation
   await db.insert(messagesTable).values({
     id: randomUUID(),
@@ -557,7 +580,7 @@ bot.action(/^prompt:([^:]+):(.+)$/, async (ctx) => {
   };
 
   await ctx.reply(
-    `${emoji} *Mode set: ${modeLabels[mode] ?? mode}*\n\n${injection}\n\nYour companion will adapt from the next message onwards. 🌙`,
+    `Mode set: ${modeLabels[mode] ?? mode}\n\n${injection}\n\nVivienne will adapt from the next message onwards.`,
     { parse_mode: "Markdown" }
   );
 });
@@ -579,11 +602,11 @@ bot.command("cancel", async (ctx) => {
 // ── /buy ─────────────────────────────────────────────────────────────────────
 bot.command("buy", async (ctx) => {
   await ctx.reply(
-    "⭐ Buy Credits with Telegram Stars\n\nPick a credit pack:",
+    "Buy credits with Telegram Stars\n\nChoose a credit pack:",
     Markup.inlineKeyboard([
-      [Markup.button.callback("Starter — 50 credits (50 ⭐)", "stars_buy:starter")],
-      [Markup.button.callback("Popular — 200 credits (175 ⭐) 🔥", "stars_buy:popular")],
-      [Markup.button.callback("Premium — 500 credits (399 ⭐)", "stars_buy:premium")],
+      [Markup.button.callback("Starter — 50 credits (50 Stars)", "stars_buy:starter")],
+      [Markup.button.callback("Popular — 200 credits (175 Stars)", "stars_buy:popular")],
+      [Markup.button.callback("Premium — 500 credits (399 Stars)", "stars_buy:premium")],
     ])
   );
 });
@@ -619,11 +642,11 @@ bot.action(/^stars_buy:(.+)$/, async (ctx) => {
 bot.action("buy_menu", async (ctx) => {
   await ctx.answerCbQuery();
   await ctx.reply(
-    "⭐ Buy Credits with Telegram Stars\n\nPick a credit pack:",
+    "Buy credits with Telegram Stars\n\nChoose a credit pack:",
     Markup.inlineKeyboard([
-      [Markup.button.callback("Starter — 50 credits (50 ⭐)", "stars_buy:starter")],
-      [Markup.button.callback("Popular — 200 credits (175 ⭐) 🔥", "stars_buy:popular")],
-      [Markup.button.callback("Premium — 500 credits (399 ⭐)", "stars_buy:premium")],
+      [Markup.button.callback("Starter — 50 credits (50 Stars)", "stars_buy:starter")],
+      [Markup.button.callback("Popular — 200 credits (175 Stars)", "stars_buy:popular")],
+      [Markup.button.callback("Premium — 500 credits (399 Stars)", "stars_buy:premium")],
     ])
   );
 });
@@ -637,16 +660,18 @@ bot.on("pre_checkout_query", async (ctx) => {
   }
 
   if (query.invoice_payload.startsWith("gallery:")) {
-    const [, version, companionId, imageId] = query.invoice_payload.split(":");
-    const validImage = version === "v1" && companionId === "vivienne-sterling"
-      && ["portrait-01", "portrait-02", "portrait-03", "portrait-04"].includes(imageId ?? "");
-    if (!validImage || query.total_amount !== 49) {
+    const [, , companionId, imageId] = query.invoice_payload.split(":");
+    if (!isValidGalleryInvoice(query.invoice_payload, query.total_amount, query.currency)) {
       await ctx.answerPreCheckoutQuery(false, "This gallery invoice is invalid or has an incorrect price.");
       return;
     }
 
     try {
       const user = await upsertUser(ctx.from.id, ctx.from.username);
+      if (await hasActiveMonthlyVip(user.id)) {
+        await ctx.answerPreCheckoutQuery(false, "Your Monthly VIP already unlocks every private gallery.");
+        return;
+      }
       const existing = await db.select({ id: galleryEntitlementsTable.id })
         .from(galleryEntitlementsTable)
         .where(and(
@@ -679,6 +704,28 @@ bot.on("pre_checkout_query", async (ctx) => {
 });
 
 bot.on("message", async (ctx, next) => {
+  const refund = (ctx.message as any).refunded_payment as { currency?: string; telegram_payment_charge_id?: string } | undefined;
+  if (refund) {
+    const chargeId = refund.telegram_payment_charge_id;
+    if (refund.currency !== "XTR" || !chargeId) return;
+    const now = new Date();
+    const result = await db.transaction(async (tx) => {
+      const revoked = await tx.update(galleryEntitlementsTable)
+        .set({ revokedAt: now })
+        .where(and(eq(galleryEntitlementsTable.starsPaymentId, chargeId), isNull(galleryEntitlementsTable.revokedAt)))
+        .returning({ id: galleryEntitlementsTable.id });
+      const refundedSubscriptions = await tx.update(subscriptionsTable)
+        .set({ status: "refunded", expiresAt: now })
+        .where(and(eq(subscriptionsTable.starsPaymentId, chargeId), eq(subscriptionsTable.status, "active")))
+        .returning({ id: subscriptionsTable.id });
+      return { revoked: revoked.length, refundedSubscriptions: refundedSubscriptions.length };
+    });
+    await ctx.reply(result.revoked || result.refundedSubscriptions
+      ? "Refund recorded. Access associated with this payment has been revoked."
+      : "This refund was already recorded or did not match an active gallery or VIP purchase.");
+    return;
+  }
+
   if (!("successful_payment" in ctx.message)) return next();
 
   const payment = ctx.message.successful_payment;
@@ -692,26 +739,93 @@ bot.on("message", async (ctx, next) => {
 
     // Individual companion gallery purchase — permanent per-image entitlement.
     if (payload.startsWith("gallery:")) {
-      const [, version, companionId, imageId] = payload.split(":");
-      const validImage = version === "v1" && companionId === "vivienne-sterling"
-        && ["portrait-01", "portrait-02", "portrait-03", "portrait-04"].includes(imageId ?? "");
-      if (!validImage || payment.total_amount !== 49) {
+      const [, , companionId, imageId] = payload.split(":");
+      const chargeId = payment.telegram_payment_charge_id;
+      const validImage = isValidGalleryInvoice(payload, payment.total_amount, payment.currency)
+        && companionId === GALLERY_COMPANION_ID;
+
+      if (!chargeId) {
+        console.error("[Gallery] Successful Stars payment arrived without a Telegram charge id");
+        await ctx.reply("Your payment was received, but the gallery receipt could not be verified. Please contact support.");
+        return;
+      }
+
+      if (!validImage) {
         console.error("[Gallery] Rejected successful payment with invalid payload or amount", { currency: payment.currency, amount: payment.total_amount });
-        await ctx.reply("Your payment was received, but this gallery purchase could not be verified. Please contact support with your Telegram receipt.");
+        const refunded = await refundTelegramStars(ctx, telegramId, chargeId);
+        await ctx.reply(refunded
+          ? `This gallery invoice was invalid. The ${GALLERY_PRICE_STARS}-Star charge has been refunded.`
+          : "This gallery payment could not be verified or automatically refunded. Please contact support with your Telegram receipt.");
         return;
       }
 
       try {
-        await db.insert(galleryEntitlementsTable).values({
+        const paymentAlreadyProcessed = await db.select({ id: galleryEntitlementsTable.id, revokedAt: galleryEntitlementsTable.revokedAt })
+          .from(galleryEntitlementsTable)
+          .where(eq(galleryEntitlementsTable.starsPaymentId, chargeId))
+          .limit(1).then((rows) => rows[0]);
+        if (paymentAlreadyProcessed) {
+          await ctx.reply(paymentAlreadyProcessed.revokedAt
+            ? "This payment was already refunded. It cannot restore gallery access."
+            : "This gallery payment was already processed. The portrait is in your gallery.");
+          return;
+        }
+
+        if (await hasActiveMonthlyVip(user.id)) {
+          const refunded = await refundTelegramStars(ctx, telegramId, chargeId);
+          await ctx.reply(refunded
+            ? "Your Monthly VIP already unlocks this portrait. The duplicate 49-Star charge has been refunded."
+            : "Your Monthly VIP already unlocks this portrait, but the duplicate charge could not be refunded automatically. Please contact support.");
+          return;
+        }
+
+        const existingEntitlement = await db.select({ starsPaymentId: galleryEntitlementsTable.starsPaymentId })
+          .from(galleryEntitlementsTable)
+          .where(and(
+            eq(galleryEntitlementsTable.userId, user.id),
+            eq(galleryEntitlementsTable.companionId, companionId!),
+            eq(galleryEntitlementsTable.imageId, imageId!),
+            isNull(galleryEntitlementsTable.revokedAt),
+          )).limit(1).then((rows) => rows[0]);
+        if (existingEntitlement && galleryPaymentDecision(existingEntitlement.starsPaymentId, chargeId) === "refund-duplicate") {
+          const refunded = await refundTelegramStars(ctx, telegramId, chargeId);
+          await ctx.reply(refunded
+            ? "You already own this portrait. The duplicate 49-Star charge has been refunded."
+            : "You already own this portrait, but the duplicate charge could not be refunded automatically. Please contact support.");
+          return;
+        }
+
+        const inserted = await db.insert(galleryEntitlementsTable).values({
           id: randomUUID(),
           userId: user.id,
           companionId: companionId!,
           imageId: imageId!,
-          starsPaymentId: payment.telegram_payment_charge_id,
-        }).onConflictDoNothing();
-        await ctx.reply("✅ Private portrait unlocked permanently. Return to Vivienne's profile to view it.");
+          starsPaymentId: chargeId,
+        }).onConflictDoNothing().returning({ id: galleryEntitlementsTable.id });
+
+        if (!inserted.length) {
+          const currentOwner = await db.select({ starsPaymentId: galleryEntitlementsTable.starsPaymentId })
+            .from(galleryEntitlementsTable)
+            .where(and(
+              eq(galleryEntitlementsTable.userId, user.id),
+              eq(galleryEntitlementsTable.companionId, companionId!),
+              eq(galleryEntitlementsTable.imageId, imageId!),
+              isNull(galleryEntitlementsTable.revokedAt),
+            )).limit(1).then((rows) => rows[0]);
+          if (currentOwner && galleryPaymentDecision(currentOwner.starsPaymentId, chargeId) === "refund-duplicate") {
+            const refunded = await refundTelegramStars(ctx, telegramId, chargeId);
+            await ctx.reply(refunded
+              ? "You already own this portrait. The duplicate 49-Star charge has been refunded."
+              : "You already own this portrait, but the duplicate charge could not be refunded automatically. Please contact support.");
+            return;
+          }
+          await ctx.reply("This gallery payment was already processed. Reopen Vivienne's profile to refresh access.");
+          return;
+        }
+
+        await ctx.reply("Private portrait unlocked permanently. Return to Vivienne's profile to view it.");
       } catch (err) {
-        console.error("[Gallery] Entitlement fulfilment failed:", err);
+        console.error("[Gallery] Entitlement fulfilment failed:", err instanceof Error ? err.message : "unknown error");
         await ctx.reply("Payment received. Your portrait is being unlocked. Please reopen the profile in a moment.");
       }
       return;
@@ -753,7 +867,7 @@ bot.on("message", async (ctx, next) => {
         const result = await fulfillStarsShopPurchase(user.id, itemId, paymentId, payment.total_amount);
         await ctx.reply(result.duplicate
           ? "Your payment for " + result.item.name + " was already processed. The item is in your inventory."
-          : "✅ " + result.item.name + " added to your inventory!\n\nPaid: " + result.item.starsCost + " ⭐ Telegram Stars\n\nOpen the boutique inventory to send it to a companion.");
+          : result.item.name + " added to your inventory.\n\nPaid: " + result.item.starsCost + " Telegram Stars\n\nOpen your inventory to send it to Vivienne.");
       } catch (err) {
         console.error("[Bot] Shop Stars purchase fulfilment failed:", err);
         await ctx.reply("Your Stars payment was received, but the boutique item could not be added automatically. Please contact support with your Telegram payment receipt.");
@@ -783,7 +897,7 @@ bot.on("message", async (ctx, next) => {
         amount: pkg.credits,
         type: "DEPOSIT",
         referenceId: paymentId,
-        description: `${pkg.label} — ${pkg.credits} credits (${pkg.stars} ⭐ Stars)`,
+        description: `${pkg.label} — ${pkg.credits} credits (${pkg.stars} Stars)`,
       });
     });
 
@@ -795,7 +909,7 @@ bot.on("message", async (ctx, next) => {
       .then((r) => r[0]!);
 
   await ctx.reply(
-    `✅ Payment confirmed!\n\n+${pkg.credits} credits added.\nNew balance: ${updatedUser.credits} credits\n\nEnjoy chatting! ⚡`
+    `Payment confirmed.\n\n+${pkg.credits} credits added.\nNew balance: ${updatedUser.credits} credits\n\nEnjoy chatting.`
   );
 });
 
@@ -871,7 +985,7 @@ async function selectCompanion(ctx: Context, companionId: string): Promise<void>
   });
 
   await ctx.reply(
-    `💜 You're now chatting with *${companion.name}*.\n\nAffinity: ${conversation.affinity}/100\n\nSend a message to chat.\n/image — generate a picture (3 credits)\n/savechat — save context\n/prompt — customize dialogue\n/cancel — exit`,
+    `You're now chatting with *${companion.name}*.\n\nAffinity: ${conversation.affinity}/100\n\nSend a message to chat.\n/image — generate a picture (3 credits)\n/savechat — save context\n/prompt — customize dialogue\n/cancel — exit`,
     { parse_mode: "Markdown" }
   );
   await ctx.reply(companion.greetingText);
@@ -888,9 +1002,9 @@ bot.action("credits", async (ctx) => {
   const user = await upsertUser(telegramId, username);
   await ctx.answerCbQuery();
   await ctx.reply(
-    `⚡ Credit Vault\n\nCurrent balance: ${user.credits} credits`,
+    `Credit balance\n\nCurrent balance: ${user.credits} credits`,
     Markup.inlineKeyboard([
-      [Markup.button.callback("⭐ Buy with Stars", "buy_menu")],
+      [Markup.button.callback("Buy with Stars", "buy_menu")],
       [Markup.button.webApp("Open Credit Store", MINI_APP_BASE)],
     ])
   );
@@ -916,7 +1030,7 @@ bot.command("image", async (ctx) => {
     await ctx.reply(
       `Not enough credits. You need 3 credits for an image. You have ${user.credits}.`,
       Markup.inlineKeyboard([
-        [Markup.button.callback("⭐ Buy Credits", "buy_menu")],
+        [Markup.button.callback("Buy credits", "buy_menu")],
       ])
     );
     return;
@@ -977,7 +1091,7 @@ bot.on("text", async (ctx) => {
   const activeSession = activeSessions.get(chatId);
 
   if (!activeSession) {
-    await ctx.reply("Choose a companion first using /start. 💜");
+    await ctx.reply("Open Vivienne's profile first using /start.");
     return;
   }
 
@@ -986,9 +1100,9 @@ bot.on("text", async (ctx) => {
 
   if (user.credits < 1) {
     await ctx.reply(
-      `Out of energy! ⚡\n\nTop up to keep chatting:`,
+      `Out of credits.\n\nTop up to keep chatting:`,
       Markup.inlineKeyboard([
-        [Markup.button.callback("⭐ Buy Credits with Stars", "buy_menu")],
+        [Markup.button.callback("Buy credits with Stars", "buy_menu")],
       ])
     );
     return;
@@ -1092,13 +1206,7 @@ async function sendDailyTarotToUser(
 
     if (!companion) return;
 
-    const TAROT_CARDS = [
-      "The Star", "The Moon", "The Sun", "The Lovers", "The Empress",
-      "The High Priestess", "The Magician", "The Wheel of Fortune", "Strength",
-      "The Hermit", "The World", "Judgement", "The Tower", "The Devil",
-      "Temperance", "The Chariot", "Justice", "The Hierophant", "The Emperor",
-      "The Fool", "The Hanged Man", "Death",
-    ];
+    const TAROT_CARDS = ["The Wanderer", "The Maker", "The Listener", "The Gardener", "The Crossing", "The Voyager", "The Lantern", "The Tide", "The Break", "The Constellation"];
     const card = TAROT_CARDS[Math.floor(Math.random() * TAROT_CARDS.length)]!;
 
     const response = await fetch(
@@ -1193,13 +1301,13 @@ export function startBot(): void {
       { command: "start",          description: "♻️ Start the dialogue" },
       { command: "help",           description: "🛟 Bot description & functionality" },
       { command: "checkpoint",     description: "💾 Make checkpoint to restore conversation later" },
-      { command: "give_me_energy", description: "⚡ Get your accumulated energy" },
+      { command: "give_me_energy", description: "Get accumulated energy" },
       { command: "affiliate",      description: "🤝 Become an affiliate partner" },
       { command: "prompt",         description: "🖼️ Reveal the prompt / customize dialogue" },
       { command: "savechat",       description: "💾 Save current conversation context" },
-      { command: "energy",         description: "⚡ Check your credit balance" },
+      { command: "energy",         description: "Check your credit balance" },
       { command: "image",          description: "🖼️ Generate an AI image (3 credits)" },
-      { command: "buy",            description: "⭐ Buy credits with Telegram Stars" },
+      { command: "buy",            description: "Buy credits with Telegram Stars" },
     ])
     .then(() => console.log("[Bot] Commands registered with Telegram"))
     .catch((err) => console.error("[Bot] Failed to register commands:", err));

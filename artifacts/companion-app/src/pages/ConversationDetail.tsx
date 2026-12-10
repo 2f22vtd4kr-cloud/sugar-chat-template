@@ -3,7 +3,7 @@ import type { ConversationWithMessages, Message } from "@workspace/api-client-re
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Heart, MessageSquare, ExternalLink, Image as ImageIcon, Sparkles, Sun, Moon, X } from "lucide-react";
+import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, X } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
@@ -27,28 +27,28 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
       className={`flex items-end gap-2 ${isUser ? "flex-row-reverse" : "flex-row"}`}
     >
       {!isUser && (
         <img src={avatarUrl} alt="companion"
           className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border"
-          style={{ borderColor: "rgba(225,29,72,0.3)" }} />
+          style={{ borderColor: "#303033" }} />
       )}
       <div
         className={`max-w-[75%] rounded-2xl overflow-hidden ${isUser ? "rounded-br-sm" : "rounded-bl-sm"}`}
         style={isUser
-          ? { background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }
-          : { background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.08)" }}
+          ? { background: "#e4e4e6", color: "#111" }
+          : { background: "#242426", color: "#e4e4e6", border: "0" }}
       >
         {isImage && message.mediaUrl ? (
           <div className="relative">
             <img src={message.mediaUrl} alt="companion image" className="w-full max-w-[220px] object-cover rounded-2xl"
               style={isUser ? {} : { borderRadius: "1rem 1rem 1rem 0.25rem" }} />
-            <div className="absolute bottom-1.5 right-2 flex items-center gap-1 bg-black/50 rounded-full px-1.5 py-0.5">
-              <ImageIcon className="w-2.5 h-2.5 text-white/70" />
+            <div className="absolute bottom-1.5 right-2 flex items-center gap-1 rounded-full px-1.5 py-0.5" style={{ background: "#242426" }}>
+              <ImageIcon className="w-2.5 h-2.5" style={{ color: "#c9c9cd" }} />
             </div>
           </div>
         ) : (
@@ -70,7 +70,7 @@ function MessageTimestamp({ createdAt }: { createdAt: string }) {
   return (
     <div className="flex justify-center">
       <span className="text-[10px] text-muted-foreground/60 px-2 py-0.5 rounded-full"
-        style={{ background: "rgba(255,255,255,0.04)" }}>
+        style={{ background: "#242426" }}>
         {format(new Date(createdAt), "MMM d · h:mm a")}
       </span>
     </div>
@@ -155,7 +155,6 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   // User credits from conversation data isn't available here, use a fallback
   // We'll re-fetch via the Me query key we already have
   const [userCredits, setUserCredits] = useState(99);
-  const [lightMode, setLightMode] = useState(() => { try { return localStorage.getItem("sugar_theme") === "light"; } catch { return false; } });
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}api/users/me`)
       .then((r) => r.json())
@@ -177,38 +176,33 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         />
       )}
 
-      {/* Ambient glow */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden>
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[500px] h-[300px] opacity-[0.05] rounded-full"
-          style={{ background: "radial-gradient(circle, hsl(348 76% 49%) 0%, transparent 70%)", filter: "blur(80px)" }} />
-      </div>
-
       {/* Companion moodboard — reopened from the chat avatar */}
       <AnimatePresence>
         {moodBoardOpen && conversation && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-5 backdrop-blur-xl"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-5"
             role="presentation"
             onClick={() => setMoodBoardOpen(false)}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           >
             <motion.div
-              className="relative w-full max-w-sm aspect-[.72] max-h-[82dvh] overflow-hidden rounded-[30px] border border-white/20 bg-[#140910] shadow-2xl"
+              className="relative w-full max-w-sm aspect-[.72] max-h-[82dvh] overflow-hidden rounded-2xl"
+              style={{ background: "#242426", border: "0", boxShadow: "none" }}
               role="dialog" aria-modal="true" aria-label={`${conversation.companion.name} moodboard`}
               onClick={(event) => event.stopPropagation()}
-              initial={{ opacity: 0, y: 18, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 28 }}
             >
               <img src={companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl)} alt="" aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover object-[center_25%]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/20" />
+              <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.42)" }} />
               <CompanionMoodBoard id={conversation.companion.id} name={conversation.companion.name} personality="" />
               <button type="button" onClick={() => setMoodBoardOpen(false)} aria-label="Close moodboard"
-                className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-xl">
+                className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#353537] text-[#e4e4e6] border-0">
                 <X className="h-4 w-4" />
               </button>
               <div className="absolute bottom-4 left-4 right-4 z-10 pointer-events-none">
-                <p className="font-serif text-2xl font-semibold text-white drop-shadow-lg">{conversation.companion.name}</p>
+                <p className="font-serif text-2xl font-semibold text-white">{conversation.companion.name}</p>
                 <p className="mt-1 text-xs text-white/75">A closer look at their world</p>
               </div>
             </motion.div>
@@ -218,7 +212,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
 
       {/* Header */}
       <header className="sticky top-0 z-40 flex items-center gap-3 px-4 py-3 border-b"
-        style={{ background: "rgba(12,3,6,0.88)", backdropFilter: "blur(32px)", WebkitBackdropFilter: "blur(32px)", borderBottomColor: "rgba(225,29,72,0.15)" }}>
+        style={{ background: "#000", backdropFilter: "none", WebkitBackdropFilter: "none", borderBottomColor: "#303033" }}>
         <button onClick={handleBack} className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-white/10 transition-colors">
           <ArrowLeft className="w-4 h-4 text-foreground" />
         </button>
@@ -230,37 +224,24 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           </>
         ) : (
           <>
-            <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4a4a8]"
               onClick={() => { haptic("light"); setMoodBoardOpen(true); }} aria-label={`Open ${conversation?.companion.name} moodboard`}>
               <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt=""
-                className="w-9 h-9 rounded-full object-cover border-2" style={{ borderColor: "rgba(225,29,72,0.4)" }} />
-              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center"
-                style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))" }}>
-                <Heart className="w-2 h-2 text-white fill-white" />
-              </span>
+                className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033" }} />
             </button>
             <div className="flex-1 min-w-0">
-              <h2 className="font-serif font-semibold text-sm text-foreground truncate">{conversation?.companion.name}</h2>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <div className="h-1 w-16 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
-                  <motion.div
-                    className="h-full rounded-full"
-                    animate={{ width: `${Math.min(affinity, 100)}%` }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    style={{ background: "linear-gradient(90deg, hsl(348 76% 40%), hsl(351 88% 62%))" }}
-                  />
+              <h2 className="font-sans font-semibold text-sm text-foreground truncate">{conversation?.companion.name}</h2>
+              <div className="flex items-center gap-2 mt-0.5">
+                <span className="text-xs text-[#a4a4a8]">Age 40</span>
+                <div className="h-1 w-14 rounded-full overflow-hidden" style={{ background: "#303033" }}>
+                  <motion.div className="h-full w-full rounded-full" initial={false} animate={{ scaleX: Math.min(affinity, 100) / 100 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} style={{ background: "#a4a4a8", transformOrigin: "left center" }} />
                 </div>
-                <span className="text-[10px] font-medium" style={{ color: "hsl(348 76% 65%)" }}>
-                  {t("conversations.affinity_label")} {affinity}
-                </span>
+                <span className="text-xs font-medium text-[#a4a4a8]">{t("conversations.affinity_label")} {affinity}</span>
               </div>
             </div>
           </>
         )}
-        <button type="button" onClick={() => { const next = !lightMode; setLightMode(next); document.documentElement.classList.toggle("light", next); try { localStorage.setItem("sugar_theme", next ? "light" : "dark"); } catch { /* storage unavailable */ } }}
-          aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} className="w-8 h-8 rounded-full glass-card grid place-items-center text-foreground">
-          {lightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-        </button>
+
       </header>
 
       {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Preview: replies are disabled.</p>}
@@ -298,7 +279,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
 
       {/* Footer — gifts + continue */}
       <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-4 pt-3 pb-5 space-y-3"
-        style={{ background: "linear-gradient(to top, rgba(8,2,4,1) 55%, transparent)" }}>
+        style={{ background: "#000", borderTop: "1px solid #303033" }}>
 
         {/* Gift panel */}
         {!isLoading && conversation && !isPreviewConversation && (
@@ -314,15 +295,15 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           <button
             onClick={() => { haptic("medium"); navigate(`/tarot/${companionId}`); }}
             className="flex items-center gap-1.5 px-3 h-11 rounded-2xl font-semibold text-sm shrink-0"
-            style={{ background: "rgba(168,85,247,0.15)", border: "1px solid rgba(168,85,247,0.3)", color: "rgba(216,180,254,0.9)" }}
+            style={{ background: "#242426", border: "0", color: "#c9c9cd", boxShadow: "none" }}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <ImageIcon className="w-3.5 h-3.5" />
             Tarot
           </button>
           <Button
             onClick={handleContinueInBot}
             className="morph-press flex-1 h-11 rounded-2xl font-semibold text-sm gap-2"
-            style={{ background: "linear-gradient(135deg, hsl(348 76% 49%), hsl(351 88% 62%))", boxShadow: "0 0 24px rgba(225,29,72,0.3)" }}
+            style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none" }}
           >
             <ExternalLink className="w-4 h-4" />
             Continue in Telegram

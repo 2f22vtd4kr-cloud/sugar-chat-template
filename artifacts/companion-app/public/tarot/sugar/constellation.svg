@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Original SUGAR tarot scene: The Constellation">
+<rect width="600" height="800" fill="#f7f0df"/>
+<rect x="24" y="24" width="552" height="752" rx="18" fill="#18a8ba"/>
+<rect x="40" y="40" width="520" height="720" rx="11" fill="#17254d"/>
+<path d="M56 90H544M56 710H544" stroke="#18a8ba" stroke-width="5" opacity=".8"/>
+<path d="M70 60l18 20-18 20-18-20ZM530 60l18 20-18 20-18-20ZM70 700l18 20-18 20-18-20ZM530 700l18 20-18 20-18-20Z" fill="#e44b67"/>
+<rect x="55" y="80" width="490" height="650" rx="235" fill="#17254d"/><circle cx="300" cy="270" r="165" fill="#f1af22"/><circle cx="300" cy="270" r="116" fill="#f7f0df"/><path d="M300 80L330 235L500 270L330 305L300 460L270 305L100 270L270 235Z" fill="#18a8ba"/><circle cx="300" cy="270" r="28" fill="#e44b67"/><g stroke="#18a8ba" stroke-width="8" fill="none"><path d="M125 480L205 420L270 505L365 420L470 495"/><path d="M160 590L240 540L310 605L415 540"/></g><g fill="#e44b67"><circle cx="125" cy="480" r="13"/><circle cx="205" cy="420" r="12"/><circle cx="270" cy="505" r="12"/><circle cx="365" cy="420" r="12"/><circle cx="470" cy="495" r="12"/></g><path d="M175 740Q195 610 300 600Q405 610 425 740Z" fill="#f7f0df"/><circle cx="300" cy="585" r="35" fill="#18a8ba"/>
+<path d="M56 90H544M56 710H544" stroke="#18a8ba" stroke-width="5" opacity=".85"/>
+</svg>

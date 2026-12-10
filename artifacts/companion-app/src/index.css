@@ -40,69 +40,62 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root {
-  --button-outline: rgba(255, 255, 255, 0.1);
-  --badge-outline: rgba(255, 255, 255, 0.05);
-  --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255, 255, 255, 0.04);
-  --elevate-2: rgba(255, 255, 255, 0.09);
-  --background: 340 30% 4%;
-  --foreground: 350 15% 93%;
-  --border: 340 22% 12%;
-  --input: 340 22% 12%;
-  --ring: 348 83% 51%;
-  --card: 340 25% 7%;
-  --card-foreground: 350 15% 93%;
-  --card-border: 340 22% 14%;
-  --sidebar: 340 25% 7%;
-  --sidebar-foreground: 350 15% 93%;
-  --sidebar-border: 340 22% 14%;
-  --sidebar-primary: 348 83% 51%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 340 22% 14%;
-  --sidebar-accent-foreground: 350 15% 93%;
-  --sidebar-ring: 348 83% 51%;
-  --popover: 340 25% 7%;
-  --popover-foreground: 350 15% 93%;
-  --popover-border: 340 22% 14%;
-  --primary: 348 83% 51%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 340 22% 12%;
-  --secondary-foreground: 350 15% 93%;
-  --muted: 340 20% 14%;
-  --muted-foreground: 340 12% 55%;
-  --accent: 351 88% 62%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 80% 60%;
-  --destructive-foreground: 0 0% 100%;
+ :root {
+  --button-outline: rgba(255, 255, 255, 0.08);
+  --badge-outline: rgba(255, 255, 255, 0.06);
+  --opaque-button-border-intensity: 0;
+  --elevate-1: rgba(255, 255, 255, 0.025);
+  --elevate-2: rgba(255, 255, 255, 0.05);
+  --background: 0 0% 0%;
+  --foreground: 0 0% 94%;
+  --border: 0 0% 22%;
+  --input: 0 0% 16%;
+  --ring: 0 0% 58%;
+  --card: 0 0% 13%;
+  --card-foreground: 0 0% 94%;
+  --card-border: 0 0% 22%;
+  --sidebar: 0 0% 0%;
+  --sidebar-foreground: 0 0% 94%;
+  --sidebar-border: 0 0% 22%;
+  --sidebar-primary: 0 0% 94%;
+  --sidebar-primary-foreground: 0 0% 4%;
+  --sidebar-accent: 0 0% 18%;
+  --sidebar-accent-foreground: 0 0% 94%;
+  --sidebar-ring: 0 0% 58%;
+  --popover: 0 0% 13%;
+  --popover-foreground: 0 0% 94%;
+  --popover-border: 0 0% 22%;
+  --primary: 0 0% 91%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 94%;
+  --muted: 0 0% 17%;
+  --muted-foreground: 0 0% 64%;
+  --accent: 52 94% 64%;
+  --accent-foreground: 0 0% 4%;
+  --destructive: 0 0% 64%;
+  --destructive-foreground: 0 0% 4%;
   --app-font-sans: "Figtree", "Inter", sans-serif;
-  --app-font-serif: "Archivo", "Inter", sans-serif;
+  --app-font-serif: "Figtree", "Inter", sans-serif;
   --app-font-mono: Menlo, monospace;
   --radius: 1rem;
-  --shadow-sm: 0px 2px 4px 0px rgba(0, 0, 0, 0.6);
-  --shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.7);
-  --shadow-md: 0px 8px 16px 0px rgba(0, 0, 0, 0.7);
-  --shadow-lg: 0px 16px 32px 0px rgba(0, 0, 0, 0.8);
-  --glow-red: 0 0 20px rgba(225, 29, 72, 0.45);
-  --glow-red-lg:
-    0 0 40px rgba(225, 29, 72, 0.28), 0 0 80px rgba(225, 29, 72, 0.12);
-  --glow-gold: 0 0 18px rgba(245, 158, 11, 0.5);
-  --glow-purple: 0 0 20px rgba(168, 85, 247, 0.4);
-  --lg-bg: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.09),
-    rgba(255, 255, 255, 0.025) 55%,
-    rgba(255, 255, 255, 0.05)
-  );
-  --lg-blur: blur(34px) saturate(190%);
-  --lg-border: 1px solid rgba(255, 255, 255, 0.075);
-  --lg-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.045);
-  --tarot-ink: #0d0b12;
-  --tarot-paper: #f4f0ea;
-  --tarot-rose: #ed7690;
-  --tarot-lilac: #b8a7e5;
-  --tarot-mint: #83d3c1;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --glow-red: none;
+  --glow-red-lg: none;
+  --glow-gold: none;
+  --glow-purple: none;
+  --lg-bg: #222224;
+  --lg-blur: none;
+  --lg-border: 0;
+  --lg-shadow: none;
+  --tarot-ink: #111;
+  --tarot-paper: #e4e4e6;
+  --tarot-rose: #222224;
+  --tarot-lilac: #a4a4a8;
+  --tarot-mint: #c9c9cd;
 }
 
 .dark {
@@ -120,85 +113,79 @@
 @layer utilities {
   .glass {
     background: rgba(20, 6, 10, 0.55);
-    backdrop-filter: blur(20px) saturate(1.5);
-    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border: 1px solid rgba(225, 29, 72, 0.12);
   }
   .glass-card {
     background: var(--lg-bg);
-    backdrop-filter: var(--lg-blur);
-    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border: var(--lg-border);
-    box-shadow: var(--lg-shadow);
+    box-shadow: none;
   }
   .glass-card-deep {
     background: rgba(14, 4, 8, 0.8);
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border: 1px solid rgba(225, 29, 72, 0.2);
-    box-shadow:
-      0 16px 48px rgba(225, 29, 72, 0.18),
-      inset 0 1px 2px rgba(255, 255, 255, 0.06);
+    box-shadow: none;
   }
   .glass-nav {
     background: rgba(12, 10, 16, 0.78);
-    backdrop-filter: blur(34px) saturate(175%);
-    -webkit-backdrop-filter: blur(34px) saturate(175%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-top: 1px solid rgba(255, 255, 255, 0.075);
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+    box-shadow: none;
   }
   .glass-header {
     background: rgba(9, 2, 5, 0.9);
-    backdrop-filter: blur(32px) saturate(180%);
-    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid rgba(225, 29, 72, 0.14);
   }
   .glass-gold {
     background: rgba(245, 158, 11, 0.05);
-    backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: none;
     border: 1px solid rgba(245, 158, 11, 0.22);
   }
   .glass-amethyst {
     background: rgba(49, 4, 17, 0.6);
-    backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: none;
     border: 1px solid rgba(225, 29, 72, 0.18);
   }
   .glow-red {
-    box-shadow: var(--glow-red);
+    box-shadow: none;
   }
   .glow-red-lg {
-    box-shadow: var(--glow-red-lg);
+    box-shadow: none;
   }
   .glow-gold {
-    box-shadow: var(--glow-gold);
+    box-shadow: none;
   }
   .glow-purple {
-    box-shadow: var(--glow-purple);
+    box-shadow: none;
   }
   .gradient-red {
-    background: linear-gradient(135deg, hsl(348 83% 51%), hsl(351 88% 62%));
+    background: #242426;
   }
   .gradient-gold {
-    background: linear-gradient(135deg, #fcd34d, #f59e0b);
+    background: #242426;
   }
   .text-gradient-red {
-    background: linear-gradient(135deg, hsl(348 83% 68%), hsl(351 88% 78%));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: #242426;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
   }
   .text-gradient-gold {
-    background: linear-gradient(135deg, #fcd34d, #f59e0b);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: #242426;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
   }
   .flash-badge {
-    background: linear-gradient(
-      135deg,
-      rgba(245, 158, 11, 0.25),
-      rgba(239, 68, 68, 0.2)
-    );
+    background: #242426;
     border: 1px solid rgba(245, 158, 11, 0.35);
     color: #fcd34d;
     font-size: 9px;
@@ -208,7 +195,7 @@
   }
   .kinky-card {
     border-color: rgba(168, 85, 247, 0.25) !important;
-    box-shadow: 0 4px 24px rgba(168, 85, 247, 0.1) !important;
+    box-shadow: none;
   }
 }
 
@@ -230,12 +217,10 @@
 @keyframes pulseGlow {
   0%,
   100% {
-    box-shadow: 0 0 8px rgba(225, 29, 72, 0.4);
+    box-shadow: none;
   }
   50% {
-    box-shadow:
-      0 0 20px rgba(225, 29, 72, 0.75),
-      0 0 40px rgba(225, 29, 72, 0.25);
+    box-shadow: none;
   }
 }
 .pulse-glow {
@@ -244,13 +229,11 @@
 @keyframes flashSalePulse {
   0%,
   100% {
-    box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+    box-shadow: none;
     border-color: rgba(245, 158, 11, 0.25);
   }
   50% {
-    box-shadow:
-      0 0 18px rgba(245, 158, 11, 0.65),
-      0 0 32px rgba(239, 68, 68, 0.2);
+    box-shadow: none;
     border-color: rgba(245, 158, 11, 0.55);
   }
 }
@@ -279,12 +262,7 @@
   }
 }
 .shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.06) 50%,
-    transparent 100%
-  );
+  background: #242426;
   background-size: 200% auto;
   animation: shimmer 2.5s linear infinite;
 }
@@ -363,14 +341,12 @@ html.light .glass-card,
 html.light .glass-card-deep {
   background: rgba(255, 255, 255, 0.76);
   border: 1px solid rgba(130, 35, 65, 0.11);
-  box-shadow:
-    0 10px 28px rgba(92, 18, 43, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: none;
 }
 html.light .glass-nav {
   background: rgba(255, 250, 251, 0.84);
   border-top: 1px solid rgba(130, 35, 65, 0.12);
-  box-shadow: 0 -8px 30px rgba(92, 18, 43, 0.07);
+  box-shadow: none;
 }
 html.light .glass-header {
   background: rgba(255, 250, 251, 0.88);
@@ -398,13 +374,7 @@ html.light .theme-toggle {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 70% 60% at 50% 42%,
-      rgba(112, 10, 36, 0.2),
-      transparent 78%
-    ),
-    linear-gradient(155deg, #10070b, #19080f 52%, #10070b);
+  background: #242426;
 }
 .app-glass-backdrop__canvas {
   position: absolute;
@@ -419,13 +389,7 @@ html.light .theme-toggle {
   opacity: 1;
 }
 html.light .app-glass-backdrop {
-  background:
-    radial-gradient(
-      ellipse 70% 60% at 50% 42%,
-      rgba(193, 30, 70, 0.13),
-      transparent 78%
-    ),
-    linear-gradient(155deg, #f8edf0, #f3dfe5 52%, #f8edf0);
+  background: #242426;
 }
 .onboarding-page {
   position: relative;
@@ -449,22 +413,18 @@ html.light .onboarding-page {
   }
 }
 .theme-toggle {
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .nav-active-glass {
   background: rgba(225, 29, 72, 0.15);
   border: 1px solid rgba(225, 29, 72, 0.2);
-  box-shadow:
-    0 0 18px rgba(225, 29, 72, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 html.light .nav-active-glass {
   background: rgba(225, 29, 72, 0.09);
   border-color: rgba(225, 29, 72, 0.16);
-  box-shadow:
-    0 4px 14px rgba(225, 29, 72, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: none;
 }
 .sugar-home {
   animation: sugarHomeIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -482,9 +442,7 @@ html.light .nav-active-glass {
 .companion-tile {
   background: #1a0a10;
   border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: none;
   transform: translateZ(0);
 }
 .companion-tile:focus-visible,
@@ -541,14 +499,12 @@ html.light .glass-card,
 html.light .glass-card-deep {
   background: rgba(255, 255, 255, 0.76);
   border: 1px solid rgba(130, 35, 65, 0.11);
-  box-shadow:
-    0 10px 28px rgba(92, 18, 43, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: none;
 }
 html.light .glass-nav {
   background: rgba(255, 250, 251, 0.84);
   border-top: 1px solid rgba(130, 35, 65, 0.12);
-  box-shadow: 0 -8px 30px rgba(92, 18, 43, 0.07);
+  box-shadow: none;
 }
 html.light .glass-header {
   background: rgba(255, 250, 251, 0.88);
@@ -568,17 +524,11 @@ html.light .theme-toggle {
 }
 .app-shell {
   isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse at 50% -12%,
-      rgba(132, 54, 86, 0.16),
-      transparent 42%
-    ),
-    hsl(var(--background));
+  background: #242426;
 }
 .theme-toggle {
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .nav-active-glass {
   background: rgba(225, 29, 72, 0.1);
@@ -604,9 +554,7 @@ html.light .nav-active-glass {
 .companion-tile {
   background: #1a0a10;
   border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: none;
   transform: translateZ(0);
 }
 .companion-tile:focus-visible,
@@ -724,21 +672,21 @@ html.light .tarot-page .glass-card {
 }
 .page-inventory header,
 .shop-page header {
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .page-credits .glass-card,
 .page-plans .glass-card,
 .page-settings .glass-card {
-  box-shadow: var(--lg-shadow);
+  box-shadow: none;
 }
 .appearance-card {
   min-height: 76px;
 }
 .conversation-page > header {
   background: rgba(12, 3, 6, 0.88) !important;
-  backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .conversation-page > main {
   scroll-behavior: smooth;
@@ -789,9 +737,7 @@ html.light .page-inventory [style*="rgba(255,255,255,0.04)"],
 html.light .page-inventory [style*="rgba(255,255,255,0.03)"] {
   background: rgba(255, 255, 255, 0.82) !important;
   border-color: rgba(130, 35, 65, 0.12) !important;
-  box-shadow:
-    0 10px 26px rgba(92, 18, 43, 0.055),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: none;
 }
 html.light .page-companions .text-muted-foreground,
 html.light .page-conversations .text-muted-foreground,
@@ -832,13 +778,6 @@ html.light .conversation-page > main [style*="rgba(255,255,255,0.07)"] {
 }
 html.light .conversation-page > main [style*="rgba(255,255,255,0.04)"] {
   background: rgba(80, 25, 42, 0.06) !important;
-}
-html.light .conversation-page > div[style*="linear-gradient(to top"] {
-  background: linear-gradient(
-    to top,
-    rgba(255, 250, 251, 1) 55%,
-    rgba(255, 250, 251, 0)
-  ) !important;
 }
 html.light .page-credits .bg-card\/30,
 html.light .page-credits .bg-card\/50 {
@@ -910,20 +849,18 @@ html.light .app-shell .text-gradient-red {
   color: hsl(348 72% 42%);
 }
 .app-shell .glass-card {
-  box-shadow: var(--lg-shadow);
+  box-shadow: none;
 }
 .app-shell .glass-card-deep {
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: none;
 }
 .app-shell .glass-nav {
   border-top-color: rgba(255, 255, 255, 0.075);
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: none;
 }
 html.light .app-shell .glass-nav {
   border-top-color: rgba(130, 35, 65, 0.1);
-  box-shadow: 0 -6px 22px rgba(92, 18, 43, 0.055);
+  box-shadow: none;
 }
 .app-shell .nav-active-glass {
   background: rgba(225, 29, 72, 0.1);
@@ -938,12 +875,10 @@ html.light .app-shell .nav-active-glass {
   color: hsl(348 83% 65%);
 }
 .sugar-home .credit-chip {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 .sugar-home .feature-tile {
-  box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  box-shadow: none;
 }
 .sugar-home .feature-tile::after {
   opacity: 0.55;
@@ -952,23 +887,16 @@ html.light .app-shell .nav-active-glass {
   transform: scale(0.985);
 }
 .sugar-home .companion-tile {
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  box-shadow: none;
 }
 .sugar-home .text-\[10px\].uppercase {
   letter-spacing: 0.12em;
 }
 html.light .sugar-home .feature-tile {
-  box-shadow:
-    0 8px 20px rgba(92, 18, 43, 0.055),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: none;
 }
 html.light .sugar-home .credit-chip {
-  box-shadow: 0 4px 14px rgba(92, 18, 43, 0.055);
-}
-.sugar-home > section[style*="linear-gradient(125deg"] {
-  background: #a91537 !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 .shop-page .kinky-card {
   border-color: rgba(225, 29, 72, 0.18) !important;
@@ -979,17 +907,7 @@ html.light .sugar-home .credit-chip {
   border-color: rgba(225, 29, 72, 0.22) !important;
 }
 .shop-page {
-  background:
-    radial-gradient(
-      ellipse at 8% 22%,
-      rgba(199, 139, 223, 0.07),
-      transparent 34%
-    ),
-    radial-gradient(
-      ellipse at 95% 42%,
-      rgba(125, 203, 184, 0.06),
-      transparent 34%
-    );
+  background: #242426;
 }
 .shop-page .grid > div {
   min-width: 0;
@@ -1035,55 +953,27 @@ html.light .sugar-home .credit-chip {
   border-color: rgba(255, 255, 255, 0.12);
 }
 .page-conversations .glass-card {
-  background: linear-gradient(
-    125deg,
-    rgba(89, 160, 154, 0.055),
-    rgba(255, 255, 255, 0.025)
-  );
+  background: #242426;
 }
 .feature-tile:nth-child(1) {
-  background: linear-gradient(
-    145deg,
-    rgba(225, 29, 72, 0.13),
-    rgba(255, 255, 255, 0.025)
-  );
+  background: #242426;
 }
 .feature-tile:nth-child(2) {
-  background: linear-gradient(
-    145deg,
-    rgba(132, 96, 190, 0.16),
-    rgba(255, 255, 255, 0.025)
-  );
+  background: #242426;
 }
 html.light .app-shell {
-  background:
-    radial-gradient(
-      ellipse at 10% 0%,
-      rgba(225, 29, 72, 0.055),
-      transparent 36%
-    ),
-    hsl(var(--background));
+  background: #242426;
 }
 html.light .app-shell .glass-nav {
   background: rgba(255, 252, 252, 0.82);
 }
 html.light .shop-page {
-  background:
-    radial-gradient(
-      ellipse at 8% 22%,
-      rgba(199, 139, 223, 0.09),
-      transparent 34%
-    ),
-    radial-gradient(
-      ellipse at 95% 42%,
-      rgba(125, 203, 184, 0.08),
-      transparent 34%
-    );
+  background: #242426;
 }
 html.light .shop-page .grid [role="button"] {
   background: rgba(255, 255, 255, 0.92) !important;
   border-color: rgba(80, 35, 55, 0.12) !important;
-  box-shadow: 0 12px 26px rgba(75, 30, 48, 0.08);
+  box-shadow: none;
 }
 html.light .page-companions .glass-card,
 html.light .page-conversations .glass-card {
@@ -1142,7 +1032,7 @@ html.light .app-shell .tarot-page > header h1 {
   font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  backdrop-filter: blur(14px);
+  backdrop-filter: none;
 }
 .companion-moodboard-chip {
   position: absolute;
@@ -1159,10 +1049,8 @@ html.light .app-shell .tarot-page > header h1 {
   font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  backdrop-filter: blur(18px) saturate(160%);
-  box-shadow:
-    0 5px 18px rgba(0, 0, 0, 0.13),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  backdrop-filter: none;
+  box-shadow: none;
   white-space: nowrap;
 }
 .companion-moodboard .mood-chip-1 {
@@ -1191,18 +1079,7 @@ html.light .app-shell .tarot-page > header h1 {
 .tarot-experience {
   max-width: 640px;
   isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse at 50% 10%,
-      rgba(184, 167, 229, 0.1),
-      transparent 40%
-    ),
-    radial-gradient(
-      ellipse at 5% 70%,
-      rgba(131, 211, 193, 0.055),
-      transparent 34%
-    ),
-    var(--tarot-ink);
+  background: #242426;
 }
 @keyframes tarot-orbit {
   to {
@@ -1219,8 +1096,8 @@ html.light .app-shell .tarot-page > header h1 {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid rgba(244, 240, 234, 0.08);
   background: rgba(13, 11, 18, 0.76);
-  backdrop-filter: blur(30px) saturate(170%);
-  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .tarot-experience-main {
   flex: 1;
@@ -1254,15 +1131,9 @@ html.light .app-shell .tarot-page > header h1 {
   height: 2.8rem;
   border: 1px solid rgba(184, 167, 229, 0.3);
   border-radius: 1rem;
-  background: linear-gradient(
-    145deg,
-    rgba(184, 167, 229, 0.19),
-    rgba(131, 211, 193, 0.08)
-  );
+  background: #242426;
   color: var(--tarot-lilac);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 6px 24px rgba(184, 167, 229, 0.08);
+  box-shadow: none;
 }
 .tarot-eyebrow {
   color: var(--tarot-mint);
@@ -1314,7 +1185,7 @@ html.light .app-shell .tarot-page > header h1 {
   border-color: rgba(184, 167, 229, 0.25);
   background: rgba(184, 167, 229, 0.12);
   color: var(--tarot-paper);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: none;
 }
 .tarot-segmented small {
   color: rgba(244, 240, 234, 0.48);
@@ -1340,11 +1211,7 @@ html.light .app-shell .tarot-page > header h1 {
   overflow: hidden;
   border: 1px solid rgba(244, 240, 234, 0.09);
   border-radius: 1.1rem;
-  background: linear-gradient(
-    145deg,
-    rgba(244, 240, 234, 0.065),
-    rgba(244, 240, 234, 0.02)
-  );
+  background: #242426;
   padding: 0.8rem 0.75rem;
   color: var(--tarot-paper);
   text-align: left;
@@ -1356,11 +1223,7 @@ html.light .app-shell .tarot-page > header h1 {
 .tarot-topic-card:hover {
   transform: translateY(-2px);
   border-color: rgba(184, 167, 229, 0.36);
-  background: linear-gradient(
-    145deg,
-    rgba(184, 167, 229, 0.13),
-    rgba(131, 211, 193, 0.04)
-  );
+  background: #242426;
 }
 .tarot-topic-card:active {
   transform: scale(0.975);
@@ -1429,16 +1292,10 @@ html.light .app-shell .tarot-page > header h1 {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 1.6rem;
   color: var(--tarot-lilac);
-  background: linear-gradient(
-    145deg,
-    rgba(184, 167, 229, 0.18),
-    rgba(131, 211, 193, 0.08)
-  );
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: #242426;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 .tarot-reading-stage {
   gap: 1.2rem;
@@ -1497,9 +1354,7 @@ html.light .app-shell .tarot-page > header h1 {
   border-radius: 1rem;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow:
-    0 14px 30px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow: none;
 }
 .tarot-flip-front {
   transform: rotateY(180deg);
@@ -1514,13 +1369,7 @@ html.light .app-shell .tarot-page > header h1 {
   justify-content: center;
   gap: 0.45rem;
   overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 50% 42%,
-      rgba(184, 167, 229, 0.23),
-      transparent 32%
-    ),
-    linear-gradient(145deg, #181520, #17121b 48%, #11221f);
+  background: #242426;
   color: var(--tarot-lilac);
 }
 .tarot-card-back::before,
@@ -1531,7 +1380,7 @@ html.light .app-shell .tarot-page > header h1 {
   aspect-ratio: 1;
   border: 1px solid rgba(184, 167, 229, 0.24);
   border-radius: 50%;
-  box-shadow: 0 0 25px rgba(184, 167, 229, 0.08);
+  box-shadow: none;
 }
 .tarot-card-back::after {
   width: 54%;
@@ -1584,7 +1433,7 @@ html.light .app-shell .tarot-page > header h1 {
   height: 100%;
   flex-direction: column;
   overflow: auto;
-  background: linear-gradient(160deg, #211a2a, #13151b 57%, #10211e);
+  background: #242426;
   padding: 0.62rem 0.58rem 0.55rem;
   color: var(--tarot-paper);
   scrollbar-width: thin;
@@ -1599,31 +1448,24 @@ html.light .app-shell .tarot-page > header h1 {
   transform: translateX(-50%);
   border: 1px solid rgba(184, 167, 229, 0.35);
   border-radius: 50%;
-  box-shadow:
-    0 0 26px rgba(184, 167, 229, 0.16),
-    inset 0 0 16px rgba(131, 211, 193, 0.12);
+  box-shadow: none;
 }
 .tarot-card-face.suit-cups::before {
   border-color: rgba(131, 211, 193, 0.44);
-  box-shadow: 0 0 26px rgba(131, 211, 193, 0.17);
+  box-shadow: none;
 }
 .tarot-card-face.suit-wands::before {
   border-color: rgba(237, 118, 144, 0.46);
-  box-shadow: 0 0 26px rgba(237, 118, 144, 0.16);
+  box-shadow: none;
 }
 .tarot-card-face.suit-pentacles::before {
   border-color: rgba(244, 240, 234, 0.39);
 }
 .tarot-card-face-modern {
-  background: linear-gradient(150deg, #233c38, #34303d 52%, #4a2837);
+  background: #242426;
 }
 .tarot-card-face-modern::before {
-  background: linear-gradient(
-    135deg,
-    rgba(237, 118, 144, 0.24),
-    rgba(184, 167, 229, 0.24),
-    rgba(131, 211, 193, 0.22)
-  );
+  background: #242426;
 }
 .tarot-card-face-rule {
   position: absolute;
@@ -1661,7 +1503,7 @@ html.light .app-shell .tarot-page > header h1 {
   border-radius: 0.45rem;
   background-repeat: no-repeat;
   background-size: 400% 200%;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22);
+  box-shadow: none;
 }
 .tarot-card-illustration.has-rws-art {
   min-height: 6.1rem;
@@ -1694,7 +1536,7 @@ html.light .app-shell .tarot-page > header h1 {
   border: 1px solid currentColor;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 10px currentColor;
+  box-shadow: none;
 }
 .tarot-court-mark {
   position: relative;
@@ -1707,9 +1549,7 @@ html.light .app-shell .tarot-page > header h1 {
   border-radius: 50%;
   font-family: var(--app-font-serif);
   font-size: 2rem;
-  box-shadow:
-    inset 0 0 18px rgba(255, 255, 255, 0.08),
-    0 0 22px currentColor;
+  box-shadow: none;
 }
 .suit-cups .tarot-card-illustration {
   color: var(--tarot-mint);
@@ -1807,15 +1647,9 @@ html.light .app-shell .tarot-page > header h1 {
 .tarot-reading-summary {
   border: 1px solid rgba(184, 167, 229, 0.2);
   border-radius: 1.3rem;
-  background: linear-gradient(
-    145deg,
-    rgba(184, 167, 229, 0.1),
-    rgba(131, 211, 193, 0.055)
-  );
+  background: #242426;
   padding: 1rem;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 16px 40px rgba(0, 0, 0, 0.15);
+  box-shadow: none;
 }
 .tarot-reading-summary-heading {
   display: flex;
@@ -1891,19 +1725,12 @@ html.light .app-shell .tarot-page > header h1 {
 .tarot-primary-button {
   min-height: 2.7rem;
   border: 1px solid rgba(244, 240, 234, 0.22);
-  background: linear-gradient(
-    115deg,
-    rgba(237, 118, 144, 0.23),
-    rgba(184, 167, 229, 0.2),
-    rgba(131, 211, 193, 0.18)
-  );
+  background: #242426;
   padding: 0.7rem 0.9rem;
   color: var(--tarot-paper);
   font-size: 0.75rem;
   font-weight: 700;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 8px 22px rgba(0, 0, 0, 0.18);
+  box-shadow: none;
 }
 .tarot-secondary-button {
   min-height: 2.5rem;
@@ -1965,10 +1792,8 @@ html.light .app-shell .tarot-page > header h1 {
   overflow: hidden;
   border-color: rgba(244, 240, 234, 0.16);
   border-radius: 1.5rem;
-  background: linear-gradient(155deg, #1b1721, #13302b);
-  box-shadow:
-    0 24px 50px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  background: #242426;
+  box-shadow: none;
 }
 .tarot-intro-art {
   position: absolute;
@@ -1986,16 +1811,7 @@ html.light .app-shell .tarot-page > header h1 {
 .tarot-intro-shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(13, 11, 18, 0) 0%,
-      rgba(13, 11, 18, 0.03) 22%,
-      rgba(13, 11, 18, 0.86) 33%,
-      rgba(13, 11, 18, 0.99) 42%,
-      rgba(13, 11, 18, 0.99) 100%
-    ),
-    linear-gradient(90deg, rgba(13, 11, 18, 0.06), transparent);
+  background: #242426;
 }
 .tarot-intro-copy {
   position: relative;
@@ -2007,7 +1823,7 @@ html.light .app-shell .tarot-page > header h1 {
 }
 .tarot-intro-copy h2 {
   max-width: 27rem;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.38);
+  text-shadow: none;
 }
 .tarot-intro-copy > p:last-child {
   margin: 0;
@@ -2048,11 +1864,7 @@ html.light .app-shell .tarot-page > header h1 {
 }
 .tarot-deck-option.is-selected {
   border-color: rgba(184, 167, 229, 0.44);
-  background: linear-gradient(
-    100deg,
-    rgba(184, 167, 229, 0.13),
-    rgba(131, 211, 193, 0.055)
-  );
+  background: #242426;
 }
 .tarot-deck-preview {
   display: flex;
@@ -2067,24 +1879,13 @@ html.light .app-shell .tarot-page > header h1 {
   color: var(--tarot-paper);
   font-family: var(--app-font-serif);
   font-size: 0.5rem;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 .tarot-deck-preview-classic {
-  background:
-    radial-gradient(
-      circle at 50% 40%,
-      rgba(131, 211, 193, 0.25),
-      transparent 45%
-    ),
-    linear-gradient(145deg, #40323b, #1c302e);
+  background: #242426;
 }
 .tarot-deck-preview-modern {
-  background: linear-gradient(
-    145deg,
-    rgba(237, 118, 144, 0.56),
-    rgba(184, 167, 229, 0.54),
-    rgba(131, 211, 193, 0.5)
-  );
+  background: #242426;
   color: #201c24;
 }
 .tarot-deck-option-copy {
@@ -2109,7 +1910,7 @@ html.light .app-shell .tarot-page > header h1 {
 }
 .tarot-deck-option.is-selected .tarot-radio {
   border: 4px solid var(--tarot-lilac);
-  box-shadow: 0 0 0 2px rgba(184, 167, 229, 0.12);
+  box-shadow: none;
 }
 .tarot-companion-card {
   position: relative;
@@ -2120,7 +1921,7 @@ html.light .app-shell .tarot-page > header h1 {
   border-radius: 1.1rem;
   background: var(--tarot-ink);
   text-align: left;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: none;
 }
 .tarot-companion-card > img {
   position: absolute;
@@ -2136,12 +1937,7 @@ html.light .app-shell .tarot-page > header h1 {
 .tarot-companion-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 28%,
-    rgba(13, 11, 18, 0.18) 46%,
-    rgba(13, 11, 18, 0.95) 100%
-  );
+  background: #242426;
 }
 .tarot-companion-copy {
   position: absolute;
@@ -2188,11 +1984,7 @@ html.light .app-shell .tarot-page > header h1 {
   gap: 0.75rem;
   border: 1px solid rgba(131, 211, 193, 0.19);
   border-radius: 1rem;
-  background: linear-gradient(
-    100deg,
-    rgba(131, 211, 193, 0.08),
-    rgba(184, 167, 229, 0.065)
-  );
+  background: #242426;
   padding: 0.75rem;
 }
 .tarot-source-strip .tarot-mark {
@@ -2224,7 +2016,7 @@ html.light .app-shell .tarot-page > header h1 {
 }
 .tarot-search:focus-within {
   border-color: rgba(131, 211, 193, 0.52);
-  box-shadow: 0 0 0 3px rgba(131, 211, 193, 0.09);
+  box-shadow: none;
 }
 .tarot-search input {
   width: 100%;
@@ -2273,11 +2065,7 @@ html.light .app-shell .tarot-page > header h1 {
   gap: 0.36rem;
   border: 1px solid rgba(244, 240, 234, 0.13);
   border-radius: 0.95rem;
-  background: linear-gradient(
-    150deg,
-    rgba(184, 167, 229, 0.12),
-    rgba(244, 240, 234, 0.025)
-  );
+  background: #242426;
   padding: 0.55rem 0.4rem;
   color: var(--tarot-lilac);
   text-align: center;
@@ -2291,27 +2079,15 @@ html.light .app-shell .tarot-page > header h1 {
 }
 .tarot-mini-card.suit-cups {
   color: var(--tarot-mint);
-  background: linear-gradient(
-    150deg,
-    rgba(131, 211, 193, 0.12),
-    rgba(244, 240, 234, 0.025)
-  );
+  background: #242426;
 }
 .tarot-mini-card.suit-wands {
   color: var(--tarot-rose);
-  background: linear-gradient(
-    150deg,
-    rgba(237, 118, 144, 0.12),
-    rgba(244, 240, 234, 0.025)
-  );
+  background: #242426;
 }
 .tarot-mini-card.suit-pentacles {
   color: var(--tarot-paper);
-  background: linear-gradient(
-    150deg,
-    rgba(244, 240, 234, 0.1),
-    rgba(244, 240, 234, 0.025)
-  );
+  background: #242426;
 }
 .tarot-mini-card-number {
   align-self: flex-start;
@@ -2350,10 +2126,8 @@ html.light .app-shell .tarot-page > header h1 {
   border-radius: 1.15rem;
   background: rgba(19, 17, 26, 0.94);
   padding: 1rem;
-  box-shadow:
-    0 16px 42px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
+  box-shadow: none;
+  backdrop-filter: none;
 }
 .tarot-detail-panel h3 {
   margin-top: 0.2rem;
@@ -2438,11 +2212,7 @@ html.light .tarot-deck-option {
   background: rgba(255, 255, 255, 0.7);
 }
 html.light .tarot-deck-option.is-selected {
-  background: linear-gradient(
-    100deg,
-    rgba(184, 167, 229, 0.17),
-    rgba(131, 211, 193, 0.12)
-  );
+  background: #242426;
 }
 html.light .tarot-deck-option-copy small {
   color: hsl(345 10% 43%);
@@ -2470,32 +2240,16 @@ html.light .tarot-filter-row button.is-active {
 }
 html.light .tarot-mini-card {
   border-color: rgba(80, 35, 55, 0.14);
-  background: linear-gradient(
-    150deg,
-    rgba(184, 167, 229, 0.18),
-    rgba(255, 255, 255, 0.8)
-  );
+  background: #242426;
 }
 html.light .tarot-mini-card.suit-cups {
-  background: linear-gradient(
-    150deg,
-    rgba(131, 211, 193, 0.18),
-    rgba(255, 255, 255, 0.8)
-  );
+  background: #242426;
 }
 html.light .tarot-mini-card.suit-wands {
-  background: linear-gradient(
-    150deg,
-    rgba(237, 118, 144, 0.18),
-    rgba(255, 255, 255, 0.8)
-  );
+  background: #242426;
 }
 html.light .tarot-mini-card.suit-pentacles {
-  background: linear-gradient(
-    150deg,
-    rgba(244, 240, 234, 0.9),
-    rgba(255, 255, 255, 0.8)
-  );
+  background: #242426;
 }
 html.light .tarot-mini-card strong,
 html.light .tarot-detail-panel h3,
@@ -2577,41 +2331,13 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse at 18% 24%,
-      rgba(178, 25, 64, 0.25),
-      transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 84% 22%,
-      rgba(202, 49, 122, 0.18),
-      transparent 37%
-    ),
-    radial-gradient(
-      ellipse at 76% 78%,
-      rgba(119, 64, 169, 0.2),
-      transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 12% 82%,
-      rgba(84, 163, 186, 0.1),
-      transparent 34%
-    ),
-    #08070a;
+  background: #242426;
 }
 .app-scene-backdrop::before {
   content: "";
   position: absolute;
   inset: -18%;
-  background: linear-gradient(
-    126deg,
-    transparent 30%,
-    rgba(194, 33, 84, 0.16) 44%,
-    rgba(190, 74, 148, 0.13) 53%,
-    rgba(114, 73, 177, 0.12) 65%,
-    transparent 76%
-  );
+  background: #242426;
   filter: blur(54px);
   animation: glass-color-drift 28s ease-in-out infinite alternate;
 }
@@ -2633,14 +2359,7 @@ body {
   content: "";
   position: absolute;
   inset: -18%;
-  background: linear-gradient(
-    126deg,
-    transparent 30%,
-    rgba(194, 33, 84, 0.16) 44%,
-    rgba(190, 74, 148, 0.13) 53%,
-    rgba(114, 73, 177, 0.12) 65%,
-    transparent 76%
-  );
+  background: #242426;
   filter: blur(54px);
   animation: glass-color-drift 28s ease-in-out infinite alternate;
 }
@@ -2682,10 +2401,7 @@ body {
   border: 1px solid var(--glass-edge);
   border-radius: 29px;
   background: transparent;
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.29),
-    inset 0 1px 0 var(--glass-reflection),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.055);
+  box-shadow: none;
   scrollbar-width: none;
 }
 .app-glass-window::-webkit-scrollbar {
@@ -2697,15 +2413,9 @@ body {
   z-index: 1;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(
-    142deg,
-    rgba(255, 255, 255, 0.045),
-    rgba(15, 8, 15, 0.19) 34%,
-    rgba(21, 14, 25, 0.12) 72%,
-    rgba(194, 49, 105, 0.045)
-  );
-  backdrop-filter: blur(2px) saturate(1.35);
-  -webkit-backdrop-filter: blur(2px) saturate(1.35);
+  background: #242426;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .app-window-noise {
   position: absolute;
@@ -2724,15 +2434,9 @@ body {
   min-height: 100%;
 }
 html.light .app-glass-refractor {
-  background: linear-gradient(
-    142deg,
-    rgba(255, 255, 255, 0.16),
-    rgba(250, 245, 249, 0.25) 34%,
-    rgba(250, 245, 249, 0.19) 72%,
-    rgba(194, 49, 105, 0.035)
-  );
-  backdrop-filter: blur(2px) saturate(1.25);
-  -webkit-backdrop-filter: blur(2px) saturate(1.25);
+  background: #242426;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 html.light .app-window-noise {
   opacity: 0.045;
@@ -2747,13 +2451,7 @@ html.light .app-window-noise {
   height: 1px;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.42),
-    rgba(222, 150, 214, 0.22),
-    transparent
-  );
+  background: #242426;
 }
 .app-tab-bar {
   min-height: 68px;
@@ -2761,11 +2459,9 @@ html.light .app-window-noise {
   border-bottom: 0;
   border-radius: 23px 23px 0 0;
   background: rgba(14, 9, 16, 0.72);
-  box-shadow:
-    0 -18px 45px rgba(0, 0, 0, 0.19),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(32px) saturate(1.6);
-  -webkit-backdrop-filter: blur(32px) saturate(1.6);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .app-tab-bar a {
   min-width: 0;
@@ -2781,41 +2477,14 @@ html.light .app-window-noise {
 }
 .nav-active-glass {
   border: 1px solid rgba(234, 83, 145, 0.3);
-  background: linear-gradient(
-    145deg,
-    rgba(214, 54, 112, 0.22),
-    rgba(144, 75, 186, 0.16)
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 3px 16px rgba(214, 54, 112, 0.12);
+  background: #242426;
+  box-shadow: none;
 }
 html.light .app-shell {
   background: hsl(var(--background));
 }
 html.light .app-scene-backdrop {
-  background:
-    radial-gradient(
-      ellipse at 18% 24%,
-      rgba(212, 86, 120, 0.19),
-      transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 84% 22%,
-      rgba(220, 117, 166, 0.2),
-      transparent 37%
-    ),
-    radial-gradient(
-      ellipse at 76% 78%,
-      rgba(161, 128, 198, 0.19),
-      transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 12% 82%,
-      rgba(125, 184, 199, 0.13),
-      transparent 34%
-    ),
-    #f9f7f9;
+  background: #242426;
 }
 html.light .app-scene-backdrop::before {
   opacity: 0.45;
@@ -2826,14 +2495,10 @@ html.light .app-noise-overlay {
 }
 html.light .app-tab-bar {
   background: rgba(250, 247, 250, 0.78);
-  box-shadow:
-    0 -14px 38px rgba(76, 33, 53, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  box-shadow: none;
 }
 html.light .app-glass-window {
-  box-shadow:
-    0 20px 60px rgba(71, 32, 50, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  box-shadow: none;
 }
 .tarot-experience {
   width: 100%;
@@ -2892,12 +2557,7 @@ html.light .tarot-experience-header {
 }
 .tarot-intro {
   min-height: 24rem;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 10, 18, 0.08),
-    rgba(18, 10, 18, 0.52) 55%,
-    rgba(18, 10, 18, 0.96)
-  );
+  background: #242426;
 }
 .tarot-intro-gallery {
   position: absolute;
@@ -2915,7 +2575,7 @@ html.light .tarot-experience-header {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 0.6rem;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.46);
+  box-shadow: none;
 }
 .tarot-hero-card-0 {
   transform: translate(-43%, 6%) rotate(-14deg) scale(0.86);
@@ -2934,13 +2594,7 @@ html.light .tarot-experience-header {
   object-fit: cover;
 }
 .tarot-intro-shade {
-  background: linear-gradient(
-    180deg,
-    rgba(13, 11, 18, 0.04),
-    rgba(13, 11, 18, 0.13) 35%,
-    rgba(13, 11, 18, 0.91) 69%,
-    rgba(13, 11, 18, 0.99)
-  );
+  background: #242426;
 }
 .tarot-intro-copy {
   z-index: 2;
@@ -2983,7 +2637,7 @@ html.light .tarot-experience-header {
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 0.38rem;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
 }
 .tarot-card-illustration > small {
   display: none;
@@ -3008,7 +2662,7 @@ html.light .tarot-experience-header {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 0.48rem;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 .tarot-mini-art {
   display: block;
@@ -3044,7 +2698,7 @@ html.light .tarot-experience-header {
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0.45rem;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
 }
 .tarot-detail-banner > div {
   flex: 1;
@@ -3112,14 +2766,7 @@ html.light {
   width: 36%;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(
-    110deg,
-    transparent 12%,
-    rgba(255, 255, 255, 0.025) 38%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(214, 124, 177, 0.045) 62%,
-    transparent 88%
-  );
+  background: #242426;
   mix-blend-mode: screen;
   animation: glass-refraction 23s cubic-bezier(0.55, 0.03, 0.38, 1) infinite;
 }
@@ -3139,14 +2786,7 @@ html.light {
   }
 }
 html.light .app-glass-window::after {
-  background: linear-gradient(
-    110deg,
-    transparent 12%,
-    rgba(255, 255, 255, 0.03) 38%,
-    rgba(255, 255, 255, 0.44) 50%,
-    rgba(219, 131, 173, 0.06) 62%,
-    transparent 88%
-  );
+  background: #242426;
   mix-blend-mode: soft-light;
 }
 .tarot-eyebrow {
@@ -3155,29 +2795,17 @@ html.light .app-glass-window::after {
 .tarot-stage-symbol,
 .tarot-mark {
   border-color: rgba(240, 125, 170, 0.28);
-  background: linear-gradient(
-    145deg,
-    rgba(240, 125, 170, 0.14),
-    rgba(167, 121, 219, 0.09)
-  );
+  background: #242426;
   color: var(--scene-pink);
 }
 .tarot-topic-card:hover {
   border-color: rgba(240, 125, 170, 0.38);
-  background: linear-gradient(
-    145deg,
-    rgba(189, 49, 91, 0.16),
-    rgba(167, 121, 219, 0.1)
-  );
+  background: #242426;
 }
 .tarot-segmented button[aria-pressed="true"],
 .tarot-filter-row button.is-active {
   border-color: rgba(240, 125, 170, 0.32);
-  background: linear-gradient(
-    135deg,
-    rgba(189, 49, 91, 0.18),
-    rgba(167, 121, 219, 0.15)
-  );
+  background: #242426;
 }
 .tarot-topic-emoji,
 .tarot-card-face-header,
@@ -3187,13 +2815,7 @@ html.light .app-glass-window::after {
   color: var(--scene-pink);
 }
 .tarot-card-back {
-  background:
-    radial-gradient(
-      circle at 50% 42%,
-      rgba(167, 121, 219, 0.2),
-      transparent 32%
-    ),
-    linear-gradient(145deg, #211019, #17111d 48%, #14111a);
+  background: #242426;
 }
 .tarot-card-face-modern {
   background: #1c131d;
@@ -3217,15 +2839,6 @@ html.light .app-glass-window::after {
 .tarot-mini-card.suit-pentacles {
   color: var(--scene-violet);
 }
-.shop-page [style*="linear-gradient(118deg"] {
-  background: linear-gradient(
-    118deg,
-    #421325 0%,
-    #291526 54%,
-    #51203f 100%
-  ) !important;
-  border-color: rgba(240, 125, 170, 0.22) !important;
-}
 .shop-page [style*="rgba(245,158,11"] {
   background: rgba(189, 49, 91, 0.13) !important;
   border-color: rgba(240, 125, 170, 0.23) !important;
@@ -3235,7 +2848,7 @@ html.light .app-glass-window::after {
   color: var(--scene-pink) !important;
 }
 .page-credits > header {
-  background: linear-gradient(145deg, #4a152d, #20121f 58%, #512043) !important;
+  background: #242426;
 }
 .page-credits header svg,
 .page-credits .text-yellow-400,
@@ -3246,16 +2859,6 @@ html.light .app-glass-window::after {
 .page-plans .bg-yellow-400 {
   background: var(--scene-pink) !important;
   color: #1a0a12 !important;
-}
-.page-plans [style*="linear-gradient(135deg, #8063aa"] {
-  background: linear-gradient(135deg, #9a466f, #78548f) !important;
-}
-.page-settings [style*="linear-gradient(135deg, #456c82"] {
-  background: linear-gradient(135deg, #69344d, #55406d) !important;
-}
-.page-settings [style*="linear-gradient(135deg, #FFD700"] {
-  background: linear-gradient(135deg, #d85f95, #9f63bf) !important;
-  color: white !important;
 }
 .conversation-page button[style*="168,85,247"] {
   border-color: rgba(240, 125, 170, 0.25) !important;
@@ -3311,7 +2914,7 @@ html.light .app-shell {
   height: 100%;
   object-fit: contain;
   user-select: none;
-  filter: drop-shadow(0 18px 28px rgba(60, 8, 30, 0.35));
+  filter: none;
 }
 html.light .app-floating-objects {
   opacity: 0.85;
@@ -3335,11 +2938,7 @@ html.light .app-floating-objects {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(
-    circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.34),
-    transparent 58%
-  );
+  background: #242426;
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -3353,9 +2952,7 @@ html.light .app-floating-objects {
 .tarot-primary-button:hover,
 .tarot-secondary-button:hover {
   transform: translateY(-2px);
-  box-shadow:
-    0 14px 34px rgba(225, 29, 72, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: none;
 }
 .morph-press:active,
 .tarot-primary-button:active,
@@ -3373,8 +2970,8 @@ html.light .app-floating-objects {
 }
 .app-shell .glass-nav {
   background: rgba(12, 10, 16, 0.78);
-  backdrop-filter: blur(34px) saturate(175%);
-  -webkit-backdrop-filter: blur(34px) saturate(175%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .sugar-home .companion-tile img,
 .page-companions .glass-card img {
@@ -3388,17 +2985,7 @@ html.light .app-floating-objects {
   outline-offset: 4px;
 }
 .shop-page {
-  background:
-    radial-gradient(
-      ellipse at 8% 22%,
-      rgba(199, 139, 223, 0.07),
-      transparent 34%
-    ),
-    radial-gradient(
-      ellipse at 95% 42%,
-      rgba(125, 203, 184, 0.06),
-      transparent 34%
-    );
+  background: #242426;
 }
 .shop-page .grid > div {
   min-width: 0;
@@ -3444,55 +3031,27 @@ html.light .app-floating-objects {
   border-color: rgba(255, 255, 255, 0.12);
 }
 .page-conversations .glass-card {
-  background: linear-gradient(
-    125deg,
-    rgba(89, 160, 154, 0.055),
-    rgba(255, 255, 255, 0.025)
-  );
+  background: #242426;
 }
 .feature-tile:nth-child(1) {
-  background: linear-gradient(
-    145deg,
-    rgba(225, 29, 72, 0.13),
-    rgba(255, 255, 255, 0.025)
-  );
+  background: #242426;
 }
 .feature-tile:nth-child(2) {
-  background: linear-gradient(
-    145deg,
-    rgba(132, 96, 190, 0.16),
-    rgba(255, 255, 255, 0.025)
-  );
+  background: #242426;
 }
 html.light .app-shell {
-  background:
-    radial-gradient(
-      ellipse at 10% 0%,
-      rgba(225, 29, 72, 0.055),
-      transparent 36%
-    ),
-    hsl(var(--background));
+  background: #242426;
 }
 html.light .app-shell .glass-nav {
   background: rgba(255, 252, 252, 0.82);
 }
 html.light .shop-page {
-  background:
-    radial-gradient(
-      ellipse at 8% 22%,
-      rgba(199, 139, 223, 0.09),
-      transparent 34%
-    ),
-    radial-gradient(
-      ellipse at 95% 42%,
-      rgba(125, 203, 184, 0.08),
-      transparent 34%
-    );
+  background: #242426;
 }
 html.light .shop-page .grid [role="button"] {
   background: rgba(255, 255, 255, 0.92) !important;
   border-color: rgba(80, 35, 55, 0.12) !important;
-  box-shadow: 0 12px 26px rgba(75, 30, 48, 0.08);
+  box-shadow: none;
 }
 html.light .page-companions .glass-card,
 html.light .page-conversations .glass-card {
@@ -3582,7 +3141,7 @@ html.light .app-shell .tarot-page > header h1 {
   border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 .onboarding-brand__name {
   font-size: 14px;
@@ -3600,16 +3159,10 @@ html.light .app-shell .tarot-page > header h1 {
   font-size: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.09),
-    rgba(255, 255, 255, 0.035)
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 8px 22px rgba(0, 0, 0, 0.16);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  background: #242426;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .onboarding-credit svg {
   color: hsl(var(--primary));
@@ -3675,9 +3228,7 @@ html.light .app-shell .tarot-page > header h1 {
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 18px;
   background: hsl(var(--card));
-  box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 .onboarding-gallery__portrait img {
   width: 100%;
@@ -3697,17 +3248,11 @@ html.light .app-shell .tarot-page > header h1 {
   pointer-events: none;
 }
 .intro-portrait-main::after {
-  background:
-    linear-gradient(180deg, rgba(15, 4, 8, 0.02) 48%, rgba(15, 4, 8, 0.44)),
-    linear-gradient(145deg, rgba(183, 19, 54, 0.13), transparent 55%);
+  background: #242426;
 }
 .intro-portrait-top::after,
 .intro-portrait-bottom::after {
-  background: linear-gradient(
-    145deg,
-    rgba(183, 19, 54, 0.12),
-    rgba(12, 4, 7, 0.1)
-  );
+  background: #242426;
 }
 .onboarding-gallery__frame {
   position: absolute;
@@ -3787,10 +3332,8 @@ html.light .app-shell .tarot-page > header h1 {
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
-  background: linear-gradient(115deg, hsl(var(--primary)), hsl(350 75% 43%));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 10px 24px rgba(0, 0, 0, 0.2);
+  background: #242426;
+  box-shadow: none;
   transition: filter 0.2s ease;
 }
 .onboarding-primary:hover {
@@ -3863,7 +3406,7 @@ html.light .app-shell .tarot-page > header h1 {
 .onboarding-companion__shade {
   position: absolute;
   inset: 25% 0 0;
-  background: linear-gradient(180deg, transparent, rgba(9, 5, 6, 0.88));
+  background: #242426;
   pointer-events: none;
 }
 .onboarding-companion__details {
@@ -3903,9 +3446,9 @@ html.light .app-shell .tarot-page > header h1 {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
   background: rgba(18, 7, 11, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .onboarding-companion__cost {
   display: flex;
@@ -3935,7 +3478,7 @@ html.light .app-shell .tarot-page > header h1 {
   display: grid;
   place-items: center;
   background: rgba(12, 5, 8, 0.46);
-  backdrop-filter: blur(4px);
+  backdrop-filter: none;
 }
 .onboarding-companion__loading::after {
   width: 28px;
@@ -3977,9 +3520,7 @@ html.light .onboarding-credit {
   color: hsl(var(--foreground));
   border-color: rgba(80, 35, 55, 0.13);
   background: rgba(255, 255, 255, 0.74);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 8px 22px rgba(75, 30, 48, 0.06);
+  box-shadow: none;
 }
 html.light .onboarding-companion {
   color: hsl(var(--foreground));
@@ -3994,9 +3535,7 @@ html.light .onboarding-companion__cost {
   color: hsl(var(--muted-foreground));
 }
 html.light .onboarding-primary {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.23),
-    0 8px 20px rgba(125, 24, 52, 0.14);
+  box-shadow: none;
 }
 @media (min-width: 760px) {
   .onboarding-shell {
@@ -4140,9 +3679,9 @@ html.light .app-root .app-shell {
 .app-root [role="button"] {
   background-color: var(--pink-glass-fill);
   border-color: var(--pink-glass-edge);
-  box-shadow: var(--pink-glass-shadow);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
-  backdrop-filter: blur(22px) saturate(155%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .app-root .glass-card,
 .app-root .glass-card-deep,
@@ -4158,23 +3697,15 @@ html.light .app-root .app-shell {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.12),
-    transparent 42%,
-    rgba(225, 29, 72, 0.055)
-  );
+  background: #242426;
   content: "";
   pointer-events: none;
 }
 .app-root button {
   border-color: var(--pink-glass-edge);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(225, 29, 72, 0.12),
-    0 8px 20px rgba(12, 1, 6, 0.16);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transition:
     box-shadow 0.22s ease,
     border-color 0.22s ease,
@@ -4183,10 +3714,7 @@ html.light .app-root .app-shell {
 }
 .app-root button:hover:not(:disabled) {
   border-color: var(--pink-glass-rim);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(225, 29, 72, 0.17),
-    0 12px 26px rgba(12, 1, 6, 0.22);
+  box-shadow: none;
 }
 .app-root button:active:not(:disabled) {
   scale: 0.975;
@@ -4196,9 +3724,9 @@ html.light .app-root .app-shell {
 .app-root select {
   border-color: rgba(255, 194, 214, 0.2);
   background-color: rgba(20, 5, 12, 0.48);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 [data-radix-dialog-content],
 [data-radix-popover-content],
@@ -4208,17 +3736,10 @@ html.light .app-root .app-shell {
 [data-vaul-drawer],
 .app-root .fixed.inset-0[class*="z-"] > [class*="rounded-3xl"] {
   border-color: rgba(255, 223, 234, 0.24) !important;
-  background: linear-gradient(
-    145deg,
-    rgba(65, 10, 30, 0.88),
-    rgba(20, 4, 12, 0.88)
-  ) !important;
-  box-shadow:
-    0 24px 70px rgba(8, 0, 4, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.19),
-    inset 0 -1px 0 rgba(225, 29, 72, 0.13) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(165%);
-  backdrop-filter: blur(30px) saturate(165%);
+  background: #242426;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .app-root .glass-header,
 .app-root .glass-nav,
@@ -4226,11 +3747,9 @@ html.light .app-root .app-shell {
 .app-root .tarot-page > header {
   background-color: rgba(25, 5, 14, 0.66) !important;
   border-color: rgba(255, 220, 232, 0.15) !important;
-  box-shadow:
-    0 10px 28px rgba(8, 0, 4, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.13);
-  -webkit-backdrop-filter: blur(30px) saturate(165%);
-  backdrop-filter: blur(30px) saturate(165%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .app-root .page-companions > header h1,
 .app-root .page-conversations > header h1,
@@ -4251,9 +3770,9 @@ html.light .app-root .app-shell {
   > div[style*="rgba(255,255,255,0.04)"] {
   border: 1px solid rgba(255, 220, 232, 0.14);
   background: rgba(255, 255, 255, 0.065) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 html.light .app-root {
   --pink-glass-fill: rgba(255, 250, 252, 0.63);
@@ -4264,9 +3783,7 @@ html.light .app-root {
     inset 0 -1px 0 rgba(225, 29, 72, 0.08);
 }
 html.light .app-root button {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 8px 20px rgba(105, 22, 51, 0.08);
+  box-shadow: none;
 }
 html.light .app-root input,
 html.light .app-root textarea,
@@ -4280,14 +3797,8 @@ html.light [data-radix-dropdown-menu-content],
 html.light [data-radix-hover-card-content],
 html.light [data-vaul-drawer],
 html.light .app-root .fixed.inset-0[class*="z-"] > [class*="rounded-3xl"] {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.94),
-    rgba(255, 238, 244, 0.9)
-  ) !important;
-  box-shadow:
-    0 20px 56px rgba(105, 22, 51, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+  background: #242426;
+  box-shadow: none;
 }
 html.light .app-root .glass-header,
 html.light .app-root .glass-nav,
@@ -4320,35 +3831,21 @@ html.light .app-root .tarot-page > header {
 }
 .app-root .page-credits > header {
   border-color: rgba(255, 223, 234, 0.22) !important;
-  background: linear-gradient(
-    140deg,
-    rgba(225, 29, 72, 0.34),
-    rgba(42, 8, 20, 0.82)
-  ) !important;
-  box-shadow:
-    0 18px 36px rgba(12, 1, 6, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: blur(24px) saturate(155%);
-  backdrop-filter: blur(24px) saturate(155%);
+  background: #242426;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .app-root .page-credits [class*="bg-gradient-to-r"] {
   border-color: rgba(255, 223, 234, 0.18) !important;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.09),
-    rgba(225, 29, 72, 0.075)
-  ) !important;
-  box-shadow: var(--pink-glass-shadow);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
+  background: #242426;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .app-root .page-credits button {
   border-color: rgba(255, 223, 234, 0.28) !important;
-  background: linear-gradient(
-    135deg,
-    hsl(348 83% 51%),
-    hsl(351 88% 62%)
-  ) !important;
+  background: #242426;
   color: white !important;
 }
 .app-root .page-credits .text-yellow-400,
@@ -4360,18 +3857,10 @@ html.light .app-root .tarot-page > header {
   background-color: hsl(348 83% 51%) !important;
 }
 html.light .app-root .page-credits > header {
-  background: linear-gradient(
-    140deg,
-    rgba(225, 29, 72, 0.22),
-    rgba(145, 27, 62, 0.74)
-  ) !important;
+  background: #242426;
 }
 html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.78),
-    rgba(255, 239, 245, 0.68)
-  ) !important;
+  background: #242426;
   border-color: rgba(154, 36, 73, 0.17) !important;
 }
 .glass-fallback-float {
@@ -4409,23 +3898,14 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
     scale(var(--press, 1));
   transform-style: preserve-3d;
   transition: transform 0.48s cubic-bezier(0.2, 0.8, 0.2, 1);
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.28));
+  filter: none;
 }
 .glass-fallback-object-eggplant {
   width: 44px;
   height: 87px;
   border-radius: 48% 50% 53% 48% / 32% 34% 66% 68%;
-  background:
-    radial-gradient(
-      ellipse at 30% 18%,
-      rgba(246, 201, 255, 0.86),
-      transparent 20%
-    ),
-    linear-gradient(104deg, #702f91 0%, #bd5dc9 42%, #74348e 78%, #4d235f 100%);
-  box-shadow:
-    inset 6px 1px 10px rgba(255, 255, 255, 0.18),
-    inset -8px -8px 14px rgba(23, 4, 36, 0.42),
-    0 8px 22px rgba(135, 54, 165, 0.25);
+  background: #242426;
+  box-shadow: none;
 }
 .glass-fallback-object-eggplant::before {
   content: "";
@@ -4435,7 +3915,7 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
   left: 2px;
   width: 40px;
   height: 29px;
-  background: linear-gradient(145deg, #84a687, #536e62);
+  background: #242426;
   clip-path: polygon(
     50% 100%,
     42% 57%,
@@ -4448,7 +3928,7 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
     99% 25%,
     64% 66%
   );
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+  filter: none;
 }
 .glass-fallback-object-eggplant span {
   position: absolute;
@@ -4457,12 +3937,12 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
   width: 6px;
   height: 15px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #6f483d, #d08476);
+  background: #242426;
 }
 .glass-fallback-object-cuffs {
   width: 88px;
   height: 62px;
-  filter: drop-shadow(0 11px 14px rgba(0, 0, 0, 0.25));
+  filter: none;
 }
 .glass-fallback-object-cuffs span {
   position: absolute;
@@ -4471,16 +3951,8 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
   height: 43px;
   border: 9px solid rgba(246, 218, 235, 0.94);
   border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 35% 26%,
-    rgba(255, 255, 255, 0.66),
-    rgba(212, 126, 168, 0.24) 50%,
-    rgba(114, 47, 86, 0.23)
-  );
-  box-shadow:
-    0 0 0 2px rgba(193, 135, 173, 0.48),
-    inset 0 0 10px rgba(255, 255, 255, 0.48),
-    0 3px 9px rgba(20, 8, 20, 0.2);
+  background: #242426;
+  box-shadow: none;
 }
 .glass-fallback-object-cuffs span:first-child {
   left: 2px;
@@ -4499,7 +3971,7 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
   height: 10px;
   border: 2px solid #d9bad1;
   border-radius: 50%;
-  box-shadow: 5px 0 0 -2px #d9bad1;
+  box-shadow: none;
 }
 .glass-fallback-object-heart {
   width: 34px;
@@ -4509,10 +3981,8 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
     rotate(-45deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
     scale(var(--press, 1));
   border-radius: 5px;
-  background: linear-gradient(145deg, #f482aa, #c93674 62%, #74294f);
-  box-shadow:
-    inset 5px 4px 9px rgba(255, 255, 255, 0.28),
-    inset -5px -6px 9px rgba(69, 8, 34, 0.2);
+  background: #242426;
+  box-shadow: none;
 }
 .glass-fallback-object-heart::before,
 .glass-fallback-object-heart::after {
@@ -4522,7 +3992,7 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
   height: 34px;
   border-radius: 50%;
   background: inherit;
-  box-shadow: inherit;
+  box-shadow: none;
 }
 .glass-fallback-object-heart::before {
   top: -17px;
@@ -4547,21 +4017,15 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
     2% 36%,
     39% 35%
   );
-  background: linear-gradient(145deg, #d7eff4, #82bfd4 48%, #527998);
-  filter: drop-shadow(0 8px 16px rgba(88, 151, 185, 0.48));
+  background: #242426;
+  filter: none;
 }
 .glass-fallback-object-rose {
   width: 39px;
   height: 39px;
   border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 52% 35%, #f9d2e3 0 12%, transparent 13%),
-    radial-gradient(ellipse at 30% 42%, #ed88b2 0 26%, transparent 28%),
-    radial-gradient(ellipse at 69% 42%, #d85d94 0 28%, transparent 30%),
-    radial-gradient(ellipse at 51% 68%, #b7447c 0 37%, transparent 39%);
-  box-shadow:
-    inset 0 0 9px rgba(255, 255, 255, 0.32),
-    0 5px 13px rgba(113, 39, 79, 0.32);
+  background: #242426;
+  box-shadow: none;
 }
 @keyframes glass-object-drift {
   0%,
@@ -4581,12 +4045,7 @@ html.light .app-root .page-credits [class*="bg-gradient-to-r"] {
   }
 }
 html.light .glass-fallback-object-cuffs span {
-  background: radial-gradient(
-    ellipse at 35% 26%,
-    #fff,
-    rgba(226, 173, 201, 0.55) 55%,
-    rgba(166, 100, 138, 0.28)
-  );
+  background: #242426;
 }
 .onboarding-page,
 .admin-login-screen,
@@ -4600,24 +4059,13 @@ html.light .glass-fallback-object-cuffs span {
 /* Character-specific mood tableaux: transparent 3D toy sprites, layered like a tiny editorial set. */
 .companion-moodboard {
   isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse at 72% 48%,
-      rgba(255, 255, 255, 0.14),
-      transparent 46%
-    ),
-    linear-gradient(145deg, rgba(16, 8, 18, 0.04), rgba(8, 5, 12, 0.3));
+  background: #242426;
 }
 .companion-moodboard::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 5, 12, 0.1),
-    transparent 34%,
-    rgba(8, 5, 12, 0.34)
-  );
+  background: #242426;
   pointer-events: none;
 }
 .companion-moodboard-label {
@@ -4630,9 +4078,7 @@ html.light .glass-fallback-object-cuffs span {
   text-transform: uppercase;
   background: rgba(12, 8, 16, 0.48);
   border-color: rgba(255, 255, 255, 0.24);
-  box-shadow:
-    0 5px 18px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: none;
 }
 .companion-moodboard-note {
   position: absolute;
@@ -4642,7 +4088,7 @@ html.light .glass-fallback-object-cuffs span {
   color: rgba(255, 255, 255, 0.74);
   font-size: 0.52rem;
   letter-spacing: 0.045em;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  text-shadow: none;
 }
 .companion-mood-sprite {
   position: absolute;
@@ -4652,7 +4098,7 @@ html.light .glass-fallback-object-cuffs span {
   aspect-ratio: 1;
   background-repeat: no-repeat;
   background-size: 300% 200%;
-  filter: drop-shadow(0 12px 13px rgba(0, 0, 0, 0.38));
+  filter: none;
   will-change: transform;
   pointer-events: none;
 }
@@ -4682,12 +4128,7 @@ html.light .glass-fallback-object-cuffs span {
   right: 5%;
   top: 20%;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.19),
-    rgba(255, 255, 255, 0.035) 43%,
-    transparent 70%
-  );
+  background: #242426;
   filter: blur(8px);
   pointer-events: none;
 }
@@ -4739,13 +4180,7 @@ html.light .glass-fallback-object-cuffs span {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(
-    118deg,
-    rgba(255, 255, 255, 0.13),
-    transparent 22%,
-    transparent 72%,
-    rgba(255, 255, 255, 0.07)
-  );
+  background: #242426;
   mix-blend-mode: screen;
 }
 .tarot-art-modern {
@@ -4778,14 +4213,8 @@ html.light .glass-fallback-object-cuffs span {
 }
 .tarot-library-deck-switch button[aria-pressed="true"] {
   color: white;
-  background: linear-gradient(
-    120deg,
-    rgba(239, 75, 129, 0.85),
-    rgba(135, 94, 219, 0.82)
-  );
-  box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  background: #242426;
+  box-shadow: none;
 }
 html.light .tarot-library-deck-switch {
   border-color: rgba(72, 35, 58, 0.15);
@@ -4885,7 +4314,7 @@ html.light .app-root > .app-floating-objects {
   pointer-events: none;
 }
 .app-floating-object img {
-  filter: drop-shadow(0 12px 22px rgba(42, 8, 27, 0.26));
+  filter: none;
 }
 @media (max-width: 420px) {
   .app-floating-object {
@@ -4910,7 +4339,7 @@ html.light .app-root > .app-floating-objects {
   width: 39%;
   height: 39%;
   object-fit: contain;
-  filter: drop-shadow(0 11px 12px rgba(0, 0, 0, 0.34));
+  filter: none;
   pointer-events: none;
   user-select: none;
   will-change: transform;
@@ -4944,12 +4373,7 @@ html.light .app-root > .app-floating-objects {
   right: 3%;
   top: 19%;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.22),
-    rgba(255, 255, 255, 0.035) 43%,
-    transparent 70%
-  );
+  background: #242426;
   filter: blur(9px);
   pointer-events: none;
 }
@@ -5006,9 +4430,7 @@ html.light .app-root > .app-floating-objects {
   .tarot-secondary-button:active {
     transform: scale(0.96);
     filter: brightness(1.12) saturate(1.08);
-    box-shadow:
-      0 8px 22px rgba(225, 29, 72, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    box-shadow: none;
   }
 }
 html.light .morph-press:focus-visible,
@@ -5133,31 +4555,13 @@ html[data-sugar-theme="white"] .app-shell {
   background-color: #fff;
 }
 html[data-sugar-theme="black"] .app-glass-backdrop {
-  background:
-    radial-gradient(
-      ellipse 74% 55% at 50% 40%,
-      rgba(148, 17, 59, 0.17),
-      transparent 78%
-    ),
-    #070709;
+  background: #242426;
 }
 html[data-sugar-theme="red"] .app-glass-backdrop {
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 52% 40%,
-      rgba(255, 167, 177, 0.12),
-      transparent 78%
-    ),
-    #990100;
+  background: #242426;
 }
 html[data-sugar-theme="white"] .app-glass-backdrop {
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 50% 40%,
-      rgba(221, 71, 104, 0.07),
-      transparent 78%
-    ),
-    #fff;
+  background: #242426;
 }
 html[data-sugar-theme="white"].light body {
   background: #fff;
@@ -5194,17 +4598,13 @@ html[data-sugar-theme="white"] .app-shell .text-muted-foreground {
 html[data-sugar-theme="white"] .page-companions .glass-card.group {
   background: rgba(255, 255, 255, 0.92);
   border-color: rgba(153, 1, 0, 0.12);
-  box-shadow:
-    0 14px 32px rgba(50, 20, 27, 0.075),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  box-shadow: none;
 }
 html[data-sugar-theme="white"] .shop-item-card {
   background: rgba(255, 255, 255, 0.9) !important;
   border-color: rgba(153, 1, 0, 0.14) !important;
   color: #261d21;
-  box-shadow:
-    0 12px 28px rgba(50, 20, 27, 0.07),
-    inset 0 1px 0 #fff;
+  box-shadow: none;
 }
 html[data-sugar-theme="red"] .shop-item-card {
   color: #fff;
@@ -5220,22 +4620,7 @@ html[data-sugar-theme="red"] .shop-item-card {
   opacity: 0.28;
   mix-blend-mode: screen;
   filter: blur(16px);
-  background:
-    radial-gradient(
-      17rem 8rem at 23% 35%,
-      rgba(255, 255, 255, 0.18),
-      transparent 74%
-    ),
-    radial-gradient(
-      14rem 12rem at 78% 68%,
-      rgba(255, 83, 137, 0.13),
-      transparent 76%
-    ),
-    radial-gradient(
-      4rem 18rem at 62% 18%,
-      rgba(255, 255, 255, 0.11),
-      transparent 78%
-    );
+  background: #242426;
   animation: sugar-caustic-drift 27s ease-in-out infinite;
 }
 html[data-sugar-theme="red"] .app-glass-backdrop::after {
@@ -5279,9 +4664,7 @@ html[data-sugar-theme="white"] .app-glass-backdrop::after {
   flex: 0 0 0.62rem;
   border-radius: 50%;
   border: 1px solid rgba(127, 127, 127, 0.35);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.55),
-    0 1px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 .sugar-theme-dot.is-red {
   background: #990100;
@@ -5444,11 +4827,7 @@ html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(
-    230px circle at var(--sugar-light-x, 50%) var(--sugar-light-y, 50%),
-    rgba(255, 255, 255, 0.24),
-    transparent 70%
-  );
+  background: #242426;
   mix-blend-mode: screen;
   transition: opacity 0.24s ease;
 }
@@ -5481,24 +4860,24 @@ html[data-sugar-theme="white"] .tarot-companion-liquid-glass {
 .app-floating-objects { perspective: 1100px; transform-style: preserve-3d; contain: layout paint; }
 .app-floating-object {
   transform-style: preserve-3d; will-change: transform; pointer-events: none;
-  filter: drop-shadow(0 22px 22px rgb(18 0 5 / .16)); transition: opacity 700ms ease;
+  filter: none; transition: opacity 700ms ease;
 }
 .app-floating-object::before {
   content: ""; position: absolute; inset: 12%; z-index: -1; border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(255 255 255 / .24), transparent 68%);
+  background: #242426;
   filter: blur(18px); opacity: .72; transform: translateZ(-24px) scale(1.12);
 }
 .app-floating-object img {
   display: block; width: 100%; height: 100%; object-fit: contain;
   transform: translateZ(24px); backface-visibility: hidden;
-  filter: drop-shadow(0 2px 1px rgb(255 255 255 / .22)) drop-shadow(0 14px 12px rgb(25 0 8 / .18)) saturate(1.12);
+  filter: none;
 }
-html[data-sugar-theme="red"] .app-floating-object { filter: drop-shadow(0 25px 25px rgb(30 0 0 / .22)); }
+html[data-sugar-theme="red"] .app-floating-object { filter: none; }
 html[data-sugar-theme="black"] .app-floating-object img {
-  filter: drop-shadow(0 1px 2px rgb(255 255 255 / .12)) drop-shadow(0 16px 16px rgb(0 0 0 / .42)) saturate(1.08);
+  filter: none;
 }
 html[data-sugar-theme="white"] .app-floating-object img {
-  filter: drop-shadow(0 2px 1px rgb(255 255 255 / .9)) drop-shadow(0 16px 16px rgb(58 25 36 / .14)) saturate(1.08);
+  filter: none;
 }
 @media (max-width: 520px) {
   .app-floating-object { opacity: .48 !important; }
@@ -5523,8 +4902,7 @@ html[data-sugar-theme="white"] .app-floating-object img {
 .page-companions .glass-card.group::before, .shop-item-card::before, .tarot-companion-card::before {
   content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none;
   opacity: .36;
-  background: linear-gradient(118deg, transparent 18%, rgb(255 255 255 / .24) 32%, transparent 47%),
-    radial-gradient(ellipse at var(--sugar-light-x, 24%) var(--sugar-light-y, 18%), rgb(255 255 255 / .2), transparent 52%);
+  background: #242426;
   background-size: 240% 100%, 100% 100%; background-position: 120% 0, center;
   mix-blend-mode: screen; transition: opacity .45s ease, background-position 1.2s cubic-bezier(.2,.7,.2,1);
 }
@@ -5535,8 +4913,7 @@ html[data-sugar-theme="white"] .page-companions .glass-card.group::before,
 html[data-sugar-theme="white"] .shop-item-card::before, html[data-sugar-theme="white"] .tarot-companion-card::before { mix-blend-mode: soft-light; }
 html[data-sugar-theme="red"] .page-companions .glass-card.group::before,
 html[data-sugar-theme="red"] .shop-item-card::before, html[data-sugar-theme="red"] .tarot-companion-card::before {
-  background: linear-gradient(118deg, transparent 18%, rgb(255 226 231 / .3) 32%, transparent 47%),
-    radial-gradient(ellipse at var(--sugar-light-x, 24%) var(--sugar-light-y, 18%), rgb(255 233 239 / .22), transparent 52%);
+  background: #242426;
 }
 
 
@@ -5544,30 +4921,27 @@ html[data-sugar-theme="red"] .shop-item-card::before, html[data-sugar-theme="red
 .app-shell .glass-card {
   background-color: var(--lg-glass, rgb(255 255 255 / .1));
   border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / .2),
-    inset 0 -1px 0 rgb(0 0 0 / .035),
-    0 14px 34px rgb(0 0 0 / .09);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
-  backdrop-filter: blur(22px) saturate(155%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transition: border-color .32s ease, box-shadow .32s ease, background-color .32s ease;
 }
 html[data-sugar-theme="red"] .app-shell .glass-card {
   border-color: rgb(255 255 255 / .2);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .24), inset 0 -1px 0 rgb(76 0 0 / .12), 0 16px 34px rgb(48 0 0 / .16);
+  box-shadow: none;
 }
 html[data-sugar-theme="black"] .app-shell .glass-card {
   border-color: rgb(255 255 255 / .14);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 18px 42px rgb(0 0 0 / .3);
+  box-shadow: none;
 }
 html[data-sugar-theme="white"] .app-shell .glass-card {
   border-color: rgb(153 1 0 / .12);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(153 1 0 / .025), 0 14px 34px rgb(53 24 33 / .075);
+  box-shadow: none;
 }
 @media (hover: hover) {
   .app-shell .glass-card:hover {
     border-color: color-mix(in srgb, var(--primary) 28%, transparent);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .26), 0 18px 42px rgb(0 0 0 / .13);
+    box-shadow: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -5576,21 +4950,19 @@ html[data-sugar-theme="white"] .app-shell .glass-card {
 
 /* Credits and plans: put the richness in the value, not loud gradient chrome. */
 .page-credits > header {
-  background:
-    radial-gradient(ellipse at 50% -12%, rgb(255 255 255 / .2), transparent 58%),
-    linear-gradient(145deg, rgb(255 255 255 / .105), rgb(255 255 255 / .035)) !important;
+  background: #242426;
   border-color: rgb(255 255 255 / .2) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 18px 40px rgb(0 0 0 / .12);
+  box-shadow: none;
 }
 .page-credits > header > div:first-child {
   background: rgb(255 255 255 / .13) !important;
   border-color: rgb(255 255 255 / .24) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 10px 24px rgb(0 0 0 / .12) !important;
+  box-shadow: none;
 }
 .page-credits [data-slot="card"] {
   background: rgb(255 255 255 / .055) !important;
   border: 1px solid rgb(255 255 255 / .14) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .13), 0 10px 24px rgb(0 0 0 / .075);
+  box-shadow: none;
 }
 .page-credits [data-slot="card"] .rotate-45 {
   display: none;
@@ -5611,11 +4983,7 @@ html[data-sugar-theme="white"] .page-credits [data-slot="card"] button {
 .page-plans > header > div:first-child {
   background: rgb(255 255 255 / .1) !important;
   border-color: rgb(255 255 255 / .18) !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 10px 24px rgb(0 0 0 / .12) !important;
-}
-.page-plans > div > div > div[style*="linear-gradient"] {
-  background: rgb(255 255 255 / .07) !important;
-  border-color: rgb(255 255 255 / .15) !important;
+  box-shadow: none;
 }
 .page-plans .text-gradient-red {
   background: none !important;
@@ -5709,7 +5077,7 @@ html.light .app-root > .app-floating-objects { opacity: .66; }
   .tarot-companion-card:hover,
   .companion-tile:hover {
     transform: perspective(1050px) rotateX(var(--sugar-tilt-y, 0deg)) rotateY(var(--sugar-tilt-x, 0deg)) translate3d(0,-3px,8px);
-    box-shadow: 0 20px 42px rgb(0 0 0 / .14), inset 0 1px 0 rgb(255 255 255 / .22);
+    box-shadow: none;
   }
 }
 .page-companions .glass-card.group:active,
@@ -5724,10 +5092,10 @@ html.light .app-root > .app-floating-objects { opacity: .66; }
   transform: scale(.986);
 }
 .feature-tile:nth-child(2) {
-  background: linear-gradient(145deg, rgb(255 255 255 / .085), rgb(255 255 255 / .025)) !important;
+  background: #242426;
 }
 html[data-sugar-theme="white"] .feature-tile:nth-child(2) {
-  background: linear-gradient(145deg, rgb(153 1 0 / .055), rgb(255 255 255 / .72)) !important;
+  background: #242426;
 }
 @media (prefers-reduced-motion: reduce) {
   .page-companions .glass-card.group,
@@ -5758,8 +5126,8 @@ html[data-sugar-theme="white"] .feature-tile:nth-child(2) {
 .page-inventory header,
 .shop-page header,
 .conversation-page > header {
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .feature-tile::after {
   filter: blur(14px);
@@ -5795,16 +5163,16 @@ html[data-sugar-theme="white"] .tarot-page .tarot-segmented button[aria-pressed=
   border-color: rgba(153, 1, 0, 0.22);
   background: rgba(153, 1, 0, 0.085);
   color: #541d2c;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(92, 18, 43, 0.06);
+  box-shadow: none;
 }
 html[data-sugar-theme="white"] .tarot-page .tarot-segmented small {
   color: rgba(69, 43, 53, 0.68);
 }
 html[data-sugar-theme="white"] .tarot-page .tarot-topic-card {
   border: 1px solid rgba(112, 35, 61, 0.15);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(250, 235, 239, 0.84));
+  background: #242426;
   color: #541d2c;
-  box-shadow: 0 10px 24px rgba(92, 18, 43, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  box-shadow: none;
 }
 html[data-sugar-theme="white"] .tarot-page .tarot-topic-card > strong {
   color: #451a29;
@@ -5821,7 +5189,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-emoji {
 }
 html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   border-color: rgba(153, 1, 0, 0.3);
-  background: linear-gradient(145deg, #fff, rgba(250, 224, 231, 0.96));
+  background: #242426;
 }
 
 
@@ -5837,7 +5205,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   background: #1c1c1e !important;
   color: #fff !important;
   border: 0 !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .tarot-home .tarot-guide-panel,
 .tarot-home .glass-card,
@@ -5846,9 +5214,9 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   color: #f5f5f7 !important;
   background: #171719 !important;
   border: 0 !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .tarot-home .tarot-guide-panel {
   margin-top: 0.25rem;
@@ -5891,7 +5259,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   border: 1px solid #343437 !important;
   border-radius: 999px !important;
   background: #171719 !important;
-  box-shadow: none !important;
+  box-shadow: none;
   padding: 0.48rem 0.9rem !important;
   color: #bdbdc2 !important;
   text-align: left;
@@ -5918,7 +5286,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   border: 0 !important;
   border-radius: 15px !important;
   background: #1c1c1e !important;
-  box-shadow: none !important;
+  box-shadow: none;
   text-align: left;
   transform: none;
 }
@@ -5968,14 +5336,14 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
 .tarot-experience .tarot-settings {
   background: transparent !important;
   border: 0 !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .tarot-experience .tarot-segmented {
   background: #171719 !important;
   border: 0 !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .tarot-experience .tarot-segmented button {
   color: #c7c7cc !important;
@@ -5984,14 +5352,14 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   color: #111 !important;
   background: #f1f1f3 !important;
   border-color: transparent !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .tarot-experience .tarot-topic-card {
   border: 0 !important;
   border-radius: 14px !important;
   background: #1c1c1e !important;
   color: #f5f5f7 !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .tarot-experience .tarot-topic-card > strong { color: #f5f5f7 !important; }
 .tarot-experience .tarot-topic-card > small { color: #a7a7ac !important; }
@@ -6047,7 +5415,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   background: #151517;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 22px 42px rgb(0 0 0 / .62);
+  box-shadow: none;
 }
 .tarot-fan-card-front { transform: rotateY(180deg); }
 .tarot-fan-card .tarot-card-back {
@@ -6057,7 +5425,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
 .tarot-fan-card .tarot-card-back::before,
 .tarot-fan-card .tarot-card-back::after {
   border-color: rgb(255 255 255 / .12) !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .tarot-fan-card .tarot-card-face {
   height: 100%;
@@ -6091,7 +5459,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   padding: 1rem;
   color: #dedee2;
 }
-.tarot-selected-reading h3 { margin: 0.2rem 0 0.6rem; color: #fff; }
+.tarot-selected-reading h2 { margin: 0.2rem 0 0.6rem; color: #fff; font-size: 1.25rem; line-height: 1.25; font-weight: 600; }
 .tarot-selected-meaning {
   margin: 0 0 0.8rem;
   color: #f5f5f7;
@@ -6116,7 +5484,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   border: 0 !important;
   border-radius: 16px !important;
   background: #1a1a1c !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .tarot-experience .tarot-reading-summary-heading { color: #f5f5f7 !important; }
 .tarot-experience .tarot-bond-pill {
@@ -6133,7 +5501,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   border-radius: 999px !important;
   background: #f1f1f3 !important;
   color: #111 !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .tarot-experience .tarot-secondary-button { background: #303034 !important; color: #f5f5f7 !important; }
 .tarot-experience .tarot-back-link,
@@ -6145,7 +5513,7 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
   border-radius: 14px !important;
   background: #1c1c1e !important;
   color: #ededf0 !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 @media (max-width: 370px) {
   .tarot-experience .tarot-card-spread.tarot-fan-spread { height: 310px; }
@@ -6154,3 +5522,21 @@ html[data-sugar-theme="white"] .tarot-page .tarot-topic-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .tarot-fan-card { will-change: auto; }
 }
+
+/* Selected-card choreography: one card travels to centre before the face turns. */
+.tarot-focus-overlay { min-height: min(82dvh, 860px); max-height: calc(100dvh - 18px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 20px; }
+.tarot-focus-overlay::-webkit-scrollbar { display: none; }
+.tarot-focus-content { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.tarot-focus-card { width: min(60vw, 280px); height: min(80vw, 380px); perspective: 1200px; flex: 0 0 auto; }
+.tarot-flip-inner { transform-style: preserve-3d; }
+.tarot-flip-side { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tarot-flip-front { transform: rotateY(180deg); }
+.tarot-card-face { overflow: hidden; }
+.tarot-card-face-art { min-height: 0; flex: 1 1 auto; overflow: hidden; }
+.tarot-card-face-art .tarot-art, .tarot-card-face-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tarot-card-face-copy { display: grid; gap: 4px; padding: 8px 10px 10px; color: #f4f4f4; background: #242426; }
+.tarot-card-face-meta { display: flex; justify-content: space-between; color: #a4a4a8; font: 10px/1.2 ui-monospace, monospace; }
+.tarot-card-face-copy strong { font-size: 15px; line-height: 1.2; font-weight: 600; }
+.tarot-card-face-copy small { color: #a4a4a8; font-size: 9px; letter-spacing: .08em; }
+.tarot-page.is-card-focused { min-height: 100dvh; }
+.tarot-page.is-card-focused .tarot-experience-main { padding-top: 12px; padding-bottom: 20px; }

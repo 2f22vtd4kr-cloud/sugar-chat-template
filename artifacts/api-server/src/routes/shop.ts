@@ -18,6 +18,8 @@ import { bot } from "../bot/engine.js";
 
 const router = Router();
 router.use(requireTelegramAuth);
+const ACTIVE_SHOP_ITEM_IDS = new Set(["blush_aura_massager", "noir_curve_massager", "lavender_duo_trainer", "lavender_cascade_trainer", "crystal_touch_wand", "rose_arc_wearable", "petal_curve_massager", "sculpted_glow_massager", "rose_lace_babydoll", "blush_satin_chemise"]);
+const isActiveShopItem = (id: string) => ACTIVE_SHOP_ITEM_IDS.has(id);
 
 export interface ShopItem {
   id: string;
@@ -27,52 +29,51 @@ export interface ShopItem {
   creditsCost: number;
   starsCost?: number;
   category: "romantic" | "spicy" | "kinky" | "luxury" | "playful";
-  gradient: string;
   affinityGain: number;
 }
 
 export const SHOP_ITEMS: ShopItem[] = [
-  { id: "rose_bouquet",   name: "Rose Bouquet",    emoji: "🌹", description: "A lush arrangement of crimson roses — nothing says devotion like fresh-cut beauty.",                          creditsCost: 12,  affinityGain: 3,  category: "romantic", gradient: "135deg, #7f1d1d, #991b1b" },
-  { id: "wine_bottle",    name: "Wine Bottle",      emoji: "🍷", description: "A bottle of velvety red wine, perfect for an intimate evening together.",                                    creditsCost: 15,  affinityGain: 3,  category: "romantic", gradient: "135deg, #450a0a, #7f1d1d" },
-  { id: "plane_ticket",   name: "Plane Ticket",     emoji: "✈️", description: "A surprise getaway for two. Where shall we escape to together?",                                             creditsCost: 25,  affinityGain: 5,  category: "romantic", gradient: "135deg, #1e1b4b, #312e81" },
-  { id: "silk_pajamas",   name: "Silk Pajamas",     emoji: "🩷", description: "Whisper-soft silk, worn just for you on lazy Sunday mornings.",                                              creditsCost: 20,  affinityGain: 4,  category: "romantic", gradient: "135deg, #831843, #9d174d" },
-  { id: "diamond_ring",   name: "Diamond Ring",     emoji: "💍", description: "A stunning diamond solitaire — a pledge carved in forever.",                                                  creditsCost: 55,  affinityGain: 12, category: "luxury",   gradient: "135deg, #0c4a6e, #075985" },
-  { id: "vip_pass",       name: "VIP Pass",         emoji: "👑", description: "Exclusive VIP access — red-carpet treatment, reserved just for you.",                                        creditsCost: 40,  affinityGain: 8,  category: "luxury",   gradient: "135deg, #713f12, #92400e" },
-  { id: "control_ball",   name: "Control Orb",      emoji: "🔮", description: "A captivating crystal orb — symbol of delicious surrender and power exchange.",                              creditsCost: 300, affinityGain: 30, category: "luxury",   gradient: "135deg, #4c1d95, #7c3aed" },
-  { id: "piercing_set",   name: "Piercing Set",     emoji: "✨", description: "Delicate surgical-steel body jewelry for a bold new statement.",                                              creditsCost: 165, affinityGain: 18, category: "luxury",   gradient: "135deg, #0c4a6e, #164e63" },
-  { id: "body_lotion",    name: "Body Lotion",      emoji: "🧴", description: "Silky smooth premium lotion — slide it over every curve with care.",                                         creditsCost: 20,  affinityGain: 4,  category: "playful",  gradient: "135deg, #14532d, #166534" },
-  { id: "cat_ears",       name: "Cat Ears",         emoji: "🐱", description: "Mischievous velvet cat ears that hint at a playful alter ego.",                                              creditsCost: 22,  affinityGain: 5,  category: "playful",  gradient: "135deg, #581c87, #6b21a8" },
-  { id: "lace_lingerie",  name: "Lace Lingerie",    emoji: "👙", description: "Sheer black lace lingerie — designed to be appreciated and removed slowly.",                                 creditsCost: 75,  affinityGain: 15, category: "spicy",    gradient: "135deg, #1c1917, #292524" },
-  { id: "bondage_rope",   name: "Bondage Rope",     emoji: "🪢", description: "Soft shibari rope — trust woven into every knot.",                                                          creditsCost: 35,  affinityGain: 8,  category: "kinky",    gradient: "135deg, #7c2d12, #9a3412" },
-  { id: "dildo",          name: "Pleasure Wand",    emoji: "💜", description: "A smooth, premium pleasure wand — for moments when imagination needs company.",                              creditsCost: 35,  affinityGain: 8,  category: "kinky",    gradient: "135deg, #4c1d95, #5b21b6" },
-  { id: "anal_plug",      name: "Jewel Plug",       emoji: "💎", description: "A polished stainless plug with a glittering jewel base — beauty meets sensation.",                           creditsCost: 45,  affinityGain: 10, category: "kinky",    gradient: "135deg, #0f172a, #1e293b" },
-  { id: "lubricant",      name: "Lubricant",        emoji: "🫧", description: "Premium silicone-based lubricant — silky, long-lasting, never sticky.",                                     creditsCost: 18,  affinityGain: 4,  category: "kinky",    gradient: "135deg, #065f46, #047857" },
-  { id: "rose_pulse_wand", name: "Rose Pulse Wand", emoji: "🌸", description: "A sculpted blush-pink massager with a soft-touch finish and intuitive controls — a polished addition to a private self-care ritual.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky", gradient: "135deg, #8f5366, #d99aa6" },
-  { id: "duo_arc_massager", name: "Duo Arc Massager", emoji: "💗", description: "A sleek dual-ended design in muted rose, finished with a smooth matte surface and a refined metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 14, category: "kinky", gradient: "135deg, #945a70, #e3a3ad" },
-  { id: "blush_hour_corset", name: "Blush Hour Corset", emoji: "🎀", description: "A sheer blush corset with structured cups, delicate seams and a softly sculpted silhouette — romantic tailoring with a modern finish.", creditsCost: 0, starsCost: 240, affinityGain: 15, category: "spicy", gradient: "135deg, #986778, #e4b0b5" },
-  { id: "afterglow_stockings", name: "Afterglow Lace Stockings", emoji: "🩰", description: "Translucent rose-taupe stockings topped with intricate floral lace and satin bows — an elegant finishing touch.", creditsCost: 0, starsCost: 120, affinityGain: 8, category: "spicy", gradient: "135deg, #916c73, #d8aeb0" },
-  { id: "midnight_muse_bodysuit", name: "Midnight Muse Bodysuit", emoji: "🌹", description: "A delicate lace-and-mesh bodysuit with floral detailing, refined straps and a graceful, sculpted fit.", creditsCost: 0, starsCost: 260, affinityGain: 16, category: "spicy", gradient: "135deg, #79505f, #c88d9b" },
-  { id: "blush_aura_massager", name: "Blush Aura Massager", emoji: "🌸", description: "A sculptural blush-pink personal massager with a soft-touch body, rounded contours and a refined rose-gold detail.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky", gradient: "135deg, #8e6574, #d5a4ad" },
-  { id: "noir_curve_massager", name: "Noir Curve Massager", emoji: "🖤", description: "A sleek charcoal personal massager with a gently curved profile and a discreet, minimalist finish.", creditsCost: 0, starsCost: 160, affinityGain: 11, category: "kinky", gradient: "135deg, #30343a, #65616a" },
-  { id: "lavender_duo_trainer", name: "Lavender Duo Trainer", emoji: "💜", description: "A pair of connected, softly ribbed lavender training weights with a flexible loop for comfortable handling.", creditsCost: 0, starsCost: 150, affinityGain: 10, category: "kinky", gradient: "135deg, #8b729b, #c6a9c9" },
-  { id: "lavender_cascade_trainer", name: "Lavender Cascade Trainer", emoji: "🪻", description: "A graduated set of four softly textured lavender training weights, linked by a flexible handle and finished with a subtle metallic accent.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky", gradient: "135deg, #897397, #c6a9cb" },
-  { id: "crystal_touch_wand", name: "Crystal Touch Wand", emoji: "✨", description: "A transparent, sculpted glass wand with a polished rounded tip and a faceted handle that catches the light.", creditsCost: 0, starsCost: 190, affinityGain: 13, category: "kinky", gradient: "135deg, #8d7480, #d7b5bf" },
-  { id: "rose_arc_wearable", name: "Rose Arc Wearable", emoji: "💗", description: "A flexible U-shaped wearable massager in muted rose, designed with a smooth silicone finish and a discreet metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 15, category: "kinky", gradient: "135deg, #956c7b, #d8a5b0" },
-  { id: "petal_curve_massager", name: "Petal Curve Massager", emoji: "🌷", description: "A streamlined blush-pink massager with an ergonomic curved handle, soft-touch finish and understated metallic trim.", creditsCost: 0, starsCost: 190, affinityGain: 13, category: "kinky", gradient: "135deg, #986b7a, #d8a7af" },
-  { id: "sculpted_glow_massager", name: "Sculpted Glow Massager", emoji: "🩷", description: "A softly sculpted body massager with a contoured central surface, delicate metallic edging and a smooth blush finish.", creditsCost: 0, starsCost: 210, affinityGain: 14, category: "kinky", gradient: "135deg, #986d7c, #d9aab3" },
-  { id: "rose_lace_babydoll", name: "Rose Lace Babydoll Set", emoji: "🎀", description: "A romantic rose-toned babydoll set with floral lace cups, delicate adjustable straps, a flowing sheer silhouette and matching briefs.", creditsCost: 0, starsCost: 220, affinityGain: 15, category: "spicy", gradient: "135deg, #936d78, #d7a9ac" },
-  { id: "blush_satin_chemise", name: "Blush Satin Chemise", emoji: "🌹", description: "A fluid blush satin chemise with fine shoulder straps, a softly draped silhouette and intricate lace along the neckline and hem.", creditsCost: 0, starsCost: 200, affinityGain: 14, category: "spicy", gradient: "135deg, #956d78, #d9aeb0" },
+  { id: "rose_bouquet",   name: "Rose Bouquet",    emoji: "🌹", description: "A lush arrangement of crimson roses — nothing says devotion like fresh-cut beauty.",                          creditsCost: 12,  affinityGain: 3,  category: "romantic" },
+  { id: "wine_bottle",    name: "Wine Bottle",      emoji: "🍷", description: "A bottle of velvety red wine, perfect for an intimate evening together.",                                    creditsCost: 15,  affinityGain: 3,  category: "romantic" },
+  { id: "plane_ticket",   name: "Plane Ticket",     emoji: "✈️", description: "A surprise getaway for two. Where shall we escape to together?",                                             creditsCost: 25,  affinityGain: 5,  category: "romantic" },
+  { id: "silk_pajamas",   name: "Silk Pajamas",     emoji: "🩷", description: "Whisper-soft silk, worn just for you on lazy Sunday mornings.",                                              creditsCost: 20,  affinityGain: 4,  category: "romantic" },
+  { id: "diamond_ring",   name: "Diamond Ring",     emoji: "💍", description: "A stunning diamond solitaire — a pledge carved in forever.",                                                  creditsCost: 55,  affinityGain: 12, category: "luxury" },
+  { id: "vip_pass",       name: "VIP Pass",         emoji: "👑", description: "Exclusive VIP access — red-carpet treatment, reserved just for you.",                                        creditsCost: 40,  affinityGain: 8,  category: "luxury" },
+  { id: "control_ball",   name: "Control Orb",      emoji: "🔮", description: "A captivating crystal orb — symbol of delicious surrender and power exchange.",                              creditsCost: 300, affinityGain: 30, category: "luxury" },
+  { id: "piercing_set",   name: "Piercing Set",     emoji: "✨", description: "Delicate surgical-steel body jewelry for a bold new statement.",                                              creditsCost: 165, affinityGain: 18, category: "luxury" },
+  { id: "body_lotion",    name: "Body Lotion",      emoji: "🧴", description: "Silky smooth premium lotion — slide it over every curve with care.",                                         creditsCost: 20,  affinityGain: 4,  category: "playful" },
+  { id: "cat_ears",       name: "Cat Ears",         emoji: "🐱", description: "Mischievous velvet cat ears that hint at a playful alter ego.",                                              creditsCost: 22,  affinityGain: 5,  category: "playful" },
+  { id: "lace_lingerie",  name: "Lace Lingerie",    emoji: "👙", description: "Sheer black lace lingerie — designed to be appreciated and removed slowly.",                                 creditsCost: 75,  affinityGain: 15, category: "spicy" },
+  { id: "bondage_rope",   name: "Bondage Rope",     emoji: "🪢", description: "Soft shibari rope — trust woven into every knot.",                                                          creditsCost: 35,  affinityGain: 8,  category: "kinky" },
+  { id: "dildo",          name: "Pleasure Wand",    emoji: "💜", description: "A smooth, premium pleasure wand — for moments when imagination needs company.",                              creditsCost: 35,  affinityGain: 8,  category: "kinky" },
+  { id: "anal_plug",      name: "Jewel Plug",       emoji: "💎", description: "A polished stainless plug with a glittering jewel base — beauty meets sensation.",                           creditsCost: 45,  affinityGain: 10, category: "kinky" },
+  { id: "lubricant",      name: "Lubricant",        emoji: "🫧", description: "Premium silicone-based lubricant — silky, long-lasting, never sticky.",                                     creditsCost: 18,  affinityGain: 4,  category: "kinky" },
+  { id: "rose_pulse_wand", name: "Rose Pulse Wand", emoji: "🌸", description: "A sculpted blush-pink massager with a soft-touch finish and intuitive controls — a polished addition to a private self-care ritual.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky" },
+  { id: "duo_arc_massager", name: "Duo Arc Massager", emoji: "💗", description: "A sleek dual-ended design in muted rose, finished with a smooth matte surface and a refined metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 14, category: "kinky" },
+  { id: "blush_hour_corset", name: "Blush Hour Corset", emoji: "🎀", description: "A sheer blush corset with structured cups, delicate seams and a softly sculpted silhouette — romantic tailoring with a modern finish.", creditsCost: 0, starsCost: 240, affinityGain: 15, category: "spicy" },
+  { id: "afterglow_stockings", name: "Afterglow Lace Stockings", emoji: "🩰", description: "Translucent rose-taupe stockings topped with intricate floral lace and satin bows — an elegant finishing touch.", creditsCost: 0, starsCost: 120, affinityGain: 8, category: "spicy" },
+  { id: "midnight_muse_bodysuit", name: "Midnight Muse Bodysuit", emoji: "🌹", description: "A delicate lace-and-mesh bodysuit with floral detailing, refined straps and a graceful, sculpted fit.", creditsCost: 0, starsCost: 260, affinityGain: 16, category: "spicy" },
+  { id: "blush_aura_massager", name: "Blush Aura Massager", emoji: "🌸", description: "A sculptural blush-pink personal massager with a soft-touch body, rounded contours and a refined rose-gold detail.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky" },
+  { id: "noir_curve_massager", name: "Noir Curve Massager", emoji: "🖤", description: "A sleek charcoal personal massager with a gently curved profile and a discreet, minimalist finish.", creditsCost: 0, starsCost: 160, affinityGain: 11, category: "kinky" },
+  { id: "lavender_duo_trainer", name: "Lavender Duo Trainer", emoji: "💜", description: "A pair of connected, softly ribbed lavender training weights with a flexible loop for comfortable handling.", creditsCost: 0, starsCost: 150, affinityGain: 10, category: "kinky" },
+  { id: "lavender_cascade_trainer", name: "Lavender Cascade Trainer", emoji: "🪻", description: "A graduated set of four softly textured lavender training weights, linked by a flexible handle and finished with a subtle metallic accent.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky" },
+  { id: "crystal_touch_wand", name: "Crystal Touch Wand", emoji: "✨", description: "A transparent, sculpted glass wand with a polished rounded tip and a faceted handle that catches the light.", creditsCost: 0, starsCost: 190, affinityGain: 13, category: "kinky" },
+  { id: "rose_arc_wearable", name: "Rose Arc Wearable", emoji: "💗", description: "A flexible U-shaped wearable massager in muted rose, designed with a smooth silicone finish and a discreet metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 15, category: "kinky" },
+  { id: "petal_curve_massager", name: "Petal Curve Massager", emoji: "🌷", description: "A streamlined blush-pink massager with an ergonomic curved handle, soft-touch finish and understated metallic trim.", creditsCost: 0, starsCost: 190, affinityGain: 13, category: "kinky" },
+  { id: "sculpted_glow_massager", name: "Sculpted Glow Massager", emoji: "🩷", description: "A softly sculpted body massager with a contoured central surface, delicate metallic edging and a smooth blush finish.", creditsCost: 0, starsCost: 210, affinityGain: 14, category: "kinky" },
+  { id: "rose_lace_babydoll", name: "Rose Lace Babydoll Set", emoji: "🎀", description: "A romantic rose-toned babydoll set with floral lace cups, delicate adjustable straps, a flowing sheer silhouette and matching briefs.", creditsCost: 0, starsCost: 220, affinityGain: 15, category: "spicy" },
+  { id: "blush_satin_chemise", name: "Blush Satin Chemise", emoji: "🌹", description: "A fluid blush satin chemise with fine shoulder straps, a softly draped silhouette and intricate lace along the neckline and hem.", creditsCost: 0, starsCost: 200, affinityGain: 14, category: "spicy" },
 ];
 
 // Fulfil Stars-priced shop items after Telegram confirms payment. The unique ledger referenceId makes webhook retries idempotent.
 export async function fulfillStarsShopPurchase(userId: string, itemId: string, paymentId: string, paidStars: number): Promise<{ item: ShopItem; duplicate: boolean }> {
-  const item = SHOP_ITEMS.find((candidate) => candidate.id === itemId && candidate.starsCost);
+  const item = SHOP_ITEMS.find((candidate) => isActiveShopItem(candidate.id) && candidate.id === itemId && candidate.starsCost);
   if (!item || !item.starsCost || paidStars !== item.starsCost) throw new Error("Shop item or Telegram Stars amount did not match the invoice");
   const existing = await db.select({ id: ledgerEntriesTable.id }).from(ledgerEntriesTable).where(eq(ledgerEntriesTable.referenceId, paymentId)).limit(1).then((rows) => rows[0]);
   if (existing) return { item, duplicate: true };
   try {
     await db.transaction(async (tx) => {
-      await tx.insert(ledgerEntriesTable).values({ id: randomUUID(), userId, amount: 0, type: "SHOP_STARS_PURCHASE", referenceId: paymentId, description: item.emoji + " " + item.name + " — " + item.starsCost + " Telegram Stars" });
+      await tx.insert(ledgerEntriesTable).values({ id: randomUUID(), userId, amount: 0, type: "SHOP_STARS_PURCHASE", referenceId: paymentId, description: item.name + " — " + item.starsCost + " Telegram Stars" });
       await tx.insert(shopInventoryTable).values({ id: randomUUID(), userId, itemId: item.id, itemName: item.name, creditsCost: 0 });
     });
   } catch (error) {
@@ -156,19 +157,23 @@ router.get("/items", async (req, res) => {
   const flash = await getActiveFlashSale();
 
   const itemsWithDynamic = await Promise.all(
-    SHOP_ITEMS.map(async (item) => {
+    SHOP_ITEMS.filter((item) => isActiveShopItem(item.id)).map(async (item) => {
       const { finalPrice } = item.starsCost ? { finalPrice: 0 } : await computeDynamicPrice(item.creditsCost, userId, companionId);
       return {
-        ...item,
-        creditsCost:       Number(finalPrice)          || item.creditsCost,
-        baseCreditsCost:   Number(item.creditsCost)    || 0,
-        affinityGain:      Number(item.affinityGain)   || 0,
-        flashSaleActive:   flash.active                ?? false,
-        flashDiscountPct:  Number(flash.discountPct)   || 0,
+        id: item.id,
+        name: item.name,
+        description: item.description,
+        category: item.category,
+        starsCost: item.starsCost,
+        creditsCost: Number(finalPrice) || item.creditsCost,
+        baseCreditsCost: Number(item.creditsCost) || 0,
+        affinityGain: Number(item.affinityGain) || 0,
+        flashSaleActive: flash.active ?? false,
+        flashDiscountPct: Number(flash.discountPct) || 0,
         priorityMultiplier: 1.0,
-        spendMultiplier:    1.0,
-        affinityDiscount:   0.0,
-        flashSaleApplied:   flash.active               ?? false,
+        spendMultiplier: 1.0,
+        affinityDiscount: 0.0,
+        flashSaleApplied: flash.active ?? false,
       };
     })
   );
@@ -179,7 +184,7 @@ router.get("/items", async (req, res) => {
 // ── POST /api/shop/stars-invoice ─────────────────────────────────────────────
 router.post("/stars-invoice", async (req, res) => {
   const { itemId } = req.body as { itemId: string };
-  const item = SHOP_ITEMS.find((candidate) => candidate.id === itemId && candidate.starsCost);
+  const item = SHOP_ITEMS.find((candidate) => isActiveShopItem(candidate.id) && candidate.id === itemId && candidate.starsCost);
   if (!item?.starsCost) { res.status(404).json({ error: "Stars-priced item not found" }); return; }
   try {
     const invoiceLink = await bot.telegram.createInvoiceLink({ title: item.name, description: item.description, payload: "shop:" + item.id, currency: "XTR", prices: [{ label: item.name, amount: item.starsCost }], provider_token: "" });
@@ -211,7 +216,7 @@ router.post("/checkout-intent", async (req, res) => {
   const userId = req.dbUserId!;
   const { itemId, telegramChatId } = req.body as { itemId: string; telegramChatId?: number };
 
-  const item = SHOP_ITEMS.find((i) => i.id === itemId);
+  const item = SHOP_ITEMS.find((i) => isActiveShopItem(i.id) && i.id === itemId);
   if (!item) { res.status(404).json({ error: "Item not found" }); return; }
   if (item.starsCost) { res.status(400).json({ error: "This item must be purchased with Telegram Stars" }); return; }
 
@@ -327,7 +332,7 @@ router.post("/purchase", async (req, res) => {
     checkoutId?: string;
   };
 
-  const item = SHOP_ITEMS.find((i) => i.id === itemId);
+  const item = SHOP_ITEMS.find((i) => isActiveShopItem(i.id) && i.id === itemId);
   if (!item) { res.status(404).json({ error: "Item not found" }); return; }
   if (item.starsCost) { res.status(400).json({ error: "This item must be purchased with Telegram Stars" }); return; }
 
@@ -371,7 +376,7 @@ router.post("/purchase", async (req, res) => {
     amount: -finalPrice,
     type: "SHOP_PURCHASE",
     referenceId: purchaseRefId,
-    description: `${item.emoji} ${item.name} — ${finalPrice} credits${flashActive ? " (flash sale)" : ""}`,
+    description: `${item.name} — ${finalPrice} credits${flashActive ? " (flash sale)" : ""}`,
     dynamicPriceApplied: finalPrice,
     basePriceSnapshot: item.creditsCost,
   });

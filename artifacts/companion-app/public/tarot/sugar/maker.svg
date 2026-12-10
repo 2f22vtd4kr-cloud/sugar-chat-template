@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Original SUGAR tarot scene: The Maker">
+<rect width="600" height="800" fill="#f0eee1"/>
+<rect x="24" y="24" width="552" height="752" rx="18" fill="#e34b36"/>
+<rect x="40" y="40" width="520" height="720" rx="11" fill="#152d5a"/>
+<path d="M56 90H544M56 710H544" stroke="#e34b36" stroke-width="5" opacity=".8"/>
+<path d="M70 60l18 20-18 20-18-20ZM530 60l18 20-18 20-18-20ZM70 700l18 20-18 20-18-20ZM530 700l18 20-18 20-18-20Z" fill="#1c9eac"/>
+<rect x="80" y="110" width="440" height="500" rx="215" fill="#152d5a"/><path d="M100 600V250M500 600V250" stroke="#e34b36" stroke-width="18"/><circle cx="300" cy="220" r="62" fill="#e0a527"/><path d="M205 515Q200 340 300 335Q400 340 395 515Z" fill="#f0eee1"/><path d="M220 390L118 300M380 390L480 300" stroke="#e34b36" stroke-width="22" stroke-linecap="round"/><path d="M300 340V590" stroke="#1c9eac" stroke-width="12"/><path d="M125 610H475L525 745H75Z" fill="#e34b36"/><circle cx="170" cy="270" r="33" fill="#1c9eac"/><path d="M170 221V319M121 270H219" stroke="#f0eee1" stroke-width="9"/><path d="M430 215l26 46h-52Z" fill="#e34b36"/><circle cx="430" cy="285" r="30" fill="none" stroke="#1c9eac" stroke-width="10"/><path d="M265 635H335V725H265Z" fill="#e0a527"/>
+<path d="M56 90H544M56 710H544" stroke="#e34b36" stroke-width="5" opacity=".85"/>
+</svg>

@@ -14,7 +14,6 @@ import {
   Flame,
   LayoutGrid,
   Heart,
-  Sparkles,
   Crown,
   Smile,
   ShoppingBag,
@@ -27,13 +26,11 @@ import { shopArtworkUrl } from "@/lib/artwork";
 interface ShopItem {
   id: string;
   name: string;
-  emoji: string;
   description: string;
   creditsCost: number;
   starsCost?: number;
   baseCreditsCost: number;
   category: "romantic" | "spicy" | "kinky" | "luxury" | "playful";
-  gradient: string;
   affinityGain: number;
   flashSaleActive?: boolean;
   flashDiscountPct?: number;
@@ -51,13 +48,9 @@ interface PurchaseResult {
 // ── Item Art — editorial product photography with a designed fallback ───────
 function ItemArt({
   itemId,
-  emoji,
-  gradient,
   compact = false,
 }: {
   itemId: string;
-  emoji: string;
-  gradient: string;
   compact?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
@@ -66,7 +59,7 @@ function ItemArt({
   return (
     <div
       className={`shop-art-surface relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-[22px]"}`}
-      style={{ background: `linear-gradient(${gradient})` }}
+      style={{ backgroundColor: "#f1dfe2" }}
     >
       {showPhoto ? (
         <img
@@ -74,25 +67,10 @@ function ItemArt({
           alt={itemId.replace(/_/g, " ")}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
-        <>
-          <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-white/25" />
-          <div className="absolute -bottom-16 -left-5 h-36 w-36 rounded-full border border-white/20" />
-          <span
-            className={`absolute inset-0 grid place-items-center select-none drop-shadow-xl ${compact ? "text-3xl" : "text-6xl"}`}
-            aria-hidden="true"
-          >
-            {emoji}
-          </span>
-        </>
-      )}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/35 via-transparent to-white/10" />
-      {!compact && (
-        <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[.18em] text-white/90 backdrop-blur-md">
-          Sugar boutique
-        </span>
+        <span className="absolute inset-0 grid place-items-center text-neutral-500" aria-hidden="true"><Package size={compact ? 22 : 30} strokeWidth={1.5} /></span>
       )}
     </div>
   );
@@ -100,51 +78,27 @@ function ItemArt({
 
 // ── Flash badge ───────────────────────────────────────────────────────────────
 function FlashBadge({ pct }: { pct: number }) {
-  return (
-    <motion.span
-      initial={{ scale: 0.8, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide flash-badge flash-pulse"
-    >
-      <Zap className="w-2 h-2" />-{Math.round(pct * 100)}%
-    </motion.span>
-  );
+  return <span className="shop-flash-label">{Math.round(pct * 100)}% less</span>;
 }
 
-// ── Category tabs ─────────────────────────────────────────────────────────────
 const TABS = [
-  { id: "all", label: "All", icon: LayoutGrid },
-  { id: "romantic", label: "Romantic", icon: Heart },
-  { id: "spicy", label: "Spicy", icon: Flame },
-  { id: "kinky", label: "Kinky", icon: Sparkles },
-  { id: "luxury", label: "Luxury", icon: Crown },
-  { id: "playful", label: "Playful", icon: Smile },
+  { id: "all", label: "All pieces", icon: LayoutGrid },
+  { id: "kinky", label: "Wellness", icon: Package },
+  { id: "spicy", label: "Lingerie", icon: ShoppingBag },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
-
-const CATEGORY_ACCENTS: Record<Exclude<Tab, "all">, string> = {
-  romantic: "#f08b9c",
-  spicy: "#c78bdf",
-  kinky: "#e3a16c",
-  luxury: "#e8c477",
-  playful: "#7dcbb8",
-};
-const TAB_ACCENTS: Record<Tab, string> = {
-  all: "#f1e8ea",
-  ...CATEGORY_ACCENTS,
-};
+const TAB_ACCENTS: Record<Tab, string> = { all: "#a4a4a8", spicy: "#a4a4a8", kinky: "#a4a4a8" };
 
 // ── Item card ─────────────────────────────────────────────────────────────────
 function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
   const isDiscounted =
     item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
-  const categoryAccent = CATEGORY_ACCENTS[item.category];
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      whileTap={{ scale: 0.96 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      whileTap={{ opacity: 0.98 }}
       onClick={onClick}
       role="button"
       tabIndex={0}
@@ -154,13 +108,10 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
           onClick();
         }
       }}
-      className="shop-item-card group relative rounded-[22px] overflow-hidden cursor-pointer active:opacity-90 transition-transform duration-300 hover:-translate-y-1"
-      style={{
-        background: "rgba(255,255,255,0.04)",
-        border: `1px solid ${categoryAccent}44`,
-      }}
+      className="shop-item-card group relative rounded-xl overflow-hidden cursor-pointer"
+      style={{ background: "#242426", border: "0" }}
     >
-      <ItemArt itemId={item.id} emoji={item.emoji} gradient={item.gradient} />
+      <ItemArt itemId={item.id} />
       {isDiscounted && item.flashDiscountPct && (
         <div className="absolute top-3 right-3 z-10">
           <FlashBadge pct={item.flashDiscountPct} />
@@ -185,19 +136,10 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
               </span>
             )}
             <div className="flex items-center gap-1">
-              {item.starsCost ? <><Star className="w-3 h-3 fill-current" style={{ color: "#f7c86b" }} /><span className="font-bold text-sm" style={{ color: "#f7c86b" }}>{item.starsCost} Stars</span></> : <><Coins className="w-3 h-3" style={{ color: isDiscounted ? "#fbbf24" : categoryAccent }} /><span className="font-bold text-sm" style={{ color: isDiscounted ? "#fcd34d" : categoryAccent }}>{item.creditsCost} credits</span></>}
+              {item.starsCost ? <><Star className="w-3 h-3 fill-current" style={{ color: "#c9c9cd" }} /><span className="font-bold text-sm" style={{ color: "#c9c9cd" }}>{item.starsCost} Stars</span></> : <><Coins className="w-3 h-3" style={{ color: "#c9c9cd" }} /><span className="font-bold text-sm" style={{ color: "#c9c9cd" }}>{item.creditsCost} credits</span></>}
             </div>
           </div>
-          <span
-            className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full"
-            style={{
-              background: `${categoryAccent}18`,
-              border: `1px solid ${categoryAccent}44`,
-              color: categoryAccent,
-            }}
-          >
-            +{item.affinityGain} bond
-          </span>
+          <span className="shop-bond-copy">+{item.affinityGain} bond</span>
         </div>
       </div>
     </motion.div>
@@ -235,10 +177,10 @@ function PurchaseModal({
       }}
     >
       <motion.div
-        initial={{ y: "100%", scale: 0.97 }}
-        animate={{ y: 0, scale: 1 }}
-        exit={{ y: "100%", scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 320, damping: 32 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
         className="shop-purchase-sheet w-full max-w-md rounded-t-3xl overflow-hidden"
       >
         <div
@@ -250,14 +192,12 @@ function PurchaseModal({
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
               style={{
-                background: `linear-gradient(${item.gradient})`,
+                background: "#242426",
                 opacity: 0.9,
               }}
             >
               <ItemArt
                 itemId={item.id}
-                emoji={item.emoji}
-                gradient={item.gradient}
                 compact
               />
             </div>
@@ -284,13 +224,13 @@ function PurchaseModal({
                 {t("shop.confirm_title")}
               </span>
               <div className="flex items-baseline gap-1.5">
-                {item.starsCost ? <span className="font-bold flex items-center gap-1" style={{ color: "#f7c86b" }}><Star className="w-3.5 h-3.5 fill-current" />{item.starsCost} Telegram Stars</span> : <>{isDiscounted && <span className="text-xs text-muted-foreground/50 line-through">{item.baseCreditsCost} cr</span>}<span className="font-bold" style={{ color: isDiscounted ? "#fcd34d" : "hsl(348 76% 65%)" }}>{item.creditsCost} cr</span></>}
+                {item.starsCost ? <span className="font-bold flex items-center gap-1" style={{ color: "#c9c9cd" }}><Star className="w-3.5 h-3.5 fill-current" />{item.starsCost} Telegram Stars</span> : <>{isDiscounted && <span className="text-xs text-muted-foreground/50 line-through">{item.baseCreditsCost} cr</span>}<span className="font-bold" style={{ color: "#c9c9cd" }}>{item.creditsCost} cr</span></>}
               </div>
             </div>
             {!item.starsCost && <div className="flex justify-between text-sm"><span className="text-muted-foreground">{t("shop.balance_after")}</span><span className={"font-bold " + (canAfford ? "" : "text-red-400")}>{balanceAfter} cr</span></div>}
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Bond gain</span>
-              <span className="font-bold" style={{ color: "hsl(348 76% 65%)" }}>
+              <span className="font-bold" style={{ color: "#c9c9cd" }}>
                 +{item.affinityGain}
               </span>
             </div>
@@ -311,7 +251,7 @@ function PurchaseModal({
               className="shop-purchase-confirm flex-1 h-12 rounded-2xl font-semibold text-sm text-white disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isPending ? (
-                <span className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="w-2 h-2 rounded-full bg-[#a4a4a8]" />
               ) : (
                 <>
                   {item.starsCost ? <><Star className="w-4 h-4 fill-current" /> Pay with Stars</> : <><Coins className="w-4 h-4" />{t("shop.confirm_buy")}</>}
@@ -388,10 +328,10 @@ export default function ShopPage() {
       qc.invalidateQueries({ queryKey: ["inventory"] });
       qc.invalidateQueries({ queryKey: ["shop-items"] });
       toast({
-        title: `${data.item.emoji} ${data.item.name} added to inventory!`,
+        title: `${data.item.name} added to inventory`,
         description: data.flashSaleApplied
-          ? `Flash sale — saved ${data.item.baseCreditsCost - data.item.creditsCost} cr 🔥`
-          : `+${data.item.affinityGain} bond`,
+          ? `Saved ${data.item.baseCreditsCost - data.item.creditsCost} credits`
+          : `+${data.item.affinityGain} connection`,
       });
       setSelected(null);
       setCheckoutId(undefined);
@@ -418,7 +358,7 @@ export default function ShopPage() {
         telegram.openInvoice(invoice.invoiceLink, (status: string) => {
           if (status === "paid") {
             haptic("heavy");
-            toast({ title: item.emoji + " " + item.name + " purchased!", description: "Paid " + item.starsCost + " Telegram Stars. Your item is in inventory." });
+            toast({ title: item.name + " purchased", description: "Paid " + item.starsCost + " Telegram Stars. Your item is in inventory." });
             setSelected(null);
             qc.invalidateQueries({ queryKey: ["inventory"] });
             qc.invalidateQueries({ queryKey: ["shop-items"] });
@@ -449,15 +389,10 @@ export default function ShopPage() {
       <div className="shop-page min-h-[100dvh] flex flex-col">
         {/* Header */}
         <header
-          className="sticky top-0 z-40 px-4 pt-3 pb-0 border-b glass-header"
-          style={{ borderBottomColor: "rgba(225,29,72,0.15)" }}
+          className="sticky top-0 z-40 px-4 pt-3 pb-0 border-b"
+          style={{ borderBottomColor: "#333336", background: "#000" }}
         >
           <div className="flex items-center justify-between pb-3">
-            <div>
-              <h1 className="font-serif font-bold text-lg">
-                {t("shop.title")}
-              </h1>
-            </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => {
@@ -478,17 +413,17 @@ export default function ShopPage() {
               <div
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl"
                 style={{
-                  background: "rgba(225,29,72,0.10)",
-                  border: "1px solid rgba(225,29,72,0.22)",
+                  background: "#242426",
+                  border: "0",
                 }}
               >
                 <Coins
                   className="w-3.5 h-3.5"
-                  style={{ color: "hsl(348 76% 65%)" }}
+                  style={{ color: "#c9c9cd" }}
                 />
                 <span
                   className="text-xs font-bold"
-                  style={{ color: "hsl(348 76% 65%)" }}
+                  style={{ color: "#c9c9cd" }}
                 >
                   {credits}
                 </span>
@@ -500,25 +435,25 @@ export default function ShopPage() {
           <AnimatePresence>
             {flashActive && (
               <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 className="overflow-hidden"
               >
                 <div
                   className="mb-3 flex items-center gap-2 px-3 py-2 rounded-xl"
                   style={{
-                    background: "rgba(245,158,11,0.10)",
-                    border: "1px solid rgba(245,158,11,0.25)",
+                    background: "#242426",
+                    border: "0",
                   }}
                 >
                   <Flame
                     className="w-3.5 h-3.5 flex-shrink-0"
-                    style={{ color: "#fbbf24" }}
+                    style={{ color: "#a4a4a8" }}
                   />
                   <p
                     className="text-xs font-semibold"
-                    style={{ color: "#fcd34d" }}
+                    style={{ color: "#c9c9cd" }}
                   >
                     {t("shop.flash_active")}
                   </p>
@@ -542,7 +477,7 @@ export default function ShopPage() {
                     haptic("light");
                     setTab(id);
                   }}
-                  whileTap={{ scale: 0.93 }}
+                  whileTap={{ scale: 0.98 }}
                   className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
                   style={{
                     background: active
@@ -564,26 +499,6 @@ export default function ShopPage() {
 
         {/* Grid */}
         <div className="flex-1 px-4 pt-4 pb-28">
-          <div
-            className="relative isolate overflow-hidden rounded-[26px] mb-5 min-h-[122px] p-4 flex flex-col justify-between border border-white/15"
-            style={{
-              background:
-                "linear-gradient(118deg, #263d5c 0%, #63415f 52%, #b75c6d 100%)",
-              boxShadow: "0 18px 38px rgba(0,0,0,.18)",
-            }}
-          >
-            <div className="relative z-10 flex items-center gap-2 text-white/80">
-              <Sparkles className="h-3.5 w-3.5" />
-            </div>
-            <div className="relative z-10">
-              <h2 className="font-serif text-[24px] leading-none text-white">
-                Little things. Lasting chemistry.
-              </h2>
-              <p className="mt-2 text-[11px] text-white/75">
-                Small gestures. Big feelings.
-              </p>
-            </div>
-          </div>
           {isLoading ? (
             <div className="grid grid-cols-2 gap-3">
               {Array(8)
@@ -591,7 +506,7 @@ export default function ShopPage() {
                 .map((_, i) => (
                   <div
                     key={i}
-                    className="h-44 rounded-2xl animate-pulse"
+                    className="h-44 rounded-2xl"
                     style={{ background: "rgba(255,255,255,0.04)" }}
                   />
                 ))}
@@ -609,8 +524,8 @@ export default function ShopPage() {
               {filtered.map((item, i) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ delay: i * 0.04 }}
                 >
                   <ItemCard item={item} onClick={() => handlePick(item)} />
@@ -625,9 +540,8 @@ export default function ShopPage() {
           <div
             className="absolute top-24 left-1/2 -translate-x-1/2 w-96 h-72 opacity-[0.04] rounded-full"
             style={{
-              background:
-                "radial-gradient(circle, hsl(348 76% 49%) 0%, transparent 70%)",
-              filter: "blur(80px)",
+              background: "transparent",
+              filter: "none",
             }}
           />
         </div>

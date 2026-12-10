@@ -1,100 +1,57 @@
-# Handoff: Vivienne Companion + Paid Galleries
+# Current handoff — Vivienne Sterling + SUGAR redesign
 
 Repository: https://github.com/2f22vtd4kr-cloud/sugar-chat-template
-Working PR: #28 — https://github.com/2f22vtd4kr-cloud/sugar-chat-template/pull/28
-Working branch: feat/vivienne-companion-gallery
-Base branch: main
-Status at handoff: PR is open and unmerged. Do not merge until the acceptance criteria below pass.
+Merged foundation: PR #28 (already merged to `main`)
+Current work branch: `feat/sugar-unified-monochrome-experience`
+Base checkout at handoff: `c0636f0` (plus the working changes on this branch)
 
-## User intent and product requirements
+## Canonical companion and asset mapping
 
-- Add Vivienne Sterling, age 38, as a companion.
-- Main portrait: `Unknown 5.jpeg` (free and visible to everyone).
-- Private gallery originals: `Unknown 6.jpeg` (portrait-01), `Unknown.jpeg` (portrait-02), `Unknown 2.jpeg` (portrait-03), and `Unknown 4.jpeg` (portrait-04).
-- Show a genuinely blurred teaser for every locked gallery image, with an individual unlock price of 49 Telegram Stars.
-- A Monthly VIP purchase unlocks every companion's private gallery (the current PR copy says 175 Telegram Stars for 30 days; verify this against the actual plan/pricing source before shipping).
-- User has explicitly said the repository may remain public during development and will be made private when the app is ready. Do not treat public visibility as a reason to block development asset commits. Before launch, re-check repository visibility and remove any source images from public Git history if required; simply changing visibility later does not erase previously public exposure.
-- Preserve the existing app architecture and styling; do not build a separate replacement implementation.
+- Only companion: **Vivienne Sterling, age 40**.
+- Free/main portrait: `Unknown 4.jpeg` → `artifacts/companion-app/public/companions/vivienne-sterling.webp`.
+- Private gallery, in this exact order:
+  1. `Unknown 6.jpeg` → `portrait-01.webp.enc` and `vivienne-gallery-01-preview.webp`.
+  2. `Unknown.jpeg` → `portrait-02.webp.enc` and `vivienne-gallery-02-preview.webp`.
+  3. `Unknown 2.jpeg` → `portrait-03.webp.enc` and `vivienne-gallery-03-preview.webp`.
+  4. `Unknown 5.jpeg` → `portrait-04.webp.enc` and `vivienne-gallery-04-preview.webp`.
+- The five source JPEGs were retrieved from the user's Library attachments and inspected. The current main portrait was corrected: the earlier build mistakenly used `Unknown 5.jpeg` as the main portrait.
+- Four previews are separate WebP derivatives generated from the matching source originals using Gaussian blur plus a dark veil. The old unused SVG gallery wrappers were removed.
+- Private originals are preserved byte-for-byte as AES-256-GCM encrypted `.jpeg.enc` files, with source SHA-256 hashes in `assets-manifest.json`. Optimized encrypted `.webp.enc` derivatives are also retained privately. The authenticated gallery route now serves the original JPEG bytes, not the lossy WebP derivatives.
+- A sensitive Preview-only copy of `GALLERY_ASSET_ENCRYPTION_KEY` is stored on the Vercel project `sugar-chat-template`; it has not been added to Production. That project is a Vite frontend and the repository contains no API deployment configuration, so it is **not confirmed to be the API runtime**. The same key must be configured on the actual API host before original delivery can be tested. Never commit or expose the key.
 
-## Current implementation recorded in PR #28
+## Product rules
 
-Changed files currently listed by GitHub:
-- `artifacts/api-server/src/lib/companion-catalog.ts`
-- `artifacts/api-server/src/routes/companions.ts`
-- `artifacts/api-server/src/routes/plans.ts`
-- `artifacts/companion-app/public/companions/vivienne-gallery-01.svg` through `vivienne-gallery-04.svg`
-- `artifacts/companion-app/public/companions/vivienne-sterling.webp`
-- `artifacts/companion-app/src/lib/artwork.ts`
-- `artifacts/companion-app/src/lib/demo-data.ts`
-- `artifacts/companion-app/src/pages/CompanionProfile.tsx`
-- `artifacts/companion-app/src/pages/Companions.tsx`
-- `artifacts/companion-app/src/pages/Plans.tsx`
+- Individual image unlock: 49 Telegram Stars, permanent per-image entitlement.
+- Monthly VIP: 175 Telegram Stars for 30 days, confirmed by `SUBSCRIPTION_PLANS.monthly`; one active Monthly VIP unlocks every companion gallery.
+- Original delivery requires Telegram authentication and either an active Monthly VIP subscription or a non-revoked per-image entitlement. Locked clients receive only the blurred preview URL.
+- Repository visibility may remain public during development as the user explicitly allowed. Encrypted originals are not served from public static paths. Before launch, review Git history and move originals to private object storage or a private repository; making the repository private does not erase copies already made.
 
-The supplied image mapping was corrected by the user: `Unknown 5.jpeg` is the free main portrait; `Unknown 6.jpeg`, `Unknown.jpeg`, `Unknown 2.jpeg`, and `Unknown 4.jpeg` are the four paid gallery images in that order. The branch stores the four paid portraits only as AES-256-GCM encrypted files at `artifacts/api-server/private/companions/vivienne-sterling/portrait-01.webp.enc` through `portrait-04.webp.enc`. The free portrait remains public at `artifacts/companion-app/public/companions/vivienne-sterling.webp`. Four separate Gaussian-blurred teaser derivatives are served publicly at `artifacts/companion-app/public/companions/vivienne-gallery-01-preview.webp` through `04-preview.webp`. The paid images are WebP quality-75 encodings of the supplied JPEGs, preserving source dimensions (912×1216, 1024×1024, 912×1216, 912×1216). The API authenticates the Telegram user, checks individual-image or active VIP entitlement, then decrypts the original in memory using `GALLERY_ASSET_ENCRYPTION_KEY`; the key is never included in frontend code or the repository. Missing/invalid key fails closed with HTTP 503. Locked cards load only the blurred preview derivative, so hold-to-save/copy/download yields the blurred file, not the original.
+## Current design requirements
 
-The latest frontend audit also replaced the conflicting blanket matte CSS resets with scoped surface tokens (the companion card and caption plaque both compute to `rgb(28, 28, 30)`), removed invalid escaped Tailwind selectors that triggered CSS minifier warnings, made companion tag/search matching case-insensitive, and aligned the profile/lorebook/VIP/gallery plaques with the monochrome reference. Gallery image fetch failures now preserve the rest of the gallery and never show a purchase CTA for an already-entitled image; the Telegram invoice callback retries entitlement refresh after payment. Telegram `initData` is now attached only to same-origin `/api/` fetches, not third-party requests, and the Telegram user parser no longer double-decodes URLSearchParams values. The active-plan endpoint now returns the latest stacked subscription expiry.
+- Monochrome UI fills: black canvas, matte graphite surfaces, light-grey primary controls.
+- No gradient-filled panels, glossy outlines, decorative shadows, glows, or emoji UI icons.
+- Yellow only for the SUGAR wordmark and a few deliberate active-state accents.
+- Remove page-name headers that waste vertical space.
+- Keep only Vivienne in discovery and chat.
+- Keep only the latest ten-item pink-backed shop batch.
+- One original modern tarot deck with ten custom front illustrations and one shared back; card selection moves the chosen card to centre, sends the rest away, hides navigation, and flips the selected card without mirrored text.
+- The generated dithered banner is `vivienne-dither-banner.webp`.
 
-The API and companion-app typechecks and the full monorepo build have passed locally. The companion list and private gallery were checked on desktop and mobile with mocked API responses. Browser checks confirmed matching card/plaque computed colours, working case-insensitive tag/search filtering, no page exceptions, and that Telegram init data is present on same-origin API requests but absent from a third-party request. Real Telegram payment/webhook and database-backed access tests remain separate acceptance items. No live Telegram payment, Replit secret, or production database migration was exercised in this local audit. The repository is public during development as authorised by the user. Current paid-image blobs are encrypted at rest and the PR branch was reset onto `main` with a clean snapshot so its current branch history no longer contains the prior plaintext paid-image commit. GitHub may retain previously public unreachable objects or cached views temporarily; treat the old public commit as potentially exposed and make the repository private before launch.
+## Current validation state — 2026-12-09
 
-## Required work — complete all items
+- PR #28 is **already merged** to `main`; its GitHub description contains stale image/age details, so use this handoff and the checked-in asset manifest as the corrected mapping. The original PR body should be corrected before final launch documentation is treated as authoritative.
+- Working branch: `feat/sugar-unified-monochrome-experience`, based on `c0636f065d7648a8c03147f245af4189bd385214`. The redesign is committed locally on this feature branch but has **not been pushed**. Do not describe it as merged or CI-verified.
+- Exact image verification: `Unknown 4.jpeg` was compared against the public WebP portrait; normalized 128×128 RGB RMSE was 0.96, confirming the portrait mapping. The source filename, SHA-256, byte count and public output dimensions are now recorded under `portrait` in `assets-manifest.json`.
+- The four private originals match their source attachment SHA-256 hashes exactly. Their matching preview derivatives are separately generated Gaussian-blurred WebPs. A normalized edge-sharpness comparison measured preview/original ratios of 0.039–0.104, confirming substantial blur rather than a CSS-only effect.
+- The only companion exposed by discovery, conversation and dashboard routes is Vivienne, age 40. The profile displays `Age` in the former chat-count stat position; tarot home and reading context also show age 40.
+- The active shop API exposes only the ten current pink-backed items; legacy static product artwork is removed from the public shop directory. The classic Rider–Waite deck and its public assets are removed; the ten original SUGAR card fronts and shared back remain.
+- Browser review was run against the real Vite frontend at 390×844 and 1440×1000 across home, profile, conversations, shop, inventory, credits, plans, settings, tarot and tarot library, with deterministic API fixtures. No page exceptions, horizontal overflow, CSS gradients, box shadows or backdrop blur were detected. The admin dashboard was also reviewed at 1440×1000 with fixture data; no page exceptions, overflow, gradients, shadows or non-neutral text colors were detected.
+- Tarot selection was exercised in-browser: tapping a visible card edge selects it, the other cards leave, the navigation disappears, the selected card flips, and the reading copy appears. The front-side 180° transform counter-rotates the face so the lettering is not mirrored. Child artwork pointer events are disabled so they cannot steal taps from the card button.
+- The upstream Unslop `SKILL.md`, `references/signs.md`, `references/tokens.md`, `references/effects.md` and `references/visuals.md` were read. The upstream snapshot script successfully captured the home, settings and Vivienne profile pages. Browser audits confirmed no gradient fills, glows, shadows, backdrop blur or emoji UI icons in the reviewed screens. The SUGAR wordmark is a flat yellow vector; yellow remains a sparse accent over graphite UI surfaces.
+- Latest local checks: workspace typecheck passed; `PORT=3000 BASE_PATH=/ npx pnpm@9.15.4 run build` passed for the workspace; API tests passed 9/9; `git diff --check` passed. The Vite app and API production builds both completed. Vite emitted a non-fatal sourcemap warning for `src/components/ui/tooltip.tsx`.
+- The repository defines no lint or E2E scripts. No CI run exists for the current uncommitted working tree.
+- Live Telegram/database integration remains **unverified**: this sandbox has no `DATABASE_URL`, `TELEGRAM_BOT_TOKEN`, `GALLERY_ASSET_ENCRYPTION_KEY`, `PORT` or admin secret. Do not claim that a real Telegram Stars charge, webhook fulfilment, durable entitlement persistence or original-image delivery has been end-to-end tested. The contract tests and route review are not a substitute for a live transaction.
+- API deployment host remains unidentified. The frontend Vercel project does not prove the API runtime has the gallery key, database, Redis or Telegram bot credentials. Configure the key only in the actual API host's secret manager; never in a `VITE_` variable. The encrypted originals are not mounted as public static files; only the main portrait, dithered banner and blurred teasers are public.
+- Repository visibility may remain public during development at the user's direction. Before launch, make it private and move originals to private object storage with authenticated delivery. Assess old public Git history/cache exposure; changing visibility does not revoke prior copies.
 
-### 1. Verify and upload the exact supplied images
-- Locate the five user attachments in the working environment / current conversation attachments. Do not substitute stock imagery or generated lookalikes.
-- Confirm mapping: `Unknown 5.jpeg` = free main portrait; `Unknown 6.jpeg`, `Unknown.jpeg`, `Unknown 2.jpeg`, and `Unknown 4.jpeg` = the four paid album images in that order.
-- Keep only the AES-256-GCM encrypted `.webp.enc` files in the repository. Do not add plaintext paid originals or the encryption key to Git. Configure `GALLERY_ASSET_ENCRYPTION_KEY` as a 64-character hexadecimal API runtime secret (32 bytes). The key used to encrypt the current files must be installed in the API runtime before entitled original delivery can work; missing key deliberately fails closed.
-- Generate four separate, visibly and irreversibly blurred preview derivatives from those exact originals. Use a real Gaussian blur (not merely a CSS class that may fail to load); optionally add a dark veil. Ensure the preview images are still intriguing but do not expose identifiable details.
-- Ensure the four preview cards each use their matching preview derivative and the correct original image identifier.
-- Keep originals and previews named/mapped deterministically. Avoid SVG wrappers with embedded image payloads unless there is a compelling technical reason.
-- Verify the actual rendered page in desktop and mobile view.
-- Before launch, make the repository private and review GitHub cached/unreachable objects from the earlier public commit. The branch history was rewritten, but this cannot guarantee immediate purge of GitHub caches or copies already downloaded. For production, prefer private object storage plus authenticated delivery.
-
-### 2. Implement individual Telegram Stars unlock
-- Inspect existing Telegram Stars purchase/invoice and webhook/successful-payment patterns in this repository; reuse the established architecture.
-- Create a per-image invoice for 49 Stars, with server-side validation of companion/image identifiers, amount, currency, payload, and Telegram payment status.
-- Handle pre-checkout and successful-payment updates correctly and idempotently.
-- Persist per-user, per-image entitlements durably in the database with migration/schema changes as needed.
-- Never reveal original image URLs to an unauthorised client. The API must return originals only after checking the authenticated user's entitlement.
-- Ensure payment retries, duplicate webhook updates, failed/cancelled payments, and race conditions are safe.
-- UI must update only after the server confirms the entitlement; do not unlock based on a client-side flag or a displayed price.
-
-### 3. Implement Monthly VIP gallery entitlement
-- Verify actual VIP plan name, price, duration, renewal/expiry, and entitlement semantics against the canonical plan configuration and Telegram payment implementation.
-- Confirm one active VIP entitlement unlocks all companion galleries, not just Vivienne's.
-- Enforce VIP access server-side for every gallery/original delivery route.
-- Test expiry, renewal, cancellation/refund handling if supported, and users without an active subscription.
-- Keep the 175-Star/30-day statement only if the canonical plan configuration confirms it.
-
-### 4. Complete companion tagging and discovery
-- Verify tags are persisted/typed consistently and actually drive filtering/search in the companion listing.
-- Ensure Vivienne's intended tags and persona/story metadata are present and render correctly.
-- Confirm tag filtering works on mobile and desktop, including empty/no-match states.
-
-### 5. Security, privacy, and content delivery
-- Audit every route and static path for accidental unauthenticated access to original gallery assets.
-- Ensure previews are safe to serve publicly; originals must be private/authenticated.
-- Do not place original images in a public static directory for production.
-- Add access-control tests for anonymous, authenticated-but-unpaid, individually entitled, and VIP users.
-- Check logs/errors do not leak private image URLs or payment payload secrets.
-
-### 6. Tests and validation
-- Run repository-defined lint, typecheck, unit, API, build, and end-to-end suites for the relevant apps.
-- Add tests for image mapping, blurred preview generation/paths, individual Stars purchase, idempotent successful-payment handling, entitlement persistence, VIP access, expiry, and unauthorized original delivery.
-- Test the actual Telegram Mini App flow where test credentials/environment permit; document anything that cannot be tested locally.
-- Inspect desktop and mobile screenshots for layout, cropping, blur strength, overlay labels, loading, and error states.
-- Re-run all checks after the final code change. Report exact commit SHA and workflow conclusions; do not call the task complete based only on a successful partial check.
-
-## Acceptance criteria before merge
-- All five exact supplied images are verified and mapped correctly.
-- Four actual blurred teaser assets render correctly; each carries a 49-Star unlock action.
-- A successful 49-Star payment unlocks only the purchased image and persists across sessions/devices.
-- An active VIP entitlement unlocks all companion galleries.
-- Unpaid users cannot retrieve originals by guessing URLs or calling API endpoints.
-- Tests and CI are green for the final PR head.
-- Desktop and mobile visual checks pass.
-- PR #28 is reviewed and only then merged to `main`.
-
-## Handoff rules
-- Continue on PR #28 / `feat/vivienne-companion-gallery` unless the branch is demonstrably stale or corrupted; do not silently start a parallel PR.
-- Do not merge or close the PR without explicit user approval.
-- Do not claim that original images are uploaded, previews are blurred, or payment is functional until each is verified in code and runtime.
-- Keep progress factual: list commit SHA, files changed, tests actually run, and any blockers.
+**Merge gate:** the local visual and build checks pass, but the full acceptance gate is not yet met because live Telegram Stars/database integration and CI on a pushed final PR head are unavailable. Keep the current redesign unmerged until those are verified and the user explicitly approves the merge.

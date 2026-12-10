@@ -20,8 +20,8 @@ export default function NotFound() {
         </motion.div>
         
         <motion.h1 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
           className="text-4xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent mb-3"
         >
@@ -29,8 +29,8 @@ export default function NotFound() {
         </motion.h1>
         
         <motion.p 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
           className="text-muted-foreground max-w-[250px] mb-8"
         >
@@ -42,7 +42,7 @@ export default function NotFound() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          <Link href="/" className="inline-flex items-center justify-center h-10 px-8 rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 hover:border-primary/30 transition-all">
+          <Link href="/" className="inline-flex items-center justify-center h-11 px-8 rounded-lg bg-[#e4e4e6] text-[#111] border-0 hover:bg-white transition-colors">
             Return Home
           </Link>
         </motion.div>

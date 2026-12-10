@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { CheckCircle2, Flower2, Gem, Heart, Star } from "lucide-react";
 
 export interface GiftResult {
   newAffinity: number;
@@ -19,10 +20,10 @@ interface GiftPanelProps {
 }
 
 const GIFT_TYPES = [
-  { id: "rose",    emoji: "🌹", labelKey: "gifts.rose",    cost: 2,  affinityGain: 3,  color: "#E11D48" },
-  { id: "heart",   emoji: "💝", labelKey: "gifts.heart",   cost: 5,  affinityGain: 8,  color: "#F43F5E" },
-  { id: "diamond", emoji: "💎", labelKey: "gifts.diamond", cost: 15, affinityGain: 25, color: "#8B5CF6" },
-  { id: "star",    emoji: "⭐", labelKey: "gifts.star",    cost: 30, affinityGain: 50, color: "#F59E0B" },
+  { id: "rose", labelKey: "gifts.rose", cost: 2, affinityGain: 3, Icon: Flower2 },
+  { id: "heart", labelKey: "gifts.heart", cost: 5, affinityGain: 8, Icon: Heart },
+  { id: "diamond", labelKey: "gifts.diamond", cost: 15, affinityGain: 25, Icon: Gem },
+  { id: "star", labelKey: "gifts.star", cost: 30, affinityGain: 50, Icon: Star },
 ] as const;
 
 export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelProps) {
@@ -70,7 +71,7 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
 
   return (
     <div className="flex items-center justify-between gap-1.5 px-1">
-      <span className="text-[10px] text-muted-foreground uppercase tracking-widest flex-shrink-0 opacity-60">
+      <span className="text-xs text-muted-foreground flex-shrink-0 opacity-60">
         {t("gifts.title")}
       </span>
       <div className="flex items-center gap-1.5 flex-1 justify-end">
@@ -78,26 +79,19 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
           const isLoading = sending === gift.id;
           const isSent = lastSent === gift.id;
           const canAfford = userCredits >= gift.cost;
+          const Icon = gift.Icon;
 
           return (
             <motion.button
               key={gift.id}
               onClick={() => sendGift(gift.id, gift.cost)}
               disabled={!!sending}
-              whileTap={{ scale: 0.88 }}
-              whileHover={{ scale: canAfford ? 1.08 : 1 }}
+              whileTap={{ scale: 0.98 }}
               className={cn(
-                "flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl transition-all duration-200 min-w-[54px]",
-                !canAfford && "opacity-40",
-                canAfford && "hover:brightness-125"
+                "flex flex-col items-center gap-1 px-2.5 py-2 rounded-xl transition-colors duration-150 min-w-[54px]",
+                !canAfford && "opacity-40"
               )}
-              style={{
-                background: isSent
-                  ? `linear-gradient(135deg, ${gift.color}33, ${gift.color}20)`
-                  : "rgba(255,255,255,0.06)",
-                border: isSent ? `1px solid ${gift.color}60` : "1px solid rgba(255,255,255,0.08)",
-                boxShadow: isSent ? `0 0 12px ${gift.color}40` : "none",
-              }}
+              style={{ background: isSent ? "#353537" : "#242426", border: "0", boxShadow: "none" }}
             >
               <AnimatePresence mode="wait">
                 {isLoading ? (
@@ -106,8 +100,7 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
                     initial={{ scale: 0 }}
                     animate={{ scale: 1, rotate: 360 }}
                     transition={{ rotate: { duration: 0.8, repeat: Infinity, ease: "linear" } }}
-                    className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full"
-                    style={{ borderTopColor: gift.color }}
+                    className="w-4 h-4 border-2 border-[#77777b] border-t-[#e4e4e6] rounded-full"
                   />
                 ) : isSent ? (
                   <motion.span
@@ -118,14 +111,14 @@ export function GiftPanel({ companionId, userCredits, onGiftSent }: GiftPanelPro
                     transition={{ type: "spring", stiffness: 400, damping: 15 }}
                     className="text-base"
                   >
-                    {gift.emoji}
+                    <CheckCircle2 size={17} strokeWidth={1.5} />
                   </motion.span>
                 ) : (
-                  <motion.span key="idle" className="text-base">{gift.emoji}</motion.span>
+                  <motion.span key="idle" className="text-[#c9c9cd]"><Icon size={17} strokeWidth={1.5} /></motion.span>
                 )}
               </AnimatePresence>
-              <span className="text-[9px] font-medium" style={{ color: canAfford ? gift.color : "inherit" }}>
-                {gift.cost}cr
+              <span className="text-[11px] font-medium text-muted-foreground">
+                {gift.cost} credits
               </span>
             </motion.button>
           );

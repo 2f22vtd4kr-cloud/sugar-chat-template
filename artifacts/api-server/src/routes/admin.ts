@@ -86,6 +86,7 @@ router.get("/companions", requireAdminAuth, async (_req, res) => {
     })
     .from(companionsTable)
     .leftJoin(conversationsTable, eq(companionsTable.id, conversationsTable.companionId))
+    .where(eq(companionsTable.id, "vivienne-sterling"))
     .groupBy(companionsTable.id, companionsTable.name)
     .orderBy(desc(count(conversationsTable.id)));
 

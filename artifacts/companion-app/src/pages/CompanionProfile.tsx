@@ -108,7 +108,7 @@ function PremiumGallery({ companionId, haptic, navigate }: { companionId: string
     }
   };
 
-  if (loading) return <div className="mt-5 grid grid-cols-2 gap-3">{[0, 1, 2, 3].map((n) => <div key={n} className="aspect-[3/4] animate-pulse rounded-xl bg-white/[0.06]" />)}</div>;
+  if (loading) return <div className="mt-5 grid grid-cols-2 gap-3">{[0, 1, 2, 3].map((n) => <div key={n} className="aspect-[3/4] rounded-xl bg-[#242426]" />)}</div>;
   if (!gallery) return <p className="mt-3 text-xs text-white/45">The gallery is temporarily unavailable. Please try again later.</p>;
 
   return (
@@ -116,19 +116,19 @@ function PremiumGallery({ companionId, haptic, navigate }: { companionId: string
       {!gallery.vip && (
         <button type="button" onClick={() => { haptic("medium"); navigate("/plans"); }} className="mt-4 flex w-full items-center gap-4 rounded-2xl border border-[#303034] bg-[#1c1c1e] p-4 text-left">
           <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-[#29292d]"><Lock size={20} className="text-white/75" /></div>
-          <div className="min-w-0 flex-1"><div className="flex items-center gap-2 text-sm font-semibold">Monthly VIP <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wider text-white/75">All galleries</span></div><p className="mt-1 text-xs leading-relaxed text-white/55">Unlock every companion's private gallery for {gallery.monthlyVipStars} Telegram Stars · {gallery.monthlyVipDays} days.</p></div>
+          <div className="min-w-0 flex-1"><div className="flex items-center gap-2 text-sm font-semibold">Monthly VIP <span className="rounded-md bg-[#353537] px-2 py-1 text-xs font-medium text-[#c9c9cd]">All galleries</span></div><p className="mt-1 text-xs leading-relaxed text-white/55">Unlock every companion's private gallery for {gallery.monthlyVipStars} Telegram Stars · {gallery.monthlyVipDays} days.</p></div>
           <Crown size={18} className="flex-shrink-0 text-white/70" />
         </button>
       )}
       {purchaseError && <p role="alert" className="mt-3 rounded-xl border border-rose-300/20 bg-rose-400/10 px-3 py-2 text-xs text-rose-100/85">{purchaseError}</p>}
       <div className="mt-3 grid grid-cols-2 gap-3">
         {gallery.images.map((item, index) => (
-          <div key={item.id} className="relative aspect-[3/4] overflow-hidden rounded-xl border border-[#303034] bg-[#1c1c1e]">
+          <div key={item.id} className="relative aspect-[3/4] overflow-hidden rounded-xl bg-[#242426]">
             {item.unlocked ? (
               imageUrls[item.id] ? (
                 <img src={imageUrls[item.id]} alt={`Vivienne Sterling private portrait ${index + 1}`} className="h-full w-full object-cover" />
               ) : (
-                <div role="status" className="flex h-full w-full items-center justify-center bg-[#1c1c1e] px-3 text-center text-[11px] leading-relaxed text-white/55">
+                <div role="status" className="flex h-full w-full items-center justify-center bg-[#242426] px-3 text-center text-xs leading-relaxed text-white/55">
                   {imageErrors[item.id] ? "Your portrait is unlocked, but it could not be loaded. Please retry." : "Loading your portrait…"}
                 </div>
               )
@@ -136,8 +136,8 @@ function PremiumGallery({ companionId, haptic, navigate }: { companionId: string
               <>
                 <img src={assetUrl(item.previewUrl)} alt="Blurred private portrait teaser" draggable={false} className="h-full w-full select-none object-cover" />
                 <div className="absolute inset-0 bg-black/20" />
-                <button type="button" disabled={buying !== null} onClick={() => void buyImage(item.id)} className="absolute inset-x-2 bottom-2 flex items-center justify-center rounded-full border border-white/20 bg-black/80 px-2 py-2 text-[10px] font-semibold text-white backdrop-blur-md disabled:opacity-60">
-                  {buying === item.id ? <span className="mr-1.5 h-3 w-3 animate-spin rounded-full border border-white/30 border-t-white" /> : <Lock size={11} className="mr-1.5" />}
+                <button type="button" disabled={buying !== null} onClick={() => void buyImage(item.id)} className="absolute inset-x-2 bottom-2 flex items-center justify-center rounded-lg px-3 py-3 text-xs font-medium disabled:opacity-60" style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none" }}>
+                  {buying === item.id ? <span className="mr-1.5 h-2 w-2 rounded-full bg-[#a4a4a8]" /> : <Lock size={14} strokeWidth={1.5} className="mr-1.5" />}
                   {buying === item.id ? "Opening invoice…" : `Unlock · ${item.priceStars} Stars`}
                 </button>
               </>
@@ -165,7 +165,6 @@ export default function CompanionProfile({ companionId }: { companionId: string 
   const scenario = extra.openingScenario || companion?.greetingText || companion?.personality || "A new story begins with your first conversation.";
   const about = companion?.personality || scenario;
   const affinity = record?.affinity ?? 0;
-  const messageCount = record?.messages?.length ?? 0;
   const tags = (extra.tags || "").split(",").map((tag) => tag.trim()).filter(Boolean);
   const lore = extra.lore || "Every companion has a story that unfolds through your conversations.";
   const goTo = (tab: "about" | "lorebook") => {
@@ -177,12 +176,12 @@ export default function CompanionProfile({ companionId }: { companionId: string 
 
   return (
     <AppLayout>
-      <div className="min-h-[100dvh] bg-black pb-8 text-white">
+      <div className="companion-profile-page min-h-[100dvh] bg-black pb-8 text-white">
         <header className="flex h-10 items-center bg-black px-4">
           <button type="button" onClick={() => { haptic("light"); navigate("/companions"); }} aria-label="Back to companions" className="grid h-9 w-9 place-items-center text-white/85"><ArrowLeft size={20} /></button>
         </header>
         <div className="relative h-[190px] overflow-visible bg-[#111111]">
-          <img src={assetUrl("/companions/vivienne-dither-banner.jpg")} alt="" aria-hidden="true" className="h-full w-full object-cover object-[center_42%]" />
+          <img src={assetUrl("/companions/vivienne-dither-banner.webp")} alt="" aria-hidden="true" className="h-full w-full object-cover object-[center_42%]" />
           <div className="absolute inset-0 bg-black/20" />
           <div className="absolute -bottom-11 left-5 h-[104px] w-[104px] overflow-hidden rounded-full bg-[#222222]">
             <img src={portrait} alt={companion.name} className="h-full w-full object-cover object-top" />
@@ -190,13 +189,12 @@ export default function CompanionProfile({ companionId }: { companionId: string 
         </div>
         <section className="px-5 pb-4 pt-[54px]">
           <h1 className="text-[28px] font-bold leading-tight tracking-[-0.035em]">{companion.name}</h1>
-          <div className="mt-4 grid grid-cols-3 divide-x divide-white/10">
-            <div className="pr-3"><div className="text-[19px] font-semibold tabular-nums">{affinity}</div><div className="text-[11px] text-white/50">Connection</div></div>
-            <div className="px-3"><div className="text-[19px] font-semibold tabular-nums">{messageCount}</div><div className="text-[11px] text-white/50">Chats</div></div>
-            <div className="pl-3"><div className="text-[19px] font-semibold tabular-nums">{age ?? 40}</div><div className="text-[11px] text-white/50">Age</div></div>
+          <div className="mt-4 grid grid-cols-2 divide-x divide-white/10">
+            <div className="pr-4"><div className="text-[19px] font-semibold tabular-nums">{affinity}</div><div className="text-[11px] text-white/50">Connection</div></div>
+            <div className="pl-4"><div className="text-[19px] font-semibold tabular-nums">{age ?? 40}</div><div className="text-[11px] text-white/50">Age</div></div>
           </div>
           <p className="mt-4 max-w-[38ch] text-[13px] leading-[1.55] text-white/75">{about}</p>
-          {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 bg-white/[0.045] px-2.5 py-1 text-[10px] capitalize tracking-wide text-white/65">{tag.replace(/-/g, " ")}</span>)}</div>}
+          {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-md bg-[#242426] px-3 py-2 text-xs capitalize text-[#c9c9cd]">{tag.replace(/-/g, " ")}</span>)}</div>}
           <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#292929] text-[13px] font-semibold text-white transition-colors active:bg-[#383838]"><MessageCircle size={15} /> Start conversation</button>
           <div className="mt-4 flex items-center justify-center gap-8 text-white/55">
             <button type="button" onClick={() => goTo("about")} className="grid h-10 w-10 place-items-center" aria-label="About this character"><UserRound size={21} /></button>
@@ -211,8 +209,8 @@ export default function CompanionProfile({ companionId }: { companionId: string 
         </section>
         <section ref={lorebookRef} className="scroll-mt-5 px-5 pb-8">
           <div className="mb-4 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Lorebook</h2><p className="mt-1 text-[11px] text-white/45">The world behind the conversation</p></div><BookOpen size={19} className="text-white/55" /></div>
-          <div className="rounded-xl border border-[#303034] bg-[#1c1c1e] p-4">
-            <div className="text-[10px] font-medium uppercase tracking-[0.12em] text-white/45">Opening chapter</div>
+          <div className="rounded-xl bg-[#242426] p-4">
+            <div className="text-xs font-medium text-[#a4a4a8]">Opening chapter</div>
             <h3 className="mt-2 text-[15px] font-semibold">{companion.name}: The Sterling Archive</h3>
             <p className="mt-2 text-[12px] leading-relaxed text-white/65">{lore}</p>
             <p className="mt-3 text-[11px] leading-relaxed text-white/45">{scenario}</p>

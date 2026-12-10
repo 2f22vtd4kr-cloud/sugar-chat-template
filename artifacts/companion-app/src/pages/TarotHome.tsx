@@ -1,60 +1,47 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { BookOpen, Compass, WandSparkles } from "lucide-react";
 import { useListCompanions, getListCompanionsQueryKey } from "@workspace/api-client-react";
+import { motion } from "framer-motion";
+import { BookOpen, ChevronRight } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { companionPortraitUrl } from "@/lib/artwork";
 import { companionsForPreview } from "@/lib/demo-data";
 import { useLocation } from "wouter";
 
-
 export default function TarotHome() {
-  const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
-  const companionList = companionsForPreview(companions);
+  const { data, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const companion = companionsForPreview(data).find((item) => item.id === "vivienne-sterling");
+  const companionAge = (companion as typeof companion & { age?: number } | undefined)?.age ?? 40;
   const [, navigate] = useLocation();
-  const [deck, setDeck] = useState<"classic" | "modern">("classic");
 
   return (
     <AppLayout>
-      <div className="tarot-home p-4 pt-6 pb-10">
-        <motion.header initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6 flex items-center gap-3">
-          <div className="tarot-mark"><WandSparkles size={20} /></div>
-          <div>
-            
-            <h1 className="font-serif text-3xl tracking-tight">The reading room</h1>
-          </div>
-        </motion.header>
+      <main className="tarot-home px-4 pt-5 pb-10">
+        <div className="tarot-home-intro">
+          <p className="tarot-eyebrow"><span className="tarot-yellow-mark" /> Sugar tarot · 10 original cards</p>
+          <p className="tarot-home-copy">A quiet spread for the question you brought with you</p>
+        </div>
 
-        <details className="tarot-guide-panel mt-5">
-          <summary><span>How to read the cards</span><span className="tarot-guide-hint">A quick field guide</span></summary>
+        <details className="tarot-guide-panel mt-4">
+          <summary><span>How to read the cards</span><span className="tarot-guide-hint">A short guide</span></summary>
           <div className="tarot-guide-content">
-            <section><p className="tarot-eyebrow">First reading</p><ol><li>Ask an open question about a situation, choice, or feeling—not a fixed yes-or-no prediction</li><li>Notice the card's position before interpreting its image</li><li>Read the scene, then the upright or reversed meaning, then your own response</li><li>Keep what feels useful; the cards are prompts for reflection, not instructions</li></ol></section>
-            <section><p className="tarot-eyebrow">Reading deeper</p><ul><li>Look for repeated suits, numbers, court cards, and Major Arcana</li><li>Read neighbouring cards as a conversation, not as isolated definitions</li><li>A reversal can suggest blocked, inward, delayed, or excessive energy—not automatically a bad omen</li><li>Use the card guide whenever a symbol or historical detail is unfamiliar</li></ul></section>
+            <section><p className="tarot-eyebrow">Begin</p><ol><li>Choose a theme that feels present.</li><li>Notice the position before interpreting the image.</li><li>Read the card, then the upright or reversed meaning.</li><li>Keep what is useful. The cards are prompts, not instructions.</li></ol></section>
+            <section><p className="tarot-eyebrow">Go deeper</p><ul><li>Look for patterns across the spread rather than isolated answers.</li><li>Ask what remains in your control.</li><li>Use the card guide to revisit a symbol or reading.</li></ul></section>
           </div>
         </details>
 
-        <section className="tarot-deck-picker" aria-label="Choose a deck">
-          <div className="tarot-deck-picker-heading"><h2>Choose your deck</h2><button className="tarot-text-link" onClick={() => navigate("/tarot/library")}><BookOpen size={15} /> Card guide</button></div>
-          <div className="tarot-deck-choices">
-            <button className={`tarot-deck-option ${deck === "classic" ? "is-selected" : ""}`} onClick={() => setDeck("classic")} aria-pressed={deck === "classic"}><span className="tarot-deck-option-copy"><strong>Classic</strong><small>Traditional symbolism</small></span></button>
-            <button className={`tarot-deck-option ${deck === "modern" ? "is-selected" : ""}`} onClick={() => setDeck("modern")} aria-pressed={deck === "modern"}><span className="tarot-deck-option-copy"><strong>Afterglow</strong><small>Modern interpretations</small></span></button>
+        <section className="mt-6" aria-label="Choose a companion for your reading">
+          <div className="mb-3 flex items-center justify-between">
+            <div><p className="tarot-eyebrow">Your reading companion</p><p className="tarot-section-copy">One voice, one story</p></div>
+            <button type="button" className="tarot-icon-button" onClick={() => navigate("/tarot/library")} aria-label="Open the ten card guide"><BookOpen size={18} /></button>
           </div>
+          {isLoading ? <div className="tarot-companion-choice-skeleton" aria-label="Loading companion" /> : companion ? (
+            <motion.button type="button" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} onClick={() => navigate(`/tarot/${companion.id}`)} className="tarot-companion-choice">
+              <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt="" />
+              <span className="tarot-companion-choice-copy"><strong>{companion.name}</strong><span>Age {companionAge}</span><small>Begin a three or five card reading with Vivienne</small></span>
+              <ChevronRight size={18} />
+            </motion.button>
+          ) : <p className="tarot-empty-state">The reading companion is not available right now.</p>}
         </section>
-
-        <section className="mt-7" aria-label="Choose a companion for your reading">
-          <div className="mb-3"><h2 className="font-serif text-2xl">Who should sit with you?</h2></div>
-          {isLoading ? <div className="glass-card rounded-3xl p-5 text-sm text-muted-foreground">Setting the table…</div> : companionList.length ? (
-            <div className="grid grid-cols-2 gap-3">
-              {companionList.map((companion, index) => (
-                <motion.button key={companion.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .045, type: "spring", stiffness: 260, damping: 25 }} whileTap={{ scale: .97 }} onClick={() => navigate(`/tarot/${companion.id}?deck=${deck}`)} className="tarot-companion-card group">
-                  <img src={companionPortraitUrl(companion.id, companion.avatarUrl)} alt={companion.name} loading={index > 3 ? "lazy" : "eager"} />
-                  <span className="tarot-companion-copy"><strong>{companion.name}</strong><small>{companion.personality}</small></span>
-                </motion.button>
-              ))}
-            </div>
-          ) : <div className="glass-card rounded-3xl p-5"><p className="text-sm text-muted-foreground">Choose a companion first, then return here to begin a reading.</p><button className="tarot-primary-button mt-4" onClick={() => navigate("/companions")}><Compass size={16} /> Explore companions</button></div>}
-        </section>
-      </div>
+      </main>
     </AppLayout>
   );
 }

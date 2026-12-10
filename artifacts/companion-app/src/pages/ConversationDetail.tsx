@@ -29,149 +29,294 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.25, ease: "easeOutÕÈZ®Ëkºwµçkz»§Â+a…æş
-Ş§ûZŠWè­û¥–‹­¦ë[ˆ	Ú\Õ\Ù\ˆÈœ›İ[™YXœ‹\ÛHˆˆœ›İ[™YX›\ÛHŸXBˆİ[O^Ú\Õ\Ù\‚ˆÈÈ˜XÚÙÜ›İ[™ˆˆÙMMMˆ‹ÛÛÜˆˆÌLLHˆBˆˆÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹ÛÛÜˆˆÙMMMˆ‹›Ü™\ˆŒˆ_Bˆ‚ˆÚ\Ò[XYÙH	‰ˆY\ÜØYÙK›YYXU\›È
-ˆ]ˆÛ\ÜÓ˜[YOHœ™[]]™H‚ˆ[YÈÜ˜Ï^ÛY\ÜØYÙK›YYXU\›H[H˜ÛÛ\[š[Ûˆ[XYÙHˆÛ\ÜÓ˜[YOHËY[X^]ËVÌŒŒHØš™XİXÛİ™\ˆ›İ[™YL‚ˆİ[O^Ú\Õ\Ù\ˆÈßHˆÈ›Ü™\”˜Y]\ÎˆŒ\™[H\™[H\™[HŒ\™[Hˆ_HÏ‚ˆ]ˆÛ\ÜÓ˜[YOH˜XœÛÛ]H›İÛKLKHšYÚLˆ›^][\ËXÙ[\ˆØ\LH›İ[™YY[LKHKLHˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆˆ_O‚ˆ[XYÙRXÛÛˆÛ\ÜÓ˜[YOHËL‹HL‹Hˆİ[O^ŞÈÛÛÜˆˆØÎXÎXÙˆ_HÏ‚ˆÙ]‚ˆÙ]‚ˆ
-Hˆ
-ˆ]ˆÛ\ÜÓ˜[YOHœLÈKLˆ‚ˆÛ\ÜÓ˜[YO^Ø^\ÛHXY[™Ë\™[^Y	Ú\Õ\Ù\ˆÈ^]Ú]Hˆˆ^Y›Ü™YÜ›İ[™ŸXOÛY\ÜØYÙK˜ÛÛ[OÜ‚ˆÙ]‚ˆ
-_BˆÙ]‚ˆÛ[İ[Û‹™]‚ˆ
-NÂŸB‚™[˜İ[Ûˆ\ĞÛÛ™\œØ][Û•Ú]Y\ÜØYÙ\Ê˜[YNˆ[šÛ›İÛŠNˆ˜[YH\ÈÛÛ™\œØ][Û•Ú]Y\ÜØYÙ\ÈÂˆYˆ
-]˜[YH\[Ùˆ˜[YHOOH›Øš™XİˆJ˜ÛÛ\[š[Ûˆˆ[ˆ˜[YJHJ›Y\ÜØYÙ\Èˆ[ˆ˜[YJJH™]\›ˆ˜[ÙNÂˆ™]\›ˆ›ÛÛX[Š˜[YK˜ÛÛ\[š[Ûˆ	‰ˆ\[Ùˆ˜[YK˜ÛÛ\[š[ÛˆOOH›Øš™Xİˆ	‰ˆ\œ˜^Kš\Ğ\œ˜^J˜[YK›Y\ÜØYÙ\ÊJNÂŸB‚™[˜İ[ÛˆY\ÜØYÙU[Y\İ[\
-ÈÜ™X]Y]NˆÈÜ™X]Y]ˆİš[™ÈJHÂˆ™]\›ˆ
-ˆ]ˆÛ\ÜÓ˜[YOH™›^\İYKXÙ[\ˆ‚ˆÜ[ˆÛ\ÜÓ˜[YOH^VÌLH^[]]YY›Ü™YÜ›İ[™ÍŒLˆKLH›İ[™YY[‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆˆ_O‚ˆÙ›Ü›X]
-™]È]JÜ™X]Y]
-K“SSH0­È›[HHŠ_BˆÜÜ[‚ˆÙ]‚ˆ
-NÂŸB‚™^ÜY˜][[˜İ[ÛˆÛÛ™\œØ][Û‘]Z[
-ÈÛÛ\[š[Û’YNˆÛÛ™\œØ][Û‘]Z[›ÜÊHÂˆÛÛœİÈHH\ÙU˜[œÛ][ÛŠ
-NÂˆÛÛœİÈ\XÈHH\ÙU[YÜ˜[J
-NÂˆÛÛœİË˜]šYØ]WHH\ÙSØØ][ÛŠ
-NÂˆÛÛœİY\ÜØYÙ\Ñ[™™YˆH\ÙT™YS]‘[[Y[Š[
-NÂˆÛÛœİXÈH\ÙT]Y\PÛY[
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      className={`flex items-end gap-2 ${isUser ? "flex-row-reverse" : "flex-row"}`}
+    >
+      {!isUser && (
+        <img src={avatarUrl} alt="companion"
+          className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border"
+          style={{ borderColor: "#303033" }} />
+      )}
+      <div
+        className={`max-w-[75%] rounded-2xl overflow-hidden ${isUser ? "rounded-br-sm" : "rounded-bl-sm"}`}
+        style={isUser
+          ? { background: "#e4e4e6", color: "#111" }
+          : { background: "#242426", color: "#e4e4e6", border: "0" }}
+      >
+        {isImage && message.mediaUrl ? (
+          <div className="relative">
+            <img src={message.mediaUrl} alt="companion image" className="w-full max-w-[220px] object-cover rounded-2xl"
+              style={isUser ? {} : { borderRadius: "1rem 1rem 1rem 0.25rem" }} />
+            <div className="absolute bottom-1.5 right-2 flex items-center gap-1 rounded-full px-1.5 py-0.5" style={{ background: "#242426" }}>
+              <ImageIcon className="w-2.5 h-2.5" style={{ color: "#c9c9cd" }} />
+            </div>
+          </div>
+        ) : (
+          <div className="px-3 py-2">
+            <p className={`text-sm leading-relaxed ${isUser ? "text-white" : "text-foreground"}`}>{message.content}</p>
+          </div>
+        )}
+      </div>
+    </motion.div>
+  );
+}
 
-NÂ‚ˆËÈ]™HY™š[š]H	ˆZ[\İÛ™Hİ]BˆÛÛœİÛ]™PY™š[š]KÙ]]™PY™š[š]WHH\ÙTİ]O[X™\ˆ[Š[
-NÂˆÛÛœİÜ[™[™ÓZ[\İÛ™\ËÙ][™[™ÓZ[\İÛ™\×HH\ÙTİ]O[X™\–×OŠ×JNÂˆÛÛœİØÙ[Xœ˜][™ÓZ[\İÛ™KÙ]Ù[Xœ˜][™ÓZ[\İÛ™WHH\ÙTİ]O[X™\ˆ[Š[
-NÂˆÛÛœİÛZ[\İÛ™T™]Ø\™Ü™Y]ËÙ]Z[\İÛ™T™]Ø\™Ü™Y]×HH\ÙTİ]J
-NÂˆÛÛœİÛ[ÛÙ›Ø\™Ü[‹Ù][ÛÙ›Ø\™Ü[—HH\ÙTİ]J˜[ÙJNÂ‚ˆÛÛœİÈ]Nˆ™]ÚYÛÛ™\œØ][Û‹\ÓØY[™ÈHH\ÙQÙ]ÛÛ™\œØ][ÛŠÛÛ\[š[Û’YÂˆ]Y\NˆÈ]Y\RÙ^NˆÙ]Ù]ÛÛ™\œØ][Û”]Y\RÙ^JÛÛ\[š[Û’Y
-HKˆJNÂˆÛÛœİ\Ó]™PÛÛ™\œØ][ÛˆH\ĞÛÛ™\œØ][Û•Ú]Y\ÜØYÙ\Ê™]ÚYÛÛ™\œØ][ÛŠNÂˆÛÛœİÛÛ™\œØ][ÛˆH\Ó]™PÛÛ™\œØ][ÛˆÈ™]ÚYÛÛ™\œØ][ÛˆˆÛÛ™\œØ][Û‘›Ü”™]šY]ÊÛÛ\[š[Û’Y
-NÂˆÛÛœİ\Ô™]šY]ĞÛÛ™\œØ][ÛˆHZ\Ó]™PÛÛ™\œØ][Ûˆ	‰ˆ›ÛÛX[ŠÛÛ™\œØ][ÛŠNÂ‚ˆÛÛœİY™š[š]HH]™PY™š[š]HÏÈÛÛ™\œØ][ÛË˜Y™š[š]HÏÈÂ‚ˆËÈØÜ›ÛÈ›İÛHÚ[ˆY\ÜØYÙ\ÈØYˆ\ÙQY™™Xİ
+function isConversationWithMessages(value: unknown): value is ConversationWithMessages {
+  if (!value || typeof value !== "object" || !("companion" in value) || !("messages" in value)) return false;
+  return Boolean(value.companion && typeof value.companion === "object" && Array.isArray(value.messages));
+}
 
+function MessageTimestamp({ createdAt }: { createdAt: string }) {
+  return (
+    <div className="flex justify-center">
+      <span className="text-[10px] text-muted-foreground/60 px-2 py-0.5 rounded-full"
+        style={{ background: "#242426" }}>
+        {format(new Date(createdAt), "MMM d Â· h:mm a")}
+      </span>
+    </div>
+  );
+}
 
-HOˆÂˆYˆ
-ÛÛ™\œØ][ÛË›Y\ÜØYÙ\ÏË›[™İ
-HÂˆY\ÜØYÙ\Ñ[™™Y‹˜İ\œ™[ËœØÜ›Û[ÕšY]ÊÈ™Z]š[Üˆš[œİ[ˆJNÂˆBˆKØÛÛ™\œØ][ÛË›Y\ÜØYÙ\ÏË›[™İJNÂ‚ˆËÈ›ØÙ\ÜÈ[™[™ÈZ[\İÛ™H]Y]YH
-Û™H]H[YJBˆ\ÙQY™™Xİ
+export default function ConversationDetail({ companionId }: ConversationDetailProps) {
+  const { t } = useTranslation();
+  const { haptic } = useTelegram();
+  const [, navigate] = useLocation();
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const qc = useQueryClient();
 
+  // Live affinity & milestone state
+  const [liveAffinity, setLiveAffinity] = useState<number | null>(null);
+  const [pendingMilestones, setPendingMilestones] = useState<number[]>([]);
+  const [celebratingMilestone, setCelebratingMilestone] = useState<number | null>(null);
+  const [milestoneRewardCredits, setMilestoneRewardCredits] = useState(0);
+  const [moodBoardOpen, setMoodBoardOpen] = useState(false);
 
-HOˆÂˆYˆ
-[™[™ÓZ[\İÛ™\Ë›[™İˆ	‰ˆÙ[Xœ˜][™ÓZ[\İÛ™HOOH[
-HÂˆÛÛœİÛ™^‹‹œ™\İHH[™[™ÓZ[\İÛ™\ÎÂˆÙ]Ù[Xœ˜][™ÓZ[\İÛ™J™^
-NÂˆÙ][™[™ÓZ[\İÛ™\Ê™\İ
-NÂˆBˆKÜ[™[™ÓZ[\İÛ™\ËÙ[Xœ˜][™ÓZ[\İÛ™WJNÂ‚ˆÛÛœİ[™QÚYÙ[H
-™\İ[ˆÚY™\İ[
-HOˆÂˆÙ]]™PY™š[š]J™\İ[›™]ĞY™š[š]JNÂˆXËš[˜[Y]T]Y\šY\ÊÈ]Y\RÙ^NˆÙ]Ù]ÛÛ™\œØ][Û”]Y\RÙ^JÛÛ\[š[Û’Y
-HJNÂˆXËš[˜[Y]T]Y\šY\ÊÈ]Y\RÙ^NˆÙ]Ù]YT]Y\RÙ^J
-HJNÂ‚ˆYˆ
-™\İ[›™]ÛT™XXÚYZ[\İÛ™\Ë›[™İˆ
-HÂˆÙ]Z[\İÛ™T™]Ø\™Ü™Y]Ê™\İ[›Z[\İÛ™T™]Ø\™Ü™Y]ÊNÂˆÙ][™[™ÓZ[\İÛ™\Ê
-™]ŠHOˆË‹‹œ™]‹‹‹œ™\İ[›™]ÛT™XXÚYZ[\İÛ™\×JNÂˆBˆËÈØÜ›ÛÈ›İÛHY\ˆÛÛ\[š[Ûˆ™XXİ[ÛˆØYÂˆÙ][Y[İ]
+  const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
+    query: { queryKey: getGetConversationQueryKey(companionId) },
+  });
+  const hasLiveConversation = isConversationWithMessages(fetchedConversation);
+  const conversation = hasLiveConversation ? fetchedConversation : conversationForPreview(companionId);
+  const isPreviewConversation = !hasLiveConversation && Boolean(conversation);
 
+  const affinity = liveAffinity ?? conversation?.affinity ?? 0;
 
-HOˆY\ÜØYÙ\Ñ[™™Y‹˜İ\œ™[ËœØÜ›Û[ÕšY]ÊÈ™Z]š[ÜˆœÛ[ÛİˆJK
-NÂˆNÂ‚ˆÛÛœİ[™SZ[\İÛ™PÛÜÙHH
+  // Scroll to bottom when messages load
+  useEffect(() => {
+    if (conversation?.messages?.length) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "instant" });
+    }
+  }, [conversation?.messages?.length]);
 
-HOˆÂˆ\XÊšX]HŠNÂˆÙ]Ù[Xœ˜][™ÓZ[\İÛ™J[
-NÂˆNÂ‚ˆÛÛœİ[™P˜XÚÈH
+  // Process pending milestone queue (one at a time)
+  useEffect(() => {
+    if (pendingMilestones.length > 0 && celebratingMilestone === null) {
+      const [next, ...rest] = pendingMilestones;
+      setCelebratingMilestone(next);
+      setPendingMilestones(rest);
+    }
+  }, [pendingMilestones, celebratingMilestone]);
 
-HOˆÈ\XÊ›YÚŠNÈ˜]šYØ]J‹ØÛÛ™\œØ][ÛœÈŠNÈNÂˆÛÛœİ[™PÛÛ[YR[›İH
+  const handleGiftSent = (result: GiftResult) => {
+    setLiveAffinity(result.newAffinity);
+    qc.invalidateQueries({ queryKey: getGetConversationQueryKey(companionId) });
+    qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
 
-HOˆÂˆ\XÊ›YY][HŠNÂˆÛÛœİ›İ\Ù\›˜[YHH[\Ü›Y]K™[‹•’UWĞ“ÕÕTÑT“SQH\Èİš[™È[™Yš[™YÂˆÛÛœİY\[šÈH›İ\Ù\›˜[YHÈÎ‹Ëİ›YKÉØ›İ\Ù\›˜[Y_OÜİ\XÛÛ\[š[Û—ÉØÛÛ\[š[Û’YXˆ[™Yš[™YÂˆYˆ
-Y\[šÊHÂˆÛÛœİÜ[•[YÜ˜[S[šÈH
-Ú[™İÈ\È[JK•[YÜ˜[OË•ÙX\Ë›Ü[•[YÜ˜[S[šÈ\È
+    if (result.newlyReachedMilestones.length > 0) {
+      setMilestoneRewardCredits(result.milestoneRewardCredits);
+      setPendingMilestones((prev) => [...prev, ...result.newlyReachedMilestones]);
+    }
+    // Scroll to bottom after companion reaction loads
+    setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 800);
+  };
 
-\›ˆİš[™ÊHOˆ›ÚY
-H[™Yš[™YÂˆYˆ
-Ü[•[YÜ˜[S[šÊHÜ[•[YÜ˜[S[šÊY\[šÊNÂˆ[ÙHÚ[™İË›Ü[ŠY\[šË—Ø›[šÈŠNÂˆ™]\›ÂˆBˆ
-Ú[™İÈ\È[JK•[YÜ˜[OË•ÙX\Ë˜ÛÜÙOËŠ
-HÏÈ˜]šYØ]J‹ØÛÛ™\œØ][ÛœÈŠNÂˆNÂ‚ˆÛÛœİY\ÜØYÙ\ÈHÛÛ™\œØ][ÛË›Y\ÜØYÙ\ÈÏÈ×NÂˆÛÛœİÚİ[ÚİÕ[Y\İ[\H
-Nˆ[X™\ŠHO‚ˆHOOH™]È]JY\ÜØYÙ\ÖÚWK˜Ü™X]Y]
-K™Ù][YJ
-HH™]È]JY\ÜØYÙ\ÖÚHHWK˜Ü™X]Y]
-K™Ù][YJ
-HˆL
-ˆŒ
-ˆLÂ‚ˆËÈ\Ù\ˆÜ™Y]Èœ›ÛHÛÛ™\œØ][Ûˆ]H\Û‰İ]˜Z[X›H\™K\ÙHH˜[˜XÚÂˆËÈÙIÛ™KY™]ÚšXHHYH]Y\HÙ^HÙH[™XYH]™BˆÛÛœİİ\Ù\Ü™Y]ËÙ]\Ù\Ü™Y]×HH\ÙTİ]JNJNÂˆ\ÙQY™™Xİ
+  const handleMilestoneClose = () => {
+    haptic("heavy");
+    setCelebratingMilestone(null);
+  };
 
+  const handleBack = () => { haptic("light"); navigate("/conversations"); };
+  const handleContinueInBot = () => {
+    haptic("medium");
+    const botUsername = import.meta.env.VITE_BOT_USERNAME as string | undefined;
+    const deepLink = botUsername ? `https://t.me/${botUsername}?start=companion_${companionId}` : undefined;
+    if (deepLink) {
+      const openTelegramLink = (window as any).Telegram?.WebApp?.openTelegramLink as ((url: string) => void) | undefined;
+      if (openTelegramLink) openTelegramLink(deepLink);
+      else window.open(deepLink, "_blank");
+      return;
+    }
+    (window as any).Telegram?.WebApp?.close?.() ?? navigate("/conversations");
+  };
 
-HOˆÂˆ™]Ú
-	Ú[\Ü›Y]K™[‹TÑWÕT“X\Kİ\Ù\œËÛYX
-Bˆ[Š
-ŠHOˆ‹šœÛÛŠ
-JBˆ[Š
-JHOˆÙ]\Ù\Ü™Y]ÊK˜Ü™Y]ÈÏÈ
-JBˆ˜Ø]Ú
+  const messages = conversation?.messages ?? [];
+  const shouldShowTimestamp = (i: number) =>
+    i === 0 || new Date(messages[i].createdAt).getTime() - new Date(messages[i - 1].createdAt).getTime() > 10 * 60 * 1000;
 
+  // User credits from conversation data isn't available here, use a fallback
+  // We'll re-fetch via the Me query key we already have
+  const [userCredits, setUserCredits] = useState(99);
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}api/users/me`)
+      .then((r) => r.json())
+      .then((u) => setUserCredits(u.credits ?? 0))
+      .catch(() => {});
+  }, []);
 
-HOˆßJNÂˆK×JNÂ‚ˆ™]\›ˆ
-ˆ\^[İ]‚ˆ]ˆÛ\ÜÓ˜[YOH˜ÛÛ™\œØ][Û‹\YÙHZ[‹ZVÌLšH›^›^XÛÛX^]Ë[Y^X]]È™[]]™Hİ™\™›İËZY[ˆ‚ˆËÊˆZ[\İÛ™HÙ[Xœ˜][Ûˆİ™\›^H
-‹ßBˆØÙ[Xœ˜][™ÓZ[\İÛ™HOOH[	‰ˆÛÛ™\œØ][Ûˆ	‰ˆ
-ˆZ[\İÛ™PÙ[Xœ˜][Û‚ˆZ[\İÛ™O^ØÙ[Xœ˜][™ÓZ[\İÛ™_BˆÛÛ\[š[Û“˜[YO^ØÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹›˜[Y_BˆÛÛ\[š[Û]˜]\^ØÛÛ\[š[Û”Ü˜Z]\›
-ÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹šYÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹˜]˜]\•\›
-_Bˆ™]Ø\™Ü™Y]Ï^ÛZ[\İÛ™T™]Ø\™Ü™Y]ßBˆÛÛÜÙO^Ú[™SZ[\İÛ™PÛÜÙ_BˆÏ‚ˆ
-_B‚ˆËÊˆÛÛ\[š[Ûˆ[ÛÙ›Ø\™8 %™[Ü[™Yœ›ÛHHÚ]]˜]\ˆ
-‹ßBˆ[š[X]T™\Ù[˜ÙO‚ˆÛ[ÛÙ›Ø\™Ü[ˆ	‰ˆÛÛ™\œØ][Ûˆ	‰ˆ
-ˆ[İ[Û‹™]‚ˆÛ\ÜÓ˜[YOH™š^Y[œÙ]L‹VÌLH›^][\ËXÙ[\ˆ\İYKXÙ[\ˆ™ËX›XÚËÎMH‚ˆ›ÛOHœ™\Ù[][Ûˆ‚ˆÛÛXÚÏ^Ê
-HOˆÙ][ÛÙ›Ø\™Ü[Š˜[ÙJ_Bˆ[š]X[^ŞÈÜXÚ]Nˆ_H[š[X]O^ŞÈÜXÚ]NˆH_H^]^ŞÈÜXÚ]Nˆ_Bˆ‚ˆ[İ[Û‹™]‚ˆÛ\ÜÓ˜[YOHœ™[]]™HËY[X^]Ë\ÛH\ÜXİVËÌ—HX^ZVÎ™šHİ™\™›İËZY[ˆ›İ[™YL‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™Hˆ_Bˆ›ÛOH™X[ÙÈˆ\šXK[[Ù[HYHˆ\šXK[X™[^Ø	ØÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹›˜[Y_H[ÛÙ›Ø\™BˆÛÛXÚÏ^Ê]™[
-HOˆ]™[œİÜ›ÜYØ][ÛŠ
-_Bˆ[š]X[^ŞÈÜXÚ]Nˆ_H[š[X]O^ŞÈÜXÚ]NˆH_H^]^ŞÈÜXÚ]Nˆ_Bˆ˜[œÚ][Û^ŞÈ\NˆœÜš[™È‹İY™›™\ÜÎˆÌ[\[™Îˆ_Bˆ‚ˆ[YÈÜ˜Ï^ØÛÛ\[š[Û”Ü˜Z]\›
-ÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹šYÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹˜]˜]\•\›
-_H[Hˆˆ\šXKZY[HYH‚ˆÛ\ÜÓ˜[YOH˜XœÛÛ]H[œÙ]LY[ËY[Øš™XİXÛİ™\ˆØš™XİVØÙ[\—ÌIWHˆÏ‚ˆ]ˆÛ\ÜÓ˜[YOH˜XœÛÛ]H[œÙ]Lˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆœ™Ø˜JŠHˆ_HÏ‚ˆÛÛ\[š[Û“[ÛÙ›Ø\™Y^ØÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹šYH˜[YO^ØÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹›˜[Y_H\œÛÛ˜[]OHˆˆÏ‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÙ][ÛÙ›Ø\™Ü[Š˜[ÙJ_H\šXK[X™[HÛÜÙH[ÛÙ›Ø\™‚ˆÛ\ÜÓ˜[YOH˜XœÛÛ]HšYÚLÈÜLÈ‹LLÜšYLLËLLXÙKZ][\ËXÙ[\ˆ›İ[™YY[™ËVÈÌÍLÍLÍ×H^VÈÙMMM—H›Ü™\‹L‚ˆÛ\ÜÓ˜[YOHšMËMˆÏ‚ˆØ]Û‚ˆ]ˆÛ\ÜÓ˜[YOH˜XœÛÛ]H›İÛKMYMšYÚM‹LLÚ[\‹Y]™[Ë[›Û™H‚ˆÛ\ÜÓ˜[YOH™›Û\Ù\šYˆ^L›Û\Ù[ZX›Û^]Ú]HØÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹›˜[Y_OÜ‚ˆÛ\ÜÓ˜[YOH›]LH^^È^]Ú]KÍÍHHÛÜÙ\ˆÛÚÈ]Z\ˆÛÜ›Ü‚ˆÙ]‚ˆÛ[İ[Û‹™]‚ˆÛ[İ[Û‹™]‚ˆ
-_BˆĞ[š[X]T™\Ù[˜ÙO‚‚ˆËÊˆXY\ˆ
-‹ßBˆXY\ˆÛ\ÜÓ˜[YOHœİXÚŞHÜL‹M›^][\ËXÙ[\ˆØ\LÈMKLÈ›Ü™\‹Xˆ‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌ‹˜XÚÙ›Üš[\ˆ››Û™H‹ÙXšÚ]˜XÚÙ›Üš[\ˆ››Û™H‹›Ü™\›İÛPÛÛÜˆˆÌÌÌÌÈˆ_O‚ˆ]ÛˆÛÛXÚÏ^Ú[™P˜XÚßHÛ\ÜÓ˜[YOHËNN›İ[™Y^›^][\ËXÙ[\ˆ\İYKXÙ[\ˆİ™\˜™Ë]Ú]KÌL˜[œÚ][Û‹XÛÛÜœÈ‚ˆ\œ›İÓYÛ\ÜÓ˜[YOHËMM^Y›Ü™YÜ›İ[™ˆÏ‚ˆØ]Û‚‚ˆÚ\ÓØY[™ÈÈ
-ˆ‚ˆÚÙ[]ÛˆÛ\ÜÓ˜[YOHËNHNH›İ[™YY[™Ë]Ú]KÍHˆÏ‚ˆ]ˆÛ\ÜÓ˜[YOH™›^LHÜXÙK^KLKHÚÙ[]ÛˆÛ\ÜÓ˜[YOHšLËHËL™Ë]Ú]KÍHˆÏÚÙ[]ÛˆÛ\ÜÓ˜[YOHšLÈËLMˆ™Ë]Ú]KÍHˆÏÙ]‚ˆÏ‚ˆ
-Hˆ
-ˆ‚ˆ]Ûˆ\OH˜]ÛˆˆÛ\ÜÓ˜[YOHœ™[]]™H›İ[™YY[›Øİ\Ë]š\ÚX›N›İ][™H›Øİ\Ë]š\ÚX›N›İ][™KLˆ›Øİ\Ë]š\ÚX›N›İ][™K[Ù™œÙ]Lˆ›Øİ\Ë]š\ÚX›N›İ][™KVÈØMMNH‚ˆÛÛXÚÏ^Ê
-HOˆÈ\XÊ›YÚŠNÈÙ][ÛÙ›Ø\™Ü[ŠYJNÈ_H\šXK[X™[^ØÜ[ˆ	ØÛÛ™\œØ][ÛË˜ÛÛ\[š[Û‹›˜[Y_H[ÛÙ›Ø\™O‚ˆ[YÈÜ˜Ï^ØÛÛ™\œØ][ÛˆÈÛÛ\[š[Û”Ü˜Z]\›
-ÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹šYÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹˜]˜]\•\›
-HˆˆŸH[Hˆ‚ˆÛ\ÜÓ˜[YOHËNHNH›İ[™YY[Øš™XİXÛİ™\ˆ›Ü™\ˆˆİ[O^ŞÈ›Ü™\ÛÛÜˆˆÌÌÌÌÈˆ_HÏ‚ˆØ]Û‚ˆ]ˆÛ\ÜÓ˜[YOH™›^LHZ[‹]ËL‚ˆˆÛ\ÜÓ˜[YOH™›Û\Ø[œÈ›Û\Ù[ZX›Û^\ÛH^Y›Ü™YÜ›İ[™[˜Ø]HØÛÛ™\œØ][ÛË˜ÛÛ\[š[Û‹›˜[Y_OÚ‚ˆ]ˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\Lˆ]LH‚ˆÜ[ˆÛ\ÜÓ˜[YOH^^È^VÈØMMNHYÙHÜÜ[‚ˆ]ˆÛ\ÜÓ˜[YOHšLHËLM›İ[™YY[İ™\™›İËZY[ˆˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌÌÌÌÈˆ_O‚ˆ[İ[Û‹™]ˆÛ\ÜÓ˜[YOHšY[ËY[›İ[™YY[ˆ[š]X[^Ù˜[Ù_H[š[X]O^ŞÈØØ[VˆX]›Z[ŠY™š[š]KL
-HÈL_H˜[œÚ][Û^ŞÈ\˜][ÛˆŒX\ÙNˆÌŒŒ‹KŒÍ‹WH_Hİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆØMMN‹˜[œÙ›Ü›SÜšYÚ[ˆ›YÙ[\ˆˆ_HÏ‚ˆÙ]‚ˆÜ[ˆÛ\ÜÓ˜[YOH^^È›Û[YY][H^VÈØMMNHİ
-˜ÛÛ™\œØ][ÛœË˜Y™š[š]WÛX™[Š_HØY™š[š]_OÜÜ[‚ˆÙ]‚ˆÙ]‚ˆÏ‚ˆ
-_B‚ˆÚXY\‚‚ˆÚ\Ô™]šY]ĞÛÛ™\œØ][Ûˆ	‰ˆÛ\ÜÓ˜[YOH›^M]Lˆ›İ[™Y^›Ü™\ˆ›Ü™\‹]Ú]KÌL™Ë]Ú]KÖÌŒHLÈKLˆ^XÙ[\ˆ^VÌL\HXY[™Ë\™[^Y^[]]YY›Ü™YÜ›İ[™”™]šY]Îˆ™\Y\È\™H\ØX›YÜŸB‚ˆËÊˆY\ÜØYÙ\È
-‹ßBˆXZ[ˆÛ\ÜÓ˜[YOH™›^LHİ™\™›İË^KX]]ÈMKM‹LÍˆÜXÙK^KLˆ‚ˆÚ\ÓØY[™ÈÈ
-ˆ]ˆÛ\ÜÓ˜[YOHœÜXÙK^KMM‚ˆĞ\œ˜^JŠK™š[
-
-K›X\
+  return (
+    <AppLayout>
+    <div className="conversation-page min-h-[100dvh] flex flex-col max-w-md mx-auto relative overflow-hidden">
+      {/* Milestone celebration overlay */}
+      {celebratingMilestone !== null && conversation && (
+        <MilestoneCelebration
+          milestone={celebratingMilestone}
+          companionName={conversation.companion.name}
+          companionAvatar={companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl)}
+          rewardCredits={milestoneRewardCredits}
+          onClose={handleMilestoneClose}
+        />
+      )}
 
-ËJHOˆ
-ˆ]ˆÙ^O^Ú_HÛ\ÜÓ˜[YO^Ø›^][\ËY[™Ø\Lˆ	ÚH	HˆOOHÈ™›^\›İÈˆˆ™›^\›İË\™]™\œÙHŸXO‚ˆÚH	HˆOOH	‰ˆÚÙ[]ÛˆÛ\ÜÓ˜[YOHËMÈMÈ›İ[™YY[™Ë]Ú]KÍH›^\Úš[šËLˆÏŸBˆÚÙ[]ÛˆÛ\ÜÓ˜[YOHšLL›İ[™YL™Ë]Ú]KÍHˆİ[O^ŞÈÚYˆ	Í
-ÈX]œ˜[™ÛJ
-H
-ˆÍ_IX_HÏ‚ˆÙ]‚ˆ
-J_BˆÙ]‚ˆ
-HˆY\ÜØYÙ\Ë›[™İOOHÈ
-ˆ]ˆÛ\ÜÓ˜[YOH™›^›^XÛÛ][\ËXÙ[\ˆ\İYKXÙ[\ˆMØ\LÈ^[]]YY›Ü™YÜ›İ[™‚ˆY\ÜØYÙTÜ]X\™HÛ\ÜÓ˜[YOHËLLLLÜXÚ]KLÌˆÏ‚ˆÛ\ÜÓ˜[YOH^\ÛHİ
-˜ÛÛ™\œØ][ÛœË››×ØÛÛ™\œØ][ÛœÈŠ_OÜ‚ˆÙ]‚ˆ
-Hˆ
-ˆ[š[X]T™\Ù[˜ÙH[š]X[^Ù˜[Ù_O‚ˆÛY\ÜØYÙ\Ë›X\
+      {/* Companion moodboard â€” reopened from the chat avatar */}
+      <AnimatePresence>
+        {moodBoardOpen && conversation && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-5"
+            role="presentation"
+            onClick={() => setMoodBoardOpen(false)}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="relative w-full max-w-sm aspect-[.72] max-h-[82dvh] overflow-hidden rounded-2xl"
+              style={{ background: "#242426", border: "0", boxShadow: "none" }}
+              role="dialog" aria-modal="true" aria-label={`${conversation.companion.name} moodboard`}
+              onClick={(event) => event.stopPropagation()}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 28 }}
+            >
+              <img src={companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl)} alt="" aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover object-[center_25%]" />
+              <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.42)" }} />
+              <CompanionMoodBoard id={conversation.companion.id} name={conversation.companion.name} personality="" />
+              <button type="button" onClick={() => setMoodBoardOpen(false)} aria-label="Close moodboard"
+                className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#353537] text-[#e4e4e6] border-0">
+                <X className="h-4 w-4" />
+              </button>
+              <div className="absolute bottom-4 left-4 right-4 z-10 pointer-events-none">
+                <p className="font-serif text-2xl font-semibold text-white">{conversation.companion.name}</p>
+                <p className="mt-1 text-xs text-white/75">A closer look at their world</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-\ÙËJHOˆ
-ˆ]ˆÙ^O^Û\ÙËšYO‚ˆÜÚİ[ÚİÕ[Y\İ[\
-JH	‰ˆ
-ˆ]ˆÛ\ÜÓ˜[YOHœKLˆY\ÜØYÙU[Y\İ[\Ü™X]Y]^Û\ÙË˜Ü™X]Y]HÏÙ]‚ˆ
-_BˆÚ]X˜›HY\ÜØYÙO^Û\ÙßH]˜]\•\›^ØÛÛ™\œØ][ÛˆÈÛÛ\[š[Û”Ü˜Z]\›
-ÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹šYÛÛ™\œØ][Û‹˜ÛÛ\[š[Û‹˜]˜]\•\›
-HˆˆŸHÏ‚ˆÙ]‚ˆ
-J_BˆĞ[š[X]T™\Ù[˜ÙO‚ˆ
-_Bˆ]ˆ™Y^ÛY\ÜØYÙ\Ñ[™™YŸHÏ‚ˆÛXZ[‚‚ˆËÊˆ›Ûİ\ˆ8 %ÚYÈ
-ÈÛÛ[YH
-‹ßBˆ]ˆÛ\ÜÓ˜[YOH™š^Y›İÛKLYLšYÚLX^]Ë[Y^X]]ÈMLÈ‹MHÜXÙK^KLÈ‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌ‹›Ü™\•ÜˆŒ\ÛÛYÌÌÌÌÈˆ_O‚‚ˆËÊˆÚY[™[
-‹ßBˆÈZ\ÓØY[™È	‰ˆÛÛ™\œØ][Ûˆ	‰ˆZ\Ô™]šY]ĞÛÛ™\œØ][Ûˆ	‰ˆ
-ˆÚY[™[ˆÛÛ\[š[Û’Y^ØÛÛ\[š[Û’YBˆ\Ù\Ü™Y]Ï^İ\Ù\Ü™Y]ßBˆÛ‘ÚYÙ[^Ú[™QÚYÙ[BˆÏ‚ˆ
-_B‚ˆËÊˆ\›İ
-ÈÛÛ[YH]ÛœÈ
-‹ßBˆ]ˆÛ\ÜÓ˜[YOH™›^Ø\Lˆ‚ˆ]Û‚ˆÛÛXÚÏ^Ê
-HOˆÈ\XÊ›YY][HŠNÈ˜]šYØ]Jİ\›İÉØÛÛ\[š[Û’YX
-NÈ_BˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\LKHLÈLLH›İ[™YL›Û\Ù[ZX›Û^\ÛHÚš[šËL‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÌˆ‹›Ü™\ˆŒ‹ÛÛÜˆˆØÎXÎXÙ‹›ŞÚYİÎˆ››Û™Hˆ_Bˆ‚ˆ[XYÙRXÛÛˆÛ\ÜÓ˜[YOHËLËHLËHˆÏ‚ˆ\›İˆØ]Û‚ˆ]Û‚ˆÛÛXÚÏ^Ú[™PÛÛ[YR[›İBˆÛ\ÜÓ˜[YOH›[Üœ\™\ÜÈ›^LHLLH›İ[™YL›Û\Ù[ZX›Û^\ÛHØ\Lˆ‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÙMMMˆ‹ÛÛÜˆˆÌLLH‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™Hˆ_Bˆ‚ˆ^\›˜[[šÈÛ\ÜÓ˜[YOHËMMˆÏ‚ˆÛÛ[YH[ˆ[YÜ˜[BˆĞ]Û‚ˆÙ]‚‚ˆÛY\ÜØYÙ\Ë›[™İˆ	‰ˆ
-ˆÛ\ÜÓ˜[YOH^VÌLH^[]]YY›Ü™YÜ›İ[™Í^XÙ[\ˆ[]LH‚ˆÛY\ÜØYÙ\Ë›[™İHY\ÜØYÙ\È0­ÈÚİÚ[™È\İLˆÜ‚ˆ
-_BˆÙ]‚ˆÙ]‚ˆĞ\^[İ]‚ˆ
-NÂŸB
+      {/* Header */}
+      <header className="sticky top-0 z-40 flex items-center gap-3 px-4 py-3 border-b"
+        style={{ background: "#000", backdropFilter: "none", WebkitBackdropFilter: "none", borderBottomColor: "#303033" }}>
+        <button onClick={handleBack} className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-white/10 transition-colors">
+          <ArrowLeft className="w-4 h-4 text-foreground" />
+        </button>
+
+        {isLoading ? (
+          <>
+            <Skeleton className="w-9 h-9 rounded-full bg-white/5" />
+            <div className="flex-1 space-y-1.5"><Skeleton className="h-3.5 w-24 bg-white/5" /><Skeleton className="h-3 w-16 bg-white/5" /></div>
+          </>
+        ) : (
+          <>
+            <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4a4a8]"
+              onClick={() => { haptic("light"); setMoodBoardOpen(true); }} aria-label={`Open ${conversation?.companion.name} moodboard`}>
+              <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt=""
+                className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033" }} />
+            </button>
+            <div className="flex-1 min-w-0">
+              <h2 className="font-sans font-semibold text-sm text-foreground truncate">{conversation?.companion.name}</h2>
+              <div className="flex items-center gap-2 mt-0.5">
+                <span className="text-xs text-[#a4a4a8]">Age 40</span>
+                <div className="h-1 w-14 rounded-full overflow-hidden" style={{ background: "#303033" }}>
+                  <motion.div className="h-full w-full rounded-full" initial={false} animate={{ scaleX: Math.min(affinity, 100) / 100 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} style={{ background: "#a4a4a8", transformOrigin: "left center" }} />
+                </div>
+                <span className="text-xs font-medium text-[#a4a4a8]">{t("conversations.affinity_label")} {affinity}</span>
+              </div>
+            </div>
+          </>
+        )}
+
+      </header>
+
+      {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Preview: replies are disabled.</p>}
+
+      {/* Messages */}
+      <main className="flex-1 overflow-y-auto px-4 py-4 pb-36 space-y-2">
+        {isLoading ? (
+          <div className="space-y-4 pt-4">
+            {Array(6).fill(0).map((_, i) => (
+              <div key={i} className={`flex items-end gap-2 ${i % 2 === 0 ? "flex-row" : "flex-row-reverse"}`}>
+                {i % 2 === 0 && <Skeleton className="w-7 h-7 rounded-full bg-white/5 flex-shrink-0" />}
+                <Skeleton className="h-10 rounded-2xl bg-white/5" style={{ width: `${40 + Math.random() * 35}%` }} />
+              </div>
+            ))}
+          </div>
+        ) : messages.length === 0 ? (
+          <div className="flex flex-col items-center justify-center h-40 gap-3 text-muted-foreground">
+            <MessageSquare className="w-10 h-10 opacity-30" />
+            <p className="text-sm">{t("conversations.no_conversations")}</p>
+          </div>
+        ) : (
+          <AnimatePresence initial={false}>
+            {messages.map((msg, i) => (
+              <div key={msg.id}>
+                {shouldShowTimestamp(i) && (
+                  <div className="py-2"><MessageTimestamp createdAt={msg.createdAt} /></div>
+                )}
+                <ChatBubble message={msg} avatarUrl={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} />
+              </div>
+            ))}
+          </AnimatePresence>
+        )}
+        <div ref={messagesEndRef} />
+      </main>
+
+      {/* Footer â€” gifts + continue */}
+      <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-4 pt-3 pb-5 space-y-3"
+        style={{ background: "#000", borderTop: "1px solid #303033" }}>
+
+        {/* Gift panel */}
+        {!isLoading && conversation && !isPreviewConversation && (
+          <GiftPanel
+            companionId={companionId}
+            userCredits={userCredits}
+            onGiftSent={handleGiftSent}
+          />
+        )}
+
+        {/* Tarot + Continue buttons */}
+        <div className="flex gap-2">
+          <button
+            onClick={() => { haptic("medium"); navigate(`/tarot/${companionId}`); }}
+            className="flex items-center gap-1.5 px-3 h-11 rounded-2xl font-semibold text-sm shrink-0"
+            style={{ background: "#242426", border: "0", color: "#c9c9cd", boxShadow: "none" }}
+          >
+            <ImageIcon className="w-3.5 h-3.5" />
+            Tarot
+          </button>
+          <Button
+            onClick={handleContinueInBot}
+            className="morph-press flex-1 h-11 rounded-2xl font-semibold text-sm gap-2"
+            style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none" }}
+          >
+            <ExternalLink className="w-4 h-4" />
+            Continue in Telegram
+          </Button>
+        </div>
+
+        {messages.length > 0 && (
+          <p className="text-[10px] text-muted-foreground/40 text-center -mt-1">
+            {messages.length} messages Â· showing last 50
+          </p>
+        )}
+      </div>
+    </div>
+    </AppLayout>
+  );
+}

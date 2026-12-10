@@ -45,159 +45,523 @@ interface PurchaseResult {
   discountPct: number;
 }
 
-// â”€â”€ Item Art â€” editorial product photography with a designed fallback â”€â”€ÕÈZ®Ëkºwµçkz»§Â+a…æş
-Ş§ûZŠWè­û¥–‹­¦ëH‚ˆ]ˆÛ\ÜÓ˜[YOH™›^\İYKX™]ÙY[ˆ^\ÛH‚ˆÜ[ˆÛ\ÜÓ˜[YOH^[]]YY›Ü™YÜ›İ[™‚ˆİ
-œÚÜ˜ÛÛ™š\›Wİ]HŠ_BˆÜÜ[‚ˆ]ˆÛ\ÜÓ˜[YOH™›^][\ËX˜\Ù[[™HØ\LKH‚ˆÚ][Kœİ\œĞÛÜİÈÜ[ˆÛ\ÜÓ˜[YOH™›ÛX›Û›^][\ËXÙ[\ˆØ\LHˆİ[O^ŞÈÛÛÜˆˆØÎXÎXÙˆ_Oİ\ˆÛ\ÜÓ˜[YOHËLËHLËHš[Xİ\œ™[ˆÏÚ][Kœİ\œĞÛÜİH[YÜ˜[Hİ\œÏÜÜ[ˆˆÚ\Ñ\ØÛİ[Y	‰ˆÜ[ˆÛ\ÜÓ˜[YOH^^È^[]]YY›Ü™YÜ›İ[™ÍL[™K]›İYÚÚ][K˜˜\ÙPÜ™Y]ĞÛÜİHÜÜÜ[ŸOÜ[ˆÛ\ÜÓ˜[YOH™›ÛX›Ûˆİ[O^ŞÈÛÛÜˆˆØÎXÎXÙˆ_OÚ][K˜Ü™Y]ĞÛÜİHÜÜÜ[ÏŸBˆÙ]‚ˆÙ]‚ˆÈZ][Kœİ\œĞÛÜİ	‰ˆ]ˆÛ\ÜÓ˜[YOH™›^\İYKX™]ÙY[ˆ^\ÛHÜ[ˆÛ\ÜÓ˜[YOH^[]]YY›Ü™YÜ›İ[™İ
-œÚÜ˜˜[[˜ÙWØY\ˆŠ_OÜÜ[Ü[ˆÛ\ÜÓ˜[YO^È™›ÛX›Ûˆ
-È
-Ø[Y™›Ü™Èˆˆˆ^\™YMŠ_OØ˜[[˜ÙPY\ŸHÜÜÜ[Ù]ŸBˆ]ˆÛ\ÜÓ˜[YOH™›^\İYKX™]ÙY[ˆ^\ÛH‚ˆÜ[ˆÛ\ÜÓ˜[YOH^[]]YY›Ü™YÜ›İ[™›Û™ØZ[ÜÜ[‚ˆÜ[ˆÛ\ÜÓ˜[YOH™›ÛX›Ûˆİ[O^ŞÈÛÛÜˆˆØÎXÎXÙˆ_O‚ˆ
-ŞÚ][K˜Y™š[š]QØZ[ŸBˆÜÜ[‚ˆÙ]‚ˆÙ]‚‚ˆÈXØ[Y™›Ü™	‰ˆZ][Kœİ\œĞÛÜİ	‰ˆÛ\ÜÓ˜[YOH^^È^\™YM^XÙ[\ˆX‹Mİ
-œÚÜ››İÙ[›İYÚŠ_OÜŸB‚ˆ]ˆÛ\ÜÓ˜[YOH™›^Ø\LÈ‚ˆ]Û‚ˆÛÛXÚÏ^ÛÛÛÜÙ_BˆÛ\ÜÓ˜[YOHœÚÜ\\˜Ú\ÙKXØ[˜Ù[›^LHLLˆ›İ[™YL›Û\Ù[ZX›Û^\ÛH˜[œÚ][Û‹XÛÛÜœÈ‚ˆ‚ˆİ
-œÚÜ˜Ø[˜Ù[Š_BˆØ]Û‚ˆ]Û‚ˆ\ØX›Y^ÈXØ[Y™›Ü™\Ô[™[™ßBˆÛÛXÚÏ^ÛÛÛÛ™š\›_BˆÛ\ÜÓ˜[YOHœÚÜ\\˜Ú\ÙKXÛÛ™š\›H›^LHLLˆ›İ[™YL›Û\Ù[ZX›Û^\ÛH^]Ú]H\ØX›Y›ÜXÚ]KML›^][\ËXÙ[\ˆ\İYKXÙ[\ˆØ\Lˆ‚ˆ‚ˆÚ\Ô[™[™ÈÈ
-ˆÜ[ˆÛ\ÜÓ˜[YOHËLˆLˆ›İ[™YY[™ËVÈØMMNHˆÏ‚ˆ
-Hˆ
-ˆ‚ˆÚ][Kœİ\œĞÛÜİÈİ\ˆÛ\ÜÓ˜[YOHËMMš[Xİ\œ™[ˆÏˆ^HÚ]İ\œÏÏˆˆÛÚ[œÈÛ\ÜÓ˜[YOHËMMˆÏİ
-œÚÜ˜ÛÛ™š\›WØ^HŠ_OÏŸBˆÏ‚ˆ
-_BˆØ]Û‚ˆÙ]‚ˆÙ]‚ˆÛ[İ[Û‹™]‚ˆÛ[İ[Û‹™]‚ˆ
-KØİ[Y[˜›ÙJNÂŸB‚‹ËÈ8¥ 8¥ XZ[ˆYÙH8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ™^ÜY˜][[˜İ[ÛˆÚÜYÙJ
-HÂˆÛÛœİÈHH\ÙU˜[œÛ][ÛŠ
-NÂˆÛÛœİÈ\XÈHH\ÙU[YÜ˜[J
-NÂˆÛÛœİË˜]šYØ]WHH\ÙSØØ][ÛŠ
-NÂˆÛÛœİXÈH\ÙT]Y\PÛY[
+// â”€â”€ Item Art â€” editorial product photography with a designed fallback â”€â”€â”€â”€â”€â”€â”€
+function ItemArt({
+  itemId,
+  compact = false,
+}: {
+  itemId: string;
+  compact?: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+  const artwork = shopArtworkUrl(itemId);
+  const showPhoto = Boolean(artwork) && !failed;
+  return (
+    <div
+      className={`shop-art-surface relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-[22px]"}`}
+      style={{ backgroundColor: "#f1dfe2" }}
+    >
+      {showPhoto ? (
+        <img
+          src={artwork!}
+          alt={itemId.replace(/_/g, " ")}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        <span className="absolute inset-0 grid place-items-center text-neutral-500" aria-hidden="true"><Package size={compact ? 22 : 30} strokeWidth={1.5} /></span>
+      )}
+    </div>
+  );
+}
 
-NÂˆÛÛœİÈØ\İHH\ÙUØ\İ
+// â”€â”€ Flash badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+function FlashBadge({ pct }: { pct: number }) {
+  return <span className="shop-flash-label">{Math.round(pct * 100)}% less</span>;
+}
 
-NÂ‚ˆÛÛœİİX‹Ù]X—HH\ÙTİ]OXŠ˜[ŠNÂˆÛÛœİÜÙ[XİYÙ]Ù[XİYHH\ÙTİ]OÚÜ][H[Š[
-NÂˆÛÛœİØÚXÚÛİ]YÙ]ÚXÚÛİ]YHH\ÙTİ]Oİš[™È[™Yš[™YŠ
-NÂˆÛÛœİØÜ™Y]ËÙ]Ü™Y]×HH\ÙTİ]J
-NÂˆÛÛœİÜİ\œÔ[™[™ËÙ]İ\œÔ[™[™×HH\ÙTİ]J˜[ÙJNÂˆÛÛœİXœÔ™YˆH\ÙT™YS]‘[[Y[Š[
-NÂ‚ˆ\ÙQY™™Xİ
+const TABS = [
+  { id: "all", label: "All pieces", icon: LayoutGrid },
+  { id: "kinky", label: "Wellness", icon: Package },
+  { id: "spicy", label: "Lingerie", icon: ShoppingBag },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
+const TAB_ACCENTS: Record<Tab, string> = { all: "#a4a4a8", spicy: "#a4a4a8", kinky: "#a4a4a8" };
 
+// â”€â”€ Item card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
+  const isDiscounted =
+    item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
 
-HOˆÂˆ™]Ú
-	Ú[\Ü›Y]K™[‹TÑWÕT“X\Kİ\Ù\œËÛYX
-Bˆ[Š
-ŠHOˆ‹šœÛÛŠ
-JBˆ[Š
-JHOˆÙ]Ü™Y]ÊK˜Ü™Y]ÈÏÈ
-JBˆ˜Ø]Ú
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      whileTap={{ opacity: 0.98 }}
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onClick();
+        }
+      }}
+      className="shop-item-card group relative rounded-xl overflow-hidden cursor-pointer"
+      style={{ background: "#242426", border: "0" }}
+    >
+      <ItemArt itemId={item.id} />
+      {isDiscounted && item.flashDiscountPct && (
+        <div className="absolute top-3 right-3 z-10">
+          <FlashBadge pct={item.flashDiscountPct} />
+        </div>
+      )}
 
+      <div className="px-3.5 pt-3 pb-3.5 flex flex-col gap-3">
+        <div className="min-w-0">
+          <p className="font-serif font-semibold text-[15px] leading-tight">
+            {item.name}
+          </p>
+          <p className="text-[10px] text-muted-foreground mt-1 leading-snug line-clamp-2">
+            {item.description}
+          </p>
+        </div>
 
-HOˆßJNÂˆK×JNÂ‚ˆÛÛœİÈ]Nˆ][\ÈH×K\ÓØY[™ÈHH\ÙT]Y\OÚÜ][V×OŠÂˆ]Y\RÙ^NˆÈœÚÜZ][\È—Kˆ]Y\Q›ˆ
+        <div className="flex items-center justify-between">
+          <div className="flex items-baseline gap-1.5">
+            {isDiscounted && (
+              <span className="text-[10px] text-muted-foreground/50 line-through">
+                {item.baseCreditsCost}
+              </span>
+            )}
+            <div className="flex items-center gap-1">
+              {item.starsCost ? <><Star className="w-3 h-3 fill-current" style={{ color: "#c9c9cd" }} /><span className="font-bold text-sm" style={{ color: "#c9c9cd" }}>{item.starsCost} Stars</span></> : <><Coins className="w-3 h-3" style={{ color: "#c9c9cd" }} /><span className="font-bold text-sm" style={{ color: "#c9c9cd" }}>{item.creditsCost} credits</span></>}
+            </div>
+          </div>
+          <span className="shop-bond-copy">+{item.affinityGain} bond</span>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
-HO‚ˆ™]Ú
-	Ú[\Ü›Y]K™[‹TÑWÕT“X\KÜÚÜÚ][\Ø
-K[Š
-ŠHOˆ‹šœÛÛŠ
-JKˆİ[U[YNˆŒÌˆJNÂ‚ˆÛÛœİ[[]]][ÛˆH\ÙS]]][ÛŠÂˆ]]][Û‘›ˆ\Ş[˜È
-][RYˆİš[™ÊHOˆÂˆÛÛœİˆH]ØZ]™]Ú
-ˆ	Ú[\Ü›Y]K™[‹TÑWÕT“X\KÜÚÜØÚXÚÛİ]Z[[ˆÂˆY]Ùˆ”ÔÕ‹ˆXY\œÎˆÈÛÛ[U\Hˆ˜\XØ][Û‹ÚœÛÛˆˆKˆ›ÙNˆ”ÓÓ‹œİš[™ÚYJÈ][RYJKˆKˆ
-NÂˆ™]\›ˆ‹›ÚÈÈ
-‹šœÛÛŠ
-H\È›ÛZ\ÙOÈÚXÚÛİ]Yˆİš[™ÈOŠHˆ[ÂˆKˆÛ”İXØÙ\ÜÎˆ
-]JHOˆÂˆYˆ
-]OË˜ÚXÚÛİ]Y
-HÙ]ÚXÚÛİ]Y
-]K˜ÚXÚÛİ]Y
-NÂˆKˆJNÂ‚ˆÛÛœİ\˜Ú\ÙS]]][ÛˆH\ÙS]]][ÛŠÂˆ]]][Û‘›ˆ\Ş[˜È
-][RYˆİš[™ÊHOˆÂˆÛÛœİˆH]ØZ]™]Ú
-	Ú[\Ü›Y]K™[‹TÑWÕT“X\KÜÚÜÜ\˜Ú\ÙXÂˆY]Ùˆ”ÔÕ‹ˆXY\œÎˆÈÛÛ[U\Hˆ˜\XØ][Û‹ÚœÛÛˆˆKˆ›ÙNˆ”ÓÓ‹œİš[™ÚYJÈ][RYÚXÚÛİ]YJKˆJNÂˆYˆ
-\‹›ÚÊH›İÈ™]È\œ›ÜŠ
-]ØZ]‹šœÛÛŠ
-JK™\œ›ÜˆÏÈ”\˜Ú\ÙH˜Z[YŠNÂˆ™]\›ˆ‹šœÛÛŠ
-H\È›ÛZ\ÙO\˜Ú\ÙT™\İ[ÂˆKˆÛ”İXØÙ\ÜÎˆ
-]JHOˆÂˆ\XÊšX]HŠNÂˆÙ]Ü™Y]Ê]K›™]ĞÜ™Y]˜[[˜ÙJNÂˆXËš[˜[Y]T]Y\šY\ÊÈ]Y\RÙ^NˆÙ]Ù]YT]Y\RÙ^J
-HJNÂˆXËš[˜[Y]T]Y\šY\ÊÈ]Y\RÙ^NˆÈš[™[ÜH—HJNÂˆXËš[˜[Y]T]Y\šY\ÊÈ]Y\RÙ^NˆÈœÚÜZ][\È—HJNÂˆØ\İ
-Âˆ]Nˆ	Ù]Kš][K›˜[Y_HYYÈ[™[ÜXˆ\ØÜš\[Ûˆ]K™›\ÚØ[P\YYˆÈØ]™Y	Ù]Kš][K˜˜\ÙPÜ™Y]ĞÛÜİH]Kš][K˜Ü™Y]ĞÛÜİHÜ™Y]Øˆˆ
-ÉÙ]Kš][K˜Y™š[š]QØZ[ŸHÛÛ›™Xİ[Û˜ˆJNÂˆÙ]Ù[XİY
-[
-NÂˆÙ]ÚXÚÛİ]Y
-[™Yš[™Y
-NÂˆKˆÛ‘\œ›Üˆ
-\œˆ\œ›ÜŠHOˆÂˆ\XÊ›YÚŠNÂˆØ\İ
-Âˆ˜\šX[ˆ™\İXİ]™H‹ˆ]Nˆ
-œÚÜœ\˜Ú\ÙWÙ˜Z[YŠKˆ\ØÜš\[Ûˆ\œ‹›Y\ÜØYÙKˆJNÂˆKˆJNÂ‚ˆÛÛœİ[™Tİ\œÔ\˜Ú\ÙHH\Ş[˜È
-][NˆÚÜ][JHOˆÂˆYˆ
-Z][Kœİ\œĞÛÜİİ\œÔ[™[™ÊH™]\›ÂˆÙ]İ\œÔ[™[™ÊYJNÂˆHÂˆÛÛœİ™\ÜÛœÙHH]ØZ]™]Ú
-[\Ü›Y]K™[‹TÑWÕT“
-È˜\KÜÚÜÜİ\œËZ[›ÚXÙH‹ÈY]Ùˆ”ÔÕ‹XY\œÎˆÈÛÛ[U\Hˆ˜\XØ][Û‹ÚœÛÛˆˆK›ÙNˆ”ÓÓ‹œİš[™ÚYJÈ][RYˆ][KšYJHJNÂˆYˆ
-\™\ÜÛœÙK›ÚÊH›İÈ™]È\œ›ÜŠ
-]ØZ]™\ÜÛœÙKšœÛÛŠ
-JK™\œ›ÜˆÏÈÛİ[›İÜ™X]H[›ÚXÙHŠNÂˆÛÛœİ[›ÚXÙHH]ØZ]™\ÜÛœÙKšœÛÛŠ
-H\ÈÈ[›ÚXÙS[šÎˆİš[™ÎÈİ\œÎˆ[X™\ˆNÂˆÛÛœİ[YÜ˜[HH
-Ú[™İÈ\È[JK•[YÜ˜[OË•ÙX\ÂˆYˆ
-[YÜ˜[OË›Ü[’[›ÚXÙJHÂˆ[YÜ˜[K›Ü[’[›ÚXÙJ[›ÚXÙKš[›ÚXÙS[šË
-İ]\Îˆİš[™ÊHOˆÂˆYˆ
-İ]\ÈOOHœZYŠHÂˆ\XÊšX]HŠNÂˆØ\İ
-È]Nˆ][K›˜[YH
-Èˆ\˜Ú\ÙY‹\ØÜš\[Ûˆ”ZYˆ
-È][Kœİ\œĞÛÜİ
-Èˆ[YÜ˜[Hİ\œËˆ[İ\ˆ][H\È[ˆ[™[ÜKˆˆJNÂˆÙ]Ù[XİY
-[
-NÂˆXËš[˜[Y]T]Y\šY\ÊÈ]Y\RÙ^NˆÈš[™[ÜH—HJNÂˆXËš[˜[Y]T]Y\šY\ÊÈ]Y\RÙ^NˆÈœÚÜZ][\È—HJNÂˆH[ÙHYˆ
-İ]\ÈOOH™˜Z[YŠHØ\İ
-È˜\šX[ˆ™\İXİ]™H‹]Nˆ”^[Y[˜Z[Y‹\ØÜš\[Ûˆ”X\ÙHHYØZ[‹ˆˆJNÂˆ[ÙHYˆ
-İ]\ÈOOH˜Ø[˜Ù[YŠHØ\İ
-È]Nˆ”^[Y[Ø[˜Ù[YˆJNÂˆJNÂˆH[ÙHÂˆÚ[™İË›Ü[Š[›ÚXÙKš[›ÚXÙS[šË—Ø›[šÈ‹››ÛÜ[™\‹›Ü™Y™\œ™\ˆŠNÂˆØ\İ
-È]Nˆ’[›ÚXÙHÜ[™Y‹\ØÜš\[ÛˆÛÛ\]HH[YÜ˜[Hİ\œÈ^[Y[È™XÙZ]™H[İ\ˆ][KˆˆJNÂˆBˆHØ]Ú
-\œ›ÜŠHÂˆØ\İ
-È˜\šX[ˆ™\İXİ]™H‹]NˆÛİ[›İİ\^[Y[‹\ØÜš\[Ûˆ\œ›Üˆ[œİ[˜Ù[Ùˆ\œ›ÜˆÈ\œ›Ü‹›Y\ÜØYÙHˆ”X\ÙHHYØZ[‹ˆˆJNÂˆHš[˜[HÈÙ]İ\œÔ[™[™Ê˜[ÙJNÈBˆNÂ‚ˆÛÛœİ[™TXÚÈH
-][NˆÚÜ][JHOˆÂˆ\XÊ›YY][HŠNÂˆÙ]Ù[XİY
-][JNÂˆYˆ
-Z][Kœİ\œĞÛÜİ
-H[[]]][Û‹›]]]J][KšY
-NÂˆNÂ‚ˆÛÛœİš[\™YBˆXˆOOH˜[ˆÈ][\Èˆ][\Ë™š[\Š
-JHOˆK˜Ø]YÛÜHOOHXŠNÂˆÛÛœİ›\ÚXİ]™HH][\ËœÛÛYJ
-JHOˆK™›\ÚØ[PXİ]™JNÂ‚ˆ™]\›ˆ
-ˆ\^[İ]‚ˆ]ˆÛ\ÜÓ˜[YOHœÚÜ\YÙHZ[‹ZVÌLšH›^›^XÛÛ‚ˆËÊˆXY\ˆ
-‹ßBˆXY\‚ˆÛ\ÜÓ˜[YOHœİXÚŞHÜL‹MMLÈ‹L›Ü™\‹Xˆ‚ˆİ[O^ŞÈ›Ü™\›İÛPÛÛÜˆˆÌÌÌÌÌÍˆ‹˜XÚÙÜ›İ[™ˆˆÌˆ_Bˆ‚ˆ]ˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆ\İYKX™]ÙY[ˆ‹LÈ‚ˆ]ˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\Lˆ‚ˆ]Û‚ˆÛÛXÚÏ^Ê
-HOˆÂˆ\XÊ›YÚŠNÂˆ˜]šYØ]J‹Ú[™[ÜHŠNÂˆ_BˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\LKHLÈKLKH›İ[™Y^^^È›Û\Ù[ZX›Û‚ˆİ[O^ŞÂˆ˜XÚÙÜ›İ[™ˆœ™Ø˜JMKMKMKŒJH‹ˆ›Ü™\ˆŒ\ÛÛY™Ø˜JMKMKMKŒJH‹ˆ_Bˆ‚ˆXÚØYÙHÛ\ÜÓ˜[YOHËLÈLÈ^[]]YY›Ü™YÜ›İ[™ˆÏ‚ˆÜ[ˆÛ\ÜÓ˜[YOH^[]]YY›Ü™YÜ›İ[™‚ˆİ
-œÚÜ›^WÚ][\ÈŠ_BˆÜÜ[‚ˆØ]Û‚ˆ]‚ˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\LKHLÈKLKH›İ[™Y^‚ˆİ[O^ŞÂˆ˜XÚÙÜ›İ[™ˆˆÌˆ‹ˆ›Ü™\ˆŒ‹ˆ_Bˆ‚ˆÛÚ[œÂˆÛ\ÜÓ˜[YOHËLËHLËH‚ˆİ[O^ŞÈÛÛÜˆˆØÎXÎXÙˆ_BˆÏ‚ˆÜ[‚ˆÛ\ÜÓ˜[YOH^^È›ÛX›Û‚ˆİ[O^ŞÈÛÛÜˆˆØÎXÎXÙˆ_Bˆ‚ˆØÜ™Y]ßBˆÜÜ[‚ˆÙ]‚ˆÙ]‚ˆÙ]‚‚ˆËÊˆ›\ÚØ[H˜[›™\ˆ
-‹ßBˆ[š[X]T™\Ù[˜ÙO‚ˆÙ›\ÚXİ]™H	‰ˆ
-ˆ[İ[Û‹™]‚ˆ[š]X[^ŞÈÜXÚ]Nˆ_Bˆ[š[X]O^ŞÈÜXÚ]NˆH_Bˆ^]^ŞÈÜXÚ]Nˆ_BˆÛ\ÜÓ˜[YOH›İ™\™›İËZY[ˆ‚ˆ‚ˆ]‚ˆÛ\ÜÓ˜[YOH›X‹LÈ›^][\ËXÙ[\ˆØ\LˆLÈKLˆ›İ[™Y^‚ˆİ[O^ŞÂˆ˜XÚÙÜ›İ[™ˆˆÌˆ‹ˆ›Ü™\ˆŒ‹ˆ_Bˆ‚ˆ›[YBˆÛ\ÜÓ˜[YOHËLËHLËH›^\Úš[šËL‚ˆİ[O^ŞÈÛÛÜˆˆØMMNˆ_BˆÏ‚ˆˆÛ\ÜÓ˜[YOH^^È›Û\Ù[ZX›Û‚ˆİ[O^ŞÈÛÛÜˆˆØÎXÎXÙˆ_Bˆ‚ˆİ
-œÚÜ™›\ÚØXİ]™HŠ_BˆÜ‚ˆÙ]‚ˆÛ[İ[Û‹™]‚ˆ
-_BˆĞ[š[X]T™\Ù[˜ÙO‚‚ˆËÊˆØ]YÛÜHXœÈ
-‹ßBˆ]‚ˆ™Y^İXœÔ™YŸBˆÛ\ÜÓ˜[YOH™›^Ø\Lˆ‹LÈİ™\™›İË^X]]ÈØÜ›Û˜\‹[›Û™H‚ˆ‚ˆÕP”Ë›X\
+// â”€â”€ Purchase Modal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+function PurchaseModal({
+  item,
+  credits,
+  onConfirm,
+  onClose,
+  isPending,
+}: {
+  item: ShopItem;
+  credits: number;
+  onConfirm: () => void;
+  onClose: () => void;
+  isPending: boolean;
+}) {
+  const { t } = useTranslation();
+  const isDiscounted =
+    item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
+  const balanceAfter = credits - item.creditsCost;
+  const canAfford = Boolean(item.starsCost) || balanceAfter >= 0;
 
-ÈYX™[XÛÛˆXÛÛˆJHOˆÂˆÛÛœİXİ]™HHXˆOOHYÂˆÛÛœİXØÙ[HP—ĞPĞÑS•ÖÚYNÂˆ™]\›ˆ
-ˆ[İ[Û‹˜]Û‚ˆÙ^O^ÚYBˆÛÛXÚÏ^Ê
-HOˆÂˆ\XÊ›YÚŠNÂˆÙ]XŠY
-NÂˆ_BˆÚ[U\^ŞÈØØ[NˆN_BˆÛ\ÜÓ˜[YOH™›^\Úš[šËL›^][\ËXÙ[\ˆØ\LKHLËHKLKH›İ[™YY[^^È›Û\Ù[ZX›Û‚ˆİ[O^ŞÂˆ˜XÚÙÜ›İ[™ˆXİ]™BˆÈ	ØXØÙ[LŒˆˆœ™Ø˜JMKMKMKŒÍJH‹ˆ›Ü™\ˆXİ]™BˆÈ\ÛÛY	ØXØÙ[M˜ˆˆŒ\ÛÛY™Ø˜JMKMKMKŒÍJH‹ˆÛÛÜˆXİ]™HÈXØÙ[ˆšÛ
-˜\ŠK[]]YY›Ü™YÜ›İ[™
-JH‹ˆ_Bˆ‚ˆXÛÛˆÛ\ÜÓ˜[YOHËLËHLËHˆİ›ÚÙUÚY^ÌKHÏ‚ˆÛX™[BˆÛ[İ[Û‹˜]Û‚ˆ
-NÂˆJ_BˆÙ]‚ˆÚXY\‚‚ˆËÊˆÜšY
-‹ßBˆ]ˆÛ\ÜÓ˜[YOH™›^LHMM‹L‚ˆÚ\ÓØY[™ÈÈ
-ˆ]ˆÛ\ÜÓ˜[YOH™ÜšYÜšYXÛÛËLˆØ\LÈ‚ˆĞ\œ˜^J
-Bˆ™š[
-
-Bˆ›X\
+  return createPortal((
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="shop-purchase-overlay fixed inset-0 z-[60] flex items-end justify-center"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="shop-purchase-sheet w-full max-w-md rounded-t-3xl overflow-hidden"
+      >
+        <div
+          className="shop-purchase-handle w-10 h-1 rounded-full mx-auto mt-3 mb-5"
+        />
 
-ËJHOˆ
-ˆ]‚ˆÙ^O^Ú_BˆÛ\ÜÓ˜[YOHšM›İ[™YL‚ˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆœ™Ø˜JMKMKMKŒ
-Hˆ_BˆÏ‚ˆ
-J_BˆÙ]‚ˆ
-Hˆš[\™Y›[™İOOHÈ
-ˆ]ˆÛ\ÜÓ˜[YOH™›^›^XÛÛ][\ËXÙ[\ˆ\İYKXÙ[\ˆØ\LÈKLMˆ^[]]YY›Ü™YÜ›İ[™‚ˆÚÜ[™Ğ˜YÂˆÛ\ÜÓ˜[YOHšNËN^[]]YY›Ü™YÜ›İ[™ÍL‚ˆ\šXKZY[HYH‚ˆÏ‚ˆÛ\ÜÓ˜[YOH^\ÛHİ
-œÚÜ™[\WØØ]YÛÜHŠ_OÜ‚ˆÙ]‚ˆ
-Hˆ
-ˆ]ˆÛ\ÜÓ˜[YOH™ÜšYÜšYXÛÛËLˆØ\LÈ‚ˆÙš[\™Y›X\
+        <div className="px-5 pb-8">
+          <div className="flex items-center gap-4 mb-6">
+            <div
+              className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
+              style={{
+                background: "#242426",
+                opacity: 0.9,
+              }}
+            >
+              <ItemArt
+                itemId={item.id}
+                compact
+              />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="font-serif font-bold text-lg leading-tight">
+                {item.name}
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
+                {item.description}
+              </p>
+              {isDiscounted && item.flashDiscountPct && (
+                <div className="mt-1.5">
+                  <FlashBadge pct={item.flashDiscountPct} />
+                </div>
+              )}
+            </div>
+          </div>
 
-][KJHOˆ
-ˆ[İ[Û‹™]‚ˆÙ^O^Ú][KšYBˆ[š]X[^ŞÈÜXÚ]Nˆ_Bˆ[š[X]O^ŞÈÜXÚ]NˆH_Bˆ˜[œÚ][Û^ŞÈ[^NˆH
-ˆŒ_Bˆ‚ˆ][PØ\™][O^Ú][_HÛÛXÚÏ^Ê
-HOˆ[™TXÚÊ][J_HÏ‚ˆÛ[İ[Û‹™]‚ˆ
-J_BˆÙ]‚ˆ
-_BˆÙ]‚‚ˆËÊˆ[XšY[
-‹ßBˆ]ˆÛ\ÜÓ˜[YOH™š^Y[œÙ]LÚ[\‹Y]™[Ë[›Û™H^‹LLˆ\šXKZY[‚ˆ]‚ˆÛ\ÜÓ˜[YOH˜XœÛÛ]HÜLYLKÌˆ]˜[œÛ]K^LKÌˆËNMˆMÌˆÜXÚ]KVÌŒH›İ[™YY[‚ˆİ[O^ŞÂˆ˜XÚÙÜ›İ[™ˆ˜[œÜ\™[‹ˆš[\ˆ››Û™H‹ˆ_BˆÏ‚ˆÙ]‚‚ˆËÊˆ[Ù[
-‹ßBˆ[š[X]T™\Ù[˜ÙO‚ˆÜÙ[XİY	‰ˆ
-ˆ\˜Ú\ÙS[Ù[ˆ][O^ÜÙ[XİYBˆÜ™Y]Ï^ØÜ™Y]ßBˆÛÛÛ™š\›O^Ê
-HOˆÙ[XİYœİ\œĞÛÜİÈ[™Tİ\œÔ\˜Ú\ÙJÙ[XİY
-Hˆ\˜Ú\ÙS]]][Û‹›]]]JÙ[XİYšY
-_BˆÛÛÜÙO^Ê
-HOˆÂˆÙ]Ù[XİY
-[
-NÂˆÙ]ÚXÚÛİ]Y
-[™Yš[™Y
-NÂˆ_Bˆ\Ô[™[™Ï^Ü\˜Ú\ÙS]]][Û‹š\Ô[™[™Èİ\œÔ[™[™ßBˆÏ‚ˆ
-_BˆĞ[š[X]T™\Ù[˜ÙO‚ˆÙ]‚ˆĞ\^[İ]‚ˆ
-NÂŸB
+          <div
+            className="shop-purchase-summary rounded-2xl p-4 mb-5 space-y-2.5"
+          >
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">
+                {t("shop.confirm_title")}
+              </span>
+              <div className="flex items-baseline gap-1.5">
+                {item.starsCost ? <span className="font-bold flex items-center gap-1" style={{ color: "#c9c9cd" }}><Star className="w-3.5 h-3.5 fill-current" />{item.starsCost} Telegram Stars</span> : <>{isDiscounted && <span className="text-xs text-muted-foreground/50 line-through">{item.baseCreditsCost} cr</span>}<span className="font-bold" style={{ color: "#c9c9cd" }}>{item.creditsCost} cr</span></>}
+              </div>
+            </div>
+            {!item.starsCost && <div className="flex justify-between text-sm"><span className="text-muted-foreground">{t("shop.balance_after")}</span><span className={"font-bold " + (canAfford ? "" : "text-red-400")}>{balanceAfter} cr</span></div>}
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Bond gain</span>
+              <span className="font-bold" style={{ color: "#c9c9cd" }}>
+                +{item.affinityGain}
+              </span>
+            </div>
+          </div>
+
+          {!canAfford && !item.starsCost && <p className="text-xs text-red-400 text-center mb-4">{t("shop.not_enough")}</p>}
+
+          <div className="flex gap-3">
+            <button
+              onClick={onClose}
+              className="shop-purchase-cancel flex-1 h-12 rounded-2xl font-semibold text-sm transition-colors"
+            >
+              {t("shop.cancel")}
+            </button>
+            <button
+              disabled={!canAfford || isPending}
+              onClick={onConfirm}
+              className="shop-purchase-confirm flex-1 h-12 rounded-2xl font-semibold text-sm text-white disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              {isPending ? (
+                <span className="w-2 h-2 rounded-full bg-[#a4a4a8]" />
+              ) : (
+                <>
+                  {item.starsCost ? <><Star className="w-4 h-4 fill-current" /> Pay with Stars</> : <><Coins className="w-4 h-4" />{t("shop.confirm_buy")}</>}
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  ), document.body);
+}
+
+// â”€â”€ Main page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+export default function ShopPage() {
+  const { t } = useTranslation();
+  const { haptic } = useTelegram();
+  const [, navigate] = useLocation();
+  const qc = useQueryClient();
+  const { toast } = useToast();
+
+  const [tab, setTab] = useState<Tab>("all");
+  const [selected, setSelected] = useState<ShopItem | null>(null);
+  const [checkoutId, setCheckoutId] = useState<string | undefined>();
+  const [credits, setCredits] = useState(0);
+  const [starsPending, setStarsPending] = useState(false);
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}api/users/me`)
+      .then((r) => r.json())
+      .then((u) => setCredits(u.credits ?? 0))
+      .catch(() => {});
+  }, []);
+
+  const { data: items = [], isLoading } = useQuery<ShopItem[]>({
+    queryKey: ["shop-items"],
+    queryFn: () =>
+      fetch(`${import.meta.env.BASE_URL}api/shop/items`).then((r) => r.json()),
+    staleTime: 60_000,
+  });
+
+  const intentMutation = useMutation({
+    mutationFn: async (itemId: string) => {
+      const r = await fetch(
+        `${import.meta.env.BASE_URL}api/shop/checkout-intent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ itemId }),
+        },
+      );
+      return r.ok ? (r.json() as Promise<{ checkoutId: string }>) : null;
+    },
+    onSuccess: (data) => {
+      if (data?.checkoutId) setCheckoutId(data.checkoutId);
+    },
+  });
+
+  const purchaseMutation = useMutation({
+    mutationFn: async (itemId: string) => {
+      const r = await fetch(`${import.meta.env.BASE_URL}api/shop/purchase`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemId, checkoutId }),
+      });
+      if (!r.ok) throw new Error((await r.json()).error ?? "Purchase failed");
+      return r.json() as Promise<PurchaseResult>;
+    },
+    onSuccess: (data) => {
+      haptic("heavy");
+      setCredits(data.newCreditBalance);
+      qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
+      qc.invalidateQueries({ queryKey: ["inventory"] });
+      qc.invalidateQueries({ queryKey: ["shop-items"] });
+      toast({
+        title: `${data.item.name} added to inventory`,
+        description: data.flashSaleApplied
+          ? `Saved ${data.item.baseCreditsCost - data.item.creditsCost} credits`
+          : `+${data.item.affinityGain} connection`,
+      });
+      setSelected(null);
+      setCheckoutId(undefined);
+    },
+    onError: (err: Error) => {
+      haptic("light");
+      toast({
+        variant: "destructive",
+        title: t("shop.purchase_failed"),
+        description: err.message,
+      });
+    },
+  });
+
+  const handleStarsPurchase = async (item: ShopItem) => {
+    if (!item.starsCost || starsPending) return;
+    setStarsPending(true);
+    try {
+      const response = await fetch(import.meta.env.BASE_URL + "api/shop/stars-invoice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ itemId: item.id }) });
+      if (!response.ok) throw new Error((await response.json()).error ?? "Could not create invoice");
+      const invoice = await response.json() as { invoiceLink: string; stars: number };
+      const telegram = (window as any).Telegram?.WebApp;
+      if (telegram?.openInvoice) {
+        telegram.openInvoice(invoice.invoiceLink, (status: string) => {
+          if (status === "paid") {
+            haptic("heavy");
+            toast({ title: item.name + " purchased", description: "Paid " + item.starsCost + " Telegram Stars. Your item is in inventory." });
+            setSelected(null);
+            qc.invalidateQueries({ queryKey: ["inventory"] });
+            qc.invalidateQueries({ queryKey: ["shop-items"] });
+          } else if (status === "failed") toast({ variant: "destructive", title: "Payment failed", description: "Please try again." });
+          else if (status === "cancelled") toast({ title: "Payment cancelled" });
+        });
+      } else {
+        window.open(invoice.invoiceLink, "_blank", "noopener,noreferrer");
+        toast({ title: "Invoice opened", description: "Complete the Telegram Stars payment to receive your item." });
+      }
+    } catch (error) {
+      toast({ variant: "destructive", title: "Could not start payment", description: error instanceof Error ? error.message : "Please try again." });
+    } finally { setStarsPending(false); }
+  };
+
+  const handlePick = (item: ShopItem) => {
+    haptic("medium");
+    setSelected(item);
+    if (!item.starsCost) intentMutation.mutate(item.id);
+  };
+
+  const filtered =
+    tab === "all" ? items : items.filter((i) => i.category === tab);
+  const flashActive = items.some((i) => i.flashSaleActive);
+
+  return (
+    <AppLayout>
+      <div className="shop-page min-h-[100dvh] flex flex-col">
+        {/* Header */}
+        <header
+          className="sticky top-0 z-40 px-4 pt-3 pb-0 border-b"
+          style={{ borderBottomColor: "#333336", background: "#000" }}
+        >
+          <div className="flex items-center justify-between pb-3">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  haptic("light");
+                  navigate("/inventory");
+                }}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(255,255,255,0.09)",
+                }}
+              >
+                <Package className="w-3 h-3 text-muted-foreground" />
+                <span className="text-muted-foreground">
+                  {t("shop.my_items")}
+                </span>
+              </button>
+              <div
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl"
+                style={{
+                  background: "#242426",
+                  border: "0",
+                }}
+              >
+                <Coins
+                  className="w-3.5 h-3.5"
+                  style={{ color: "#c9c9cd" }}
+                />
+                <span
+                  className="text-xs font-bold"
+                  style={{ color: "#c9c9cd" }}
+                >
+                  {credits}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Flash sale banner */}
+          <AnimatePresence>
+            {flashActive && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="overflow-hidden"
+              >
+                <div
+                  className="mb-3 flex items-center gap-2 px-3 py-2 rounded-xl"
+                  style={{
+                    background: "#242426",
+                    border: "0",
+                  }}
+                >
+                  <Flame
+                    className="w-3.5 h-3.5 flex-shrink-0"
+                    style={{ color: "#a4a4a8" }}
+                  />
+                  <p
+                    className="text-xs font-semibold"
+                    style={{ color: "#c9c9cd" }}
+                  >
+                    {t("shop.flash_active")}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Category tabs */}
+          <div
+            ref={tabsRef}
+            className="flex gap-2 pb-3 overflow-x-auto scrollbar-none"
+          >
+            {TABS.map(({ id, label, icon: Icon }) => {
+              const active = tab === id;
+              const accent = TAB_ACCENTS[id];
+              return (
+                <motion.button
+                  key={id}
+                  onClick={() => {
+                    haptic("light");
+                    setTab(id);
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                  className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
+                  style={{
+                    background: active
+                      ? `${accent}20`
+                      : "rgba(255,255,255,0.035)",
+                    border: active
+                      ? `1px solid ${accent}66`
+                      : "1px solid rgba(255,255,255,0.075)",
+                    color: active ? accent : "hsl(var(--muted-foreground))",
+                  }}
+                >
+                  <Icon className="w-3.5 h-3.5" strokeWidth={1.8} />
+                  {label}
+                </motion.button>
+              );
+            })}
+          </div>
+        </header>
+
+        {/* Grid */}
+        <div className="flex-1 px-4 pt-4 pb-28">
+          {isLoading ? (
+            <div className="grid grid-cols-2 gap-3">
+              {Array(8)
+                .fill(0)
+                .map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-44 rounded-2xl"
+                    style={{ background: "rgba(255,255,255,0.04)" }}
+                  />
+                ))}
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="flex flex-col items-center justify-center gap-3 py-16 text-muted-foreground">
+              <ShoppingBag
+                className="h-8 w-8 text-muted-foreground/50"
+                aria-hidden="true"
+              />
+              <p className="text-sm">{t("shop.empty_category")}</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3">
+              {filtered.map((item, i) => (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: i * 0.04 }}
+                >
+                  <ItemCard item={item} onClick={() => handlePick(item)} />
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Ambient */}
+        <div className="fixed inset-0 pointer-events-none -z-10" aria-hidden>
+          <div
+            className="absolute top-24 left-1/2 -translate-x-1/2 w-96 h-72 opacity-[0.04] rounded-full"
+            style={{
+              background: "transparent",
+              filter: "none",
+            }}
+          />
+        </div>
+
+        {/* Modal */}
+        <AnimatePresence>
+          {selected && (
+            <PurchaseModal
+              item={selected}
+              credits={credits}
+              onConfirm={() => selected.starsCost ? handleStarsPurchase(selected) : purchaseMutation.mutate(selected.id)}
+              onClose={() => {
+                setSelected(null);
+                setCheckoutId(undefined);
+              }}
+              isPending={purchaseMutation.isPending || starsPending}
+            />
+          )}
+        </AnimatePresence>
+      </div>
+    </AppLayout>
+  );
+}

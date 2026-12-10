@@ -26,173 +26,246 @@ const topicMarks: LucideIcon[] = [Heart, Flame, BriefcaseBusiness, Compass, GitB
 function makeLocalReading(companionId: string, topicId: TarotTopicId, count: 3 | 5, recent: Set<string>): TarotReadingResult {
   let cards = drawCards(count) as DrawnCard[];
   const signature = () => cards.map((card) => card.slug).sort().join("|");
-  for (let attempt = 0; attempt < 12 && rÕÈZ®Ëkºwµçkz»§Â+a…æş
-Ş§ûZŠWè­û¥–‹­¦ëXØ\™Bˆ\ØX›Y^ÜÙ[XİY[™^OOH[Bˆ[š]X[^ŞÈÜXÚ]NˆNˆÍØØ[Nˆˆ_Bˆ[š[X]O^ÛX]š[™ÂˆÈÈˆÙ™œÙ]
-ˆŒÌNˆˆ
-ÈX]˜XœÊÙ™œÙ]
-H
-ˆM‹›İ]NˆÙ™œÙ]
-ˆM‹ØØ[NˆMKÜXÚ]Nˆš[\ˆ˜›\Š
-HˆBˆˆÙ[XİYˆÈÈˆNˆLN›İ]NˆØØ[NˆKŒL‹ÜXÚ]NˆKš[\ˆ˜›\Š
-HˆBˆˆÈˆÙ™œÙ]
-ˆ
-İ[OOHHÈHˆŒŠKNˆX]˜XœÊÙ™œÙ]
-H
-ˆL‹›İ]NˆÙ™œÙ]
-ˆ
-İ[OOHHÈÈˆJKØØ[NˆKÜXÚ]NˆKš[\ˆ˜›\Š
-Hˆ_Bˆ˜[œÚ][Û^ŞÈ\˜][Ûˆ‹X\ÙNˆÌŒŒ‹KŒÍ‹WK[^NˆÙ[XİY[™^OOH[È[™^
-ˆŒÍHˆ_Bˆİ[O^ŞÈ’[™^ˆİ[HX]˜XœÊX]œ›İ[™
-Ù™œÙ]
-JH
-È[™^_BˆÛÛXÚÏ^Ê
-HOˆÛ”Ù[Xİ
-Ø\™[™^
-_Bˆ‚ˆØ\™˜XÚÈÏ‚ˆÜ[ˆÛ\ÜÓ˜[YOH\›İY˜[‹Z[™^Ôİš[™Ê[™^
-ÈJKœYİ\
-‹ŒŠ_OÜÜ[‚ˆÛ[İ[Û‹˜]Û‚ˆ
-NÂŸB‚™[˜İ[Ûˆ˜[”Ü™XY
-ÈØ\™ËÙ[XİY[™^Y[’[™XÙ\ËÛ”Ù[XİNˆÈØ\™Îˆ˜]ÛØ\™×NÈÙ[XİY[™^ˆ[X™\ˆ[ÈY[’[™XÙ\Îˆ[X™\–×NÈÛ”Ù[Xİˆ
-[™^ˆ[X™\ŠHOˆ›ÚYJHÂˆÛÛœİš\ÚX›HHØ\™Ë›X\
+  for (let attempt = 0; attempt < 12 && recent.has(signature()); attempt += 1) cards = drawCards(count) as DrawnCard[];
+  return {
+    companionId,
+    companionName: COMPANION_NAME,
+    topicLabel: TAROT_TOPICS.find((topic) => topic.id === topicId)?.label ?? "Your question",
+    cards,
+    affinityGain: 0,
+    readingText: cards.map((card) => `${card.position} â€” ${card.name}${card.reversed ? " (reversed)" : ""}: ${card.reversed ? card.meaningReversed : card.meaningUpright} ${card.romanticFlavor}`).join("\n\n"),
+  };
+}
 
-Ø\™Ø\™[™^
-HOˆ
-ÈØ\™Ø\™[™^JJK™š[\Š
-ÈØ\™[™^JHOˆZY[’[™XÙ\Ëš[˜ÛY\ÊØ\™[™^
-JNÂˆ™]\›ˆ]ˆÛ\ÜÓ˜[YO^Ø\›İXØ\™\Ü™XY	İš\ÚX›K›[™İˆÈÈš\ËYš]™Hˆˆš\Ë]™YHŸXO‚ˆİš\ÚX›K›X\
+function CardBack() {
+  return <img className="tarot-card-back-art" src={tarotCardBackSrc()} alt="SUGAR tarot card back" draggable={false} />;
+}
 
-ÈØ\™Ø\™[™^K[™^
-HOˆ˜[Ø\™Ù^O^Ø	ØØ\™œÛYßKIØØ\™[™^XHØ\™^ØØ\™HØ\™[™^^ØØ\™[™^H[™^^Ú[™^Hİ[^İš\ÚX›K›[™İHÙ[XİY[™^^ÜÙ[XİY[™^HÛ”Ù[Xİ^ÛÛ”Ù[XİHÏŠ_BˆÙ]ÂŸB‚™[˜İ[Ûˆ›Øİ\ÙYØ\™
-ÈØ\™Û”™]™X[YNˆÈØ\™ˆ˜]ÛØ\™ÈÛ”™]™X[Yˆ
+function CardFace({ card, position }: { card: DrawnCard; position: string }) {
+  return (
+    <div className="tarot-card-face">
+      <div className="tarot-card-face-art"><TarotArtwork card={card} /></div>
+      <div className="tarot-card-face-copy">
+        <div className="tarot-card-face-meta"><span>{String(card.number + 1).padStart(2, "0")}</span><span>{position.charAt(0).toUpperCase() + position.slice(1)}</span></div>
+        <strong>{card.name}</strong>
+        <small>{card.reversed ? "Reversed" : "Upright"}</small>
+      </div>
+    </div>
+  );
+}
 
-HOˆ›ÚYJHÂˆÛÛœİ™YXÙS[İ[ÛˆH\ÙT™YXÙY[İ[ÛŠ
-NÂˆÛÛœİÜ™XYUÑ›\Ù]™XYUÑ›\HH\ÙTİ]J˜[ÙJNÂˆÛÛœİY™]™X[H\ÙT™YŠ˜[ÙJNÂˆ™]\›ˆ
-ˆ[İ[Û‹™]‚ˆÛ\ÜÓ˜[YOH\›İY›Øİ\ËXØ\™‚ˆ[š]X[^ŞÈÜXÚ]NˆKNˆLNØØ[NˆKŒ›İ]Nˆ_Bˆ[š[X]O^ŞÈÜXÚ]NˆKNˆØØ[NˆK›İ]Nˆ_Bˆ˜[œÚ][Û^Ü™YXÙS[İ[ÛˆÈÈ\˜][ÛˆŒHHˆÈ\˜][ÛˆŒÌ‹X\ÙNˆÌŒŒ‹KŒÍ‹WH_BˆÛ[š[X][ÛÛÛ\]O^Ê
-HOˆÙ]™XYUÑ›\
-YJ_Bˆ\šXK[X™[^Ø	ØØ\™›˜[Y_KÚÜÙ[ˆØ\™Bˆ‚ˆ[İ[Û‹™]‚ˆÛ\ÜÓ˜[YOH\›İY›\Z[›™\ˆ‚ˆ[š[X]O^ŞÈ›İ]VNˆ™XYUÑ›\ÈNˆ_Bˆ˜[œÚ][Û^Ü™YXÙS[İ[ÛˆÈÈ\˜][ÛˆŒHHˆÈ\˜][ÛˆÎX\ÙNˆÌŒŒ‹KŒÍ‹WH_BˆÛ[š[X][ÛÛÛ\]O^Ê
-HOˆÂˆYˆ
-™XYUÑ›\	‰ˆYY™]™X[˜İ\œ™[
-HÂˆY™]™X[˜İ\œ™[HYNÂˆÛ”™]™X[Y
+function FanCard({ card, cardIndex, index, total, selectedIndex, onSelect }: { card: DrawnCard; cardIndex: number; index: number; total: number; selectedIndex: number | null; onSelect: (index: number) => void }) {
+  const offset = index - (total - 1) / 2;
+  const selected = selectedIndex === cardIndex;
+  const leaving = selectedIndex !== null && !selected;
+  return (
+    <motion.button
+      type="button"
+      className="tarot-fan-card"
+      aria-label={`Choose ${card.position} card`}
+      disabled={selectedIndex !== null}
+      initial={{ opacity: 0, y: 34, scale: 0.86 }}
+      animate={leaving
+        ? { x: offset * 230, y: 86 + Math.abs(offset) * 16, rotate: offset * 16, scale: 0.55, opacity: 0, filter: "blur(8px)" }
+        : selected
+          ? { x: 0, y: -18, rotate: 0, scale: 1.12, opacity: 1, filter: "blur(0px)" }
+          : { x: offset * (total === 5 ? 49 : 62), y: Math.abs(offset) * 12, rotate: offset * (total === 5 ? 7 : 9), scale: 1, opacity: 1, filter: "blur(0px)" }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay: selectedIndex === null ? index * 0.035 : 0 }}
+      style={{ zIndex: total - Math.abs(Math.round(offset)) + index }}
+      onClick={() => onSelect(cardIndex)}
+    >
+      <CardBack />
+      <span className="tarot-fan-index">{String(index + 1).padStart(2, "0")}</span>
+    </motion.button>
+  );
+}
 
-NÂˆBˆ_Bˆ‚ˆ]ˆÛ\ÜÓ˜[YOH\›İY›\\ÚYH\›İY›\X˜XÚÈØ\™˜XÚÈÏÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH\›İY›\\ÚYH\›İY›\Yœ›ÛØ\™˜XÙHØ\™^ØØ\™HÜÚ][Û^ØØ\™œÜÚ][ÛŸHÏÙ]‚ˆÛ[İ[Û‹™]‚ˆÛ[İ[Û‹™]‚ˆ
-NÂŸB‚™[˜İ[ÛˆÙ[XİY™XY[™ÊÈØ\™Û“™^\Ó\İÛ”™\Ù]ÛÚ]NˆÈØ\™ˆ˜]ÛØ\™ÈÛ“™^ˆ
+function FanSpread({ cards, selectedIndex, hiddenIndices, onSelect }: { cards: DrawnCard[]; selectedIndex: number | null; hiddenIndices: number[]; onSelect: (index: number) => void }) {
+  const visible = cards.map((card, cardIndex) => ({ card, cardIndex })).filter(({ cardIndex }) => !hiddenIndices.includes(cardIndex));
+  return <div className={`tarot-card-spread ${visible.length > 3 ? "is-five" : "is-three"}`}>
+    {visible.map(({ card, cardIndex }, index) => <FanCard key={`${card.slug}-${cardIndex}`} card={card} cardIndex={cardIndex} index={index} total={visible.length} selectedIndex={selectedIndex} onSelect={onSelect} />)}
+  </div>;
+}
 
-HOˆ›ÚYÈ\Ó\İˆ›ÛÛX[ÈÛ”™\Ù]ˆ
+function FocusedCard({ card, onRevealed }: { card: DrawnCard; onRevealed: () => void }) {
+  const reduceMotion = useReducedMotion();
+  const [readyToFlip, setReadyToFlip] = useState(false);
+  const didReveal = useRef(false);
+  return (
+    <motion.div
+      className="tarot-focus-card"
+      initial={{ opacity: 1, y: -18, scale: 1.08, rotate: 0 }}
+      animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+      transition={reduceMotion ? { duration: 0.01 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      onAnimationComplete={() => setReadyToFlip(true)}
+      aria-label={`${card.name}, chosen card`}
+    >
+      <motion.div
+        className="tarot-flip-inner"
+        animate={{ rotateY: readyToFlip ? 180 : 0 }}
+        transition={reduceMotion ? { duration: 0.01 } : { duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+        onAnimationComplete={() => {
+          if (readyToFlip && !didReveal.current) {
+            didReveal.current = true;
+            onRevealed();
+          }
+        }}
+      >
+        <div className="tarot-flip-side tarot-flip-back"><CardBack /></div>
+        <div className="tarot-flip-side tarot-flip-front"><CardFace card={card} position={card.position} /></div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
-HOˆ›ÚYÈÛÚ]ˆ
+function SelectedReading({ card, onNext, isLast, onReset, onChat }: { card: DrawnCard; onNext: () => void; isLast: boolean; onReset: () => void; onChat: () => void }) {
+  const longRead = getCardLongRead(card, card.reversed);
+  return (
+    <motion.section className="tarot-selected-reading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}>
+      <p className="tarot-selected-position">{card.position} Â· {card.reversed ? "Reversed" : "Upright"}</p>
+      <h2>{card.name}</h2>
+      <p className="tarot-selected-meaning">{card.reversed ? card.meaningReversed : card.meaningUpright}</p>
+      <div className="tarot-selected-keywords">{card.keywords.map((word) => <span key={word}>{word}</span>)}</div>
+      <p>{longRead.symbolism}</p>
+      <p>{longRead.reading}</p>
+      <p className="tarot-selected-reflection">{longRead.reflection}</p>
+      <div className="tarot-focus-actions">
+        {!isLast ? <button type="button" className="tarot-primary-button" onClick={onNext}>Reveal next card <ChevronRight size={16} /></button> : <button type="button" className="tarot-primary-button" onClick={onChat}>Take this reading to chat <ChevronRight size={16} /></button>}
+        <button type="button" className="tarot-secondary-button" onClick={onReset}><RotateCcw size={15} /> New reading</button>
+      </div>
+    </motion.section>
+  );
+}
 
-HOˆ›ÚYJHÂˆÛÛœİÛ™Ô™XYHÙ]Ø\™Û™Ô™XY
-Ø\™Ø\™œ™]™\œÙY
-NÂˆ™]\›ˆ
-ˆ[İ[Û‹œÙXİ[ÛˆÛ\ÜÓ˜[YOH\›İ\Ù[XİY\™XY[™Èˆ[š]X[^ŞÈÜXÚ]Nˆ_H[š[X]O^ŞÈÜXÚ]NˆH_H˜[œÚ][Û^ŞÈ\˜][ÛˆŒÍ‹X\ÙNˆÌŒŒ‹KŒÍ‹WH_O‚ˆÛ\ÜÓ˜[YOH\›İ\Ù[XİY\ÜÚ][ÛˆØØ\™œÜÚ][ÛŸH0­ÈØØ\™œ™]™\œÙYÈ”™]™\œÙYˆˆ•\šYÚŸOÜ‚ˆØØ\™›˜[Y_OÚ‚ˆÛ\ÜÓ˜[YOH\›İ\Ù[XİY[YX[š[™ÈØØ\™œ™]™\œÙYÈØ\™›YX[š[™Ô™]™\œÙYˆØ\™›YX[š[™Õ\šYÚOÜ‚ˆ]ˆÛ\ÜÓ˜[YOH\›İ\Ù[XİYZÙ^]ÛÜ™ÈØØ\™šÙ^]ÛÜ™Ë›X\
+export default function TarotPage({ companionId }: { companionId: string }) {
+  const { haptic } = useTelegram();
+  const [, navigate] = useLocation();
+  const [phase, setPhase] = useState<Phase>("topic");
+  const [result, setResult] = useState<TarotReadingResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [previewReading, setPreviewReading] = useState(false);
+  const [selectedTopic, setSelectedTopic] = useState<TarotTopicId | null>(null);
+  const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);
+  const [focusReady, setFocusReady] = useState(false);
+  const [revealedIndices, setRevealedIndices] = useState<number[]>([]);
+  const [spreadCount, setSpreadCount] = useState<3 | 5>(3);
+  const recentPreviewSpreads = useRef<string[]>([]);
+  const isFocused = selectedCardIndex !== null && phase === "reveal";
+  useEffect(() => {
+    if (selectedCardIndex === null) { setFocusReady(false); return; }
+    setFocusReady(false);
+    const timer = window.setTimeout(() => setFocusReady(true), 440);
+    return () => window.clearTimeout(timer);
+  }, [selectedCardIndex]);
+  const allRevealed = Boolean(result && revealedIndices.length >= result.cards.length);
+  const selectedCard = selectedCardIndex !== null ? result?.cards[selectedCardIndex] ?? null : null;
+  const isCardRevealed = selectedCardIndex !== null && revealedIndices.includes(selectedCardIndex);
+  const isLast = selectedCardIndex !== null && result ? revealedIndices.length >= result.cards.length : false;
 
-ÛÜ™
-HOˆÜ[ˆÙ^O^İÛÜ™OİÛÜ™OÜÜ[Š_OÙ]‚ˆÛÛ™Ô™XYœŞ[X›Û\Û_OÜ‚ˆÛÛ™Ô™XYœ™XY[™ßOÜ‚ˆÛ\ÜÓ˜[YOH\›İ\Ù[XİY\™Y›Xİ[ÛˆÛÛ™Ô™XYœ™Y›Xİ[ÛŸOÜ‚ˆ]ˆÛ\ÜÓ˜[YOH\›İY›Øİ\ËXXİ[ÛœÈ‚ˆÈZ\Ó\İÈ]Ûˆ\OH˜]ÛˆˆÛ\ÜÓ˜[YOH\›İ\š[X\KX]ÛˆˆÛÛXÚÏ^ÛÛ“™^O”™]™X[™^Ø\™Ú]œ›Û”šYÚÚ^™O^ÌMŸHÏØ]Ûˆˆ]Ûˆ\OH˜]ÛˆˆÛ\ÜÓ˜[YOH\›İ\š[X\KX]ÛˆˆÛÛXÚÏ^ÛÛÚ]O•ZÙH\È™XY[™ÈÈÚ]Ú]œ›Û”šYÚÚ^™O^ÌMŸHÏØ]ÛŸBˆ]Ûˆ\OH˜]ÛˆˆÛ\ÜÓ˜[YOH\›İ\ÙXÛÛ™\KX]ÛˆˆÛÛXÚÏ^ÛÛ”™\Ù]O›İ]PØİÈÚ^™O^ÌM_HÏˆ™]È™XY[™ÏØ]Û‚ˆÙ]‚ˆÛ[İ[Û‹œÙXİ[Û‚ˆ
-NÂŸB‚™^ÜY˜][[˜İ[Ûˆ\›İYÙJÈÛÛ\[š[Û’YNˆÈÛÛ\[š[Û’Yˆİš[™ÈJHÂˆÛÛœİÈ\XÈHH\ÙU[YÜ˜[J
-NÂˆÛÛœİË˜]šYØ]WHH\ÙSØØ][ÛŠ
-NÂˆÛÛœİÜ\ÙKÙ]\ÙWHH\ÙTİ]O\ÙOŠÜXÈŠNÂˆÛÛœİÜ™\İ[Ù]™\İ[HH\ÙTİ]O\›İ™XY[™Ô™\İ[[Š[
-NÂˆÛÛœİÙ\œ›Ü‹Ù]\œ›Ü—HH\ÙTİ]Oİš[™È[Š[
-NÂˆÛÛœİÜ™]šY]Ô™XY[™ËÙ]™]šY]Ô™XY[™×HH\ÙTİ]J˜[ÙJNÂˆÛÛœİÜÙ[XİYÜXËÙ]Ù[XİYÜX×HH\ÙTİ]O\›İÜXÒY[Š[
-NÂˆÛÛœİÜÙ[XİYØ\™[™^Ù]Ù[XİYØ\™[™^HH\ÙTİ]O[X™\ˆ[Š[
-NÂˆÛÛœİÙ›Øİ\Ô™XYKÙ]›Øİ\Ô™XYWHH\ÙTİ]J˜[ÙJNÂˆÛÛœİÜ™]™X[Y[™XÙ\ËÙ]™]™X[Y[™XÙ\×HH\ÙTİ]O[X™\–×OŠ×JNÂˆÛÛœİÜÜ™XYÛİ[Ù]Ü™XYÛİ[HH\ÙTİ]OÈOŠÊNÂˆÛÛœİ™XÙ[™]šY]ÔÜ™XYÈH\ÙT™Yİš[™Ö×OŠ×JNÂˆÛÛœİ\Ñ›Øİ\ÙYHÙ[XİYØ\™[™^OOH[	‰ˆ\ÙHOOHœ™]™X[Âˆ\ÙQY™™Xİ
+  const createPreviewReading = (topicId: TarotTopicId) => {
+    const reading = makeLocalReading(companionId, topicId, spreadCount, new Set(recentPreviewSpreads.current));
+    recentPreviewSpreads.current = [...recentPreviewSpreads.current, reading.cards.map((card) => card.slug).sort().join("|")].slice(-10);
+    return reading;
+  };
 
+  const handleTopicSelect = async (topicId: TarotTopicId) => {
+    haptic("medium");
+    setSelectedTopic(topicId);
+    setPhase("loading");
+    setError(null);
+    setPreviewReading(false);
+    setSelectedCardIndex(null);
+    setRevealedIndices([]);
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/tarot/reading`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ companionId: "vivienne-sterling", topic: topicId, spreadType: spreadCount === 5 ? "five_card" : "three_card" }),
+      });
+      if (!response.ok) throw new Error("The reading service is unavailable");
+      const data = await response.json() as TarotReadingResult;
+      setResult(data.cards?.length ? data : createPreviewReading(topicId));
+    } catch {
+      setResult(createPreviewReading(topicId));
+      setPreviewReading(true);
+    }
+    setPhase("reveal");
+  };
 
-HOˆÂˆYˆ
-Ù[XİYØ\™[™^OOH[
-HÈÙ]›Øİ\Ô™XYJ˜[ÙJNÈ™]\›ÈBˆÙ]›Øİ\Ô™XYJ˜[ÙJNÂˆÛÛœİ[Y\ˆHÚ[™İËœÙ][Y[İ]
+  const reset = () => {
+    haptic("light");
+    setPhase("topic");
+    setSelectedTopic(null);
+    setResult(null);
+    setSelectedCardIndex(null);
+    setRevealedIndices([]);
+    setError(null);
+  };
 
+  const revealNext = () => {
+    if (!result) return;
+    const next = result.cards.findIndex((_, index) => !revealedIndices.includes(index));
+    if (next >= 0) {
+      haptic("medium");
+      setSelectedCardIndex(next);
+    }
+  };
 
-HOˆÙ]›Øİ\Ô™XYJYJK
-NÂˆ™]\›ˆ
+  return (
+    <AppLayout showNavigation={!isFocused}>
+      <div className={`tarot-page tarot-deck-sugar min-h-[100dvh] flex flex-col mx-auto relative ${isFocused ? "is-card-focused" : ""}`}>
+        {!isFocused && <header className="tarot-experience-header">
+          <button type="button" onClick={() => { haptic("light"); navigate("/tarot"); }} className="tarot-icon-button" aria-label="Back to tarot"><ArrowLeft size={18} /></button>
+          <div className="tarot-companion-context"><span>{COMPANION_NAME}</span><small>Age {COMPANION_AGE}</small></div>
+          <button type="button" onClick={() => navigate("/tarot/library")} className="tarot-icon-button" aria-label="Open the card guide"><BookOpen size={18} /></button>
+        </header>}
 
-HOˆÚ[™İË˜ÛX\•[Y[İ]
-[Y\ŠNÂˆKÜÙ[XİYØ\™[™^JNÂˆÛÛœİ[™]™X[YH›ÛÛX[Š™\İ[	‰ˆ™]™X[Y[™XÙ\Ë›[™İH™\İ[˜Ø\™Ë›[™İ
-NÂˆÛÛœİÙ[XİYØ\™HÙ[XİYØ\™[™^OOH[È™\İ[Ë˜Ø\™ÖÜÙ[XİYØ\™[™^HÏÈ[ˆ[ÂˆÛÛœİ\ĞØ\™™]™X[YHÙ[XİYØ\™[™^OOH[	‰ˆ™]™X[Y[™XÙ\Ëš[˜ÛY\ÊÙ[XİYØ\™[™^
-NÂˆÛÛœİ\Ó\İHÙ[XİYØ\™[™^OOH[	‰ˆ™\İ[È™]™X[Y[™XÙ\Ë›[™İH™\İ[˜Ø\™Ë›[™İˆ˜[ÙNÂ‚ˆÛÛœİÜ™X]T™]šY]Ô™XY[™ÈH
-ÜXÒYˆ\›İÜXÒY
-HOˆÂˆÛÛœİ™XY[™ÈHXZÙSØØ[™XY[™ÊÛÛ\[š[Û’YÜXÒYÜ™XYÛİ[™]ÈÙ]
-™XÙ[™]šY]ÔÜ™XYË˜İ\œ™[
-JNÂˆ™XÙ[™]šY]ÔÜ™XYË˜İ\œ™[HË‹‹œ™XÙ[™]šY]ÔÜ™XYË˜İ\œ™[™XY[™Ë˜Ø\™Ë›X\
+        <main className="tarot-experience-main">
+          <AnimatePresence mode="wait">
+            {phase === "topic" && <motion.section key="topic" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="tarot-stage">
+              <div className="tarot-stage-heading"><span className="tarot-stage-symbol"><Compass size={20} /></span><p className="tarot-eyebrow">Bring one honest question</p><p className="tarot-question-copy">What feels present?</p><p>Choose a theme. The cards offer perspective, not a fixed future.</p></div>
+              <section className="tarot-settings" aria-label="Reading options">
+                <p className="tarot-eyebrow">Spread</p>
+                <div className="tarot-segmented">{([3, 5] as const).map((count) => <button key={count} type="button" aria-pressed={spreadCount === count} onClick={() => setSpreadCount(count)}><strong>{count} cards</strong><small>{count === 3 ? "Past Â· present Â· next" : "A deeper cross"}</small></button>)}</div>
+              </section>
+              <p className="tarot-eyebrow tarot-topic-label">Choose a theme</p>
+              <div className="tarot-topic-grid">{TAROT_TOPICS.map((topic, index) => {
+                const TopicMark = topicMarks[index] ?? Compass;
+                return <motion.button key={topic.id} type="button" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: index * .018, duration: .16 }} onClick={() => handleTopicSelect(topic.id)} className="tarot-topic-card"><span className="tarot-topic-icon"><TopicMark size={17} strokeWidth={1.6} /></span><strong>{topic.label}</strong><small>{topic.description}</small><ChevronRight className="tarot-topic-arrow" size={15} /></motion.button>;
+              })}</div>
+              {error && <p role="alert" className="tarot-error">{error}</p>}
+            </motion.section>}
 
-Ø\™
-HOˆØ\™œÛYÊKœÛÜ
+            {phase === "loading" && <motion.section key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="tarot-loading"><span className="tarot-loading-orbit"><Shuffle size={20} strokeWidth={1.5} /></span><p className="tarot-eyebrow">Shuffling with intention</p><p className="tarot-loading-copy">Making room for the question</p><p>The cards are finding their places. No answer is decided before you turn them.</p></motion.section>}
 
-Kš›Ú[ŠŸŠWKœÛXÙJLL
-NÂˆ™]\›ˆ™XY[™ÎÂˆNÂ‚ˆÛÛœİ[™UÜXÔÙ[XİH\Ş[˜È
-ÜXÒYˆ\›İÜXÒY
-HOˆÂˆ\XÊ›YY][HŠNÂˆÙ]Ù[XİYÜXÊÜXÒY
-NÂˆÙ]\ÙJ›ØY[™ÈŠNÂˆÙ]\œ›ÜŠ[
-NÂˆÙ]™]šY]Ô™XY[™Ê˜[ÙJNÂˆÙ]Ù[XİYØ\™[™^
-[
-NÂˆÙ]™]™X[Y[™XÙ\Ê×JNÂˆHÂˆÛÛœİ™\ÜÛœÙHH]ØZ]™]Ú
-	Ú[\Ü›Y]K™[‹TÑWÕT“X\Kİ\›İÜ™XY[™ØÂˆY]Ùˆ”ÔÕ‹ˆXY\œÎˆÈÛÛ[U\Hˆ˜\XØ][Û‹ÚœÛÛˆˆKˆ›ÙNˆ”ÓÓ‹œİš[™ÚYJÈÛÛ\[š[Û’Yˆš]šY[›™K\İ\›[™È‹ÜXÎˆÜXÒYÜ™XY\NˆÜ™XYÛİ[OOHHÈ™š]™WØØ\™ˆˆ™YWØØ\™ˆJKˆJNÂˆYˆ
-\™\ÜÛœÙK›ÚÊH›İÈ™]È\œ›ÜŠ•H™XY[™ÈÙ\šXÙH\È[˜]˜Z[X›HŠNÂˆÛÛœİ]HH]ØZ]™\ÜÛœÙKšœÛÛŠ
-H\È\›İ™XY[™Ô™\İ[ÂˆÙ]™\İ[
-]K˜Ø\™ÏË›[™İÈ]HˆÜ™X]T™]šY]Ô™XY[™ÊÜXÒY
-JNÂˆHØ]ÚÂˆÙ]™\İ[
-Ü™X]T™]šY]Ô™XY[™ÊÜXÒY
-JNÂˆÙ]™]šY]Ô™XY[™ÊYJNÂˆBˆÙ]\ÙJœ™]™X[ŠNÂˆNÂ‚ˆÛÛœİ™\Ù]H
-
-HOˆÂˆ\XÊ›YÚŠNÂˆÙ]\ÙJÜXÈŠNÂˆÙ]Ù[XİYÜXÊ[
-NÂˆÙ]™\İ[
-[
-NÂˆÙ]Ù[XİYØ\™[™^
-[
-NÂˆÙ]™]™X[Y[™XÙ\Ê×JNÂˆÙ]\œ›ÜŠ[
-NÂˆNÂ‚ˆÛÛœİ™]™X[™^H
-
-HOˆÂˆYˆ
-\™\İ[
-H™]\›ÂˆÛÛœİ™^H™\İ[˜Ø\™Ë™š[™[™^
-
-Ë[™^
-HOˆ\™]™X[Y[™XÙ\Ëš[˜ÛY\Ê[™^
-JNÂˆYˆ
-™^H
-HÂˆ\XÊ›YY][HŠNÂˆÙ]Ù[XİYØ\™[™^
-™^
-NÂˆBˆNÂ‚ˆ™]\›ˆ
-ˆ\^[İ]ÚİÓ˜]šYØ][Û^ÈZ\Ñ›Øİ\ÙYO‚ˆ]ˆÛ\ÜÓ˜[YO^Ø\›İ\YÙH\›İYXÚË\İYØ\ˆZ[‹ZVÌLšH›^›^XÛÛ^X]]È™[]]™H	Ú\Ñ›Øİ\ÙYÈš\ËXØ\™Y›Øİ\ÙYˆˆˆŸXO‚ˆÈZ\Ñ›Øİ\ÙY	‰ˆXY\ˆÛ\ÜÓ˜[YOH\›İY^\šY[˜ÙKZXY\ˆ‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÈ\XÊ›YÚŠNÈ˜]šYØ]J‹İ\›İŠNÈ_HÛ\ÜÓ˜[YOH\›İZXÛÛ‹X]Ûˆˆ\šXK[X™[H˜XÚÈÈ\›İ\œ›İÓYÚ^™O^ÌNHÏØ]Û‚ˆ]ˆÛ\ÜÓ˜[YOH\›İXÛÛ\[š[Û‹XÛÛ^Ü[ĞÓÓTS’SÓ—ÓSQ_OÜÜ[ÛX[YÙHĞÓÓTS’SÓ—ĞQÑ_OÜÛX[Ù]‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆ˜]šYØ]J‹İ\›İÛXœ˜\HŠ_HÛ\ÜÓ˜[YOH\›İZXÛÛ‹X]Ûˆˆ\šXK[X™[H“Ü[ˆHØ\™İZYH›ÛÚÓÜ[ˆÚ^™O^ÌNHÏØ]Û‚ˆÚXY\ŸB‚ˆXZ[ˆÛ\ÜÓ˜[YOH\›İY^\šY[˜ÙK[XZ[ˆ‚ˆ[š[X]T™\Ù[˜ÙH[ÙOHØZ]‚ˆÜ\ÙHOOHÜXÈˆ	‰ˆ[İ[Û‹œÙXİ[ÛˆÙ^OHÜXÈˆ[š]X[^ŞÈÜXÚ]Nˆ_H[š[X]O^ŞÈÜXÚ]NˆH_H^]^ŞÈÜXÚ]Nˆ_HÛ\ÜÓ˜[YOH\›İ\İYÙH‚ˆ]ˆÛ\ÜÓ˜[YOH\›İ\İYÙKZXY[™ÈÜ[ˆÛ\ÜÓ˜[YOH\›İ\İYÙK\Ş[X›ÛÛÛ\\ÜÈÚ^™O^ÌŒHÏÜÜ[Û\ÜÓ˜[YOH\›İY^YXœ›İÈœš[™ÈÛ™HÛ™\İ]Y\İ[ÛÜÛ\ÜÓ˜[YOH\›İ\]Y\İ[Û‹XÛÜH•Ú]™Y[È™\Ù[ÏÜÚÛÜÙHH[YKˆHØ\™ÈÙ™™\ˆ\œÜXİ]™K›İHš^Y]\™KÜÙ]‚ˆÙXİ[ÛˆÛ\ÜÓ˜[YOH\›İ\Ù][™ÜÈˆ\šXK[X™[H”™XY[™ÈÜ[ÛœÈ‚ˆÛ\ÜÓ˜[YOH\›İY^YXœ›İÈ”Ü™XYÜ‚ˆ]ˆÛ\ÜÓ˜[YOH\›İ\ÙYÛY[YÊÌËWH\ÈÛÛœİ
-K›X\
-
-Ûİ[
-HOˆ]ÛˆÙ^O^ØÛİ[H\OH˜]Ûˆˆ\šXK\™\ÜÙY^ÜÜ™XYÛİ[OOHÛİ[HÛÛXÚÏ^Ê
-HOˆÙ]Ü™XYÛİ[
-Ûİ[
-_Oİ›Û™ÏØÛİ[HØ\™ÏÜİ›Û™ÏÛX[ØÛİ[OOHÈÈ”\İ0­È™\Ù[0­È™^ˆˆHY\\ˆÜ›ÜÜÈŸOÜÛX[Ø]ÛŠ_OÙ]‚ˆÜÙXİ[Û‚ˆÛ\ÜÓ˜[YOH\›İY^YXœ›İÈ\›İ]ÜXË[X™[ÚÛÜÙHH[YOÜ‚ˆ]ˆÛ\ÜÓ˜[YOH\›İ]ÜXËYÜšYÕT“ÕÕÔPÔË›X\
-
-ÜXË[™^
-HOˆÂˆÛÛœİÜXÓX\šÈHÜXÓX\šÜÖÚ[™^HÏÈÛÛ\\ÜÎÂˆ™]\›ˆ[İ[Û‹˜]ÛˆÙ^O^İÜXËšYH\OH˜]Ûˆˆ[š]X[^ŞÈÜXÚ]Nˆ_H[š[X]O^ŞÈÜXÚ]NˆH_H˜[œÚ][Û^ŞÈ[^Nˆ[™^
-ˆŒN\˜][ÛˆŒMˆ_HÛÛXÚÏ^Ê
-HOˆ[™UÜXÔÙ[Xİ
-ÜXËšY
-_HÛ\ÜÓ˜[YOH\›İ]ÜXËXØ\™Ü[ˆÛ\ÜÓ˜[YOH\›İ]ÜXËZXÛÛˆÜXÓX\šÈÚ^™O^ÌMßHİ›ÚÙUÚY^ÌKŸHÏÜÜ[İ›Û™ÏİÜXË›X™[OÜİ›Û™ÏÛX[İÜXË™\ØÜš\[ÛŸOÜÛX[Ú]œ›Û”šYÚÛ\ÜÓ˜[YOH\›İ]ÜXËX\œ›İÈˆÚ^™O^ÌM_HÏÛ[İ[Û‹˜]ÛÂˆJ_OÙ]‚ˆÙ\œ›Üˆ	‰ˆ›ÛOH˜[\ˆÛ\ÜÓ˜[YOH\›İY\œ›ÜˆÙ\œ›ÜŸOÜŸBˆÛ[İ[Û‹œÙXİ[ÛŸB‚ˆÜ\ÙHOOH›ØY[™Èˆ	‰ˆ[İ[Û‹œÙXİ[ÛˆÙ^OH›ØY[™Èˆ[š]X[^ŞÈÜXÚ]Nˆ_H[š[X]O^ŞÈÜXÚ]NˆH_H^]^ŞÈÜXÚ]Nˆ_HÛ\ÜÓ˜[YOH\›İ[ØY[™ÈÜ[ˆÛ\ÜÓ˜[YOH\›İ[ØY[™Ë[Ü˜š]ÚY™›HÚ^™O^ÌŒHİ›ÚÙUÚY^ÌK_HÏÜÜ[Û\ÜÓ˜[YOH\›İY^YXœ›İÈ”ÚY™›[™ÈÚ][[[ÛÜÛ\ÜÓ˜[YOH\›İ[ØY[™ËXÛÜH“XZÚ[™È›ÛÛH›ÜˆH]Y\İ[ÛÜ•HØ\™È\™Hš[™[™ÈZ\ˆXÙ\Ëˆ›È[œİÙ\ˆ\ÈXÚYY™Y›Ü™H[İH\›ˆ[KÜÛ[İ[Û‹œÙXİ[ÛŸB‚ˆÜ\ÙHOOHœ™]™X[ˆ	‰ˆ™\İ[	‰ˆ[İ[Û‹œÙXİ[ÛˆÙ^OHœ™]™X[ˆ[š]X[^ŞÈÜXÚ]Nˆ_H[š[X]O^ŞÈÜXÚ]NˆH_HÛ\ÜÓ˜[YOH\›İ\İYÙH\›İ\™XY[™Ë\İYÙH‚ˆÈZ\Ñ›Øİ\ÙY	‰ˆ]ˆÛ\ÜÓ˜[YOH\›İ\™XY[™Ë]]HÛ\ÜÓ˜[YOH\›İY^YXœ›İÈĞÓÓTS’SÓ—ÓSQ_H0­ÈYÙHĞÓÓTS’SÓ—ĞQÑ_OÜÛ\ÜÓ˜[YOH\›İ]ÜXË]]HÜ™\İ[ÜXÓX™[OÜÚÛÜÙHÛ™HØ\™œ›ÛHH[™ÜÙ]ŸBˆÜ™]šY]Ô™XY[™È	‰ˆZ\Ñ›Øİ\ÙY	‰ˆÛ\ÜÓ˜[YOH\›İ\™]šY]Ë[›İHˆ›ÛOHœİ]\È”™]šY]È™XY[™È0­È›ÈXØÛİ[ÛÛ›™Xİ[Ûˆ™\]Z\™YÜŸBˆ[š[X]T™\Ù[˜ÙH[ÙOHØZ]‚ˆÜÙ[XİYØ\™[™^OOH[Y›Øİ\Ô™XYHÈ
-ˆ[İ[Û‹™]ˆÙ^OH™˜[ˆˆ[š]X[^ŞÈÜXÚ]NˆH_H^]^ŞÈÜXÚ]NˆØØ[Nˆ‹š[\ˆ˜›\Šœ
-Hˆ_H˜[œÚ][Û^ŞÈ\˜][ÛˆŒÌˆ_O‚ˆ˜[”Ü™XYØ\™Ï^Ü™\İ[˜Ø\™ßHÙ[XİY[™^^ÜÙ[XİYØ\™[™^HY[’[™XÙ\Ï^Ü™]™X[Y[™XÙ\Ë™š[\Š
-[™^
-HOˆ[™^OOHÙ[XİYØ\™[™^
-_HÛ”Ù[Xİ^Ê[™^
-HOˆÈ\XÊ›YY][HŠNÈÙ]Ù[XİYØ\™[™^
-[™^
-NÈ_HÏ‚ˆÜÙ[XİYØ\™[™^OOH[	‰ˆÛ\ÜÓ˜[YOH\›İ\™]™X[Z[ÚÛÜÙHHØ\™È™]™X[]ÜŸBˆÛ[İ[Û‹™]‚ˆ
-HˆÙ[XİYØ\™È
-ˆ[İ[Û‹™]ˆÙ^O^Ø›Øİ\ËIÜÙ[XİYØ\™œÛYßXHÛ\ÜÓ˜[YOH\›İY›Øİ\Ë[İ™\›^Hˆ[š]X[^ŞÈÜXÚ]Nˆ_H[š[X]O^ŞÈÜXÚ]NˆH_H^]^ŞÈÜXÚ]Nˆ_H˜[œÚ][Û^ŞÈ\˜][ÛˆŒ_O‚ˆ]ˆÛ\ÜÓ˜[YOH\›İY›Øİ\ËXÛÛ[‚ˆÚ\ĞØ\™™]™X[Y	‰ˆÛ\ÜÓ˜[YOH\›İY›Øİ\ËZÚXÚÙ\ˆ”İYØ\ˆ\›İ0­ÈÔİš[™ÊÙ[XİYØ\™[™^
-ÈJKœYİ\
-‹ŒŠ_HÈÜ™\İ[˜Ø\™Ë›[™İOÜŸBˆ›Øİ\ÙYØ\™Ù^O^ÜÙ[XİYØ\™œÛYßHØ\™^ÜÙ[XİYØ\™HÛ”™]™X[Y^Ê
-HOˆÙ]™]™X[Y[™XÙ\Ê
-İ\œ™[
-HOˆİ\œ™[š[˜ÛY\ÊÙ[XİYØ\™[™^
-HÈİ\œ™[ˆË‹‹˜İ\œ™[Ù[XİYØ\™[™^J_HÏ‚ˆ[š[X]T™\Ù[˜ÙH[ÙOHØZ]‚ˆÜ™]™X[Y[™XÙ\Ëš[˜ÛY\ÊÙ[XİYØ\™[™^
-H	‰ˆÙ[XİY™XY[™ÈÙ^O^ØÛÜKIÜÙ[XİYØ\™œÛYßXHØ\™^ÜÙ[XİYØ\™HÛ“™^^Ü™]™X[™^H\Ó\İ^Ø[™]™X[YHÛ”™\Ù]^Ü™\Ù]HÛÚ]^Ê
-HOˆ˜]šYØ]JØÛÛ™\œØ][ÛœËÉØÛÛ\[š[Û’YX
-_HÏŸBˆĞ[š[X]T™\Ù[˜ÙO‚ˆÚ\ĞØ\™™]™X[Y	‰ˆ]Ûˆ\OH˜]ÛˆˆÛ\ÜÓ˜[YOH\›İY›Øİ\ËY^]ˆÛÛXÚÏ^Ê
-HOˆÈÙ]Ù[XİYØ\™[™^
-[
-NÈÙ]™]™X[Y[™XÙ\Ê×JNÈ_O”™]\›ˆÈHÜ™XYØ]ÛŸBˆÙ]‚ˆÛ[İ[Û‹™]‚ˆ
-Hˆ[BˆĞ[š[X]T™\Ù[˜ÙO‚ˆÜÙ[XİYØ\™[™^OOH[	‰ˆ]Ûˆ\OH˜]ÛˆˆÛ\ÜÓ˜[YOH\›İX˜XÚË[[šÈ\›İXÚ[™ÙK\]Y\İ[ÛˆˆÛÛXÚÏ^Ê
-HOˆÈÙ]\ÙJÜXÈŠNÈÙ]Ù[XİYØ\™[™^
-[
-NÈÙ]™]™X[Y[™XÙ\Ê×JNÈ_O\œ›İÓYÚ^™O^ÌM_HÏˆÚ[™ÙH]Y\İ[ÛØ]ÛŸBˆØ[™]™X[Y	‰ˆÛ\ÜÓ˜[YOH\›İX]šX][ÛˆÕT“ÕÔÓÕTÑ_OÜŸBˆÛ[İ[Û‹œÙXİ[ÛŸBˆĞ[š[X]T™\Ù[˜ÙO‚ˆÛXZ[‚ˆÙ]‚ˆĞ\^[İ]‚ˆ
-NÂŸB
+            {phase === "reveal" && result && <motion.section key="reveal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="tarot-stage tarot-reading-stage">
+              {!isFocused && <div className="tarot-reading-title"><p className="tarot-eyebrow">{COMPANION_NAME} Â· Age {COMPANION_AGE}</p><p className="tarot-topic-title">{result.topicLabel}</p><p>Choose one card from the hand.</p></div>}
+              {previewReading && !isFocused && <p className="tarot-preview-note" role="status">Preview reading Â· no account connection required</p>}
+              <AnimatePresence mode="wait">
+                {selectedCardIndex === null || !focusReady ? (
+                  <motion.div key="fan" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.86, filter: "blur(6px)" }} transition={{ duration: 0.32 }}>
+                    <FanSpread cards={result.cards} selectedIndex={selectedCardIndex} hiddenIndices={revealedIndices.filter((index) => index !== selectedCardIndex)} onSelect={(index) => { haptic("medium"); setSelectedCardIndex(index); }} />
+                    {selectedCardIndex === null && <p className="tarot-reveal-hint">Choose a card to reveal it</p>}
+                  </motion.div>
+                ) : selectedCard ? (
+                  <motion.div key={`focus-${selectedCard.slug}`} className="tarot-focus-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }}>
+                    <div className="tarot-focus-content">
+                      {isCardRevealed && <p className="tarot-focus-kicker">Sugar tarot Â· {String(selectedCardIndex + 1).padStart(2, "0")} / {result.cards.length}</p>}
+                      <FocusedCard key={selectedCard.slug} card={selectedCard} onRevealed={() => setRevealedIndices((current) => current.includes(selectedCardIndex) ? current : [...current, selectedCardIndex])} />
+                      <AnimatePresence mode="wait">
+                        {revealedIndices.includes(selectedCardIndex) && <SelectedReading key={`copy-${selectedCard.slug}`} card={selectedCard} onNext={revealNext} isLast={allRevealed} onReset={reset} onChat={() => navigate(`/conversations/${companionId}`)} />}
+                      </AnimatePresence>
+                      {isCardRevealed && <button type="button" className="tarot-focus-exit" onClick={() => { setSelectedCardIndex(null); setRevealedIndices([]); }}>Return to the spread</button>}
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+              {selectedCardIndex === null && <button type="button" className="tarot-back-link tarot-change-question" onClick={() => { setPhase("topic"); setSelectedCardIndex(null); setRevealedIndices([]); }}><ArrowLeft size={15} /> Change question</button>}
+              {allRevealed && <p className="tarot-attribution">{TAROT_SOURCE}</p>}
+            </motion.section>}
+          </AnimatePresence>
+        </main>
+      </div>
+    </AppLayout>
+  );
+}

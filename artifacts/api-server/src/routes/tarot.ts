@@ -34,7 +34,7 @@ router.post("/reading", async (req, res) => {
     res.status(400).json({ error: "Choose a three-card or five-card spread." });
     return;
   }
-  if (birthDate !== undefined && (typeof birthDate !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(birthDate) || Number.isNaN(Date.parse(birthDate)) || new Date(birthDate).toISOString().slice(0, 10) !== birthDate || new Date(birthDate) > new Date())) {
+  if (birthDate !== undefined && (typeof birthDate !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(birthDate) || Number.isNaN(Date.parse(birthDate)) || new Date(birthDate).toISOString().slice(0, 10) !== birthDate || new Date(birthDate) > new Date())) {
     res.status(400).json({ error: "Enter a valid birth date." });
     return;
   }

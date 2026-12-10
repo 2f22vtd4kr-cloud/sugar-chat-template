@@ -23,6 +23,12 @@ const COMPANION_NAME = "Vivienne Sterling";
 const COMPANION_AGE = 40;
 const topicMarks: LucideIcon[] = [Heart, Flame, BriefcaseBusiness, Compass, GitBranch, Flower2, Waves, Clock3, MoonStar, House];
 
+function isStaticPreviewHost(): boolean {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname.toLowerCase();
+  return (host.includes("-git-") && host.endsWith(".vercel.app")) || /^deploy-preview-\\d+--.+\\.netlify\\.app$/.test(host);
+}
+
 function makeLocalReading(companionId: string, topicId: TarotTopicId, count: 3 | 5, recent: Set<string>): TarotReadingResult {
   let cards = drawCards(count) as DrawnCard[];
   const signature = () => cards.map((card) => card.slug).sort().join("|");
@@ -185,9 +191,17 @@ export default function TarotPage({ companionId }: { companionId: string }) {
       if (!response.ok) throw new Error("The reading service is unavailable");
       const data = await response.json() as TarotReadingResult;
       setResult(data.cards?.length ? data : createPreviewReading(topicId));
-    } catch {
-      setResult(createPreviewReading(topicId));
-      setPreviewReading(true);
+    } catch (requestError) {
+      if (isStaticPreviewHost()) {
+        setResult(createPreviewReading(topicId));
+        setPreviewReading(true);
+        setPhase("reveal");
+        return;
+      }
+      setResult(null);
+      setError(requestError instanceof Error ? requestError.message : "The reading service is unavailable. Please try again.");
+      setPhase("topic");
+      return;
     }
     setPhase("reveal");
   };

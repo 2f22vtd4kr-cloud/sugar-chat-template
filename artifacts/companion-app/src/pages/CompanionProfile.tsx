@@ -181,10 +181,10 @@ export default function CompanionProfile({ companionId }: { companionId: string 
           <button type="button" onClick={() => { haptic("light"); navigate("/companions"); }} aria-label="Back to companions" className="grid h-9 w-9 place-items-center text-white/85"><ArrowLeft size={20} /></button>
         </header>
         <div className="companion-profile-wall relative aspect-[8/3] overflow-hidden bg-[#111111]">
-          <img src={assetUrl("/companions/vivienne-profile-wall.webp")} alt="" aria-hidden="true" className="h-full w-full object-contain object-center" />
+          <img src={assetUrl("/companions/vivienne-profile-wall.webp")} alt="" aria-hidden="true" className="h-full w-full object-contain object-center scale-x-[-1]" />
           <div className="absolute inset-0 bg-black/20" />
-          <div className="absolute -bottom-11 left-5 h-[104px] w-[104px] overflow-hidden rounded-full bg-[#222222]">
-            <img src={portrait} alt={companion.name} className="h-full w-full object-cover object-top" />
+          <div className="absolute -bottom-11 left-5 z-10 h-[104px] w-[104px] overflow-hidden rounded-full border-2 border-black bg-[#222222] shadow-[0_4px_18px_rgba(0,0,0,.45)]">
+            <img src={portrait} alt={companion.name} className="h-full w-full object-cover" style={{ objectPosition: "center 18%" }} />
           </div>
         </div>
         <section className="px-5 pb-4 pt-[54px]">

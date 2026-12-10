@@ -809,3 +809,125 @@ html body #root .app-root .tarot-focus-kicker::before {
   background: #fae74d !important;
   border-color: #fae74d !important;
 }
+
+/* ── Sugar brand contract (final component-level accent layer) ─────────────
+   The UI is neutral graphite except for the original Sugar yellow #FAE74D.
+   Keep this scoped to interface chrome; never desaturate content artwork. */
+html body #root .app-root {
+  --sugar-accent: #FAE74D !important;
+  --sugar-highlight: #FAE74D !important;
+  --sugar-action-fill: #FAE74D !important;
+  --primary: 54.55 94.54% 64.12% !important;
+  --primary-foreground: 0 0% 7% !important;
+  --ring: 54.55 94.54% 64.12% !important;
+  accent-color: #FAE74D !important;
+}
+
+/* Active navigation: yellow icon only; inactive icons remain neutral grey. */
+html body #root .app-root .app-tab-item.is-active,
+html body #root .app-root .app-tab-item.is-active svg,
+html body #root .app-root .app-tab-item.is-active svg * {
+  color: #FAE74D !important;
+  stroke: #FAE74D !important;
+}
+
+/* Selected controls use the brand accent, not the former off-white fill. */
+html body #root .app-root :is(
+  .companion-tag-filters button.is-active,
+  .settings-language-choice.is-selected,
+  .tarot-deck-option.is-selected,
+  .tarot-segmented button[aria-pressed="true"],
+  [role="tab"][aria-selected="true"],
+  [role="tab"][data-state="active"]
+) {
+  color: #111 !important;
+  background: #FAE74D !important;
+  background-color: #FAE74D !important;
+  background-image: none !important;
+  border-color: #FAE74D !important;
+  box-shadow: none !important;
+}
+
+/* Keep the yellow on small meaningful marks and semantic highlight utilities. */
+html body #root .app-root :is(
+  .tarot-yellow-mark,
+  .tarot-eyebrow .tarot-yellow-mark,
+  .text-primary,
+  .text-accent,
+  .text-yellow-400,
+  .text-amber-200,
+  .text-amber-400
+) {
+  color: #FAE74D !important;
+  -webkit-text-fill-color: #FAE74D !important;
+}
+html body #root .app-root .tarot-yellow-mark {
+  background: #FAE74D !important;
+  color: #111 !important;
+}
+html body #root .app-root .tarot-focus-kicker::before {
+  background: #FAE74D !important;
+  color: #111 !important;
+  border-color: #FAE74D !important;
+}
+html body #root .app-root :is(
+  .page-credits .text-yellow-400,
+  .page-credits .text-amber-200,
+  .page-plans .text-yellow-400
+) {
+  color: #FAE74D !important;
+  fill: #FAE74D !important;
+}
+html body #root .app-root :is(
+  .page-credits .fill-yellow-400,
+  .page-plans .fill-yellow-400
+) { fill: #FAE74D !important; }
+html body #root .app-root svg.lucide.text-yellow-400,
+html body #root .app-root svg.lucide.text-amber-200,
+html body #root .app-root svg.lucide.text-amber-400 {
+  color: #FAE74D !important;
+  stroke: #FAE74D !important;
+}
+
+/* High-priority actions: a single yellow fill, dark label, consistent contrast. */
+html body #root .app-root :is(
+  .app-primary-action,
+  .tarot-primary-button,
+  .shop-purchase-confirm,
+  .onboarding-primary,
+  button[class*="bg-primary"]
+):not(:disabled) {
+  color: #111 !important;
+  background: #FAE74D !important;
+  background-color: #FAE74D !important;
+  background-image: none !important;
+  border-color: #FAE74D !important;
+  box-shadow: none !important;
+}
+html body #root .app-root :is(
+  .app-primary-action,
+  .tarot-primary-button,
+  .shop-purchase-confirm,
+  .onboarding-primary,
+  button[class*="bg-primary"]
+):disabled {
+  color: #77777d !important;
+  background: #303033 !important;
+  border-color: #38383b !important;
+}
+
+/* Keyboard focus follows the same single-accent contract. */
+html body #root .app-root :is(
+  button, a, [role="button"], [role="tab"], input, textarea, select
+):focus-visible {
+  outline: 2px solid #FAE74D !important;
+  outline-offset: 2px;
+}
+
+/* Content media is not UI chrome: retain original colour and image rendering. */
+html body #root .app-root img,
+html body #root .app-root video,
+html body #root .app-root canvas {
+  filter: none;
+  -webkit-filter: none;
+}

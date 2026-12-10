@@ -11,10 +11,10 @@ const shopPublic = path.join(repoRoot, "artifacts/companion-app/public/shop");
 const tarotPublic = path.join(repoRoot, "artifacts/companion-app/public/tarot/sugar");
 
 const expectedOriginals = [
-  ["Unknown 6.jpeg", "portrait-01.jpeg.enc", "vivienne-gallery-01-preview.webp"],
-  ["Unknown.jpeg", "portrait-02.jpeg.enc", "vivienne-gallery-02-preview.webp"],
-  ["Unknown 2.jpeg", "portrait-03.jpeg.enc", "vivienne-gallery-03-preview.webp"],
-  ["Unknown 5.jpeg", "portrait-04.jpeg.enc", "vivienne-gallery-04-preview.webp"],
+  ["Unknown 6.jpeg", "portrait-01.webp.enc", "vivienne-gallery-01-preview.webp"],
+  ["Unknown.jpeg", "portrait-02.webp.enc", "vivienne-gallery-02-preview.webp"],
+  ["Unknown 2.jpeg", "portrait-03.webp.enc", "vivienne-gallery-03-preview.webp"],
+  ["Unknown 4.jpeg", "portrait-04.webp.enc", "vivienne-gallery-04-preview.webp"],
 ];
 
 const expectedShopItems = [
@@ -40,23 +40,24 @@ test("gallery manifest maps the four exact supplied originals to matching teaser
     assert.equal(record.preview_url, `/companions/${preview}`);
     const encryptedPath = path.join(galleryPrivate, encrypted);
     assert.ok(existsSync(encryptedPath), `missing encrypted original ${encrypted}`);
-    assert.equal(statSync(encryptedPath).size, record.source_bytes + 28, "AES-GCM nonce and tag must be retained");
+    assert.equal(statSync(encryptedPath).size, record.encrypted_bytes, "manifest must match the encrypted WebP file size");
+    assert.ok(record.encrypted_bytes > 28, "AES-GCM nonce and tag must be retained");
     const previewPath = path.join(companionPublic, preview);
     assert.ok(existsSync(previewPath), `missing blurred preview ${preview}`);
     assert.ok(statSync(previewPath).size > 1000, `preview ${preview} is unexpectedly small`);
   }
 });
 
-test("the public companion artwork maps the exact Unknown 4 source portrait and dithered banner", () => {
+test("the public companion artwork maps the exact Unknown 5 source portrait and full-ratio wall banner", () => {
   const manifest = JSON.parse(readFileSync(path.join(galleryPrivate, "assets-manifest.json"), "utf8"));
   assert.deepEqual(manifest.portrait, {
-    source_filename: "Unknown 4.jpeg",
-    source_sha256: "f44b9f51b2e84b46bd3b314ca3f0587fc5cc082d7837fbe708a5ad0958dc4abb",
-    source_bytes: 252645,
+    source_filename: "Unknown 5.jpeg",
+    source_sha256: "d8232177b85e8af09a43c19ac687a75cbcdce976a9082e194925f0322db29dcf",
+    source_bytes: 254576,
     public_filename: "vivienne-sterling.webp",
     public_dimensions: [912, 1216],
   });
-  for (const file of ["vivienne-sterling.webp", "vivienne-dither-banner.webp"]) {
+  for (const file of ["vivienne-sterling.webp", "vivienne-profile-wall.webp"]) {
     assert.ok(existsSync(path.join(companionPublic, file)), `missing ${file}`);
   }
 });

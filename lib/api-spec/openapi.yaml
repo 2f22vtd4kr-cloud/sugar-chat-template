@@ -162,6 +162,47 @@ paths:
         "401":
           description: Unauthorized
 
+    delete:
+      operationId: deleteConversation
+      tags: [conversations]
+      summary: Delete the current user's conversation and message history
+      parameters:
+        - name: x-telegram-init-data
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: companionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Conversation deleted
+        "401":
+          description: Unauthorized
+  /conversations/{companionId}/reset:
+    post:
+      operationId: resetConversation
+      tags: [conversations]
+      summary: Restart a conversation from its companion greeting
+      parameters:
+        - name: x-telegram-init-data
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: companionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Conversation restarted
+        "401":
+          description: Unauthorized
   /conversations/{companionId}/messages:
     get:
       operationId: listMessages

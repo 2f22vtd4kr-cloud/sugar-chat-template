@@ -1,7 +1,11 @@
 import { Link, useLocation } from "wouter";
-import { Users, MessageSquare, ShoppingBag, MoonStar, UserRound } from "lucide-react";
+import { Users, MessageSquare, ShoppingBag, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
+
+function TarotFanIcon({ className }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 28 26" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="2.7" y="5.3" width="12.2" height="17.2" rx="2" transform="rotate(-17 2.7 5.3)" /><rect x="8" y="3.6" width="12.2" height="17.2" rx="2" /><rect x="13.1" y="5.3" width="12.2" height="17.2" rx="2" transform="rotate(17 13.1 5.3)" /></g></svg>;
+}
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -15,7 +19,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
   const navItems = [
     { href: "/companions", icon: Users, label: t("nav.explore") },
     { href: "/conversations", icon: MessageSquare, label: t("nav.chats") },
-    { href: "/tarot", icon: MoonStar, label: "Tarot" },
+    { href: "/tarot", icon: TarotFanIcon, label: "Tarot" },
     { href: "/shop", icon: ShoppingBag, label: t("nav.shop") },
     { href: "/settings", icon: UserRound, label: telegramUser?.first_name ? `${telegramUser.first_name} profile` : "Profile", profile: true },
   ];

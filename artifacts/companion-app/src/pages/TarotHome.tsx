@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { companionPortraitUrl } from "@/lib/artwork";
+import { tarotCardBackSrc } from "@/components/TarotArtwork";
 import { companionsForPreview } from "@/lib/demo-data";
 import { useLocation } from "wouter";
 
@@ -15,10 +16,18 @@ export default function TarotHome() {
   return (
     <AppLayout>
       <main className="tarot-home px-4 pt-5 pb-10">
-        <div className="tarot-home-intro">
-          <p className="tarot-eyebrow"><span className="tarot-yellow-mark" /> Sugar tarot · 10 original cards</p>
-          <p className="tarot-home-copy">A quiet spread for the question you brought with you</p>
-        </div>
+        <section className="tarot-hero">
+          <div>
+            <p className="tarot-eyebrow"><span className="tarot-yellow-mark" /> Sugar tarot · 10 original cards</p>
+            <h1>A quiet spread for the question you brought with you</h1>
+            <p>Choose a theme, draw three or five cards, and explore the story they suggest.</p>
+          </div>
+          <div className="tarot-hero-fan" aria-hidden="true">
+            <img src={tarotCardBackSrc()} alt="" />
+            <img src={tarotCardBackSrc()} alt="" />
+            <img src={tarotCardBackSrc()} alt="" />
+          </div>
+        </section>
 
         <details className="tarot-guide-panel mt-4">
           <summary><span>How to read the cards</span><span className="tarot-guide-hint">A short guide</span></summary>

@@ -1,0 +1,65 @@
+/* Compact editorial discovery and conversation cards. */
+html body #root .app-root .home-wordmark-row { justify-content: flex-start !important; align-items: center !important; min-height: 28px; }
+html body #root .app-root .home-wordmark-row img { width: 88px !important; height: auto !important; }
+html body #root .app-root .companion-discovery-grid { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; align-items: start; }
+html body #root .app-root .companion-matte-card { display: flex !important; flex-direction: column !important; width: 100%; min-height: 0 !important; overflow: hidden; border-radius: 14px !important; background: #1c1c1e !important; text-align: left; }
+html body #root .app-root .companion-matte-card__portrait { width: 100%; height: auto !important; min-height: 0 !important; aspect-ratio: 1.24 / 1 !important; overflow: hidden; }
+html body #root .app-root .companion-matte-card__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 16% !important; }
+html body #root .app-root .companion-matte-card__copy { display: block !important; min-height: 0 !important; padding: 10px 11px 12px !important; background: #1c1c1e !important; }
+html body #root .app-root .companion-matte-card__copy h3 { margin: 0 0 4px !important; font-size: 14px !important; line-height: 1.2 !important; font-weight: 600 !important; }
+html body #root .app-root .companion-matte-card__meta { display: block; }
+html body #root .app-root .companion-matte-card__meta span { display: block; margin: 0 0 4px; color: #a6a6aa !important; font-size: 11px !important; line-height: 1.3 !important; }
+html body #root .app-root .companion-matte-card__meta p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0 !important; color: #b8b8bc !important; font-size: 11px !important; line-height: 1.4 !important; }
+html body #root .app-root .companion-matte-card__copy .mt-2 { display: none !important; }
+html body #root .app-root .app-tab-bar__inner { width: min(calc(100% - 64px), 300px) !important; max-width: 300px !important; margin-inline: auto !important; justify-content: space-between !important; gap: 12px !important; }
+html body #root .app-root .app-tab-item { flex: 0 0 42px !important; width: 42px !important; }
+html body #root .app-root .companion-profile-wall { width: 100%; aspect-ratio: 8 / 3 !important; }
+html body #root .app-root .companion-profile-wall > img { object-fit: contain !important; object-position: center !important; }
+html body #root .app-root .companion-profile-quick-actions, html body #root .app-root .companion-profile-quick-action, html body #root .app-root .vivienne-lore-preview { background: transparent !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
+html body #root .app-root .page-conversations { max-width: 720px; margin-inline: auto; }
+html body #root .app-root .conversation-card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; align-items: start; }
+html body #root .app-root .conversation-card { min-width: 0; overflow: hidden; border-radius: 14px; background: #1c1c1e !important; border: 1px solid #303033 !important; }
+html body #root .app-root .conversation-card__open { display: block !important; width: 100%; padding: 0 !important; text-align: left; background: #1c1c1e !important; border: 0 !important; }
+html body #root .app-root .conversation-card__image { display: block; width: 100%; aspect-ratio: 1.24 / 1; object-fit: cover; object-position: center 16%; }
+html body #root .app-root .conversation-card__copy { display: block; padding: 10px 11px 11px; background: #1c1c1e; }
+html body #root .app-root .conversation-card__name { display: block; color: #f4f4f4; font-size: 14px; font-weight: 600; line-height: 1.2; }
+html body #root .app-root .conversation-card__age { display: block; margin-top: 4px; color: #a6a6aa; font-size: 11px; }
+html body #root .app-root .conversation-card__message { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 5px; color: #b8b8bc; font-size: 11px; line-height: 1.4; }
+html body #root .app-root .conversation-card__actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 10px; }
+html body #root .app-root .conversation-card__actions button { min-height: 34px; padding: 0 10px; border-radius: 8px; background: #29292b !important; color: #ededed !important; font-size: 11px; }
+html body #root .app-root .conversation-card__actions .conversation-card__delete { width: 34px; padding: 0; color: #a6a6aa !important; }
+html body #root .app-root .conversation-card__confirm { padding: 0 10px 10px; color: #b8b8bc; font-size: 11px; }
+html body #root .app-root .conversation-card__confirm button { margin-top: 8px; min-height: 32px; padding: 0 10px; border-radius: 8px; background: #29292b !important; color: #ededed !important; }
+html body #root .app-root .conversation-header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+html body #root .app-root .conversation-header-actions button { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; background: transparent !important; color: #a6a6aa !important; }
+html body #root .app-root .conversation-manage-confirmation { margin: 8px 16px 0; padding: 12px; border: 1px solid #38383b; border-radius: 12px; background: #1c1c1e !important; color: #d0d0d3; font-size: 12px; }
+html body #root .app-root .conversation-manage-confirmation button { min-height: 36px; padding: 0 12px; border-radius: 8px; background: #29292b !important; color: #f4f4f4 !important; }
+html body #root .app-root .tarot-home { display: flex !important; flex-direction: column; gap: 20px !important; }
+html body #root .app-root .tarot-hero { display: grid; grid-template-columns: minmax(0,1fr) 112px; align-items: center; gap: 16px; padding: 20px 0 12px; border-bottom: 1px solid #2b2b2e; }
+html body #root .app-root .tarot-hero h1 { margin: 8px 0 0; color: #f4f4f4; font-size: clamp(22px,5.5vw,30px); font-weight: 500; line-height: 1.18; }
+html body #root .app-root .tarot-hero p { max-width: 34ch; margin-top: 8px; color: #a6a6aa; font-size: 12px; line-height: 1.5; }
+html body #root .app-root .tarot-hero-fan { position: relative; width: 112px; height: 132px; }
+html body #root .app-root .tarot-hero-fan img { position: absolute; top: 6px; left: 24px; width: 66px; height: 104px; object-fit: cover; border-radius: 6px; border: 1px solid #55555a; }
+html body #root .app-root .tarot-hero-fan img:first-child { transform: translateX(-22px) rotate(-17deg); }
+html body #root .app-root .tarot-hero-fan img:nth-child(2) { transform: translateY(-5px); z-index: 1; }
+html body #root .app-root .tarot-hero-fan img:last-child { transform: translateX(22px) rotate(17deg); }
+html body #root .app-root .tarot-home .tarot-guide-panel, html body #root .app-root .tarot-home > section { margin: 0 !important; }
+html body #root .app-root .tarot-companion-choice { min-height: 112px; }
+@media (min-width: 768px) {
+  html body #root .app-root .companion-discovery-grid { max-width: 760px; }
+  html body #root .app-root .companion-matte-card { display: flex !important; min-height: 0 !important; }
+  html body #root .app-root .companion-matte-card__portrait { height: auto !important; min-height: 0 !important; aspect-ratio: 1.24 / 1 !important; }
+  html body #root .app-root .companion-matte-card__copy { min-height: 0 !important; padding: 10px 11px 12px !important; }
+}
+
+/* Keep the unused conversation-grid cell transparent: the global card reset
+   otherwise paints the layout wrapper as a large grey plate. */
+html body #root .app-root main.page-conversations > .conversation-card-grid.conversation-card-grid {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}

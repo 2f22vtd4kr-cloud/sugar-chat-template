@@ -97,6 +97,34 @@ router.get("/:companionId", requireTelegramAuth, async (req, res) => {
   });
 });
 
+// POST /api/conversations/:companionId/reset — restart the user's chat from the greeting.
+router.post("/:companionId/reset", requireTelegramAuth, async (req, res) => {
+  const userId = req.dbUserId!;
+  const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
+  const [conversation, companion] = await Promise.all([
+    db.select().from(conversationsTable).where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId))).limit(1).then((rows) => rows[0]),
+    db.select().from(companionsTable).where(eq(companionsTable.id, companionId)).limit(1).then((rows) => rows[0]),
+  ]);
+  if (!conversation || !companion) { res.status(404).json({ error: "Conversation not found" }); return; }
+  await db.transaction(async (tx) => {
+    await tx.delete(messagesTable).where(eq(messagesTable.conversationId, conversation.id));
+    await tx.insert(messagesTable).values({ id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text", content: companion.greetingText });
+    await tx.update(conversationsTable).set({ affinity: 0, milestonesReached: "", updatedAt: new Date() }).where(eq(conversationsTable.id, conversation.id));
+  });
+  res.json({ ok: true });
+});
+
+// DELETE /api/conversations/:companionId — delete the conversation and its messages.
+router.delete("/:companionId", requireTelegramAuth, async (req, res) => {
+  const userId = req.dbUserId!;
+  const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
+  const deleted = await db.delete(conversationsTable).where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId))).returning({ id: conversationsTable.id });
+  if (!deleted.length) { res.status(404).json({ error: "Conversation not found" }); return; }
+  res.json({ ok: true });
+});
+
 // POST /api/conversations/:companionId/gift — send a virtual gift
 router.post("/:companionId/gift", requireTelegramAuth, async (req, res) => {
   const userId = req.dbUserId!;

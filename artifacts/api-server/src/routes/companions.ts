@@ -149,7 +149,7 @@ router.get("/:id/gallery/:imageId", requireTelegramAuth, async (req, res) => {
 
   try {
     const privateGalleryRoot = path.resolve(process.env.PRIVATE_GALLERY_ROOT ?? path.resolve(__dirname, "private/companions"));
-    const imagePath = path.resolve(privateGalleryRoot, companionId, `${imageId}.jpeg.enc`);
+    const imagePath = path.resolve(privateGalleryRoot, companionId, `${imageId}.webp.enc`);
     const payload = await readFile(imagePath);
     // AES-256-GCM payload layout: 12-byte nonce | 16-byte auth tag | ciphertext.
     if (payload.length <= 28) throw new Error("Encrypted gallery asset is malformed");
@@ -164,8 +164,8 @@ router.get("/:id/gallery/:imageId", requireTelegramAuth, async (req, res) => {
     res.setHeader("Pragma", "no-cache");
     res.setHeader("Vary", "x-telegram-init-data");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Content-Disposition", `inline; filename="${imageId}.jpg"`);
-    res.type("image/jpeg").status(200).send(image);
+    res.setHeader("Content-Disposition", `inline; filename="${imageId}.webp"`);
+    res.type("image/webp").status(200).send(image);
   } catch (error) {
     console.error("[Gallery] Private image delivery failed:", error instanceof Error ? error.message : error);
     if (!res.headersSent) res.status(404).json({ error: "Gallery image unavailable" });

@@ -5,5 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/cards.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test src/cards.test.mjs"
   }
 }

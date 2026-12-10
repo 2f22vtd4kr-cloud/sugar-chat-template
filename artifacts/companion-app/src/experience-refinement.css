@@ -151,8 +151,8 @@ html body #root .app-root .tarot-focus-overlay {
   overscroll-behavior: contain;
   padding: max(16px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
   background: rgb(0 0 0 / 38%);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
   scrollbar-width: none;
 }
 html body #root .app-root .tarot-focus-content {
@@ -169,10 +169,4 @@ html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is
   object-fit: contain !important;
   object-position: center !important;
   background: #222;
-}
-@media (prefers-reduced-motion: reduce) {
-  html body #root .app-root .tarot-focus-overlay {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
 }

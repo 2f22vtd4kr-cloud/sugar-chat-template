@@ -181,7 +181,7 @@ export default function CompanionProfile({ companionId }: { companionId: string 
           <button type="button" onClick={() => { haptic("light"); navigate("/companions"); }} aria-label="Back to companions" className="grid h-9 w-9 place-items-center text-white/85"><ArrowLeft size={20} /></button>
         </header>
         <div className="relative h-[190px] overflow-visible bg-[#111111]">
-          <img src={assetUrl("/companions/vivienne-dither-banner.webp")} alt="" aria-hidden="true" className="h-full w-full object-cover object-[center_42%]" />
+          <img src={assetUrl("/companions/vivienne-dither-banner.svg")} alt="" aria-hidden="true" className="h-full w-full object-cover object-[center_42%]" />
           <div className="absolute inset-0 bg-black/20" />
           <div className="absolute -bottom-11 left-5 h-[104px] w-[104px] overflow-hidden rounded-full bg-[#222222]">
             <img src={portrait} alt={companion.name} className="h-full w-full object-cover object-top" />

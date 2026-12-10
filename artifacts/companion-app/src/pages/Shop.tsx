@@ -59,7 +59,7 @@ function ItemArt({
   return (
     <div
       className={`shop-art-surface relative isolate overflow-hidden ${compact ? "h-16 w-16 rounded-2xl" : "h-36 w-full rounded-t-[22px]"}`}
-      style={{ backgroundColor: "#f1dfe2" }}
+      style={{ backgroundColor: "#242426" }}
     >
       {showPhoto ? (
         <img
@@ -67,7 +67,7 @@ function ItemArt({
           alt={itemId.replace(/_/g, " ")}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="shop-art-image absolute inset-0 h-full w-full object-cover"
         />
       ) : (
         <span className="absolute inset-0 grid place-items-center text-neutral-500" aria-hidden="true"><Package size={compact ? 22 : 30} strokeWidth={1.5} /></span>
@@ -95,20 +95,13 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
     item.flashSaleActive && item.creditsCost < item.baseCreditsCost;
 
   return (
-    <motion.div
+    <motion.button
+      type="button"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       whileTap={{ opacity: 0.98 }}
       onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onClick();
-        }
-      }}
-      className="shop-item-card group relative rounded-xl overflow-hidden cursor-pointer"
+      className="shop-item-card group relative w-full overflow-hidden rounded-xl text-left"
       style={{ background: "#242426", border: "0" }}
     >
       <ItemArt itemId={item.id} />
@@ -142,7 +135,7 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
           <span className="shop-bond-copy">+{item.affinityGain} bond</span>
         </div>
       </div>
-    </motion.div>
+    </motion.button>
   );
 }
 
@@ -153,12 +146,14 @@ function PurchaseModal({
   onConfirm,
   onClose,
   isPending,
+  checkoutLoading,
 }: {
   item: ShopItem;
   credits: number;
   onConfirm: () => void;
   onClose: () => void;
   isPending: boolean;
+  checkoutLoading: boolean;
 }) {
   const { t } = useTranslation();
   const isDiscounted =
@@ -246,7 +241,7 @@ function PurchaseModal({
               {t("shop.cancel")}
             </button>
             <button
-              disabled={!canAfford || isPending}
+              disabled={!canAfford || isPending || checkoutLoading}
               onClick={onConfirm}
               className="shop-purchase-confirm flex-1 h-12 rounded-2xl font-semibold text-sm text-white disabled:opacity-50 flex items-center justify-center gap-2"
             >
@@ -254,7 +249,7 @@ function PurchaseModal({
                 <span className="w-2 h-2 rounded-full bg-[#a4a4a8]" />
               ) : (
                 <>
-                  {item.starsCost ? <><Star className="w-4 h-4 fill-current" /> Pay with Stars</> : <><Coins className="w-4 h-4" />{t("shop.confirm_buy")}</>}
+                  {checkoutLoading ? "Preparing…" : item.starsCost ? <><Star className="w-4 h-4 fill-current" /> Pay with Stars</> : <><Coins className="w-4 h-4" />{t("shop.confirm_buy")}</>}
                 </>
               )}
             </button>
@@ -375,7 +370,9 @@ export default function ShopPage() {
   };
 
   const handlePick = (item: ShopItem) => {
+    if (intentMutation.isPending) return;
     haptic("medium");
+    setCheckoutId(undefined);
     setSelected(item);
     if (!item.starsCost) intentMutation.mutate(item.id);
   };
@@ -558,6 +555,7 @@ export default function ShopPage() {
                 setCheckoutId(undefined);
               }}
               isPending={purchaseMutation.isPending || starsPending}
+              checkoutLoading={!selected.starsCost && intentMutation.isPending}
             />
           )}
         </AnimatePresence>

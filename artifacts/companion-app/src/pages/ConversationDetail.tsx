@@ -96,6 +96,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const [draftMessage, setDraftMessage] = useState("");
   const [sendingMessage, setSendingMessage] = useState(false);
   const [sendError, setSendError] = useState("");
+  const [userCredits, setUserCredits] = useState(99);
 
   const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
     query: { queryKey: getGetConversationQueryKey(companionId) },
@@ -208,7 +209,6 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
 
   // User credits from conversation data isn't available here, use a fallback
   // We'll re-fetch via the Me query key we already have
-  const [userCredits, setUserCredits] = useState(99);
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}api/users/me`)
       .then((r) => r.json())

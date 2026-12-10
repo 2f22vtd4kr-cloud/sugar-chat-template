@@ -112,17 +112,20 @@ html body #root .app-root .conversation-footer {
 }
 html body #root .app-root .conversation-header img,
 html body #root .app-root .conversation-messages img.rounded-full {
-  object-position: center 18%;
+  object-position: center 0%;
 }
 html body #root .app-root .companion-profile-wall > img {
   transform: scaleX(-1);
   transform-origin: center;
 }
-html body #root .app-root .companion-profile-wall > div {
-  z-index: 2;
+html body #root .app-root .companion-profile-wall > div:not(.companion-profile-avatar) {
+  z-index: 1;
 }
-html body #root .app-root .companion-profile-wall > div img {
-  object-position: center 18% !important;
+html body #root .app-root .companion-profile-wall > .companion-profile-avatar {
+  z-index: 3 !important;
+}
+html body #root .app-root .companion-profile-wall > .companion-profile-avatar img {
+  object-position: center 0% !important;
 }
 @media (min-width: 768px) {
   html body #root .app-root .conversation-footer {

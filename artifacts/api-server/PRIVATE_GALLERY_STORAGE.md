@@ -27,7 +27,7 @@ The main public profile portrait is the optimized `vivienne-sterling.webp`, deri
 - `GALLERY_ASSET_ENCRYPTION_KEY` is a 64-character hexadecimal AES-256 key. It must exist only in the API runtime's secret environment; never commit it or expose it to the frontend.
 - Encrypted files use the byte layout `12-byte nonce | 16-byte authentication tag | ciphertext`.
 - `artifacts/api-server/build.mjs` copies `private/` into `dist/private` beside the bundled API. The API reads `PRIVATE_GALLERY_ROOT` when configured, otherwise `dist/private/companions`.
-- A sensitive Preview-only copy of the key exists on the `sugar-chat-template` Vercel project. That project is a Vite frontend and the repository contains no API deployment configuration, so this does **not** prove the API process has the key. Configure the same secret on the actual API host before testing original delivery. Production is not configured.
+- The `sugar-chat-template` Vercel frontend project environment listing returned no variables during this pass. No API runtime key could be verified from that project. Configure `GALLERY_ASSET_ENCRYPTION_KEY` on the actual API host before testing original delivery; the API host and its environment were not accessible from this sandbox.
 - If the key is missing, malformed, or decryption fails, original delivery fails closed with HTTP 503.
 
 ## Delivery controls
@@ -35,7 +35,7 @@ The main public profile portrait is the optimized `vivienne-sterling.webp`, deri
 - Public clients receive only the four pre-generated Gaussian-blurred WebP teaser derivatives.
 - `GET /api/companions/:companionId/gallery/:imageId` requires Telegram authentication and checks either the individual image entitlement or an active Monthly VIP entitlement before reading/decrypting the original.
 - The route decrypts in memory and streams the optimized WebP with `Content-Type: image/webp` and private/no-store caching.
-- The API server does not mount its `dist/private` directory as static content. The only public image assets are the main profile portrait, dithered profile banner, and blurred teaser derivatives.
+- The API server does not mount its `dist/private` directory as static content. The only public image assets are the main profile portrait, supplied 8:3 profile wall artwork, and blurred teaser derivatives.
 - The Vercel frontend Preview project must never receive the key through a `VITE_`-prefixed variable.
 
 Before launch, move the originals to private object storage with authenticated delivery, set the key in the actual API runtime, make the repository private, and assess any exposure that occurred while it was public. Changing repository visibility does not erase previously public Git history or copies.

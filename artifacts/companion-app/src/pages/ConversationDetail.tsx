@@ -3,11 +3,11 @@ import type { ConversationWithMessages, Message } from "@workspace/api-client-re
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, X, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, X, RotateCcw, Trash2, Send } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 import { useQueryClient } from "@tanstack/react-query";
 import { GiftPanel, type GiftResult } from "@/components/GiftPanel";
@@ -93,6 +93,9 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const [manageAction, setManageAction] = useState<"restart" | "delete" | null>(null);
   const [manageBusy, setManageBusy] = useState(false);
   const [manageError, setManageError] = useState("");
+  const [draftMessage, setDraftMessage] = useState("");
+  const [sendingMessage, setSendingMessage] = useState(false);
+  const [sendError, setSendError] = useState("");
 
   const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
     query: { queryKey: getGetConversationQueryKey(companionId) },
@@ -135,6 +138,40 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const handleMilestoneClose = () => {
     haptic("heavy");
     setCelebratingMilestone(null);
+  };
+
+  const handleSendMessage = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const content = draftMessage.trim();
+    if (!content || sendingMessage || isPreviewConversation || !conversation) return;
+
+    setSendingMessage(true);
+    setSendError("");
+    haptic("light");
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/conversations/${companionId}/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content }),
+      });
+      const result = await response.json().catch(() => ({})) as { error?: string; creditsRemaining?: number };
+      if (!response.ok) {
+        throw new Error(result.error || "Your message could not be sent. Please try again.");
+      }
+
+      setDraftMessage("");
+      if (typeof result.creditsRemaining === "number") setUserCredits(result.creditsRemaining);
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: getGetConversationQueryKey(companionId) }),
+        qc.invalidateQueries({ queryKey: getGetMeQueryKey() }),
+        qc.invalidateQueries({ queryKey: getListConversationsQueryKey() }),
+      ]);
+      window.setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 80);
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : "Your message could not be sent. Please try again.");
+    } finally {
+      setSendingMessage(false);
+    }
   };
 
   const handleBack = () => { haptic("light"); navigate("/conversations"); };
@@ -331,6 +368,36 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             Continue in Telegram
           </Button>
         </div>
+
+        {/* Native Mini App composer — uses the same authenticated AI text worker as Telegram. */}
+        {!isLoading && conversation && !isPreviewConversation && (
+          <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+            <input
+              type="text"
+              value={draftMessage}
+              onChange={(event) => setDraftMessage(event.target.value)}
+              placeholder="Write a message…"
+              aria-label="Write a message"
+              autoComplete="off"
+              enterKeyHint="send"
+              maxLength={1000}
+              disabled={sendingMessage}
+              className="min-w-0 flex-1 h-12 rounded-2xl px-4 text-sm"
+              style={{ background: "#171719", border: "1px solid #303033", color: "#f5f5f7", outline: "none" }}
+            />
+            <Button
+              type="submit"
+              aria-label="Send message"
+              disabled={!draftMessage.trim() || sendingMessage}
+              className="h-12 w-12 shrink-0 rounded-2xl p-0"
+              style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none", opacity: !draftMessage.trim() || sendingMessage ? 0.45 : 1 }}
+            >
+              {sendingMessage ? <span className="h-4 w-4 rounded-full border-2 border-[#777] border-t-transparent animate-spin" /> : <Send className="h-4 w-4" />}
+            </Button>
+          </form>
+        )}
+        {sendingMessage && <p className="text-[11px] text-muted-foreground text-center" aria-live="polite">Vivienne is typing…</p>}
+        {sendError && <p role="alert" className="text-[11px] text-[#c9c9cd] text-center">{sendError}</p>}
 
         {messages.length > 0 && (
           <p className="text-[10px] text-muted-foreground/40 text-center -mt-1">

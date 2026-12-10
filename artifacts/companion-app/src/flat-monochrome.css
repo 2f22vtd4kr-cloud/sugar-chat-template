@@ -983,3 +983,20 @@ html body #root .app-root .page-settings .settings-language-choice.is-selected :
   fill: currentColor !important;
   stroke: currentColor !important;
 }
+
+/* Tarot companion identity: separate name and age into a readable header row. */
+html body #root .app-root .tarot-experience-header .tarot-companion-context {
+  display: flex !important;
+  min-width: 0;
+  align-items: baseline;
+  gap: 8px;
+}
+html body #root .app-root .tarot-experience-header .tarot-companion-context > span {
+  color: #F4F4F4 !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+html body #root .app-root .tarot-experience-header .tarot-companion-context > small {
+  color: #A6A6AA !important;
+  font-size: 11px;
+}

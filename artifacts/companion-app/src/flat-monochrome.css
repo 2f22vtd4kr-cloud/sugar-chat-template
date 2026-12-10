@@ -671,3 +671,61 @@ html body #root .app-root .profile-avatar { overflow: hidden; border: 0; border-
 
 /* The overlapping card artwork must never steal taps from its parent card button. */
 html body #root .app-root .tarot-fan-card > * { pointer-events: none !important; }
+
+
+/* Shop checkout is portalled to document.body, outside .app-root.
+   Keep its overlay and sheet fully styled and interactive at the document level. */
+.shop-purchase-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  background: rgb(0 0 0 / 78%) !important;
+  background-image: none !important;
+  opacity: 1;
+  pointer-events: auto !important;
+}
+.shop-purchase-sheet {
+  width: min(100%, 448px) !important;
+  max-height: min(82dvh, 720px) !important;
+  overflow-y: auto !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  color: #f1f1f2 !important;
+  background: #1c1c1e !important;
+  background-image: none !important;
+  border: 1px solid #38383b !important;
+  border-bottom: 0 !important;
+  border-radius: 24px 24px 0 0 !important;
+  box-shadow: 0 -12px 36px rgb(0 0 0 / 32%) !important;
+  opacity: 1 !important;
+}
+.shop-purchase-handle { background: #77777d !important; }
+.shop-purchase-summary {
+  color: #ededed !important;
+  background: #242426 !important;
+  border: 1px solid #38383b !important;
+}
+.shop-purchase-cancel {
+  color: #ededed !important;
+  background: #303033 !important;
+  border: 1px solid #454549 !important;
+}
+.shop-purchase-confirm {
+  color: #111 !important;
+  background: #e4e4e6 !important;
+  border: 1px solid #e4e4e6 !important;
+}
+.shop-purchase-confirm:disabled {
+  color: #777 !important;
+  background: #3a3a3d !important;
+  border-color: #3a3a3d !important;
+}
+.shop-art-surface { background: #29292b !important; }
+.shop-art-image { filter: grayscale(1) saturate(0) !important; }
+@media (min-width: 640px) {
+  .shop-purchase-overlay { align-items: center !important; padding: 24px !important; }
+  .shop-purchase-sheet { border: 1px solid #38383b !important; border-radius: 24px !important; }
+}

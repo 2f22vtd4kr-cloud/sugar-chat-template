@@ -75,7 +75,6 @@ function LoginScreen({ onLogin }: { onLogin: (t: string) => void }) {
         <div className="text-center">
           <Lock size={24} strokeWidth={1.5} className="mx-auto mb-3 text-muted-foreground" />
           <h1 className="text-xl font-semibold text-foreground">Admin access</h1>
-          <p className="text-sm text-muted-foreground mt-1">Sugar Chat v8</p>
         </div>
         <form onSubmit={submit} className="flex flex-col gap-3">
           <input
@@ -192,7 +191,6 @@ function Dashboard({ token }: { token: string }) {
         style={{ background: "#000", backdropFilter: "none", borderBottom: "1px solid #303033" }}
       >
         <div>
-          <p className="text-xs text-muted-foreground">Sugar Chat v8 · Live</p>
         </div>
         <button
           onClick={load}

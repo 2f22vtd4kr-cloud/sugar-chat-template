@@ -250,7 +250,6 @@ export default function Settings() {
           </Card>
         </motion.div>
 
-        <p className="text-center text-[10px] text-muted-foreground">Sugar Chat · v7.3</p>
       </div>
     </AppLayout>
   );

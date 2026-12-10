@@ -389,8 +389,8 @@ export default function ShopPage() {
           className="sticky top-0 z-40 px-4 pt-3 pb-0 border-b"
           style={{ borderBottomColor: "#333336", background: "#000" }}
         >
-          <div className="flex items-center justify-between pb-3">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end pb-3">
+            <div className="flex items-center justify-end gap-2">
               <button
                 onClick={() => {
                   haptic("light");
@@ -530,17 +530,6 @@ export default function ShopPage() {
               ))}
             </div>
           )}
-        </div>
-
-        {/* Ambient */}
-        <div className="fixed inset-0 pointer-events-none -z-10" aria-hidden>
-          <div
-            className="absolute top-24 left-1/2 -translate-x-1/2 w-96 h-72 opacity-[0.04] rounded-full"
-            style={{
-              background: "transparent",
-              filter: "none",
-            }}
-          />
         </div>
 
         {/* Modal */}

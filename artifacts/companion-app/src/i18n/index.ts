@@ -11,11 +11,11 @@ import uk from "../locales/uk.json";
 
 export const SUPPORTED_LANGUAGES = [
   { code: "en", label: "English", flag: "🇬🇧" },
+  { code: "uk", label: "Українська", flag: "🇺🇦" },
   { code: "es", label: "Español", flag: "🇪🇸" },
-  { code: "ru", label: "Русский", flag: "🇷🇺" },
   { code: "de", label: "Deutsch", flag: "🇩🇪" },
   { code: "it", label: "Italiano", flag: "🇮🇹" },
-  { code: "uk", label: "Українська", flag: "🇺🇦" },
+  { code: "ru", label: "Российский", flag: "🇷🇺" },
 ];
 
 i18n

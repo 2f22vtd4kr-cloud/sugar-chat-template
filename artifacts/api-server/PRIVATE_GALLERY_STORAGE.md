@@ -1,26 +1,26 @@
 # Private companion gallery storage
 
-The four supplied Vivienne gallery JPEGs are preserved byte-for-byte and encrypted with AES-256-GCM. The encrypted originals are outside the companion app's public static directory:
+The four Vivienne paid-gallery images are optimized WebP derivatives of the supplied JPEGs and are encrypted with AES-256-GCM. The encrypted originals are outside the companion app's public static directory:
 
 ```text
 artifacts/api-server/private/companions/vivienne-sterling/
-  portrait-01.jpeg.enc
-  portrait-02.jpeg.enc
-  portrait-03.jpeg.enc
-  portrait-04.jpeg.enc
+  portrait-01.webp.enc
+  portrait-02.webp.enc
+  portrait-03.webp.enc
+  portrait-04.webp.enc
   assets-manifest.json
 ```
 
-The manifest records the main portrait source (`Unknown 4.jpeg`, SHA-256 and byte length) as well as each gallery source filename, source SHA-256, encrypted filename, byte lengths, content type, and matching public preview URL.
+The manifest records the main portrait source (`Unknown 5.jpeg`, SHA-256 and byte length) as well as each gallery source filename, source SHA-256, encrypted filename, byte lengths, content type, and matching public preview URL.
 
 | Image ID | Supplied original | Public teaser |
 | --- | --- | --- |
 | `portrait-01` | `Unknown 6.jpeg` | `/companions/vivienne-gallery-01-preview.webp` |
 | `portrait-02` | `Unknown.jpeg` | `/companions/vivienne-gallery-02-preview.webp` |
 | `portrait-03` | `Unknown 2.jpeg` | `/companions/vivienne-gallery-03-preview.webp` |
-| `portrait-04` | `Unknown 5.jpeg` | `/companions/vivienne-gallery-04-preview.webp` |
+| `portrait-04` | `Unknown 4.jpeg` | `/companions/vivienne-gallery-04-preview.webp` |
 
-The main public profile portrait is the optimized `vivienne-sterling.webp`, derived from `Unknown 4.jpeg`. It is not one of the four private gallery originals.
+The main public profile portrait is the optimized `vivienne-sterling.webp`, derived from `Unknown 5.jpeg`. It is not one of the four private gallery originals.
 
 ## Encryption and runtime
 
@@ -34,7 +34,7 @@ The main public profile portrait is the optimized `vivienne-sterling.webp`, deri
 
 - Public clients receive only the four pre-generated Gaussian-blurred WebP teaser derivatives.
 - `GET /api/companions/:companionId/gallery/:imageId` requires Telegram authentication and checks either the individual image entitlement or an active Monthly VIP entitlement before reading/decrypting the original.
-- The route decrypts in memory and streams the original JPEG with `Content-Type: image/jpeg` and private/no-store caching.
+- The route decrypts in memory and streams the optimized WebP with `Content-Type: image/webp` and private/no-store caching.
 - The API server does not mount its `dist/private` directory as static content. The only public image assets are the main profile portrait, dithered profile banner, and blurred teaser derivatives.
 - The Vercel frontend Preview project must never receive the key through a `VITE_`-prefixed variable.
 

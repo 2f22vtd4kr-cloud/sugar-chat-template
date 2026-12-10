@@ -180,8 +180,8 @@ export default function CompanionProfile({ companionId }: { companionId: string 
         <header className="flex h-10 items-center bg-black px-4">
           <button type="button" onClick={() => { haptic("light"); navigate("/companions"); }} aria-label="Back to companions" className="grid h-9 w-9 place-items-center text-white/85"><ArrowLeft size={20} /></button>
         </header>
-        <div className="relative h-[190px] overflow-visible bg-[#111111]">
-          <img src={assetUrl("/companions/vivienne-profile-wall.webp")} alt="" aria-hidden="true" className="h-full w-full object-cover object-[center_42%]" />
+        <div className="companion-profile-wall relative aspect-[8/3] overflow-hidden bg-[#111111]">
+          <img src={assetUrl("/companions/vivienne-profile-wall.webp")} alt="" aria-hidden="true" className="h-full w-full object-contain object-center" />
           <div className="absolute inset-0 bg-black/20" />
           <div className="absolute -bottom-11 left-5 h-[104px] w-[104px] overflow-hidden rounded-full bg-[#222222]">
             <img src={portrait} alt={companion.name} className="h-full w-full object-cover object-top" />
@@ -196,10 +196,10 @@ export default function CompanionProfile({ companionId }: { companionId: string 
           <p className="mt-4 max-w-[38ch] text-[13px] leading-[1.55] text-white/75">{about}</p>
           {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-md bg-[#242426] px-3 py-2 text-xs capitalize text-[#c9c9cd]">{tag.replace(/-/g, " ")}</span>)}</div>}
           <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#292929] text-[13px] font-semibold text-white transition-colors active:bg-[#383838]"><MessageCircle size={15} /> Start conversation</button>
-          <div className="mt-4 flex items-center justify-center gap-8 text-white/55">
-            <button type="button" onClick={() => goTo("about")} className="grid h-10 w-10 place-items-center" aria-label="About this character"><UserRound size={21} /></button>
-            <button type="button" onClick={() => goTo("lorebook")} className="grid h-10 w-10 place-items-center text-white" aria-label="Lorebook"><BookOpen size={22} /></button>
-            <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="grid h-10 w-10 place-items-center" aria-label="Open chat"><MessageCircle size={21} /></button>
+          <div className="companion-profile-quick-actions mt-4 flex items-center justify-center gap-8 text-white/55">
+            <button type="button" onClick={() => goTo("about")} className="companion-profile-quick-action grid h-10 w-10 place-items-center" aria-label="About this character"><UserRound size={21} /></button>
+            <button type="button" onClick={() => goTo("lorebook")} className="companion-profile-quick-action grid h-10 w-10 place-items-center text-white" aria-label="Lorebook"><BookOpen size={22} /></button>
+            <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="companion-profile-quick-action grid h-10 w-10 place-items-center" aria-label="Open chat"><MessageCircle size={21} /></button>
           </div>
         </section>
         <section ref={aboutRef} className="scroll-mt-5 px-5 pb-6">
@@ -214,10 +214,14 @@ export default function CompanionProfile({ companionId }: { companionId: string 
             <h3 className="mt-2 text-[15px] font-semibold">{companion.name}: The Sterling Archive</h3>
             <p className="mt-2 text-[12px] leading-relaxed text-white/65">{lore}</p>
             <p className="mt-3 text-[11px] leading-relaxed text-white/45">{scenario}</p>
+            <button type="button" onClick={() => document.getElementById("vivienne-private-album")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="vivienne-lore-preview mt-4 grid w-full grid-cols-4 gap-2 text-left" aria-label="Explore Vivienne's private archive">
+              {["01", "02", "03"].map((number) => <span key={number} className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[#303033]"><img src={assetUrl(`/companions/vivienne-gallery-${number}-preview.webp`)} alt="" className="h-full w-full object-cover" /><span className="absolute inset-0 bg-black/10" /></span>)}
+              <span className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-lg bg-[#303033] text-sm font-medium text-white/80"><img src={assetUrl("/companions/vivienne-gallery-04-preview.webp")} alt="" className="absolute inset-0 h-full w-full object-cover opacity-55" /><span className="relative rounded-md bg-black/65 px-2 py-1">+1</span></span>
+            </button>
           </div>
         </section>
         {companionId === "vivienne-sterling" && (
-          <section className="px-5 pb-10">
+          <section id="vivienne-private-album" className="scroll-mt-5 px-5 pb-10">
             <div className="mb-2 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Private album</h2><p className="mt-1 text-[11px] text-white/45">Exclusive portraits from Sterling House</p></div><Crown size={19} className="text-white/65" /></div>
             <PremiumGallery companionId={companionId} haptic={haptic} navigate={navigate} />
           </section>

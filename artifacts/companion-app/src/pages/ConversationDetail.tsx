@@ -1,9 +1,9 @@
-import { useGetConversation, getGetConversationQueryKey, getGetMeQueryKey } from "@workspace/api-client-react";
+import { useGetConversation, getGetConversationQueryKey, getGetMeQueryKey, getListConversationsQueryKey } from "@workspace/api-client-react";
 import type { ConversationWithMessages, Message } from "@workspace/api-client-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, X } from "lucide-react";
+import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, X, RotateCcw, Trash2 } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
@@ -90,6 +90,9 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const [celebratingMilestone, setCelebratingMilestone] = useState<number | null>(null);
   const [milestoneRewardCredits, setMilestoneRewardCredits] = useState(0);
   const [moodBoardOpen, setMoodBoardOpen] = useState(false);
+  const [manageAction, setManageAction] = useState<"restart" | "delete" | null>(null);
+  const [manageBusy, setManageBusy] = useState(false);
+  const [manageError, setManageError] = useState("");
 
   const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
     query: { queryKey: getGetConversationQueryKey(companionId) },
@@ -135,6 +138,20 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   };
 
   const handleBack = () => { haptic("light"); navigate("/conversations"); };
+
+  const runManageAction = async () => {
+    if (!manageAction || isPreviewConversation) return;
+    setManageBusy(true); setManageError("");
+    try {
+      const endpoint = `${import.meta.env.BASE_URL}api/conversations/${companionId}`;
+      const response = await fetch(manageAction === "restart" ? `${endpoint}/reset` : endpoint, { method: manageAction === "restart" ? "POST" : "DELETE" });
+      if (!response.ok) throw new Error("That action could not be completed. Please try again.");
+      await Promise.all([qc.invalidateQueries({ queryKey: getGetConversationQueryKey(companionId) }), qc.invalidateQueries({ queryKey: getListConversationsQueryKey() })]);
+      if (manageAction === "delete") navigate("/conversations");
+      setManageAction(null);
+    } catch (error) { setManageError(error instanceof Error ? error.message : "That action could not be completed."); }
+    finally { setManageBusy(false); }
+  };
   const handleContinueInBot = () => {
     haptic("medium");
     const botUsername = import.meta.env.VITE_BOT_USERNAME as string | undefined;
@@ -241,8 +258,13 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             </div>
           </>
         )}
-
+        {!isLoading && <div className="conversation-header-actions">
+          <button type="button" title="Restart conversation" aria-label="Restart conversation" disabled={isPreviewConversation || manageBusy} onClick={() => { setManageError(""); setManageAction("restart"); }}><RotateCcw size={17} /></button>
+          <button type="button" title="Delete conversation" aria-label="Delete conversation" disabled={isPreviewConversation || manageBusy} onClick={() => { setManageError(""); setManageAction("delete"); }}><Trash2 size={17} /></button>
+        </div>}
       </header>
+
+      {manageAction && <div className="conversation-manage-confirmation"><p>{manageAction === "restart" ? "Restart this conversation? Its messages and connection progress will be reset." : "Delete this conversation and its entire message history?"}</p>{manageError && <p role="alert" className="mt-2">{manageError}</p>}<div className="mt-3 flex justify-end gap-2"><button type="button" onClick={() => setManageAction(null)} disabled={manageBusy}>Cancel</button><button type="button" onClick={() => void runManageAction()} disabled={manageBusy}>{manageBusy ? "Working…" : manageAction === "restart" ? "Restart" : "Delete chat"}</button></div></div>}
 
       {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Preview: replies are disabled.</p>}
 

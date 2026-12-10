@@ -956,3 +956,16 @@ html body::-webkit-scrollbar-thumb:hover,
 html body *::-webkit-scrollbar-thumb:hover {
   background: #6A6A70;
 }
+
+/* Tarot desktop split view: let the guide and companion panel size to content. */
+@media (min-width: 768px) {
+  html body #root .app-root .tarot-home {
+    align-content: start !important;
+    grid-auto-rows: max-content !important;
+  }
+  html body #root .app-root .tarot-home > details,
+  html body #root .app-root .tarot-home > section {
+    align-self: start !important;
+    min-height: 0 !important;
+  }
+}

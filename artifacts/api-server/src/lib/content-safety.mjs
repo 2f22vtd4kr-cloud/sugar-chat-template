@@ -14,7 +14,7 @@ const AGE_OR_YOUTH_TERMS = [
 
 const SEXUAL_CONTEXT_TERMS = [
   /\b(?:sex|sexual\w*|sexy|erotic|porn|porno|nsfw|nude|nudes|naked|topless|undress|undressing|masturbat\w*|fuck\w*|bang\w*|orgasm\w*|fetish\w*|kink\w*|blowjob|handjob|oral\s+sex|intercourse|penetrat\w*|genital\w*|penis|vagina|vulva|dick|cock|pussy|boobs|breasts?|nipples?|cum|ejaculat\w*|horny|aroused|seduc\w*|rape|molest\w*|groom\w*|sexualiz\w*|lewd|hentai)\b/i,
-  /(?<![\p{L}\p{N}])(?:секс\p{L}*|сексуальн\p{L}*|порно\p{L}*|порнограф\p{L}*|еротичн\p{L}*|эротик\p{L}*|оголен\p{L}*|гол(?:ый|ая|ое|ые)|мастурб\p{L}*|оргазм\p{L}*|изнасил\p{L}*|совращ\p{L}*|разврат\p{L}*|домогательств\p{L}*|зґвалтуван\p{L}*|згвалтуван\p{L}*|розбещен\p{L}*|пеніс|вагін\p{L}*|піхв\p{L}*|сосок\p{L}*|груд\p{L}*)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:секс\p{L}*|сексуальн\p{L}*|порно\p{L}*|порнограф\p{L}*|еротичн\p{L}*|эротич\p{L}*|эротик\p{L}*|оголен\p{L}*|гол(?:ый|ая|ое|ые)|мастурб\p{L}*|оргазм\p{L}*|изнасил\p{L}*|совращ\p{L}*|разврат\p{L}*|домогательств\p{L}*|зґвалтуван\p{L}*|згвалтуван\p{L}*|розбещен\p{L}*|пеніс|вагін\p{L}*|піхв\p{L}*|сосок\p{L}*|груд\p{L}*)(?![\p{L}\p{N}])/iu,
 ];
 
 const UNDERAGE_SELF_DISCLOSURE = [

@@ -214,7 +214,7 @@ router.post("/:companionId/messages", async (req, res) => {
     const suggestionCooldownPassed = !conversation.lastShopSuggestionAt
       || Date.now() - conversation.lastShopSuggestionAt.getTime() >= 24 * 60 * 60 * 1000;
     const userMessageCount = recentMessages.filter((message) => message.sender === "user").length;
-    if (suggestionCooldownPassed && userMessageCount >= 8) {
+    if (suggestionCooldownPassed && userMessageCount >= 4) {
       const context = `${content} ${reply.content}`.toLowerCase();
       const suggestions = [
         { pattern: /\b(rose|roses|flower|flowers|bouquet|romantic|anniversary|date night)\b/i, itemId: "rose_bouquet", itemName: "Rose Bouquet", reason: "A thoughtful little gesture for this moment." },

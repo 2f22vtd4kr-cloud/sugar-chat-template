@@ -36,9 +36,7 @@ export interface ShopItem {
 export const SHOP_ITEMS: ShopItem[] = [
   { id: "rose_bouquet",   name: "Rose Bouquet",    emoji: "🌹", description: "A lush arrangement of crimson roses — nothing says devotion like fresh-cut beauty.",                          creditsCost: 12,  affinityGain: 3,  category: "romantic" },
   { id: "wine_bottle",    name: "Wine Bottle",      emoji: "🍷", description: "A bottle of velvety red wine, perfect for an intimate evening together.",                                    creditsCost: 15,  affinityGain: 3,  category: "romantic" },
-  { id: "plane_ticket",   name: "Plane Ticket",     emoji: "✈️", description: "A surprise getaway for two. Where shall we escape to together?",                                             c
-…[1 chars truncated — re-run with head/grep/tail for full output]…
-                                creditsCost: 18,  affinityGain: 4,  category: "kinky" },
+  { id: "plane_ticket",   name: "Plane Ticket",     emoji: "✈️", description: "A surprise getaway for two. Where shall we escape to together?", creditsCost: 25, affinityGain: 5, category: "romantic" },
   { id: "rose_pulse_wand", name: "Rose Pulse Wand", emoji: "🌸", description: "A sculpted blush-pink massager with a soft-touch finish and intuitive controls — a polished addition to a private self-care ritual.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky" },
   { id: "duo_arc_massager", name: "Duo Arc Massager", emoji: "💗", description: "A sleek dual-ended design in muted rose, finished with a smooth matte surface and a refined metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 14, category: "kinky" },
   { id: "blush_hour_corset", name: "Blush Hour Corset", emoji: "🎀", description: "A sheer blush corset with structured cups, delicate seams and a softly sculpted silhouette — romantic tailoring with a modern finish.", creditsCost: 0, starsCost: 240, affinityGain: 15, category: "spicy" },

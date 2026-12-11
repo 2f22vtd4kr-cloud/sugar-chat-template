@@ -187,12 +187,18 @@ router.post("/gift-item", async (req, res) => {
   const shopItem = SHOP_ITEMS.find((i) => i.id === inventoryItem.itemId);
   const affinityGain = shopItem?.affinityGain ?? 3;
 
-  await db.transaction(async (tx) => {
-    // Mark item as gifted
-    await tx
+  const gifted = await db.transaction(async (tx) => {
+    // Claim the inventory row exactly once, even if two requests arrive together.
+    const claimedItem = await tx
       .update(shopInventoryTable)
       .set({ isGifted: true, giftedToCompanionId: companionId, giftedAt: new Date() })
-      .where(eq(shopInventoryTable.id, inventoryId));
+      .where(and(
+        eq(shopInventoryTable.id, inventoryId),
+        eq(shopInventoryTable.userId, userId),
+        eq(shopInventoryTable.isGifted, false),
+      ))
+      .returning({ id: shopInventoryTable.id });
+    if (!claimedItem.length) return false;
 
     // Boost affinity
     await tx
@@ -211,7 +217,9 @@ router.post("/gift-item", async (req, res) => {
       type: "text",
       content: `[Gift sent: ${inventoryItem.itemName}] 🎁`,
     });
+    return true;
   });
+  if (!gifted) { res.status(409).json({ error: "This item has already been gifted." }); return; }
 
   const updatedConv = await db
     .select({ affinity: conversationsTable.affinity })

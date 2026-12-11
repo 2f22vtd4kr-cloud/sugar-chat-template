@@ -1004,35 +1004,38 @@ bot.on("text", async (ctx) => {
     return;
   }
 
-  const charged = await db.transaction(async (tx) => {
+  const userMsgId = randomUUID();
+  const charge = await db.transaction(async (tx) => {
+    const wallet = await tx.select({ dailyCredits: usersTable.dailyCredits, lastDailyCreditDate: usersTable.lastDailyCreditDate })
+      .from(usersTable).where(eq(usersTable.id, user.id)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) return null;
+    const dailyCreditsSpent = Math.min(Math.max(0, wallet.dailyCredits ?? 0), 1);
     const debit = await tx.update(usersTable)
-      .set({ credits: sql`${usersTable.credits} - 1`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - 1, 0)` })
+      .set({ credits: sql`${usersTable.credits} - 1`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - 1, 0)`, updatedAt: new Date() })
       .where(and(eq(usersTable.id, user.id), gte(usersTable.credits, 1)))
       .returning({ credits: usersTable.credits });
-    if (!debit.length) return false;
+    if (!debit.length) return null;
     await tx.insert(ledgerEntriesTable).values({
       id: randomUUID(),
       userId: user.id,
       amount: -1,
       type: "TEXT_COST",
-      referenceId: randomUUID(),
+      referenceId: userMsgId,
       description: `Chat with ${activeSession.companionName}`,
     });
-    return true;
+    await tx.insert(messagesTable).values({
+      id: userMsgId,
+      conversationId: activeSession.conversationId,
+      sender: "user",
+      type: "text",
+      content: userText,
+    });
+    return { dailyCreditsSpent, chargedDailyCreditDate: wallet.lastDailyCreditDate };
   });
-  if (!charged) {
+  if (!charge) {
     await ctx.reply("Your credits have run out. Top up with Telegram Stars to continue.", Markup.inlineKeyboard([[Markup.button.callback("Buy credits", "buy_menu")]]));
     return;
   }
-
-  const userMsgId = randomUUID();
-  await db.insert(messagesTable).values({
-    id: userMsgId,
-    conversationId: activeSession.conversationId,
-    sender: "user",
-    type: "text",
-    content: userText,
-  });
 
   const recentMessages = await db
     .select()
@@ -1077,6 +1080,8 @@ bot.on("text", async (ctx) => {
     telegramChatId: chatId,
     botToken: config.telegramBotToken,
     affinityLevel: currentConv?.affinity ?? 0,
+    dailyCreditsSpent: charge.dailyCreditsSpent,
+    chargedDailyCreditDate: charge.chargedDailyCreditDate,
   }).catch((err) => console.error("[Bot] processTextJob failed:", err));
 
   await ctx.sendChatAction("typing");

@@ -9,6 +9,7 @@ import {
 import { eq, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import axios, { type AxiosResponse } from "axios";
+import { refundableDailyCredits } from "../lib/economy-time.mjs";
 
 export interface TextJobData {
   conversationId: string;
@@ -20,6 +21,8 @@ export interface TextJobData {
   telegramChatId?: number;
   botToken?: string;
   affinityLevel?: number;
+  dailyCreditsSpent?: number;
+  chargedDailyCreditDate?: string | null;
 }
 
 export function getIntimacyTierPrefix(level: number): string {
@@ -34,23 +37,37 @@ interface OpenRouterResponse {
   choices: Array<{ message: { content: string } }>;
 }
 
-async function refundCredit(userId: string): Promise<void> {
+async function refundCredit(
+  userId: string,
+  userMessageId: string,
+  dailyCreditsSpent = 0,
+  chargedDailyCreditDate: string | null = null,
+): Promise<boolean> {
   try {
-    await db
-      .update(usersTable)
-      .set({ credits: sql`${usersTable.credits} + 1` })
-      .where(eq(usersTable.id, userId));
-
-    await db.insert(ledgerEntriesTable).values({
-      id: randomUUID(),
-      userId,
-      amount: 1,
-      type: "DEPOSIT",
-      referenceId: randomUUID(),
-      description: "Auto-refund — AI response failed",
+    return await db.transaction(async (tx) => {
+      const wallet = await tx.select({ lastDailyCreditDate: usersTable.lastDailyCreditDate, dailyCredits: usersTable.dailyCredits })
+        .from(usersTable).where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+      if (!wallet) return false;
+      const inserted = await tx.insert(ledgerEntriesTable).values({
+        id: randomUUID(),
+        userId,
+        amount: 1,
+        type: "TEXT_REFUND",
+        referenceId: `text-refund:${userMessageId}`,
+        description: "Automatic refund — AI response failed",
+      }).onConflictDoNothing().returning({ id: ledgerEntriesTable.id });
+      if (!inserted.length) return true;
+      const restoreDaily = refundableDailyCredits(wallet.lastDailyCreditDate, chargedDailyCreditDate, dailyCreditsSpent, wallet.dailyCredits);
+      await tx.update(usersTable).set({
+        credits: sql`${usersTable.credits} + 1`,
+        dailyCredits: sql`${usersTable.dailyCredits} + ${restoreDaily}`,
+        updatedAt: new Date(),
+      }).where(eq(usersTable.id, userId));
+      return true;
     });
   } catch (e) {
     console.error("[TextWorker] Refund failed:", e);
+    return false;
   }
 }
 
@@ -67,6 +84,9 @@ export async function processTextJob(data: TextJobData): Promise<{ replyId: stri
     telegramChatId,
     botToken,
     affinityLevel,
+    dailyCreditsSpent,
+    chargedDailyCreditDate,
+    userMessageId,
   } = data;
 
   const tierPrefix = getIntimacyTierPrefix(affinityLevel ?? 0);
@@ -74,6 +94,7 @@ export async function processTextJob(data: TextJobData): Promise<{ replyId: stri
 
   let replyContent = "";
   let aiSucceeded = false;
+  let creditRefunded = false;
 
   try {
     const response: AxiosResponse<OpenRouterResponse> = await axios.post(
@@ -99,32 +120,40 @@ export async function processTextJob(data: TextJobData): Promise<{ replyId: stri
       }
     );
 
-    replyContent = response.data.choices[0]?.message?.content ?? "I'm here with you.";
+    replyContent = response.data.choices[0]?.message?.content?.trim() ?? "";
+    if (!replyContent) throw new Error("The language model returned an empty reply");
     aiSucceeded = true;
   } catch (err) {
     console.error("[TextWorker] AI call failed:", err);
-    await refundCredit(userId);
+    creditRefunded = await refundCredit(userId, userMessageId, dailyCreditsSpent, chargedDailyCreditDate ?? null);
     replyContent = "I'm thinking... give me a moment. 💭";
   }
 
   const replyId = randomUUID();
-  await db.insert(messagesTable).values({
-    id: replyId,
-    conversationId,
-    sender: "companion",
-    type: "text",
-    content: replyContent,
-  });
-
-  await db
-    .update(conversationsTable)
-    .set({
-      updatedAt: new Date(),
-      ...(aiSucceeded
-        ? { affinity: sql`LEAST(${conversationsTable.affinity} + 1, 100)` }
-        : {}),
-    })
-    .where(eq(conversationsTable.id, conversationId));
+  try {
+    await db.transaction(async (tx) => {
+      await tx.insert(messagesTable).values({
+        id: replyId,
+        conversationId,
+        sender: "companion",
+        type: "text",
+        content: replyContent,
+      });
+      await tx.update(conversationsTable)
+        .set({
+          updatedAt: new Date(),
+          ...(aiSucceeded
+            ? { affinity: sql`LEAST(${conversationsTable.affinity} + 1, 100)` }
+            : {}),
+        })
+        .where(eq(conversationsTable.id, conversationId));
+    });
+  } catch (error) {
+    if (!creditRefunded) {
+      creditRefunded = await refundCredit(userId, userMessageId, dailyCreditsSpent, chargedDailyCreditDate ?? null);
+    }
+    throw error;
+  }
 
   if (telegramChatId && botToken) {
     try {

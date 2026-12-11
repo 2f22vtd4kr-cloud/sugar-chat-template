@@ -5,6 +5,8 @@ import { eq, sum, count, and, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { CURRENT_TERMS_VERSION } from "../middlewares/adult-terms.js";
 import { ensureDailyCredits, hasPremiumEntitlement, creditWalletView } from "../lib/economy.js";
+import { kyivDateKey, previousDateKey } from "../lib/economy-time.mjs";
+import { sql } from "drizzle-orm";
 
 const router = Router();
 
@@ -89,7 +91,7 @@ function serializeUser(user: typeof usersTable.$inferSelect) {
 }
 
 function todayDateString() {
-  return new Date().toISOString().split("T")[0];
+  return kyivDateKey();
 }
 
 // ── Routes ────────────────────────────────────────────────────────────────────
@@ -175,9 +177,7 @@ router.get("/me/streak", requireTelegramAuth, async (req, res) => {
   if (!user) { res.status(404).json({ error: "User not found" }); return; }
 
   const today = todayDateString();
-  const yesterday = new Date();
-  yesterday.setDate(yesterday.getDate() - 1);
-  const yesterdayStr = yesterday.toISOString().split("T")[0];
+  const yesterdayStr = previousDateKey(today);
 
   const canClaimToday = user.lastLoginDate !== today;
 
@@ -218,68 +218,78 @@ router.get("/me/streak", requireTelegramAuth, async (req, res) => {
   });
 });
 
-// POST /api/users/me/streak/claim — claim daily streak reward
+// POST /api/users/me/streak/claim — claim daily streak reward.
+// A row lock plus a unique ledger reference makes simultaneous/retried claims idempotent.
 router.post("/me/streak/claim", requireTelegramAuth, async (req, res) => {
-  const user = await db.select().from(usersTable).where(eq(usersTable.id, req.dbUserId!)).limit(1).then((r) => r[0]);
-  if (!user) { res.status(404).json({ error: "User not found" }); return; }
-
+  const userId = req.dbUserId!;
   const today = todayDateString();
-  if (user.lastLoginDate === today) {
-    res.status(400).json({ error: "Already claimed today" });
-    return;
-  }
+  const yesterdayStr = previousDateKey(today);
 
-  const yesterday = new Date();
-  yesterday.setDate(yesterday.getDate() - 1);
-  const yesterdayStr = yesterday.toISOString().split("T")[0];
-  const newStreakDays = user.lastLoginDate === yesterdayStr ? user.streakDays + 1 : 1;
-  const rewardCredits = streakRewardCredits(newStreakDays);
-  const isWeeklyBonus  = newStreakDays % 7 === 0;
-  const isMonthlyBonus = newStreakDays % 30 === 0;
-  const streakReset    = user.lastLoginDate !== null && user.lastLoginDate !== yesterdayStr && user.streakDays > 0;
+  const result = await db.transaction(async (tx) => {
+    const user = await tx.select().from(usersTable)
+      .where(eq(usersTable.id, userId))
+      .for("update")
+      .limit(1)
+      .then((rows) => rows[0]);
+    if (!user) return { status: "missing" as const };
+    if (user.lastLoginDate === today) return { status: "claimed" as const };
 
-  await db.update(usersTable).set({
-    streakDays:    newStreakDays,
-    lastLoginDate: today,
-    credits:       user.credits + rewardCredits,
-    updatedAt:     new Date(),
-  }).where(eq(usersTable.id, req.dbUserId!));
+    const newStreakDays = user.lastLoginDate === yesterdayStr ? user.streakDays + 1 : 1;
+    const rewardCredits = streakRewardCredits(newStreakDays);
+    const isWeeklyBonus = newStreakDays % 7 === 0;
+    const isMonthlyBonus = newStreakDays % 30 === 0;
+    const streakReset = user.lastLoginDate !== null && user.lastLoginDate !== yesterdayStr && user.streakDays > 0;
 
-  await db.insert(ledgerEntriesTable).values({
-    id:          randomUUID(),
-    userId:      req.dbUserId!,
-    amount:      rewardCredits,
-    type:        "STREAK_REWARD",
-    referenceId: `streak-${req.dbUserId!}-${today}`,
-    description: `Day ${newStreakDays} streak reward — +${rewardCredits} credits`,
+    const insertedLedger = await tx.insert(ledgerEntriesTable).values({
+      id: randomUUID(),
+      userId,
+      amount: rewardCredits,
+      type: "STREAK_REWARD",
+      referenceId: `streak-${userId}-${today}`,
+      description: `Day ${newStreakDays} streak reward — +${rewardCredits} credits`,
+    }).onConflictDoNothing().returning({ id: ledgerEntriesTable.id });
+    if (!insertedLedger.length) return { status: "claimed" as const };
+
+    const updated = await tx.update(usersTable).set({
+      streakDays: newStreakDays,
+      lastLoginDate: today,
+      credits: sql`${usersTable.credits} + ${rewardCredits}`,
+      updatedAt: new Date(),
+    }).where(eq(usersTable.id, userId)).returning({ credits: usersTable.credits });
+    if (!updated.length) throw new Error("User disappeared while claiming streak reward");
+
+    let milestoneGift: { itemName: string; emoji: string } | null = null;
+    const gift = MILESTONE_GIFTS[newStreakDays];
+    if (gift) {
+      await tx.insert(shopInventoryTable).values({
+        id: randomUUID(),
+        userId,
+        itemId: gift.itemId,
+        itemName: `${gift.emoji} ${gift.itemName}`,
+        creditsCost: 0,
+        isGifted: false,
+      });
+      milestoneGift = { itemName: gift.itemName, emoji: gift.emoji };
+    }
+
+    return {
+      status: "success" as const,
+      streakDays: newStreakDays,
+      rewardCredits,
+      newCreditBalance: updated[0].credits,
+      isWeeklyBonus,
+      isMonthlyBonus,
+      milestoneGift,
+      streakReset,
+      weekSchedule: getWeekSchedule(newStreakDays, false),
+      nextMilestone: getNextMilestone(newStreakDays),
+    };
   });
 
-  // Grant milestone gift if applicable
-  let milestoneGift: { itemName: string; emoji: string } | null = null;
-  const gift = MILESTONE_GIFTS[newStreakDays];
-  if (gift) {
-    await db.insert(shopInventoryTable).values({
-      id:        randomUUID(),
-      userId:    req.dbUserId!,
-      itemId:    gift.itemId,
-      itemName:  `${gift.emoji} ${gift.itemName}`,
-      creditsCost: 0,
-      isGifted:  false,
-    });
-    milestoneGift = { itemName: gift.itemName, emoji: gift.emoji };
-  }
-
-  res.json({
-    streakDays:       newStreakDays,
-    rewardCredits,
-    newCreditBalance: user.credits + rewardCredits,
-    isWeeklyBonus,
-    isMonthlyBonus,
-    milestoneGift,
-    streakReset,
-    weekSchedule:     getWeekSchedule(newStreakDays, false),
-    nextMilestone:    getNextMilestone(newStreakDays),
-  });
+  if (result.status === "missing") { res.status(404).json({ error: "User not found" }); return; }
+  if (result.status === "claimed") { res.status(409).json({ error: "Already claimed today" }); return; }
+  const { status: _status, ...payload } = result;
+  res.json(payload);
 });
 
 // GET /api/users/me/stats

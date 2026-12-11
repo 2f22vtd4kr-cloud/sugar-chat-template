@@ -153,7 +153,11 @@ router.post("/:companionId/messages", async (req, res) => {
   }
 
   const userMessageId = randomUUID();
-  const creditsRemaining = await db.transaction(async (tx) => {
+  const charge = await db.transaction(async (tx) => {
+    const wallet = await tx.select({ dailyCredits: usersTable.dailyCredits, lastDailyCreditDate: usersTable.lastDailyCreditDate })
+      .from(usersTable).where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) return null;
+    const dailyCreditsSpent = Math.min(Math.max(0, wallet.dailyCredits ?? 0), ECONOMY.textMessageCost);
     const updated = await tx.update(usersTable)
       .set({ credits: sql`${usersTable.credits} - ${ECONOMY.textMessageCost}`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${ECONOMY.textMessageCost}, 0)`, updatedAt: new Date() })
       .where(and(eq(usersTable.id, userId), gte(usersTable.credits, ECONOMY.textMessageCost)))
@@ -175,10 +179,10 @@ router.post("/:companionId/messages", async (req, res) => {
       referenceId: userMessageId,
       description: `Chat with ${companion.name}`,
     });
-    return updated[0].credits;
+    return { creditsRemaining: updated[0].credits, dailyCreditsSpent, chargedDailyCreditDate: wallet.lastDailyCreditDate };
   });
 
-  if (creditsRemaining === null) {
+  if (charge === null) {
     res.status(402).json({ code: "INSUFFICIENT_CREDITS", required: ECONOMY.textMessageCost, error: "You're out of Sugar Credits. Top up to keep chatting." });
     return;
   }
@@ -205,6 +209,8 @@ router.post("/:companionId/messages", async (req, res) => {
       systemPrompt: companion.systemPrompt,
       messages: contextMessages,
       affinityLevel: conversation.affinity,
+      dailyCreditsSpent: charge.dailyCreditsSpent,
+      chargedDailyCreditDate: charge.chargedDailyCreditDate,
     });
     const updatedUser = await db.select({ credits: usersTable.credits })
       .from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
@@ -233,7 +239,7 @@ router.post("/:companionId/messages", async (req, res) => {
       userMessageId,
       replyMessageId: reply.replyId,
       reply: reply.content,
-      creditsRemaining: updatedUser?.credits ?? creditsRemaining,
+      creditsRemaining: updatedUser?.credits ?? charge.creditsRemaining,
       affinity: updatedConversation?.affinity ?? conversation.affinity,
       shopSuggestion,
     });
@@ -275,6 +281,10 @@ router.post("/:companionId/images", async (req, res) => {
   const imageCost = premium ? ECONOMY.premiumImageGenerationCost : ECONOMY.imageGenerationCost;
   const ledgerEntryId = randomUUID();
   const charged = await db.transaction(async (tx) => {
+    const wallet = await tx.select({ dailyCredits: usersTable.dailyCredits, lastDailyCreditDate: usersTable.lastDailyCreditDate })
+      .from(usersTable).where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) return null;
+    const dailyCreditsSpent = Math.min(Math.max(0, wallet.dailyCredits ?? 0), imageCost);
     const updated = await tx.update(usersTable)
       .set({
         credits: sql`${usersTable.credits} - ${imageCost}`,
@@ -292,7 +302,7 @@ router.post("/:companionId/images", async (req, res) => {
       referenceId: ledgerEntryId,
       description: `Image generation with ${companion.name}`,
     });
-    return updated[0].credits;
+    return { creditsRemaining: updated[0].credits, dailyCreditsSpent, chargedDailyCreditDate: wallet.lastDailyCreditDate };
   });
   if (charged === null) {
     res.status(402).json({ code: "INSUFFICIENT_CREDITS", required: imageCost, error: `This image costs ${imageCost} Sugar Credits. Top up to create it.` });
@@ -308,9 +318,11 @@ router.post("/:companionId/images", async (req, res) => {
       prompt,
       ledgerEntryId,
       creditsCost: imageCost,
+      dailyCreditsSpent: charged.dailyCreditsSpent,
+      chargedDailyCreditDate: charged.chargedDailyCreditDate,
     });
     const updated = await db.select({ credits: usersTable.credits }).from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
-    res.json({ ...result, creditsRemaining: updated?.credits ?? charged, imageCost });
+    res.json({ ...result, creditsRemaining: updated?.credits ?? charged.creditsRemaining, imageCost });
   } catch (error) {
     console.error("[Conversations] In-app image generation failed:", error);
     res.status(502).json({ error: "The image could not be generated. Your credits have been refunded." });
@@ -345,55 +357,81 @@ router.delete("/:companionId", async (req, res) => {
   res.json({ ok: true });
 });
 
-// POST /api/conversations/:companionId/gift — send a virtual gift
+// POST /api/conversations/:companionId/gift — send a virtual gift.
+// Lock the conversation and wallet so concurrent gifts cannot lose bond updates or bypass the debit.
 router.post("/:companionId/gift", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
   const { giftType } = req.body as { giftType: string };
-
   const gift = GIFTS[giftType as keyof typeof GIFTS];
   if (!gift) { res.status(400).json({ error: "Invalid gift type" }); return; }
 
-  const [user, conversation] = await Promise.all([
-    db.select().from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((r) => r[0]),
-    db.select().from(conversationsTable).where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId))).limit(1).then((r) => r[0]),
-  ]);
+  const result = await db.transaction(async (tx) => {
+    const user = await tx.select({ id: usersTable.id }).from(usersTable)
+      .where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+    if (!user) return { status: "user-missing" as const };
 
-  if (!user) { res.status(404).json({ error: "User not found" }); return; }
-  if (!conversation) { res.status(404).json({ error: "Conversation not found — start chatting first" }); return; }
-  if (user.credits < gift.creditsCost) { res.status(400).json({ error: "Insufficient credits" }); return; }
+    const conversation = await tx.select().from(conversationsTable)
+      .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)))
+      .for("update").limit(1).then((rows) => rows[0]);
+    if (!conversation) return { status: "conversation-missing" as const };
 
-  const oldAffinity = conversation.affinity;
-  const newAffinity = Math.min(oldAffinity + gift.affinityGain, 100);
+    const newAffinity = Math.min(conversation.affinity + gift.affinityGain, 100);
+    const alreadyReached = (conversation.milestonesReached ?? "").split(",").filter(Boolean).map(Number);
+    const newlyReached = MILESTONES.filter((milestone) => newAffinity >= milestone && !alreadyReached.includes(milestone));
+    const milestoneRewardCredits = newlyReached.reduce((sum, milestone) => sum + (MILESTONE_REWARDS[milestone] ?? 0), 0);
+    const allReached = [...new Set([...alreadyReached, ...newlyReached])].sort((a, b) => a - b);
 
-  const alreadyReached = (conversation.milestonesReached ?? "").split(",").filter(Boolean).map(Number);
-  const newlyReached = MILESTONES.filter((m) => newAffinity >= m && !alreadyReached.includes(m));
-  const milestoneRewardCredits = newlyReached.reduce((s, m) => s + (MILESTONE_REWARDS[m] ?? 0), 0);
-  const allReached = [...new Set([...alreadyReached, ...newlyReached])].sort((a, b) => a - b);
+    const debit = await tx.update(usersTable).set({
+      credits: sql`${usersTable.credits} - ${gift.creditsCost} + ${milestoneRewardCredits}`,
+      dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${gift.creditsCost}, 0)`,
+      totalSpent: sql`${usersTable.totalSpent} + ${gift.creditsCost}`,
+      updatedAt: new Date(),
+    }).where(and(eq(usersTable.id, userId), gte(usersTable.credits, gift.creditsCost)))
+      .returning({ credits: usersTable.credits });
+    if (!debit.length) return { status: "insufficient" as const };
 
-  const giftRefId = randomUUID();
-  await db.transaction(async (tx) => {
-    await tx.update(usersTable).set({ credits: sql`${usersTable.credits} - ${gift.creditsCost} + ${milestoneRewardCredits}`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${gift.creditsCost}, 0)`, updatedAt: new Date() }).where(and(eq(usersTable.id, userId), gte(usersTable.credits, gift.creditsCost)));
-    await tx.update(conversationsTable).set({ affinity: newAffinity, milestonesReached: allReached.join(","), updatedAt: new Date() }).where(eq(conversationsTable.id, conversation.id));
+    await tx.update(conversationsTable).set({
+      affinity: newAffinity,
+      milestonesReached: allReached.join(","),
+      updatedAt: new Date(),
+    }).where(eq(conversationsTable.id, conversation.id));
 
-    await tx.insert(messagesTable).values({ id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text", content: gift.reaction });
-
+    await tx.insert(messagesTable).values({
+      id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text", content: gift.reaction,
+    });
     if (newlyReached.length > 0) {
       const highestMilestone = Math.max(...newlyReached);
-      await tx.insert(messagesTable).values({ id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text", content: MILESTONE_REACTIONS[highestMilestone] ?? gift.reaction });
+      await tx.insert(messagesTable).values({
+        id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text",
+        content: MILESTONE_REACTIONS[highestMilestone] ?? gift.reaction,
+      });
     }
 
-    await tx.insert(ledgerEntriesTable).values({ id: randomUUID(), userId, amount: -gift.creditsCost, type: "GIFT", referenceId: giftRefId, description: `${gift.emoji} ${giftType} gift → +${gift.affinityGain} bond (${companionId})` });
-
-    await tx.insert(giftsTable).values({ id: randomUUID(), userId, conversationId: conversation.id, giftType, creditsCost: gift.creditsCost, affinityGain: gift.affinityGain });
-
+    await tx.insert(ledgerEntriesTable).values({
+      id: randomUUID(), userId, amount: -gift.creditsCost, type: "GIFT", referenceId: randomUUID(),
+      description: `${gift.emoji} ${giftType} gift → +${gift.affinityGain} bond (${companionId})`,
+    });
+    await tx.insert(giftsTable).values({
+      id: randomUUID(), userId, conversationId: conversation.id, giftType,
+      creditsCost: gift.creditsCost, affinityGain: gift.affinityGain,
+    });
     if (milestoneRewardCredits > 0) {
-      await tx.insert(ledgerEntriesTable).values({ id: randomUUID(), userId, amount: milestoneRewardCredits, type: "MILESTONE_REWARD", referenceId: randomUUID(), description: `Milestone reward — bond level${newlyReached.length > 1 ? "s" : ""} ${newlyReached.join(", ")} reached` });
+      await tx.insert(ledgerEntriesTable).values({
+        id: randomUUID(), userId, amount: milestoneRewardCredits, type: "MILESTONE_REWARD", referenceId: randomUUID(),
+        description: `Milestone reward — bond level${newlyReached.length > 1 ? "s" : ""} ${newlyReached.join(", ")} reached`,
+      });
     }
+
+    return { status: "success" as const, newAffinity, affinityGain: gift.affinityGain, newlyReachedMilestones: newlyReached, milestoneRewardCredits };
   });
 
-  res.json({ newAffinity, affinityGain: gift.affinityGain, newlyReachedMilestones: newlyReached, milestoneRewardCredits });
+  if (result.status === "user-missing") { res.status(404).json({ error: "User not found" }); return; }
+  if (result.status === "conversation-missing") { res.status(404).json({ error: "Conversation not found — start chatting first" }); return; }
+  if (result.status === "insufficient") { res.status(402).json({ code: "INSUFFICIENT_CREDITS", error: "Insufficient Sugar Credits for this gift." }); return; }
+  const { status: _status, ...payload } = result;
+  res.json(payload);
 });
 
 // GET /api/conversations/:companionId/milestones

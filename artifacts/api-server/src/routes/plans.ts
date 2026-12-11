@@ -123,8 +123,15 @@ export async function activateSubscription(userId: string, planId: string, payme
     }).onConflictDoNothing().returning({ id: subscriptionsTable.id });
     if (!insertedSubscription.length) return;
 
+    const wallet = await tx.select().from(usersTable).where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) throw new Error("User wallet not found");
+    const dailyUpgrade = Math.max(0, 10 - wallet.dailyCredits);
     await tx.update(usersTable)
-      .set({ credits: sql`${usersTable.credits} + ${plan.bonusCredits}`, updatedAt: now })
+      .set({
+        credits: sql`${usersTable.credits} + ${plan.bonusCredits + dailyUpgrade}`,
+        dailyCredits: 10,
+        updatedAt: now,
+      })
       .where(eq(usersTable.id, userId));
 
     await tx.insert(ledgerEntriesTable).values({
@@ -138,6 +145,14 @@ export async function activateSubscription(userId: string, planId: string, payme
         id: randomUUID(), userId, amount: plan.bonusCredits, type: "PREMIUM_BONUS",
         referenceId: `premium-bonus:${paymentId}`,
         description: `${plan.bonusCredits} bonus Sugar Credits with ${plan.label}`,
+      }).onConflictDoNothing();
+    }
+
+    if (dailyUpgrade > 0) {
+      await tx.insert(ledgerEntriesTable).values({
+        id: randomUUID(), userId, amount: dailyUpgrade, type: "PREMIUM_DAILY_UPGRADE",
+        referenceId: `premium-daily-upgrade:${paymentId}`,
+        description: `Daily allowance increased to 10 credits for today with ${plan.label}`,
       }).onConflictDoNothing();
     }
   });

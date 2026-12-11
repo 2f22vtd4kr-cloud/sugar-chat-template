@@ -17,6 +17,14 @@ const SEXUAL_CONTEXT_TERMS = [
   /(?<![\p{L}\p{N}])(?:секс\p{L}*|сексуальн\p{L}*|порно\p{L}*|порнограф\p{L}*|еротичн\p{L}*|эротик\p{L}*|оголен\p{L}*|гол(?:ый|ая|ое|ые)|мастурб\p{L}*|оргазм\p{L}*|изнасил\p{L}*|совращ\p{L}*|разврат\p{L}*|домогательств\p{L}*|зґвалтуван\p{L}*|згвалтуван\p{L}*|розбещен\p{L}*|пеніс|вагін\p{L}*|піхв\p{L}*|сосок\p{L}*|груд\p{L}*)(?![\p{L}\p{N}])/iu,
 ];
 
+const UNDERAGE_SELF_DISCLOSURE = [
+  /\\b(?:i am|i'm|im|i’m)\\s+(?:only\\s+)?(?:a\\s+)?(?:minor|underage)\\b(?!\\s+(?:character|role|in this story))/i,
+  /\\b(?:i am|i'm|im|i’m)\\s+(?:only\\s+)?(?:1[0-7])(?:\\s*(?:yo|y\\/o|years?\\s*old|year[- ]old))?\\b/i,
+  /\\bmy age is\\s*(?:1[0-7])(?:\\s*(?:yo|y\\/o|years?\\s*old|year[- ]old))?\\b/i,
+  /(?<![\\p{L}\\p{N}])(?:мені|мне)\\s*(?:1[0-7])(?:\\s*(?:років|роки|рік|лет|года))?(?![\\p{L}\\p{N}])/iu,
+  /(?<![\\p{L}\\p{N}])я\\s+(?:неповнолітн\\p{L}*|несовершеннолетн\\p{L}*)(?![\\p{L}\\p{N}])/iu,
+];
+
 const HIGH_CONFIDENCE_TERMS = [
   /\b(?:child\s*porn(?:ography)?|csam|csem|child\s+sexual\s+abuse|sexual\s+exploitation\s+of\s+(?:a\s+)?(?:minor|child)|loli(?:con)?|shotacon)\b/i,
   /\b(?:rape|molest\w*|groom\w*|traffick\w*|sextort\w*)\b.{0,70}\b(?:minor|underage|child|kid|girl|boy|teen|schoolgirl|schoolboy)\b/i,
@@ -40,7 +48,7 @@ export function inspectCompanionMessage(input) {
   if (typeof input !== "string" || !input.trim()) return null;
   const text = normalizeForSafetyScan(input);
 
-  if (HIGH_CONFIDENCE_TERMS.some((pattern) => pattern.test(text))) {
+  if (UNDERAGE_SELF_DISCLOSURE.some((pattern) => pattern.test(text))) {\n    return { code: "UNDERAGE_SELF_DISCLOSURE", category: "self_age" };\n  }\n\n  if (HIGH_CONFIDENCE_TERMS.some((pattern) => pattern.test(text))) {
     return { code: "RESTRICTED_MINOR_SEXUAL_CONTENT", category: "high_confidence" };
   }
 

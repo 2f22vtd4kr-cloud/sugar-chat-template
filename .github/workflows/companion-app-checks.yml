@@ -63,6 +63,9 @@ jobs:
       - name: Test API server safety and route logic
         run: pnpm --filter @workspace/api-server test
 
+      - name: Build API server type dependencies
+        run: pnpm exec tsc -b lib/db lib/tarot lib/api-zod
+
       - name: Typecheck API server
         run: pnpm --filter @workspace/api-server typecheck
 

@@ -994,11 +994,12 @@ bot.on("text", async (ctx) => {
     return;
   }
 
-  await db.transaction(async (tx) => {
-    await tx
-      .update(usersTable)
+  const charged = await db.transaction(async (tx) => {
+    const debit = await tx.update(usersTable)
       .set({ credits: sql`${usersTable.credits} - 1`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - 1, 0)` })
-      .where(and(eq(usersTable.id, user.id), gte(usersTable.credits, 1)));
+      .where(and(eq(usersTable.id, user.id), gte(usersTable.credits, 1)))
+      .returning({ credits: usersTable.credits });
+    if (!debit.length) return false;
     await tx.insert(ledgerEntriesTable).values({
       id: randomUUID(),
       userId: user.id,
@@ -1007,7 +1008,12 @@ bot.on("text", async (ctx) => {
       referenceId: randomUUID(),
       description: `Chat with ${activeSession.companionName}`,
     });
+    return true;
   });
+  if (!charged) {
+    await ctx.reply("Your credits have run out. Top up with Telegram Stars to continue.", Markup.inlineKeyboard([[Markup.button.callback("Buy credits", "buy_menu")]]));
+    return;
+  }
 
   const userMsgId = randomUUID();
   await db.insert(messagesTable).values({

@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { db, usersTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
+import { ensureDailyCredits } from "../lib/economy.js";
 
 export const CURRENT_TERMS_VERSION = "2026-12-11";
 
@@ -19,6 +20,7 @@ export async function requireAdultTerms(req: Request, res: Response, next: NextF
       res.status(403).json({ error: "Confirm that you are an adult and accept the current Terms and Acceptable Use Policy before continuing." });
       return;
     }
+    await ensureDailyCredits(req.dbUserId);
     next();
   } catch (error) {
     next(error);

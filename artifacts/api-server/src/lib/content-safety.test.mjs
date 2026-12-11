@@ -61,3 +61,16 @@ test("detects plural youth references without blocking ordinary plural mentions"
   assert.ok(inspectCompanionMessage("Sexy girls at school"));
   assert.equal(inspectCompanionMessage("I have two girls and one boy in my family."), null);
 });
+test("blocks direct underage self-disclosures but not fictional minor-character references", () => {
+  for (const message of [
+    "I'm 16",
+    "I am 17 years old",
+    "My age is 15",
+    "Мені 16 років",
+    "Мне 15 лет",
+    "Я неповнолітній",
+  ]) {
+    assert.equal(inspectCompanionMessage(message)?.code, "UNDERAGE_SELF_DISCLOSURE", message);
+  }
+  assert.equal(inspectCompanionMessage("I am a minor character in this story"), null);
+});

@@ -798,7 +798,7 @@ bot.on("message", async (ctx, next) => {
           monthly: "Monthly VIP",
         };
         await ctx.reply(
-          `✅ Subscription activated!\n\nYour ${planNames[planId] ?? planId} is now active.\n\nEnjoy unlimited chats! Use /start to continue.`
+          `✅ Subscription activated!\n\nYour ${planNames[planId] ?? planId} is now active.\n\nYou now receive 10 daily credits and a lower 6-credit image price while Premium is active. Your bonus credits have also been added. Use /start to continue.`
         );
       } catch (err) {
         console.error("[Bot] Subscription activation failed:", err);
@@ -969,7 +969,7 @@ bot.on("text", async (ctx) => {
   }
 
   const userText = ctx.message.text;
-  if (/^\\s*\\/image(?:\\s|$)/i.test(userText)) {
+  if (userText.trimStart().toLowerCase().startsWith("/image")) {
     await ctx.reply("Image generation is available only from the Image button inside the Sugar Chat app. Open the app to create an image and see its credit price.");
     return;
   }
@@ -1190,7 +1190,6 @@ export function startBot(): void {
       { command: "prompt",         description: "🖼️ Reveal the prompt / customize dialogue" },
       { command: "savechat",       description: "💾 Save current conversation context" },
       { command: "energy",         description: "Check your credit balance" },
-      { command: "image",          description: "🖼️ Generate an AI image (3 credits)" },
       { command: "buy",            description: "Buy credits with Telegram Stars" },
     ])
     .then(() => console.log("[Bot] Commands registered with Telegram"))

@@ -7,6 +7,7 @@ import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { processTextJob } from "../queues/text-queue.js";
 import { inspectCompanionMessage } from "../lib/content-safety.mjs";
+import { ensureDailyCredits, hasPremiumEntitlement, ECONOMY } from "../lib/economy.js";
 
 const router = Router();
 const ACTIVE_COMPANION_ID = "vivienne-sterling";
@@ -105,6 +106,7 @@ router.get("/:companionId", async (req, res) => {
  // POST /api/conversations/:companionId/messages — send a text message from the Mini App.
 router.post("/:companionId/messages", async (req, res) => {
   const userId = req.dbUserId!;
+  await ensureDailyCredits(userId);
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) {
     res.status(404).json({ error: "Conversation not found" });
@@ -152,8 +154,8 @@ router.post("/:companionId/messages", async (req, res) => {
   const userMessageId = randomUUID();
   const creditsRemaining = await db.transaction(async (tx) => {
     const updated = await tx.update(usersTable)
-      .set({ credits: sql`${usersTable.credits} - 1`, updatedAt: new Date() })
-      .where(and(eq(usersTable.id, userId), gte(usersTable.credits, 1)))
+      .set({ credits: sql`${usersTable.credits} - ${ECONOMY.textMessageCost}`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${ECONOMY.textMessageCost}, 0)`, updatedAt: new Date() })
+      .where(and(eq(usersTable.id, userId), gte(usersTable.credits, ECONOMY.textMessageCost)))
       .returning({ credits: usersTable.credits });
     if (!updated[0]) return null;
 
@@ -167,7 +169,7 @@ router.post("/:companionId/messages", async (req, res) => {
     await tx.insert(ledgerEntriesTable).values({
       id: randomUUID(),
       userId,
-      amount: -1,
+      amount: -ECONOMY.textMessageCost,
       type: "TEXT_COST",
       referenceId: userMessageId,
       description: `Chat with ${companion.name}`,
@@ -176,7 +178,7 @@ router.post("/:companionId/messages", async (req, res) => {
   });
 
   if (creditsRemaining === null) {
-    res.status(402).json({ error: "You're out of credits. Top up to keep chatting." });
+    res.status(402).json({ code: "INSUFFICIENT_CREDITS", required: ECONOMY.textMessageCost, error: "You're out of Sugar Credits. Top up to keep chatting." });
     return;
   }
 
@@ -207,16 +209,110 @@ router.post("/:companionId/messages", async (req, res) => {
       .from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
     const updatedConversation = await db.select({ affinity: conversationsTable.affinity })
       .from(conversationsTable).where(eq(conversationsTable.id, conversation.id)).limit(1).then((rows) => rows[0]);
+    let shopSuggestion: { itemId: string; itemName: string; reason: string } | null = null;
+    const suggestionCooldownPassed = !conversation.lastShopSuggestionAt
+      || Date.now() - conversation.lastShopSuggestionAt.getTime() >= 24 * 60 * 60 * 1000;
+    const userMessageCount = recentMessages.filter((message) => message.sender === "user").length + 1;
+    if (suggestionCooldownPassed && userMessageCount >= 8) {
+      const context = `${content} ${reply.content}`.toLowerCase();
+      const suggestions = [
+        { pattern: /\b(rose|roses|flower|flowers|bouquet|romantic|anniversary|date night)\b/i, itemId: "rose_bouquet", itemName: "Rose Bouquet", reason: "A thoughtful little gesture for this moment." },
+        { pattern: /\b(travel|trip|weekend away|holiday|escape|adventure)\b/i, itemId: "plane_ticket", itemName: "Plane Ticket", reason: "Turn the conversation into a little adventure." },
+        { pattern: /\b(dress|outfit|lace|lingerie|corset)\b/i, itemId: "blush_hour_corset", itemName: "Blush Hour Corset", reason: "A style-inspired surprise from the boutique." },
+        { pattern: /\b(relax|massage|self-care|wellness|unwind)\b/i, itemId: "rose_pulse_wand", itemName: "Rose Pulse Wand", reason: "A softer, more indulgent kind of treat." },
+      ];
+      const match = suggestions.find((item) => item.pattern.test(context));
+      if (match) {
+        shopSuggestion = { itemId: match.itemId, itemName: match.itemName, reason: match.reason };
+        await db.update(conversationsTable).set({ lastShopSuggestionAt: new Date() }).where(eq(conversationsTable.id, conversation.id));
+      }
+    }
+
     res.json({
       userMessageId,
       replyMessageId: reply.replyId,
       reply: reply.content,
       creditsRemaining: updatedUser?.credits ?? creditsRemaining,
       affinity: updatedConversation?.affinity ?? conversation.affinity,
+      shopSuggestion,
     });
   } catch (error) {
     console.error("[Conversations] Mini App message failed:", error);
     res.status(500).json({ error: "Your message could not be sent. Please try again." });
+  }
+});
+
+
+ // POST /api/conversations/:companionId/images — explicit in-app image generation action.
+router.post("/:companionId/images", async (req, res) => {
+  const userId = req.dbUserId!;
+  const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
+
+  const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
+  if (!prompt) { res.status(400).json({ error: "Describe the image you would like to create." }); return; }
+  if (prompt.length > 600) { res.status(413).json({ error: "Image prompts must be 600 characters or fewer." }); return; }
+  const safetyMatch = inspectCompanionMessage(prompt);
+  if (safetyMatch) {
+    res.status(422).json({
+      code: safetyMatch.code,
+      error: safetyMatch.code === "UNDERAGE_SELF_DISCLOSURE"
+        ? "Sugar Chat is for adults only. Nothing was sent or charged."
+        : "This prompt contains wording that may sexualize a person under 18 or an age-ambiguous character. Nothing was sent or charged. Please rephrase it so every participant is clearly an adult and consenting.",
+    });
+    return;
+  }
+
+  await ensureDailyCredits(userId);
+  const [conversation, companion, premium] = await Promise.all([
+    db.select().from(conversationsTable).where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId))).limit(1).then((rows) => rows[0]),
+    db.select().from(companionsTable).where(eq(companionsTable.id, companionId)).limit(1).then((rows) => rows[0]),
+    hasPremiumEntitlement(userId),
+  ]);
+  if (!conversation || !companion) { res.status(404).json({ error: "Conversation not found" }); return; }
+
+  const imageCost = premium ? ECONOMY.premiumImageGenerationCost : ECONOMY.imageGenerationCost;
+  const ledgerEntryId = randomUUID();
+  const charged = await db.transaction(async (tx) => {
+    const updated = await tx.update(usersTable)
+      .set({
+        credits: sql`${usersTable.credits} - ${imageCost}`,
+        dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${imageCost}, 0)`,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(usersTable.id, userId), gte(usersTable.credits, imageCost)))
+      .returning({ credits: usersTable.credits });
+    if (!updated[0]) return null;
+    await tx.insert(ledgerEntriesTable).values({
+      id: randomUUID(),
+      userId,
+      amount: -imageCost,
+      type: "IMAGE_COST",
+      referenceId: ledgerEntryId,
+      description: `Image generation with ${companion.name}`,
+    });
+    return updated[0].credits;
+  });
+  if (charged === null) {
+    res.status(402).json({ code: "INSUFFICIENT_CREDITS", required: imageCost, error: `This image costs ${imageCost} Sugar Credits. Top up to create it.` });
+    return;
+  }
+
+  try {
+    const result = await processImageJob({
+      conversationId: conversation.id,
+      userId,
+      companionId,
+      companionName: companion.name,
+      prompt,
+      ledgerEntryId,
+      creditsCost: imageCost,
+    });
+    const updated = await db.select({ credits: usersTable.credits }).from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
+    res.json({ ...result, creditsRemaining: updated?.credits ?? charged, imageCost });
+  } catch (error) {
+    console.error("[Conversations] In-app image generation failed:", error);
+    res.status(502).json({ error: "The image could not be generated. Your credits have been refunded." });
   }
 });
 

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "artifacts/companion-app/**"
+      - "artifacts/api-server/**"
       - "lib/api-client-react/**"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"

@@ -239,7 +239,7 @@ bot.command("help", async (ctx) => {
       `🚫 */cancel* — Exit the current companion session\n\n` +
       `*How credits work:*\n` +
       `• 1 credit per text message\n` +
-      `• 3 credits per AI-generated image\n` +
+      `• Images: 8 credits each (6 for Sugar Premium), created only with the Image button in the app\n` +
       `• Buy more with Telegram Stars\n\n` +
       `Need more help? Tap the button below.`,
     {

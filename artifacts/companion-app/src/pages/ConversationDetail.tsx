@@ -61,6 +61,10 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
   );
 }
 
+function telegramAuthHeaders(): Record<string, string> {
+  return { "x-telegram-init-data": (window as any).Telegram?.WebApp?.initData ?? "dev" };
+}
+
 function isConversationWithMessages(value: unknown): value is ConversationWithMessages {
   if (!value || typeof value !== "object" || !("companion" in value) || !("messages" in value)) return false;
   return Boolean(value.companion && typeof value.companion === "object" && Array.isArray(value.messages));
@@ -151,7 +155,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   };
 
   const refreshWallet = async () => {
-    const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`);
+    const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`, { headers: telegramAuthHeaders() });
     if (!response.ok) return;
     const wallet = await response.json() as { credits: number; dailyCredits: number; imageGenerationCost: number };
     setUserCredits(wallet.credits);
@@ -173,7 +177,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}api/conversations/${companionId}/messages`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...telegramAuthHeaders(), "Content-Type": "application/json" },
         body: JSON.stringify({ content }),
       });
       const result = await response.json().catch(() => ({})) as {
@@ -214,7 +218,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}api/conversations/${companionId}/images`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...telegramAuthHeaders(), "Content-Type": "application/json" },
         body: JSON.stringify({ prompt }),
       });
       const result = await response.json().catch(() => ({})) as { error?: string; creditsRemaining?: number };

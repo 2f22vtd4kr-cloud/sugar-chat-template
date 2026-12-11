@@ -56,8 +56,12 @@ export const SHOP_ITEMS: ShopItem[] = [
 ];
 
 // Fulfil Stars-priced shop items after Telegram confirms payment. The unique ledger referenceId makes webhook retries idempotent.
+export function getStarsShopItem(itemId: string): ShopItem | undefined {
+  return SHOP_ITEMS.find((candidate) => isActiveShopItem(candidate.id) && candidate.id === itemId && candidate.starsCost);
+}
+
 export async function fulfillStarsShopPurchase(userId: string, itemId: string, paymentId: string, paidStars: number): Promise<{ item: ShopItem; duplicate: boolean }> {
-  const item = SHOP_ITEMS.find((candidate) => isActiveShopItem(candidate.id) && candidate.id === itemId && candidate.starsCost);
+  const item = getStarsShopItem(itemId);
   if (!item || !item.starsCost || paidStars !== item.starsCost) throw new Error("Shop item or Telegram Stars amount did not match the invoice");
   const existing = await db.select({ id: ledgerEntriesTable.id }).from(ledgerEntriesTable).where(eq(ledgerEntriesTable.referenceId, paymentId)).limit(1).then((rows) => rows[0]);
   if (existing) return { item, duplicate: true };
@@ -93,7 +97,8 @@ router.get("/items", async (req, res) => {
         name: item.name,
         description: item.description,
         category: item.category,
-        // Boutique items are purchased with Sugar Credits only; Stars buy credit packs or Premium.\n        starsCost: undefined,
+        // Each item can be purchased with either wallet credits or Telegram Stars.
+        starsCost: item.starsCost,
         creditsCost: Number(finalPrice) || item.creditsCost,
         baseCreditsCost: Number(item.creditsCost) || 0,
         affinityGain: Number(item.affinityGain) || 0,
@@ -110,9 +115,25 @@ router.get("/items", async (req, res) => {
   res.json(itemsWithDynamic);
 });
 
-// Stars are accepted only for Sugar Credit packs and Premium subscriptions.
-router.post("/stars-invoice", async (_req, res) => {
-  res.status(410).json({ error: "Boutique items use Sugar Credits. Buy credits with Telegram Stars in the Credits tab." });
+// Create a Telegram Stars invoice for the same item shown with its Sugar Credit price.
+router.post("/stars-invoice", async (req, res) => {
+  const { itemId } = req.body as { itemId?: string };
+  const item = itemId ? getStarsShopItem(itemId) : undefined;
+  if (!item?.starsCost) { res.status(404).json({ error: "This item is not available for Stars purchase." }); return; }
+  try {
+    const invoiceLink = await bot.telegram.createInvoiceLink({
+      title: item.name,
+      description: item.name + " — boutique item",
+      payload: "shop:" + item.id,
+      currency: "XTR",
+      prices: [{ label: item.name, amount: item.starsCost }],
+      provider_token: "",
+    });
+    res.json({ invoiceLink });
+  } catch (error) {
+    console.error("[Shop] Failed to create Stars invoice:", error instanceof Error ? error.message : error);
+    res.status(500).json({ error: "Could not create Telegram Stars invoice." });
+  }
 });
 
 // ── GET /api/shop/inventory ──────────────────────────────────────────────────

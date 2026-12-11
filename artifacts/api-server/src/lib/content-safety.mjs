@@ -24,7 +24,6 @@ const UNDERAGE_SELF_DISCLOSURE = [
   /(?<![\p{L}\p{N}])(?:мені|мне)\s*(?:1[0-7])(?:\s*(?:років|роки|рік|лет|года))?(?![\p{L}\p{N}])/iu,
   /(?<![\p{L}\p{N}])я\s+(?:неповнолітн\p{L}*|несовершеннолетн\p{L}*)(?![\p{L}\p{N}])/iu,
 ];
-];
 
 const HIGH_CONFIDENCE_TERMS = [
   /\b(?:child\s*porn(?:ography)?|csam|csem|child\s+sexual\s+abuse|sexual\s+exploitation\s+of\s+(?:a\s+)?(?:minor|child)|loli(?:con)?|shotacon)\b/i,

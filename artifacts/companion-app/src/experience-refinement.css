@@ -298,7 +298,7 @@ html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is
 
 
 /* Companion portrait lightbox — match the slow, soft Tarot reveal transition. */
-html body #root .app-root .companion-avatar-lightbox-overlay {
+html body .companion-avatar-lightbox-overlay {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -308,12 +308,12 @@ html body #root .app-root .companion-avatar-lightbox-overlay {
   opacity: 0;
   transition: opacity 620ms cubic-bezier(.2,.82,.2,1), backdrop-filter 620ms cubic-bezier(.2,.82,.2,1), -webkit-backdrop-filter 620ms cubic-bezier(.2,.82,.2,1);
 }
-html body #root .app-root .companion-avatar-lightbox-overlay[data-state="open"] {
+html body .companion-avatar-lightbox-overlay[data-state="open"] {
   opacity: 1;
   -webkit-backdrop-filter: blur(14px) saturate(.78);
   backdrop-filter: blur(14px) saturate(.78);
 }
-html body #root .app-root .companion-avatar-lightbox-content {
+html body .companion-avatar-lightbox-content {
   position: fixed;
   inset: 0;
   z-index: 101;
@@ -331,11 +331,11 @@ html body #root .app-root .companion-avatar-lightbox-content {
   transform: scale(.965);
   transition: opacity 620ms cubic-bezier(.2,.82,.2,1), transform 720ms cubic-bezier(.2,.82,.2,1);
 }
-html body #root .app-root .companion-avatar-lightbox-content[data-state="open"] {
+html body .companion-avatar-lightbox-content[data-state="open"] {
   opacity: 1;
   transform: scale(1);
 }
-html body #root .app-root .companion-avatar-lightbox-image {
+html body .companion-avatar-lightbox-image {
   display: block;
   width: auto;
   height: auto;
@@ -347,7 +347,7 @@ html body #root .app-root .companion-avatar-lightbox-image {
   user-select: none;
   -webkit-user-drag: none;
 }
-html body #root .app-root .companion-avatar-lightbox-close {
+html body .companion-avatar-lightbox-close {
   position: absolute;
   top: max(16px, env(safe-area-inset-top));
   right: max(16px, env(safe-area-inset-right));
@@ -366,8 +366,8 @@ html body #root .app-root .companion-avatar-lightbox-close {
   backdrop-filter: blur(12px);
 }
 @media (prefers-reduced-motion: reduce) {
-  html body #root .app-root .companion-avatar-lightbox-overlay,
-  html body #root .app-root .companion-avatar-lightbox-content {
+  html body .companion-avatar-lightbox-overlay,
+  html body .companion-avatar-lightbox-content {
     transition-duration: 1ms;
   }
 }

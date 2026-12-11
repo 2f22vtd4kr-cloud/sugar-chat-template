@@ -29,7 +29,7 @@ export default function Credits() {
   const { data: wallet } = useQuery<WalletSummary>({
     queryKey: ["wallet"],
     queryFn: async () => {
-      const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`);
+      const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`, { headers: { "x-telegram-init-data": (window as any).Telegram?.WebApp?.initData ?? "dev" } });
       if (!response.ok) throw new Error("Could not load wallet");
       return response.json();
     },

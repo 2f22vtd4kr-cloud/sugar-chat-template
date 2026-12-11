@@ -114,9 +114,13 @@ function NsfwGate({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const qc = useQueryClient();
+  // Keep the gate dismissed as soon as the server acknowledges acceptance.
+  // The query refetch below refreshes the canonical user record; it should not
+  // be the thing that decides whether the just-accepted screen can close.
+  const [acceptedThisSession, setAcceptedThisSession] = useState(false);
   // A browser flag must never bypass the server-side age and terms record.
   // Existing users are asked to accept again when the legal version changes.
-  const confirmed = Boolean(
+  const confirmed = acceptedThisSession || Boolean(
     user?.adultConfirmed && user?.termsVersion === LEGAL_TERMS_VERSION && user?.termsAcceptedAt,
   );
 
@@ -135,11 +139,23 @@ function NsfwGate({ children }: { children: ReactNode }) {
               body: JSON.stringify({ adultConfirmed: true, termsVersion: LEGAL_TERMS_VERSION }),
             },
           );
+          const result = await response.json().catch(() => ({}));
           if (!response.ok) {
-            const result = await response.json().catch(() => ({}));
             throw new Error(result.error ?? "We couldn't save your acceptance. Please try again.");
           }
-          await qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
+          // PATCH /users/me returns the authoritative serialized user. Update
+          // the cache immediately and close the gate on this acknowledged write,
+          // rather than depending on a second GET to win a timing/cache race.
+          if (
+            !result.adultConfirmed ||
+            result.termsVersion !== LEGAL_TERMS_VERSION ||
+            !result.termsAcceptedAt
+          ) {
+            throw new Error("Your acceptance was not saved. Please try again.");
+          }
+          qc.setQueryData(getGetMeQueryKey(), result);
+          setAcceptedThisSession(true);
+          void qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
         }}
       />
     );

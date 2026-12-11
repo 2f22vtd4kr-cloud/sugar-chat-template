@@ -156,8 +156,8 @@ router.get("/me/bonuses", requireTelegramAuth, async (req, res) => {
 
   const hasPremiumAccess = user.isTelegramPremium || activeSubscription !== null;
   const perks = hasPremiumAccess
-    ? { dailyCreditAllowance: 10, imageGenerationCost: 6, priorityMultiplier: 1.25, badgeLabel: activeSubscription ? "Sugar Premium" : "Telegram Premium" }
-    : { dailyCreditAllowance: 5, imageGenerationCost: 8, priorityMultiplier: 1, badgeLabel: "Standard" };
+    ? { dailyCreditAllowance: 10, imageGenerationCost: 6, badgeLabel: activeSubscription ? "Sugar Premium" : "Telegram Premium" }
+    : { dailyCreditAllowance: 5, imageGenerationCost: 8, badgeLabel: "Standard" };
 
   res.json({
     hasPremiumAccess,

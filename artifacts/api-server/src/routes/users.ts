@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
 import { db, usersTable, messagesTable, conversationsTable, companionsTable, ledgerEntriesTable, subscriptionsTable, shopInventoryTable } from "@workspace/db";
-import { eq, sum, count, and, gte } from "drizzle-orm";
+import { eq, sum, count, and, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { CURRENT_TERMS_VERSION } from "../middlewares/adult-terms.js";
 import { ensureDailyCredits, hasPremiumEntitlement, creditWalletView } from "../lib/economy.js";
@@ -151,13 +151,13 @@ router.get("/me/bonuses", requireTelegramAuth, async (req, res) => {
 
   const activeSubscription = await db
     .select().from(subscriptionsTable)
-    .where(and(eq(subscriptionsTable.userId, userId), eq(subscriptionsTable.status, "active"), gte(subscriptionsTable.expiresAt, new Date())))
+    .where(and(eq(subscriptionsTable.userId, userId), eq(subscriptionsTable.status, "active"), lte(subscriptionsTable.startsAt, new Date()), gte(subscriptionsTable.expiresAt, new Date())))
     .orderBy(subscriptionsTable.expiresAt).limit(1).then((rows) => rows[0] ?? null);
 
   const hasPremiumAccess = user.isTelegramPremium || activeSubscription !== null;
   const perks = hasPremiumAccess
-    ? { extraEnergyPerDay: 3, priorityMultiplier: 1.25, dailyImageCredits: 1, badgeLabel: activeSubscription ? "VIP Subscriber" : "Telegram Premium" }
-    : { extraEnergyPerDay: 0, priorityMultiplier: 1, dailyImageCredits: 0, badgeLabel: "Standard" };
+    ? { dailyCreditAllowance: 10, imageGenerationCost: 6, priorityMultiplier: 1.25, badgeLabel: activeSubscription ? "Sugar Premium" : "Telegram Premium" }
+    : { dailyCreditAllowance: 5, imageGenerationCost: 8, priorityMultiplier: 1, badgeLabel: "Standard" };
 
   res.json({
     hasPremiumAccess,

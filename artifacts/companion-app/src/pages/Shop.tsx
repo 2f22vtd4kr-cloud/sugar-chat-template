@@ -22,6 +22,10 @@ import {
 import { AppLayout } from "@/components/layout/AppLayout";
 import { shopArtworkUrl } from "@/lib/artwork";
 
+function telegramAuthHeaders(): Record<string, string> {
+  return { "x-telegram-init-data": (window as any).Telegram?.WebApp?.initData ?? "dev" };
+}
+
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface ShopItem {
   id: string;
@@ -285,7 +289,7 @@ export default function ShopPage() {
   const { data: wallet, refetch: refetchWallet } = useQuery<Wallet>({
     queryKey: ["wallet"],
     queryFn: async () => {
-      const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`);
+      const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`, { headers: telegramAuthHeaders() });
       if (!response.ok) throw new Error("Could not load your Sugar Credit balance");
       return response.json();
     },
@@ -298,7 +302,7 @@ export default function ShopPage() {
   const { data: creditPacks = [] } = useQuery<CreditPack[]>({
     queryKey: ["credit-packs"],
     queryFn: async () => {
-      const response = await fetch(`${import.meta.env.BASE_URL}api/credits/stars-packages`);
+      const response = await fetch(`${import.meta.env.BASE_URL}api/credits/stars-packages`, { headers: telegramAuthHeaders() });
       if (!response.ok) throw new Error("Could not load credit packs");
       return response.json();
     },
@@ -307,7 +311,7 @@ export default function ShopPage() {
   const { data: items = [], isLoading } = useQuery<ShopItem[]>({
     queryKey: ["shop-items"],
     queryFn: () =>
-      fetch(`${import.meta.env.BASE_URL}api/shop/items`).then((r) => r.json()),
+      fetch(`${import.meta.env.BASE_URL}api/shop/items`, { headers: telegramAuthHeaders() }).then((r) => r.json()),
     staleTime: 60_000,
   });
 
@@ -324,7 +328,7 @@ export default function ShopPage() {
         `${import.meta.env.BASE_URL}api/shop/checkout-intent`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { ...telegramAuthHeaders(), "Content-Type": "application/json" },
           body: JSON.stringify({ itemId }),
         },
       );
@@ -339,7 +343,7 @@ export default function ShopPage() {
     mutationFn: async (itemId: string) => {
       const r = await fetch(`${import.meta.env.BASE_URL}api/shop/purchase`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...telegramAuthHeaders(), "Content-Type": "application/json" },
         body: JSON.stringify({ itemId, checkoutId }),
       });
       if (!r.ok) throw new Error((await r.json()).error ?? "Purchase failed");

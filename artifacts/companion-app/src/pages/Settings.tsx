@@ -29,7 +29,7 @@ export default function Settings() {
   const { data: user, isLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const { data: bonuses } = useQuery<BonusSummary>({
     queryKey: ["users", "bonuses"],
-    queryFn: () => fetch(`${import.meta.env.BASE_URL}api/users/me/bonuses`).then((r) => r.json()),
+    queryFn: () => fetch(`${import.meta.env.BASE_URL}api/users/me/bonuses`, { headers: { "x-telegram-init-data": (window as any).Telegram?.WebApp?.initData ?? "dev" } }).then((r) => r.json()),
   });
   const qc = useQueryClient();
   const { toast } = useToast();

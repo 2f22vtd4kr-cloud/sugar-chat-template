@@ -153,7 +153,7 @@ export default function Plans() {
           )}
         </div>
 
-        <p className="text-center text-xs text-muted-foreground opacity-70">One-time Telegram Stars payment · no automatic renewal. Messages still cost 1 credit; image generation costs 6 credits while Premium is active.</p>
+        <p className="text-center text-xs text-muted-foreground opacity-70">One-time Telegram Stars payment · no automatic renewal. Text replies cost 1 credit. Images cost 8 credits on Standard or 6 credits while Premium is active.</p>
       </div>
     </AppLayout>
   );

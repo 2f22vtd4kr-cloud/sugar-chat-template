@@ -150,6 +150,18 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
     setCelebratingMilestone(null);
   };
 
+  const refreshWallet = async () => {
+    const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`);
+    if (!response.ok) return;
+    const wallet = await response.json() as { credits: number; dailyCredits: number; imageGenerationCost: number };
+    setUserCredits(wallet.credits);
+    setDailyCredits(wallet.dailyCredits);
+    setImageCost(wallet.imageGenerationCost);
+    setLowBalanceHint(wallet.credits > 0 && wallet.credits <= 3);
+  };
+
+  useEffect(() => { void refreshWallet(); }, []);
+
   const handleSendMessage = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const content = draftMessage.trim();
@@ -262,17 +274,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const shouldShowTimestamp = (i: number) =>
     i === 0 || new Date(messages[i].createdAt).getTime() - new Date(messages[i - 1].createdAt).getTime() > 10 * 60 * 1000;
 
-  const refreshWallet = async () => {
-    const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`);
-    if (!response.ok) return;
-    const wallet = await response.json() as { credits: number; dailyCredits: number; imageGenerationCost: number };
-    setUserCredits(wallet.credits);
-    setDailyCredits(wallet.dailyCredits);
-    setImageCost(wallet.imageGenerationCost);
-    setLowBalanceHint(wallet.credits > 0 && wallet.credits <= 3);
-  };
 
-  useEffect(() => { void refreshWallet(); }, []);
 
   return (
     <AppLayout showNavigation={false}>

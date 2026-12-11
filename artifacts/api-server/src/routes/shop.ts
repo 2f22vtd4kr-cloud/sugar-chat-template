@@ -102,7 +102,7 @@ router.get("/items", async (req, res) => {
         priorityMultiplier: 1.0,
         spendMultiplier: 1.0,
         affinityDiscount: 0.0,
-        flashSaleApplied: flash.active ?? false,
+        flashSaleApplied: false,
       };
     })
   );
@@ -282,7 +282,7 @@ router.post("/purchase", async (req, res) => {
   res.json({
     success: true,
     item: { ...item, creditsCost: finalPrice },
-    newCreditBalance: updated[0]!.newCredits,
+    newCreditBalance: updated.newCredits,
     purchaseId,
     flashSaleApplied: false,
     discountPct: 0,

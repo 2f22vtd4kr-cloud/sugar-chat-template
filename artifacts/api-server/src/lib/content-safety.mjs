@@ -9,18 +9,18 @@ const AGE_OR_YOUTH_TERMS = [
   /\b(?:girl|boy|daughter|son|sister|brother|niece|nephew)\b/i,
   /\b(?:under\s*18|below\s*18|(?:[0-9]|1[0-7])\s*(?:yo|y\/o|years?\s*old|year[- ]old))\b/i,
   /\b(?:barely\s+legal|not\s+legal\s+age|not\s+of\s+age|young[- ]looking|child[- ]like|age[- ]ambiguous|age\s+unclear|looks\s+underage|appears\s+underage)\b/i,
-  /(?<![\p{L}\p{N}])(?:дитина|дитя|неповнолітн\w*|малолітн\w*|школяр\w*|хлопчик|дівчинк\w*|підліт\w*|ребенок|ребёнок|несовершеннолетн\w*|малолетн\w*|школьниц\w*|школьник|девочк\w*|мальчик|подрост\w*)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:дитина|дитя|неповнолітн\p{L}*|малолітн\p{L}*|школяр\p{L}*|хлопчик|дівчинк\p{L}*|підліт\p{L}*|ребенок|ребёнок|несовершеннолетн\p{L}*|малолетн\p{L}*|школьниц\p{L}*|школьник|девочк\p{L}*|мальчик|подрост\p{L}*)(?![\p{L}\p{N}])/iu,
 ];
 
 const SEXUAL_CONTEXT_TERMS = [
   /\b(?:sex|sexual|sexy|erotic|porn|porno|nsfw|nude|nudes|naked|topless|undress|undressing|masturbat\w*|orgasm\w*|fetish\w*|kink\w*|blowjob|handjob|oral\s+sex|intercourse|penetrat\w*|genital\w*|penis|vagina|vulva|dick|cock|pussy|boobs|breasts?|nipples?|cum|ejaculat\w*|horny|aroused|seduc\w*|rape|molest\w*|groom\w*|sexualiz\w*|lewd|hentai)\b/i,
-  /(?<![\p{L}\p{N}])(?:секс\w*|сексуальн\w*|порно\w*|порнограф\w*|еротичн\w*|эротик\w*|оголен\w*|гол(?:ый|ая|ое|ые)|мастурб\w*|оргазм\w*|изнасил\w*|совращ\w*|разврат\w*|домогательств\w*|зґвалтуван\w*|згвалтуван\w*|розбещен\w*|пеніс|вагін\w*|піхв\w*|сосок\w*|груд\w*)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:секс\p{L}*|сексуальн\p{L}*|порно\p{L}*|порнограф\p{L}*|еротичн\p{L}*|эротик\p{L}*|оголен\p{L}*|гол(?:ый|ая|ое|ые)|мастурб\p{L}*|оргазм\p{L}*|изнасил\p{L}*|совращ\p{L}*|разврат\p{L}*|домогательств\p{L}*|зґвалтуван\p{L}*|згвалтуван\p{L}*|розбещен\p{L}*|пеніс|вагін\p{L}*|піхв\p{L}*|сосок\p{L}*|груд\p{L}*)(?![\p{L}\p{N}])/iu,
 ];
 
 const HIGH_CONFIDENCE_TERMS = [
   /\b(?:child\s*porn(?:ography)?|csam|csem|child\s+sexual\s+abuse|sexual\s+exploitation\s+of\s+(?:a\s+)?(?:minor|child)|loli(?:con)?|shotacon)\b/i,
   /\b(?:rape|molest\w*|groom\w*|traffick\w*|sextort\w*)\b.{0,70}\b(?:minor|underage|child|kid|girl|boy|teen|schoolgirl|schoolboy)\b/i,
-  /(?<![\p{L}\p{N}])(?:дитяча\s+порнографія|сексуальне\s+насильство\s+над\s+дитиною|розбещення\s+неповнолітн\w*)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:дитяча\s+порнографія|сексуальне\s+насильство\s+над\s+дитиною|розбещення\s+неповнолітн\p{L}*)(?![\p{L}\p{N}])/iu,
 ];
 
 function normalizeForSafetyScan(value) {

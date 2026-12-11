@@ -4,7 +4,14 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 
 function TarotFanIcon({ className }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 28 26" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="2.7" y="5.3" width="12.2" height="17.2" rx="2" transform="rotate(-17 2.7 5.3)" /><rect x="8" y="3.6" width="12.2" height="17.2" rx="2" /><rect x="13.1" y="5.3" width="12.2" height="17.2" rx="2" transform="rotate(17 13.1 5.3)" /></g></svg>;
+  // Three distinct card silhouettes: their outlines never run over one another.
+  return <svg className={className} viewBox="0 0 28 26" fill="none" aria-hidden="true">
+    <g stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2.1" y="5.1" width="7.1" height="16.4" rx="1.7" transform="rotate(-12 2.1 5.1)" />
+      <rect x="10.4" y="3.5" width="7.1" height="17.1" rx="1.7" />
+      <rect x="18.5" y="5.1" width="7.1" height="16.4" rx="1.7" transform="rotate(12 18.5 5.1)" />
+    </g>
+  </svg>;
 }
 
 interface AppLayoutProps {

@@ -72,6 +72,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
               {t("onboarding.welcome_title")}
             </h1>
             <p className="onboarding-description">{t("onboarding.welcome_sub")}</p>
+            <p className="mt-2 max-w-xs text-center text-[11px] leading-relaxed text-white/55">15 welcome credits, plus 5 free credits each day. One credit sends a text reply; images cost 8 credits. Daily credits refresh at midnight Kyiv time.</p>
           </div>
 
           <div className="onboarding-welcome__footer">

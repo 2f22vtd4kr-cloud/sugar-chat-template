@@ -608,12 +608,11 @@ export default function ShopPage() {
               <div className="rounded-2xl border p-5 space-y-3" style={{ background: "#242426", borderColor: "#494044" }}>
                 <div className="flex items-center gap-2"><Crown className="h-5 w-5" style={{ color: "#d8b49d" }} /><span className="text-[10px] uppercase tracking-[.2em] text-muted-foreground">Sugar Premium</span></div>
                 <h2 className="font-serif text-2xl">A little more room to stay close.</h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">Get 10 daily credits instead of 5, pay 6 credits per image instead of 8, receive a bonus credit grant and get priority response handling when available.</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">Get 10 daily credits instead of 5, pay 6 credits per image instead of 8, receive a bonus credit grant and and get a bonus credit grant.</p>
                 <ul className="space-y-2 text-xs text-foreground/80">
                   <li>• 10 free daily credits, refreshed at midnight Kyiv time</li>
                   <li>• 6-credit image generation price</li>
                   <li>• Bonus credits when Premium activates</li>
-                  <li>• Priority queue when available</li>
                 </ul>
                 <button onClick={() => navigate("/plans")} className="h-11 w-full rounded-xl text-sm font-semibold" style={{ background: "#e4e4e6", color: "#111" }}>Explore Premium plans</button>
               </div>

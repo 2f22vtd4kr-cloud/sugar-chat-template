@@ -36,6 +36,9 @@ interface ShopItem {
   flashDiscountPct?: number;
 }
 
+interface CreditPack { id: string; label: string; credits: number; stars: number; description: string }
+interface Wallet { credits: number; dailyCredits: number; purchasedCredits: number; dailyAllowance: number; imageGenerationCost: number; nextResetAt: string }
+
 interface PurchaseResult {
   success: boolean;
   item: ShopItem;
@@ -82,12 +85,14 @@ function FlashBadge({ pct }: { pct: number }) {
 }
 
 const TABS = [
-  { id: "all", label: "All pieces", icon: LayoutGrid },
+  { id: "all", label: "Boutique", icon: LayoutGrid },
   { id: "kinky", label: "Wellness", icon: Package },
   { id: "spicy", label: "Lingerie", icon: ShoppingBag },
+  { id: "credits", label: "Credits", icon: Coins },
+  { id: "premium", label: "Premium", icon: Crown },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
-const TAB_ACCENTS: Record<Tab, string> = { all: "#a4a4a8", spicy: "#a4a4a8", kinky: "#a4a4a8" };
+const TAB_ACCENTS: Record<Tab, string> = { all: "#a4a4a8", spicy: "#a4a4a8", kinky: "#a4a4a8", credits: "#c9c9cd", premium: "#d4b69a" };
 
 // ── Item card ─────────────────────────────────────────────────────────────────
 function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
@@ -275,12 +280,27 @@ export default function ShopPage() {
   const [starsPending, setStarsPending] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
 
+  const { data: wallet, refetch: refetchWallet } = useQuery<Wallet>({
+    queryKey: ["wallet"],
+    queryFn: async () => {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`);
+      if (!response.ok) throw new Error("Could not load your Sugar Credit balance");
+      return response.json();
+    },
+  });
+
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}api/users/me`)
-      .then((r) => r.json())
-      .then((u) => setCredits(u.credits ?? 0))
-      .catch(() => {});
-  }, []);
+    if (wallet) setCredits(wallet.credits);
+  }, [wallet?.credits]);
+
+  const { data: creditPacks = [] } = useQuery<CreditPack[]>({
+    queryKey: ["credit-packs"],
+    queryFn: async () => {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/credits/stars-packages`);
+      if (!response.ok) throw new Error("Could not load credit packs");
+      return response.json();
+    },
+  });
 
   const { data: items = [], isLoading } = useQuery<ShopItem[]>({
     queryKey: ["shop-items"],
@@ -288,6 +308,13 @@ export default function ShopPage() {
       fetch(`${import.meta.env.BASE_URL}api/shop/items`).then((r) => r.json()),
     staleTime: 60_000,
   });
+
+  useEffect(() => {
+    const suggestedItemId = new URLSearchParams(window.location.search).get("item");
+    if (!suggestedItemId || selected || !items.length) return;
+    const suggestedItem = items.find((item) => item.id === suggestedItemId);
+    if (suggestedItem) setSelected(suggestedItem);
+  }, [items, selected]);
 
   const intentMutation = useMutation({
     mutationFn: async (itemId: string) => {
@@ -340,6 +367,47 @@ export default function ShopPage() {
       });
     },
   });
+
+  const handleCreditPackPurchase = async (packageId: string) => {
+    if (starsPending) return;
+    setStarsPending(true);
+    try {
+      const telegram = (window as any).Telegram?.WebApp;
+      const response = await fetch(`${import.meta.env.BASE_URL}api/credits/stars-invoice`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-telegram-init-data": telegram?.initData ?? "dev",
+        },
+        body: JSON.stringify({ packageId }),
+      });
+      if (!response.ok) throw new Error((await response.json()).error ?? "Could not create invoice");
+      const { invoiceLink } = await response.json() as { invoiceLink: string };
+      if (telegram?.openInvoice) {
+        telegram.openInvoice(invoiceLink, async (status: string) => {
+          if (status === "paid") {
+            haptic("heavy");
+            toast({ title: "Sugar Credits added", description: "Your new balance is ready." });
+            await Promise.all([
+              refetchWallet(),
+              qc.invalidateQueries({ queryKey: getGetMeQueryKey() }),
+              qc.invalidateQueries({ queryKey: ["wallet"] }),
+            ]);
+          } else if (status === "failed") {
+            toast({ variant: "destructive", title: "Payment failed", description: "No credits were charged. Please try again." });
+          } else if (status === "cancelled") {
+            toast({ title: "Payment cancelled" });
+          }
+        });
+      } else {
+        window.open(invoiceLink, "_blank", "noopener,noreferrer");
+      }
+    } catch (error) {
+      toast({ variant: "destructive", title: "Could not start payment", description: error instanceof Error ? error.message : "Please try again." });
+    } finally {
+      setStarsPending(false);
+    }
+  };
 
   const handleStarsPurchase = async (item: ShopItem) => {
     if (!item.starsCost || starsPending) return;
@@ -422,7 +490,7 @@ export default function ShopPage() {
                   className="text-xs font-bold"
                   style={{ color: "#c9c9cd" }}
                 >
-                  {credits}
+                  {wallet?.credits ?? credits}
                 </span>
               </div>
             </div>
@@ -494,37 +562,71 @@ export default function ShopPage() {
           </div>
         </header>
 
-        {/* Grid */}
+        {/* Grid / Credits / Premium */}
         <div className="flex-1 px-4 pt-4 pb-28">
-          {isLoading ? (
-            <div className="grid grid-cols-2 gap-3">
-              {Array(8)
-                .fill(0)
-                .map((_, i) => (
-                  <div
-                    key={i}
-                    className="h-44 rounded-2xl"
-                    style={{ background: "rgba(255,255,255,0.04)" }}
-                  />
-                ))}
-            </div>
+          {tab === "credits" ? (
+            <section className="space-y-4">
+              <div className="space-y-1">
+                <h2 className="font-serif text-xl">Sugar Credit Pouches</h2>
+                <p className="text-xs leading-relaxed text-muted-foreground">One balance for messages, image creation and boutique gifts. Choose a pouch and pay securely with Telegram Stars.</p>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {creditPacks.map((pack) => {
+                  const art = pack.id === "starter" ? "50" : pack.id === "popular" ? "200" : "500";
+                  const isPopular = pack.id === "popular";
+                  return (
+                    <motion.div key={pack.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                      className="overflow-hidden rounded-2xl border"
+                      style={{ background: "#242426", borderColor: isPopular ? "rgba(218,184,160,.45)" : "#38383b" }}>
+                      <div className="relative flex items-center justify-center px-3 pt-3">
+                        {isPopular && <span className="absolute top-2 right-2 rounded-full px-2 py-1 text-[9px] uppercase tracking-wider" style={{ background: "#d8b49d", color: "#211419" }}>Popular</span>}
+                        <img src={`/shop/credits-pouch-${art}.svg`} alt={`${pack.credits} Sugar Credits pouch`} className="h-36 w-full object-contain" />
+                      </div>
+                      <div className="px-3 pb-3 space-y-2">
+                        <div>
+                          <p className="font-serif text-base font-semibold">{pack.label}</p>
+                          <p className="text-[11px] text-muted-foreground">{pack.credits} Sugar Credits</p>
+                        </div>
+                        <p className="text-[10px] leading-relaxed text-muted-foreground min-h-8">{pack.description}</p>
+                        <button onClick={() => handleCreditPackPurchase(pack.id)} disabled={starsPending}
+                          className="flex h-10 w-full items-center justify-center gap-2 rounded-xl text-xs font-semibold disabled:opacity-50"
+                          style={{ background: "#e4e4e6", color: "#111" }}>
+                          <Star className="h-3.5 w-3.5 fill-current" /> {pack.stars} Stars
+                        </button>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+              <p className="text-center text-[10px] leading-relaxed text-muted-foreground/60">Purchased credits do not expire. Daily free credits refresh separately at midnight Kyiv time.</p>
+            </section>
+          ) : tab === "premium" ? (
+            <section className="space-y-4">
+              <div className="rounded-2xl border p-5 space-y-3" style={{ background: "#242426", borderColor: "#494044" }}>
+                <div className="flex items-center gap-2"><Crown className="h-5 w-5" style={{ color: "#d8b49d" }} /><span className="text-[10px] uppercase tracking-[.2em] text-muted-foreground">Sugar Premium</span></div>
+                <h2 className="font-serif text-2xl">A little more room to stay close.</h2>
+                <p className="text-sm leading-relaxed text-muted-foreground">Get 10 daily credits instead of 5, pay 6 credits per image instead of 8, receive a bonus credit grant and get priority response handling when available.</p>
+                <ul className="space-y-2 text-xs text-foreground/80">
+                  <li>• 10 free daily credits, refreshed at midnight Kyiv time</li>
+                  <li>• 6-credit image generation price</li>
+                  <li>• Bonus credits when Premium activates</li>
+                  <li>• Priority queue when available</li>
+                </ul>
+                <button onClick={() => navigate("/plans")} className="h-11 w-full rounded-xl text-sm font-semibold" style={{ background: "#e4e4e6", color: "#111" }}>Explore Premium plans</button>
+              </div>
+              <p className="text-[10px] leading-relaxed text-muted-foreground/60">Premium is separate from your Sugar Credit balance. Messages and images still show their credit price before use.</p>
+            </section>
+          ) : isLoading ? (
+            <div className="grid grid-cols-2 gap-3">{Array(8).fill(0).map((_, i) => <div key={i} className="h-44 rounded-2xl" style={{ background: "rgba(255,255,255,0.04)" }} />)}</div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-16 text-muted-foreground">
-              <ShoppingBag
-                className="h-8 w-8 text-muted-foreground/50"
-                aria-hidden="true"
-              />
+              <ShoppingBag className="h-8 w-8 text-muted-foreground/50" aria-hidden="true" />
               <p className="text-sm">{t("shop.empty_category")}</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3">
               {filtered.map((item, i) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: i * 0.04 }}
-                >
+                <motion.div key={item.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.04 }}>
                   <ItemCard item={item} onClick={() => handlePick(item)} />
                 </motion.div>
               ))}

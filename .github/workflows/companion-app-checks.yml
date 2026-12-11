@@ -1,6 +1,6 @@
 name: Companion app checks
 # API moderation tests and app checks run together for each relevant change.
-# Includes multilingual youth-term and self-age regression coverage.\n# Re-run after scanner test syntax correction and high-confidence branch fix.
+# Includes multilingual youth-term and self-age regression coverage.\n# Re-run after scanner syntax fix and shop catalog repair.
 
 on:
   pull_request:

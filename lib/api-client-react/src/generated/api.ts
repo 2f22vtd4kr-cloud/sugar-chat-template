@@ -93,9 +93,315 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData> &
-…[1 chars truncated — re-run with head/grep/tail for full output]…
-bled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCompanion>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type HealthCheckQueryResult = NonNullable<Awaited<ReturnType<typeof healthCheck>>>
+export type HealthCheckQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Health check
+ */
+
+export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getHealthCheckQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetMeUrl = () => {
+
+
+
+
+  return `/api/users/me`
+}
+
+/**
+ * @summary Get current user (creates if not exists)
+ */
+export const getMe = async ( options?: RequestInit): Promise<User> => {
+
+  return customFetch<User>(getGetMeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMeQueryKey = () => {
+    return [
+    `/api/users/me`
+    ] as const;
+    }
+
+
+export const getGetMeQueryOptions = <TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMeQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMe>>> = ({ signal }) => getMe({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMeQueryResult = NonNullable<Awaited<ReturnType<typeof getMe>>>
+export type GetMeQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get current user (creates if not exists)
+ */
+
+export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMeQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetMyStatsUrl = () => {
+
+
+
+
+  return `/api/users/me/stats`
+}
+
+/**
+ * @summary Get user stats (credit usage, message counts, affinity totals)
+ */
+export const getMyStats = async ( options?: RequestInit): Promise<UserStats> => {
+
+  return customFetch<UserStats>(getGetMyStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyStatsQueryKey = () => {
+    return [
+    `/api/users/me/stats`
+    ] as const;
+    }
+
+
+export const getGetMyStatsQueryOptions = <TData = Awaited<ReturnType<typeof getMyStats>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMyStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyStatsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyStats>>> = ({ signal }) => getMyStats({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyStats>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMyStatsQueryResult = NonNullable<Awaited<ReturnType<typeof getMyStats>>>
+export type GetMyStatsQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get user stats (credit usage, message counts, affinity totals)
+ */
+
+export function useGetMyStats<TData = Awaited<ReturnType<typeof getMyStats>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMyStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMyStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getListCompanionsUrl = () => {
+
+
+
+
+  return `/api/companions`
+}
+
+/**
+ * @summary List all available companions
+ */
+export const listCompanions = async ( options?: RequestInit): Promise<Companion[]> => {
+
+  return customFetch<Companion[]>(getListCompanionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCompanionsQueryKey = () => {
+    return [
+    `/api/companions`
+    ] as const;
+    }
+
+
+export const getListCompanionsQueryOptions = <TData = Awaited<ReturnType<typeof listCompanions>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCompanions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCompanionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCompanions>>> = ({ signal }) => listCompanions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCompanions>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListCompanionsQueryResult = NonNullable<Awaited<ReturnType<typeof listCompanions>>>
+export type ListCompanionsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all available companions
+ */
+
+export function useListCompanions<TData = Awaited<ReturnType<typeof listCompanions>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCompanions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListCompanionsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetCompanionUrl = (id: string,) => {
+
+
+
+
+  return `/api/companions/${id}`
+}
+
+/**
+ * @summary Get a specific companion
+ */
+export const getCompanion = async (id: string, options?: RequestInit): Promise<Companion> => {
+
+  return customFetch<Companion>(getGetCompanionUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCompanionQueryKey = (id: string,) => {
+    return [
+    `/api/companions/${id}`
+    ] as const;
+    }
+
+
+export const getGetCompanionQueryOptions = <TData = Awaited<ReturnType<typeof getCompanion>>, TError = ErrorType<void>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCompanion>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCompanionQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCompanion>>> = ({ signal }) => getCompanion(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCompanion>>, TError, TData> & { queryKey: QueryKey }
 }
 
 export type GetCompanionQueryResult = NonNullable<Awaited<ReturnType<typeof getCompanion>>>
@@ -277,146 +583,6 @@ export function useGetConversation<TData = Awaited<ReturnType<typeof getConversa
 
 
 
-
-export const getDeleteConversationUrl = (companionId: string,) => {
-
-
-
-
-  return `/api/conversations/${companionId}`
-}
-
-/**
- * @summary Delete the current user's conversation and message history
- */
-export const deleteConversation = async (companionId: string, options?: RequestInit): Promise<void> => {
-
-  return customFetch<void>(getDeleteConversationUrl(companionId),
-  {
-    ...options,
-    method: 'DELETE'
-
-
-  }
-);}
-
-
-
-
-export const getDeleteConversationMutationOptions = <TError = ErrorType<void>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteConversation>>, TError,{companionId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof deleteConversation>>, TError,{companionId: string}, TContext> => {
-
-const mutationKey = ['deleteConversation'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteConversation>>, {companionId: string}> = (props) => {
-          const {companionId} = props ?? {};
-
-          return  deleteConversation(companionId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type DeleteConversationMutationResult = NonNullable<Awaited<ReturnType<typeof deleteConversation>>>
-
-    export type DeleteConversationMutationError = ErrorType<void>
-
-    /**
- * @summary Delete the current user's conversation and message history
- */
-export const useDeleteConversation = <TError = ErrorType<void>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteConversation>>, TError,{companionId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
- ): UseMutationResult<
-        Awaited<ReturnType<typeof deleteConversation>>,
-        TError,
-        {companionId: string},
-        TContext
-      > => {
-      return useMutation(getDeleteConversationMutationOptions(options));
-    }
-
-export const getResetConversationUrl = (companionId: string,) => {
-
-
-
-
-  return `/api/conversations/${companionId}/reset`
-}
-
-/**
- * @summary Restart a conversation from its companion greeting
- */
-export const resetConversation = async (companionId: string, options?: RequestInit): Promise<void> => {
-
-  return customFetch<void>(getResetConversationUrl(companionId),
-  {
-    ...options,
-    method: 'POST'
-
-
-  }
-);}
-
-
-
-
-export const getResetConversationMutationOptions = <TError = ErrorType<void>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetConversation>>, TError,{companionId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof resetConversation>>, TError,{companionId: string}, TContext> => {
-
-const mutationKey = ['resetConversation'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resetConversation>>, {companionId: string}> = (props) => {
-          const {companionId} = props ?? {};
-
-          return  resetConversation(companionId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type ResetConversationMutationResult = NonNullable<Awaited<ReturnType<typeof resetConversation>>>
-
-    export type ResetConversationMutationError = ErrorType<void>
-
-    /**
- * @summary Restart a conversation from its companion greeting
- */
-export const useResetConversation = <TError = ErrorType<void>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetConversation>>, TError,{companionId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
- ): UseMutationResult<
-        Awaited<ReturnType<typeof resetConversation>>,
-        TError,
-        {companionId: string},
-        TContext
-      > => {
-      return useMutation(getResetConversationMutationOptions(options));
-    }
 
 export const getListMessagesUrl = (companionId: string,) => {
 
@@ -714,9 +880,15 @@ export function useGetDashboardSummary<TData = Awaited<ReturnType<typeof getDash
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
-
-
-
-
-
+/**
+ * @summary Update current user settings and record current adult terms acceptance
+ */
+export const updateMe = async (updateUserRequest: UpdateUserRequest, options?: RequestInit): Promise<User> => {
+  return customFetch<User>('/api/users/me', {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(updateUserRequest),
+  });
+};
 

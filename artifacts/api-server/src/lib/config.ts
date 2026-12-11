@@ -7,9 +7,12 @@ const required = (key: string): string => {
 export const config = {
   telegramBotToken: required("TELEGRAM_BOT_TOKEN"),
   telegramBotUsername: required("TELEGRAM_BOT_USERNAME"),
-  openrouterApiKey: required("OPENROUTER_API_KEY"),
-  openrouterBaseUrl: process.env["OPENROUTER_BASE_URL"] ?? "https://openrouter.ai/api/v1",
-  openrouterModel: process.env["OPENROUTER_MODEL"] ?? "openrouter/auto",
+  // Any OpenAI-compatible inference server can be used: Groq, OpenRouter, or a
+  // self-hosted Weightless/vLLM endpoint. Legacy OpenRouter names remain supported.
+  llmApiKey: process.env["LLM_API_KEY"] ?? process.env["OPENROUTER_API_KEY"] ?? required("OPENROUTER_API_KEY"),
+  llmBaseUrl: process.env["LLM_BASE_URL"] ?? process.env["OPENROUTER_BASE_URL"] ?? "https://openrouter.ai/api/v1",
+  llmModel: process.env["LLM_MODEL"] ?? process.env["OPENROUTER_MODEL"] ?? "openrouter/auto",
+  llmMaxTokens: Math.min(1200, Math.max(128, Number(process.env["LLM_MAX_TOKENS"] ?? 500) || 500)),
   adminPass: required("ADMIN_PASS"),
   databaseUrl: required("DATABASE_URL"),
   nodeEnv: process.env["NODE_ENV"] ?? "development",

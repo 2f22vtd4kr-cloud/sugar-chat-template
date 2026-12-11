@@ -18,9 +18,8 @@ import { useQuery, useMutation, useQueryClient as _useQueryClient } from "@tanst
 interface BonusSummary {
   hasPremiumAccess: boolean;
   isTelegramPremium: boolean;
-  extraEnergyPerDay: number;
-  priorityMultiplier: number;
-  dailyImageCredits: number;
+  dailyCreditAllowance: number;
+  imageGenerationCost: number;
   badgeLabel: string;
 }
 
@@ -119,16 +118,16 @@ export default function Settings() {
                     </h2>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs text-muted-foreground">{t("settings.bonus_priority")}</p>
-                    <p className="text-lg font-bold text-foreground">{((bonuses?.priorityMultiplier ?? 1.0)).toFixed(2)}x</p>
+                    <p className="text-xs text-muted-foreground">Image price</p>
+                    <p className="text-lg font-bold text-foreground">{bonuses.imageGenerationCost} credits</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground">
                   <span className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
-                    {t("settings.bonus_energy", { count: bonuses.extraEnergyPerDay })}
+                    {bonuses.dailyCreditAllowance} daily free credits · midnight Kyiv
                   </span>
                   <span className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
-                    {t("settings.bonus_images", { count: bonuses.dailyImageCredits })}
+                    1 image · {bonuses.imageGenerationCost} credits
                   </span>
                 </div>
               </CardContent>

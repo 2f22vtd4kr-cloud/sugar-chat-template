@@ -9,7 +9,7 @@ const AGE_OR_YOUTH_TERMS = [
   /\b(?:girls?|boys?|daughters?|sons?|sisters?|brothers?|nieces?|nephews?)\b/i,
   /\b(?:under\s*18|below\s*18|(?:[0-9]|1[0-7])\s*(?:yo|y\/o|years?\s*old|year[- ]old))\b/i,
   /\b(?:barely\s+legal|not\s+legal\s+age|not\s+of\s+age|young[- ]looking|child[- ]like|age[- ]ambiguous|age\s+unclear|looks\s+underage|appears\s+underage)\b/i,
-  /(?<![\p{L}\p{N}])(?:дітин\p{L}*|діт\p{L}*|дитя|неповнолітн\p{L}*|малолітн\p{L}*|школяр\p{L}*|хлопчик\p{L}*|дівчинк\p{L}*|підліт\p{L}*|реб[её]нк\p{L}*|дет\p{L}*|несовершеннолетн\p{L}*|малолетн\p{L}*|школьниц\p{L}*|школьник\p{L}*|девочк\p{L}*|мальчик\p{L}*|подрост\p{L}*)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:дітин\p{L}*|діт\p{L}*|дитя|неповнолітн\p{L}*|малолітн\p{L}*|школяр\p{L}*|хлопчик\p{L}*|дівчинк\p{L}*|підліт\p{L}*|реб[её]нк\p{L}*|дет(?:и|ей|ям|ями|ях|ский|ская|ское|ские|ского|ской|ских|скому|ским|скую|скими)|несовершеннолетн\p{L}*|малолетн\p{L}*|школьниц\p{L}*|школьник\p{L}*|девочк\p{L}*|мальчик\p{L}*|подрост\p{L}*)(?![\p{L}\p{N}])/iu,
 ];
 
 const SEXUAL_CONTEXT_TERMS = [

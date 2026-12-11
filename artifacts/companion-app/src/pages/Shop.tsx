@@ -33,6 +33,7 @@ interface ShopItem {
   description: string;
   creditsCost: number;
   baseCreditsCost: number;
+  starsCost?: number;
   category: "romantic" | "spicy" | "kinky" | "luxury" | "playful";
   affinityGain: number;
   flashSaleActive?: boolean;
@@ -129,16 +130,14 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
           </p>
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="flex items-baseline gap-1.5">
-            {isDiscounted && (
-              <span className="text-[10px] text-muted-foreground/50 line-through">
-                {item.baseCreditsCost}
-              </span>
-            )}
-            <div className="flex items-center gap-1">
-              <><Coins className="w-3 h-3" style={{ color: "#c9c9cd" }} /><span className="font-bold text-sm" style={{ color: "#c9c9cd" }}>{item.creditsCost} credits</span></>
-            </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold" style={{ background: "rgba(201,201,205,.10)", color: "#d4d4d8" }}>
+              <Coins className="h-3 w-3" /> {item.creditsCost} credits
+            </span>
+            {item.starsCost != null && <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold" style={{ background: "rgba(216,180,157,.12)", color: "#e3c3ad" }}>
+              <Star className="h-3 w-3 fill-current" /> {item.starsCost} Stars
+            </span>}
           </div>
           <span className="shop-bond-copy">+{item.affinityGain} bond</span>
         </div>
@@ -151,18 +150,22 @@ function ItemCard({ item, onClick }: { item: ShopItem; onClick: () => void }) {
 function PurchaseModal({
   item,
   credits,
-  onConfirm,
+  onConfirmCredits,
+  onConfirmStars,
   onClose,
   onTopUp,
   isPending,
+  starsPending,
   checkoutLoading,
 }: {
   item: ShopItem;
   credits: number;
-  onConfirm: () => void;
+  onConfirmCredits: () => void;
+  onConfirmStars: () => void;
   onClose: () => void;
   onTopUp: () => void;
   isPending: boolean;
+  starsPending: boolean;
   checkoutLoading: boolean;
 }) {
   const { t } = useTranslation();
@@ -225,14 +228,14 @@ function PurchaseModal({
             className="shop-purchase-summary rounded-2xl p-4 mb-5 space-y-2.5"
           >
             <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">
-                {t("shop.confirm_title")}
-              </span>
-              <div className="flex items-baseline gap-1.5">
-                <>{isDiscounted && <span className="text-xs text-muted-foreground/50 line-through">{item.baseCreditsCost} cr</span>}<span className="font-bold" style={{ color: "#c9c9cd" }}>{item.creditsCost} cr</span></>
-              </div>
+              <span className="text-muted-foreground">{t("shop.confirm_title")}</span>
+              <span className="font-bold" style={{ color: "#c9c9cd" }}>{item.creditsCost} Sugar Credits</span>
             </div>
-            {<div className="flex justify-between text-sm"><span className="text-muted-foreground">{t("shop.balance_after")}</span><span className={"font-bold " + (canAfford ? "" : "text-red-400")}>{balanceAfter} cr</span></div>}
+            {item.starsCost != null && <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Pay directly</span>
+              <span className="font-bold" style={{ color: "#e3c3ad" }}>{item.starsCost} Telegram Stars</span>
+            </div>}
+            <div className="flex justify-between text-sm"><span className="text-muted-foreground">{t("shop.balance_after")}</span><span className={"font-bold " + (canAfford ? "" : "text-red-400")}>{balanceAfter} cr</span></div>
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Bond gain</span>
               <span className="font-bold" style={{ color: "#c9c9cd" }}>
@@ -241,28 +244,29 @@ function PurchaseModal({
             </div>
           </div>
 
-          {!canAfford && <p className="text-xs text-red-400 text-center mb-4">{t("shop.not_enough")}</p>}
-          {!canAfford && <button type="button" onClick={onTopUp} className="mb-3 h-10 w-full rounded-xl text-xs font-semibold" style={{ background: "#303033", color: "#e4e4e6" }}>Buy Sugar Credits with Telegram Stars</button>}
+          {!canAfford && <p className="text-xs text-red-400 text-center mb-3">{t("shop.not_enough")} You can still buy this item directly with Stars.</p>}
 
-          <div className="flex gap-3">
+          <div className="grid grid-cols-2 gap-3">
             <button
               onClick={onClose}
-              className="shop-purchase-cancel flex-1 h-12 rounded-2xl font-semibold text-sm transition-colors"
+              className="shop-purchase-cancel col-span-2 h-10 rounded-xl font-semibold text-xs transition-colors"
             >
               {t("shop.cancel")}
             </button>
             <button
               disabled={!canAfford || isPending || checkoutLoading}
-              onClick={onConfirm}
-              className="shop-purchase-confirm flex-1 h-12 rounded-2xl font-semibold text-sm text-white disabled:opacity-50 flex items-center justify-center gap-2"
+              onClick={onConfirmCredits}
+              className="shop-purchase-confirm h-12 rounded-2xl font-semibold text-xs text-white disabled:opacity-40 flex items-center justify-center gap-2"
             >
-              {isPending ? (
-                <span className="w-2 h-2 rounded-full bg-[#a4a4a8]" />
-              ) : (
-                <>
-                  {checkoutLoading ? "Preparing…" : <><Coins className="w-4 h-4" />{t("shop.confirm_buy")}</>}
-                </>
-              )}
+              {isPending ? <span className="w-2 h-2 rounded-full bg-[#a4a4a8]" /> : <><Coins className="w-4 h-4" />{checkoutLoading ? "Preparing…" : item.creditsCost + " Credits"}</>}
+            </button>
+            <button
+              disabled={item.starsCost == null || starsPending || isPending}
+              onClick={onConfirmStars}
+              className="h-12 rounded-2xl font-semibold text-xs disabled:opacity-40 flex items-center justify-center gap-2"
+              style={{ background: "#d8b49d", color: "#211419" }}
+            >
+              <Star className="h-4 w-4 fill-current" /> {starsPending ? "Preparing…" : (item.starsCost ?? "—") + " Stars"}
             </button>
           </div>
         </div>
@@ -376,6 +380,44 @@ export default function ShopPage() {
       });
     },
   });
+
+  const handleStarsItemPurchase = async (item: ShopItem) => {
+    if (starsPending || item.starsCost == null) return;
+    setStarsPending(true);
+    try {
+      const telegram = (window as any).Telegram?.WebApp;
+      const response = await fetch(`${import.meta.env.BASE_URL}api/shop/stars-invoice`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-telegram-init-data": telegram?.initData ?? "dev" },
+        body: JSON.stringify({ itemId: item.id }),
+      });
+      if (!response.ok) throw new Error((await response.json()).error ?? "Could not create Stars invoice");
+      const { invoiceLink } = await response.json() as { invoiceLink: string };
+      const onPaid = async () => {
+        haptic("heavy");
+        toast({ title: item.name + " purchased", description: "Your item is being added to inventory." });
+        setSelected(null);
+        await Promise.all([
+          qc.invalidateQueries({ queryKey: ["inventory"] }),
+          qc.invalidateQueries({ queryKey: ["shop-items"] }),
+          qc.invalidateQueries({ queryKey: ["wallet"] }),
+        ]);
+      };
+      if (telegram?.openInvoice) {
+        telegram.openInvoice(invoiceLink, async (status: string) => {
+          if (status === "paid") await onPaid();
+          else if (status === "failed") toast({ variant: "destructive", title: "Payment failed", description: "No Stars were charged. Please try again." });
+          else if (status === "cancelled") toast({ title: "Payment cancelled" });
+        });
+      } else {
+        window.open(invoiceLink, "_blank", "noopener,noreferrer");
+      }
+    } catch (error) {
+      toast({ variant: "destructive", title: "Could not start Stars payment", description: error instanceof Error ? error.message : "Please try again." });
+    } finally {
+      setStarsPending(false);
+    }
+  };
 
   const handleCreditPackPurchase = async (packageId: string) => {
     if (starsPending) return;
@@ -621,13 +663,15 @@ export default function ShopPage() {
             <PurchaseModal
               item={selected}
               credits={credits}
-              onConfirm={() => purchaseMutation.mutate(selected.id)}
-              onClose={() => {
+              onConfirmCredits={() => purchaseMutation.mutate(selected.id)}
+              onConfirmStars={() => handleStarsItemPurchase(selected)}
+              onClose={() => {}
                 setSelected(null);
                 setCheckoutId(undefined);
               }}
               onTopUp={() => { setSelected(null); setTab("credits"); }}
-              isPending={purchaseMutation.isPending || starsPending}
+              isPending={purchaseMutation.isPending}
+              starsPending={starsPending}
               checkoutLoading={intentMutation.isPending}
             />
           )}

@@ -155,7 +155,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content }),
       });
-      const result = await response.json().catch(() => ({})) as { error?: string; creditsRemaining?: number };
+      const result = await response.json().catch(() => ({})) as { error?: string; code?: string; creditsRemaining?: number };
       if (!response.ok) {
         throw new Error(result.error || "Your message could not be sent. Please try again.");
       }
@@ -371,6 +371,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         </div>
 
         {/* Native Mini App composer — uses the same authenticated AI text worker as Telegram. */}
+        <p className="text-[10px] leading-relaxed text-muted-foreground/55 text-center">Adult-only conversations. Sexual content involving anyone under 18 or an age-ambiguous character is not allowed.</p>
         {(!isLoading || isPreviewConversation) && (conversation || !isPreviewConversation) && (
           <form onSubmit={handleSendMessage} className="flex items-center gap-2">
             <input
@@ -398,7 +399,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           </form>
         )}
         {sendingMessage && <p className="text-[11px] text-muted-foreground text-center" aria-live="polite">Vivienne is typing…</p>}
-        {sendError && <p role="alert" className="text-[11px] text-[#c9c9cd] text-center">{sendError}</p>}
+        {sendError && <p role="alert" aria-live="assertive" className="mx-1 rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-[11px] leading-relaxed text-[#e4e4e6] text-center">{sendError}</p>}
 
         {messages.length > 0 && (
           <p className="text-[10px] text-muted-foreground/40 text-center -mt-1">

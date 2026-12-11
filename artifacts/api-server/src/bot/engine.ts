@@ -268,9 +268,13 @@ bot.command("image", async (ctx) => {
   const prompt =
     ctx.message.text.replace("/image", "").trim() || "a beautiful portrait";
 
-  if (inspectCompanionMessage(prompt)) {
-    await ctx.reply("This prompt contains wording that may sexualize a person under 18 or an age-ambiguous character. Nothing was sent or charged. Please rephrase it so every participant is clearly an adult and consenting.");
+  const promptSafety = inspectCompanionMessage(prompt);
+  if (promptSafety) {
+    await ctx.reply(promptSafety.code === "UNDERAGE_SELF_DISCLOSURE"
+      ? "Sugar Chat is for adults only. If you are under 18, you cannot use this service. Nothing was sent or charged."
+      : "This prompt contains wording that may sexualize a person under 18 or an age-ambiguous character. Nothing was sent or charged. Please rephrase it so every participant is clearly an adult and consenting.");
     return;
+  }
   }
 
   await db.transaction(async (tx) => {
@@ -330,9 +334,13 @@ bot.on("text", async (ctx) => {
   }
 
   const userText = ctx.message.text;
-  if (inspectCompanionMessage(userText)) {
-    await ctx.reply("This message contains wording that may sexualize a person under 18 or an age-ambiguous character. It was not sent or saved, and no credits were used. Please rephrase it so every participant is clearly an adult and consenting.");
+  const messageSafety = inspectCompanionMessage(userText);
+  if (messageSafety) {
+    await ctx.reply(messageSafety.code === "UNDERAGE_SELF_DISCLOSURE"
+      ? "Sugar Chat is for adults only. If you are under 18, you cannot use this service. Your message was not sent or charged."
+      : "This message contains wording that may sexualize a person under 18 or an age-ambiguous character. It was not sent or saved, and no credits were used. Please rephrase it so every participant is clearly an adult and consenting.");
     return;
+  }
   }
 
   const { id: telegramId, username } = ctx.from;

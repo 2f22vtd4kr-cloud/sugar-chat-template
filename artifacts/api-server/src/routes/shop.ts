@@ -20,7 +20,7 @@ import { bot } from "../bot/engine.js";
 
 const router = Router();
 router.use(requireTelegramAuth, requireAdultTerms);
-const ACTIVE_SHOP_ITEM_IDS = new Set(["rose_bouquet", "wine_bottle", "plane_ticket", "rose_pulse_wand", "duo_arc_massager", "blush_hour_corset", "afterglow_stockings", "midnight_muse_bodysuit", "blush_aura_massager", "noir_curve_massager", "lavender_duo_trainer", "lavender_cascade_trainer", "crystal_touch_wand", "rose_arc_wearable", "petal_curve_massager", "sculpted_glow_massager", "rose_lace_babydoll", "blush_satin_chemise"]);
+const ACTIVE_SHOP_ITEM_IDS = new Set(["blush_aura_massager", "noir_curve_massager", "lavender_duo_trainer", "lavender_cascade_trainer", "crystal_touch_wand", "rose_arc_wearable", "petal_curve_massager", "sculpted_glow_massager", "rose_lace_babydoll", "blush_satin_chemise"]);
 const isActiveShopItem = (id: string) => ACTIVE_SHOP_ITEM_IDS.has(id);
 
 export interface ShopItem {

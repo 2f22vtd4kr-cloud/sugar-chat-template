@@ -640,6 +640,16 @@ bot.on("pre_checkout_query", async (ctx) => {
     return;
   }
 
+  if (query.invoice_payload.startsWith("shop:")) {
+    const itemId = query.invoice_payload.slice("shop:".length);
+    const { getStarsShopItem } = await import("../routes/shop.js");
+    const item = getStarsShopItem(itemId);
+    if (!item?.starsCost || query.total_amount !== item.starsCost) {
+      await ctx.answerPreCheckoutQuery(false, "This boutique invoice is invalid or has an incorrect price.");
+      return;
+    }
+  }
+
   if (query.invoice_payload.startsWith("sub:")) {
     const planId = query.invoice_payload.slice(4);
     const plans = await import("../routes/plans.js");

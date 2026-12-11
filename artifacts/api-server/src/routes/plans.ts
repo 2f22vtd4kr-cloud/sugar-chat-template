@@ -29,7 +29,7 @@ export const SUBSCRIPTION_PLANS: Record<string, {
     daysValid: 30,
     description: "30 days of Premium, 10 daily Sugar Credits, lower image prices and a 50-credit welcome bonus.",
     bonusCredits: 50,
-    benefits: ["double_daily_credits", "discounted_images", "priority_ai", "premium_badge", "welcome_bonus"],
+    benefits: ["double_daily_credits", "discounted_images", "premium_badge", "welcome_bonus"],
   },
 };
 

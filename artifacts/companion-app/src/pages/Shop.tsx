@@ -663,7 +663,7 @@ export default function ShopPage() {
               credits={credits}
               onConfirmCredits={() => purchaseMutation.mutate(selected.id)}
               onConfirmStars={() => handleStarsItemPurchase(selected)}
-              onClose={() => {}
+              onClose={() => {
                 setSelected(null);
                 setCheckoutId(undefined);
               }}

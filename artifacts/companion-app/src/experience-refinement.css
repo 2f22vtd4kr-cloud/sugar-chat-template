@@ -168,3 +168,206 @@ html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is
   object-position: center !important;
   background: #222;
 }
+
+/* Physical Tidewake card treatment: identical 2:3 front/back stock and a true deck edge. */
+html body #root .app-root .tarot-fan-card,
+html body #root .app-root .tarot-focus-card {
+  aspect-ratio: 832 / 1247 !important;
+  border-radius: 13px !important;
+  overflow: visible !important;
+  background: #151517 !important;
+  box-shadow: 0 2px 0 #77777b, 0 5px 0 #343438, 0 15px 32px rgb(0 0 0 / .56), 0 0 0 1px rgb(255 255 255 / .16) !important;
+  transform-style: preserve-3d;
+}
+html body #root .app-root .tarot-fan-card {
+  width: clamp(128px, 36vw, 176px) !important;
+  height: auto !important;
+}
+html body #root .app-root .tarot-focus-card {
+  position: relative;
+  z-index: 3;
+  width: min(62vw, 270px) !important;
+  height: auto !important;
+  flex: 0 0 auto;
+}
+html body #root .app-root .tarot-fan-card-inner,
+html body #root .app-root .tarot-flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 832 / 1247;
+  border-radius: 13px;
+  transform-style: preserve-3d;
+}
+html body #root .app-root .tarot-flip-side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / .24);
+  border-radius: 13px;
+  background: #151517;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+html body #root .app-root .tarot-card-back-art,
+html body #root .app-root .tarot-flip-front .tarot-art,
+html body #root .app-root .tarot-flip-front .tarot-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+html body #root .app-root .tarot-card-face {
+  display: block !important;
+  width: 100%;
+  height: 100%;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 12px;
+  background: #151517 !important;
+}
+html body #root .app-root .tarot-card-face::before { display: none !important; }
+html body #root .app-root .tarot-flip-inner { filter: drop-shadow(0 14px 18px rgb(0 0 0 / .35)); }
+html body #root .app-root .tarot-focus-overlay {
+  align-items: flex-start !important;
+  padding-top: max(22px, env(safe-area-inset-top)) !important;
+  background: transparent !important;
+}
+html body #root .app-root .tarot-focus-overlay::before {
+  content: "";
+  position: fixed;
+  inset: -2px;
+  z-index: 0;
+  pointer-events: none;
+  background: rgb(0 0 0 / .2);
+  -webkit-backdrop-filter: blur(10px) saturate(.78);
+  backdrop-filter: blur(10px) saturate(.78);
+}
+html body #root .app-root .tarot-focus-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 520px);
+  gap: 13px !important;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+html body #root .app-root .tarot-focus-heading {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 100%;
+  text-align: center;
+}
+html body #root .app-root .tarot-focus-heading h2 {
+  margin: 0;
+  color: #f4f4f4;
+  font-size: clamp(18px, 5vw, 23px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+html body #root .app-root .tarot-focus-kicker { margin: 2px 0 0; color: #a7a7ac; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+html body #root .app-root .tarot-selected-reading {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 !important;
+  background: rgb(20 20 22 / .94) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 12px 34px rgb(0 0 0 / .28);
+}
+html body #root .app-root .tarot-focus-actions { position: relative; z-index: 2; }
+html body #root .app-root .companion-profile-wall { overflow: visible !important; }
+html body #root .app-root .companion-profile-wall > .companion-profile-avatar {
+  z-index: 4 !important;
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+  border-radius: 50%;
+  isolation: isolate;
+}
+html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is-vivienne img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center 13% !important;
+  transform: scale(1.12);
+  transform-origin: center 13%;
+}
+
+
+/* Companion portrait lightbox — match the slow, soft Tarot reveal transition. */
+html body .companion-avatar-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgb(0 0 0 / .72);
+  -webkit-backdrop-filter: blur(0) saturate(.82);
+  backdrop-filter: blur(0) saturate(.82);
+  opacity: 0;
+  transition: opacity 620ms cubic-bezier(.2,.82,.2,1), backdrop-filter 620ms cubic-bezier(.2,.82,.2,1), -webkit-backdrop-filter 620ms cubic-bezier(.2,.82,.2,1);
+}
+html body .companion-avatar-lightbox-overlay[data-state="open"] {
+  opacity: 1;
+  -webkit-backdrop-filter: blur(14px) saturate(.78);
+  backdrop-filter: blur(14px) saturate(.78);
+}
+html body .companion-avatar-lightbox-content {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+  border: 0;
+  outline: none;
+  background: transparent;
+  opacity: 0;
+  transform: scale(.965);
+  transition: opacity 620ms cubic-bezier(.2,.82,.2,1), transform 720ms cubic-bezier(.2,.82,.2,1);
+}
+html body .companion-avatar-lightbox-content[data-state="open"] {
+  opacity: 1;
+  transform: scale(1);
+}
+html body .companion-avatar-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 900px);
+  max-height: 86dvh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / .48), 0 0 0 1px rgb(255 255 255 / .12);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+html body .companion-avatar-lightbox-close {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / .18);
+  border-radius: 50%;
+  background: rgb(24 24 26 / .72);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .companion-avatar-lightbox-overlay,
+  html body .companion-avatar-lightbox-content {
+    transition-duration: 1ms;
+  }
+}

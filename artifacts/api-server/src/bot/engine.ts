@@ -68,7 +68,7 @@ export const STARS_PACKAGES: Record<
   premium: {
     credits: 500,
     stars: 399,
-    label: "Premium Pack",
+    label: "Grand Pouch",
     description: "500 Sugar Credits — save 20% vs Starter",
   },
 };
@@ -375,7 +375,6 @@ bot.command("checkpoint", async (ctx) => {
 // Daily credits refresh automatically at midnight in the Europe/Kyiv timezone.
 bot.command("give_me_energy", async (ctx) => {
   const user = await upsertUser(ctx.from.id, ctx.from.username);
-  const dailyReset = new Intl.DateTimeFormat("en-GB", { timeZone: ECONOMY.timezone, hour: "2-digit", minute: "2-digit" }).format(new Date());
   await ctx.reply(
     `Daily credits are refreshed automatically at midnight Kyiv time.\\n\\nCurrent balance: ${user.credits} Sugar Credits\\nDaily credits remaining: ${user.dailyCredits}\\nNext refresh: midnight (Europe/Kyiv).`,
     Markup.inlineKeyboard([[Markup.button.webApp("Open Sugar Chat", MINI_APP_BASE)], [Markup.button.callback("Buy credits with Stars", "buy_menu")]])
@@ -933,7 +932,7 @@ async function selectCompanion(ctx: Context, companionId: string): Promise<void>
   });
 
   await ctx.reply(
-    `You're now chatting with *${companion.name}*.\n\nAffinity: ${conversation.affinity}/100\n\nSend a message to chat.\n/image — generate a picture (3 credits)\n/savechat — save context\n/prompt — customize dialogue\n/cancel — exit`,
+    `You're now chatting with *${companion.name}*.\n\nAffinity: ${conversation.affinity}/100\n\nSend a message to chat.\n/savechat — save context\n/prompt — customize dialogue\n/cancel — exit`,
     { parse_mode: "Markdown" }
   );
   await ctx.reply(companion.greetingText);

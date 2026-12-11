@@ -68,7 +68,6 @@ export default function Plans() {
   const benefitLabel: Record<string, string> = {
     double_daily_credits: "10 daily Sugar Credits instead of 5",
     discounted_images: "Image generation costs 6 credits instead of 8",
-    priority_ai: "Priority response queue when available",
     premium_badge: "Sugar Premium profile badge",
     welcome_bonus: "One-time bonus credits included with activation",
   };

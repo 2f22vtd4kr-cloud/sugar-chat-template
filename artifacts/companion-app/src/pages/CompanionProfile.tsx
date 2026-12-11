@@ -5,6 +5,7 @@ import { companionPortraitUrl } from "@/lib/artwork";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { useEffect, useRef, useState } from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, BookOpen, MessageCircle, UserRound, Lock, Crown } from "lucide-react";
 
 type CompanionExtra = {
@@ -154,6 +155,7 @@ export default function CompanionProfile({ companionId }: { companionId: string 
   const [, navigate] = useLocation();
   const aboutRef = useRef<HTMLElement>(null);
   const lorebookRef = useRef<HTMLElement>(null);
+  const [avatarOpen, setAvatarOpen] = useState(false);
   const { data } = useGetConversation(companionId, { query: { queryKey: getGetConversationQueryKey(companionId) } });
   const { data: companionData } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
   const preview = conversationForPreview(companionId);
@@ -183,10 +185,20 @@ export default function CompanionProfile({ companionId }: { companionId: string 
         <div className="companion-profile-wall relative aspect-[8/3] bg-[#111111]">
           <img src={assetUrl("/companions/vivienne-profile-wall.webp")} alt="" aria-hidden="true" className={`h-full w-full object-contain object-center ${companion.id === "vivienne-sterling" ? "is-mirrored" : ""}`} />
           <div className="absolute inset-0 bg-black/20" />
-          <div className={`companion-profile-avatar ${companion.id === "vivienne-sterling" ? "is-vivienne" : ""} absolute -bottom-11 left-5 z-10 h-[104px] w-[104px] overflow-hidden rounded-full border-2 border-black bg-[#222222] shadow-[0_4px_18px_rgba(0,0,0,.45)]` }>
+          <button type="button" onClick={() => { haptic("light"); setAvatarOpen(true); }} aria-label={`View ${companion.name} portrait full size`} className={`companion-profile-avatar ${companion.id === "vivienne-sterling" ? "is-vivienne" : ""} absolute -bottom-11 left-5 z-10 h-[104px] w-[104px] overflow-hidden rounded-full border-2 border-black bg-[#222222] shadow-[0_4px_18px_rgba(0,0,0,.45)] cursor-zoom-in`}>
             <img src={portrait} alt={companion.name} className="h-full w-full object-cover" style={companion.id === "vivienne-sterling" ? { objectPosition: "center 0%" } : undefined} />
-          </div>
+          </button>
         </div>
+        <DialogPrimitive.Root open={avatarOpen} onOpenChange={setAvatarOpen}>
+          <DialogPrimitive.Portal>
+            <DialogPrimitive.Overlay className="companion-avatar-lightbox-overlay" />
+            <DialogPrimitive.Content className="companion-avatar-lightbox-content" aria-describedby={undefined}>
+              <DialogPrimitive.Title className="sr-only">{companion.name} portrait</DialogPrimitive.Title>
+              <img src={portrait} alt={`${companion.name}, full-size portrait`} className="companion-avatar-lightbox-image" />
+              <DialogPrimitive.Close className="companion-avatar-lightbox-close" aria-label="Close portrait">×</DialogPrimitive.Close>
+            </DialogPrimitive.Content>
+          </DialogPrimitive.Portal>
+        </DialogPrimitive.Root>
         <section className="px-5 pb-4 pt-[54px]">
           <h1 className="text-[28px] font-bold leading-tight tracking-[-0.035em]">{companion.name}</h1>
           <div className="mt-4 grid grid-cols-2 divide-x divide-white/10">

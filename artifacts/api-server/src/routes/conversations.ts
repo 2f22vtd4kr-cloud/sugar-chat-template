@@ -6,6 +6,7 @@ import { eq, and, desc, gte } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { processTextJob } from "../queues/text-queue.js";
+import { inspectCompanionMessage } from "../lib/content-safety.mjs";
 
 const router = Router();
 const ACTIVE_COMPANION_ID = "vivienne-sterling";
@@ -117,6 +118,15 @@ router.post("/:companionId/messages", async (req, res) => {
   }
   if (content.length > 1000) {
     res.status(413).json({ error: "Messages must be 1,000 characters or fewer." });
+    return;
+  }
+
+  const safetyMatch = inspectCompanionMessage(content);
+  if (safetyMatch) {
+    res.status(422).json({
+      code: safetyMatch.code,
+      error: "This message contains wording that may sexualize a person under 18 or an age-ambiguous character. It was not sent or saved, and no credits were used. Please rephrase it so every participant is clearly an adult and consenting.",
+    });
     return;
   }
 

@@ -168,6 +168,7 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
   const exitRef = useRef(false);
   const [leaving, setLeaving] = useState(false);
   const [glReady, setGlReady] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -336,6 +337,10 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
     try {
       await new Promise((r) => setTimeout(r, reduced ? 350 : 950));
       await onConfirm();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Please try again.");
+      setLeaving(false);
+      exitRef.current = false;
     } finally {
       // if the gate is still mounted the confirmation did not go through
       exitRef.current = false;
@@ -363,6 +368,10 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
         <button type="button" className="age-gate__yes" onClick={handleConfirm} disabled={leaving}>
           YES
         </button>
+        <p className="age-gate__legal">
+          Fictional AI companions, not real people. By entering, you confirm you are 18+ and agree to our <a href={`${import.meta.env.BASE_URL}legal/terms`}>Terms</a> and <a href={`${import.meta.env.BASE_URL}legal/acceptable-use`}>Acceptable Use Policy</a>. <a href={`${import.meta.env.BASE_URL}legal/privacy`}>Privacy</a> · <a href={`${import.meta.env.BASE_URL}legal/ai`}>AI notice</a>.
+        </p>
+        {error && <p className="age-gate__error" role="alert">{error}</p>}
       </div>
     </div>
   );

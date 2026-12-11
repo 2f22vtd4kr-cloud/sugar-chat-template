@@ -26,10 +26,48 @@ export const GetMeHeader = zod.object({
 export const GetMeResponse = zod.object({
   "id": zod.string(),
   "telegramId": zod.string(),
-  "username": zod.string().nullish(),
+  "username": zod.string().nullable(),
+  "firstName": zod.string().nullable(),
+  "language": zod.string(),
   "credits": zod.number(),
   "freeImagesSent": zod.number(),
-  "createdAt": zod.coerce.date()
+  "createdAt": zod.coerce.date(),
+  "adultConfirmed": zod.boolean(),
+  "termsVersion": zod.string().nullable(),
+  "termsAcceptedAt": zod.coerce.date().nullable(),
+  "isTelegramPremium": zod.boolean(),
+  "streakDays": zod.number()
+})
+
+
+/**
+ * @summary Update current user settings and record current adult terms acceptance
+ */
+export const UpdateMeHeader = zod.object({
+  "x-telegram-init-data": zod.string()
+})
+
+export const UpdateMeBody = zod.object({
+  "adultConfirmed": zod.boolean().optional(),
+  "termsVersion": zod.string().optional(),
+  "language": zod.enum(['en', 'es', 'ru', 'de', 'it', 'uk']).optional(),
+  "dailyTarotEnabled": zod.boolean().optional()
+})
+
+export const UpdateMeResponse = zod.object({
+  "id": zod.string(),
+  "telegramId": zod.string(),
+  "username": zod.string().nullable(),
+  "firstName": zod.string().nullable(),
+  "language": zod.string(),
+  "credits": zod.number(),
+  "freeImagesSent": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "adultConfirmed": zod.boolean(),
+  "termsVersion": zod.string().nullable(),
+  "termsAcceptedAt": zod.coerce.date().nullable(),
+  "isTelegramPremium": zod.boolean(),
+  "streakDays": zod.number()
 })
 
 
@@ -145,6 +183,30 @@ export const GetConversationResponse = zod.object({
 
 
 /**
+ * @summary Delete the current user's conversation and message history
+ */
+export const DeleteConversationParams = zod.object({
+  "companionId": zod.coerce.string()
+})
+
+export const DeleteConversationHeader = zod.object({
+  "x-telegram-init-data": zod.string()
+})
+
+
+/**
+ * @summary Restart a conversation from its companion greeting
+ */
+export const ResetConversationParams = zod.object({
+  "companionId": zod.coerce.string()
+})
+
+export const ResetConversationHeader = zod.object({
+  "x-telegram-init-data": zod.string()
+})
+
+
+/**
  * @summary Get messages for a conversation
  */
 export const ListMessagesParams = zod.object({
@@ -199,10 +261,17 @@ export const PurchaseCreditsBody = zod.object({
 export const PurchaseCreditsResponse = zod.object({
   "id": zod.string(),
   "telegramId": zod.string(),
-  "username": zod.string().nullish(),
+  "username": zod.string().nullable(),
+  "firstName": zod.string().nullable(),
+  "language": zod.string(),
   "credits": zod.number(),
   "freeImagesSent": zod.number(),
-  "createdAt": zod.coerce.date()
+  "createdAt": zod.coerce.date(),
+  "adultConfirmed": zod.boolean(),
+  "termsVersion": zod.string().nullable(),
+  "termsAcceptedAt": zod.coerce.date().nullable(),
+  "isTelegramPremium": zod.boolean(),
+  "streakDays": zod.number()
 })
 
 

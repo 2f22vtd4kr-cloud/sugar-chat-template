@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
+import { requireAdultTerms } from "../middlewares/adult-terms.js";
 import { db, subscriptionsTable, ledgerEntriesTable, usersTable } from "@workspace/db";
 import { eq, and, gte, lte, desc } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -25,12 +26,12 @@ export const SUBSCRIPTION_PLANS: Record<string, {
 };
 
 // GET /api/plans — list all plans
-router.get("/", requireTelegramAuth, (_req, res) => {
+router.get("/", requireTelegramAuth, requireAdultTerms, (_req, res) => {
   res.json(Object.values(SUBSCRIPTION_PLANS));
 });
 
 // GET /api/plans/active — current user's active subscription
-router.get("/active", requireTelegramAuth, async (req, res) => {
+router.get("/active", requireTelegramAuth, requireAdultTerms, async (req, res) => {
   const sub = await db
     .select()
     .from(subscriptionsTable)
@@ -59,7 +60,7 @@ router.get("/active", requireTelegramAuth, async (req, res) => {
 });
 
 // POST /api/plans/invoice — generate Stars invoice link for a subscription
-router.post("/invoice", requireTelegramAuth, async (req, res) => {
+router.post("/invoice", requireTelegramAuth, requireAdultTerms, async (req, res) => {
   const { planId } = req.body as { planId: string };
   const plan = SUBSCRIPTION_PLANS[planId];
   if (!plan) { res.status(400).json({ error: "Invalid plan" }); return; }

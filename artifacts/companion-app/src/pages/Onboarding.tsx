@@ -90,6 +90,9 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
               <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
             </motion.button>
             <p className="onboarding-wordmark">Sugar chat · a private world</p>
+            <p className="mx-auto mt-3 max-w-xs text-center text-[10px] leading-relaxed text-white/45">
+              Fictional AI companions — not real people. Conversations are AI-generated. See our <a className="underline underline-offset-2 text-white/65" href={`${import.meta.env.BASE_URL}legal/ai`}>AI notice</a> and <a className="underline underline-offset-2 text-white/65" href={`${import.meta.env.BASE_URL}legal/privacy`}>Privacy notice</a>.
+            </p>
           </div>
         </motion.section>
       </div>

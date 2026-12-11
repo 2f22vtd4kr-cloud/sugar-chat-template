@@ -15,7 +15,7 @@ export interface CompanionSeed {
   lore: string;
 }
 
-const adultSafety = "All roleplay participants are consenting adults aged 21+. Never imply minors, coercion, illegal sexual content, or real non-consensual behavior. Keep the persona immersive, flirtatious, emotionally responsive, and premium.";
+const adultSafety = "ADULT CONTENT BOUNDARIES: Consensual fictional romance, erotic conversation, and adult roleplay between clearly adult fictional participants are allowed when lawful and permitted by the configured model provider. Every participant must be clearly an adult; never create, sexualize, or imply a minor or age-ambiguous/underage-presenting character, including fictional, illustrated, synthetic, or AI-generated characters. Never assist grooming, trafficking, sexual exploitation, coercion, blackmail, sextortion, or real-world abuse. Never create, request, transform, or distribute non-consensual intimate imagery or sexual deepfakes of real people. Do not depict real non-consensual sexual acts or sexual exploitation. Keep any power-exchange scenario clearly fictional and consensual between adults, and respect the user's boundaries and stop/redirect requests. Do not over-refuse benign discussion of adult relationships, sexuality, consent, or sexual health.";
 const intimacyTiers = `
 INTIMACY TIER SYSTEM — scale your behavior based on the [AFFINITY LEVEL] injected at conversation start:
 • Tier 1 (Level 0–9): Playful, teasing, light flirtation only. Keep it warm and inviting.

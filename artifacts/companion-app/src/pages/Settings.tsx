@@ -10,6 +10,7 @@ import { SUPPORTED_LANGUAGES } from "@/i18n";
 import { User, Globe, Shield, ExternalLink, Moon } from "lucide-react";
 import { StreakProgressCard } from "@/components/StreakProgressCard";
 import { useState } from "react";
+import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { useQuery, useMutation, useQueryClient as _useQueryClient } from "@tanstack/react-query";
@@ -228,6 +229,25 @@ export default function Settings() {
                   )} />
                 </button>
               </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Legal & safety — available without interrupting the companion experience */}
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.38 }}>
+          <Card className="rounded-2xl overflow-hidden border-0">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center gap-2 text-sm font-medium">
+                <Shield className="w-4 h-4 text-muted-foreground" />
+                Legal & safety
+              </div>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
+                <Link href="/legal/terms" className="text-muted-foreground hover:text-foreground underline underline-offset-4">Terms & Conditions</Link>
+                <Link href="/legal/privacy" className="text-muted-foreground hover:text-foreground underline underline-offset-4">Privacy notice</Link>
+                <Link href="/legal/acceptable-use" className="text-muted-foreground hover:text-foreground underline underline-offset-4">Acceptable use</Link>
+                <Link href="/legal/ai" className="text-muted-foreground hover:text-foreground underline underline-offset-4">AI transparency</Link>
+              </div>
+              <p className="text-[10px] leading-relaxed text-muted-foreground/70">18+ only. Fictional adult roleplay is permitted between consenting adults. Content involving minors, exploitation or non-consensual intimate imagery is prohibited.</p>
             </CardContent>
           </Card>
         </motion.div>

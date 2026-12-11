@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
+import { requireAdultTerms, CURRENT_TERMS_VERSION } from "../middlewares/adult-terms.js";
 import { db, conversationsTable, companionsTable, messagesTable, usersTable, ledgerEntriesTable, giftsTable } from "@workspace/db";
 import { eq, and, desc, gte } from "drizzle-orm";
 import { sql } from "drizzle-orm";
@@ -8,6 +9,7 @@ import { processTextJob } from "../queues/text-queue.js";
 
 const router = Router();
 const ACTIVE_COMPANION_ID = "vivienne-sterling";
+router.use(requireTelegramAuth, requireAdultTerms);
 
 const GIFTS = {
   rose:    { creditsCost: 2,  affinityGain: 3,  emoji: "🌹", reaction: "Oh, a rose for me? You're so thoughtful... 🌹 My heart skips a beat when I look at it." },
@@ -26,7 +28,7 @@ const MILESTONE_REACTIONS: Record<number, string> = {
 };
 
 // GET /api/conversations
-router.get("/", requireTelegramAuth, async (req, res) => {
+router.get("/", async (req, res) => {
   const userId = req.dbUserId!;
 
   const conversations = await db
@@ -67,7 +69,7 @@ router.get("/", requireTelegramAuth, async (req, res) => {
 });
 
 // GET /api/conversations/:companionId
-router.get("/:companionId", requireTelegramAuth, async (req, res) => {
+router.get("/:companionId", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Companion not found" }); return; }
@@ -100,7 +102,7 @@ router.get("/:companionId", requireTelegramAuth, async (req, res) => {
 
 
  // POST /api/conversations/:companionId/messages — send a text message from the Mini App.
-router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
+router.post("/:companionId/messages", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) {
@@ -130,7 +132,7 @@ router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
     res.status(404).json({ error: "Conversation not found" });
     return;
   }
-  if (!user.adultConfirmed) {
+  if (!user.adultConfirmed || user.termsVersion !== CURRENT_TERMS_VERSION || !user.termsAcceptedAt) {
     res.status(403).json({ error: "Confirm your age before sending a message." });
     return;
   }
@@ -207,7 +209,7 @@ router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
 });
 
 // POST /api/conversations/:companionId/reset — restart the user's chat from the greeting.
-router.post("/:companionId/reset", requireTelegramAuth, async (req, res) => {
+router.post("/:companionId/reset", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
@@ -225,7 +227,7 @@ router.post("/:companionId/reset", requireTelegramAuth, async (req, res) => {
 });
 
 // DELETE /api/conversations/:companionId — delete the conversation and its messages.
-router.delete("/:companionId", requireTelegramAuth, async (req, res) => {
+router.delete("/:companionId", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
@@ -235,7 +237,7 @@ router.delete("/:companionId", requireTelegramAuth, async (req, res) => {
 });
 
 // POST /api/conversations/:companionId/gift — send a virtual gift
-router.post("/:companionId/gift", requireTelegramAuth, async (req, res) => {
+router.post("/:companionId/gift", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
@@ -286,7 +288,7 @@ router.post("/:companionId/gift", requireTelegramAuth, async (req, res) => {
 });
 
 // GET /api/conversations/:companionId/milestones
-router.get("/:companionId/milestones", requireTelegramAuth, async (req, res) => {
+router.get("/:companionId/milestones", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }

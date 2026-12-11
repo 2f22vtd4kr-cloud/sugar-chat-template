@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
+import { requireAdultTerms, CURRENT_TERMS_VERSION } from "../middlewares/adult-terms.js";
 import { db, tarotReadingsTable, conversationsTable, usersTable, companionsTable } from "@workspace/db";
 import { eq, and, desc, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -7,7 +8,7 @@ import { drawCards, TAROT_TOPICS } from "../tarot/cards.js";
 
 const router = Router();
 
-router.use(requireTelegramAuth);
+router.use(requireTelegramAuth, requireAdultTerms);
 
 // GET /api/tarot/topics
 router.get("/topics", (_req, res) => {
@@ -38,10 +39,10 @@ router.post("/reading", async (req, res) => {
     res.status(400).json({ error: "Enter a valid birth date." });
     return;
   }
-  const user = await db.select({ adultConfirmed: usersTable.adultConfirmed })
+  const user = await db.select({ adultConfirmed: usersTable.adultConfirmed, termsVersion: usersTable.termsVersion, termsAcceptedAt: usersTable.termsAcceptedAt })
     .from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
   if (!user) { res.status(401).json({ error: "User account not found." }); return; }
-  if (!user.adultConfirmed) { res.status(403).json({ error: "Confirm your age before requesting a reading." }); return; }
+  if (!user.adultConfirmed || user.termsVersion !== CURRENT_TERMS_VERSION || !user.termsAcceptedAt) { res.status(403).json({ error: "Confirm your age before requesting a reading." }); return; }
 
   const companion = await db
     .select()

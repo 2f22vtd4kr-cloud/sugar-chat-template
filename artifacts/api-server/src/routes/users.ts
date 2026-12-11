@@ -3,6 +3,7 @@ import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
 import { db, usersTable, messagesTable, conversationsTable, companionsTable, ledgerEntriesTable, subscriptionsTable, shopInventoryTable } from "@workspace/db";
 import { eq, sum, count, and, gte } from "drizzle-orm";
 import { randomUUID } from "crypto";
+import { CURRENT_TERMS_VERSION } from "../middlewares/adult-terms.js";
 
 const router = Router();
 
@@ -76,6 +77,8 @@ function serializeUser(user: typeof usersTable.$inferSelect) {
     freeImagesSent:   user.freeImagesSent,
     language:         user.language,
     adultConfirmed:   user.adultConfirmed,
+    termsVersion:     user.termsVersion,
+    termsAcceptedAt:  user.termsAcceptedAt?.toISOString() ?? null,
     isTelegramPremium:user.isTelegramPremium,
     streakDays:       user.streakDays,
     createdAt:        user.createdAt.toISOString(),
@@ -97,10 +100,22 @@ router.get("/me", requireTelegramAuth, async (req, res) => {
 
 // PATCH /api/users/me
 router.patch("/me", requireTelegramAuth, async (req, res) => {
-  const { adultConfirmed, language, dailyTarotEnabled } = req.body as { adultConfirmed?: boolean; language?: string; dailyTarotEnabled?: boolean };
+  const { adultConfirmed, termsVersion, language, dailyTarotEnabled } = req.body as { adultConfirmed?: boolean; termsVersion?: string; language?: string; dailyTarotEnabled?: boolean };
+  if (adultConfirmed === true && termsVersion !== CURRENT_TERMS_VERSION) {
+    res.status(400).json({ error: "Please review and accept the current Terms and Acceptable Use Policy." });
+    return;
+  }
   const allowed = ["en", "es", "ru", "de", "it", "uk"];
   const updates: Partial<typeof usersTable.$inferInsert> & { updatedAt?: Date } = { updatedAt: new Date() };
   if (typeof adultConfirmed === "boolean") updates.adultConfirmed = adultConfirmed;
+  if (adultConfirmed === true && termsVersion === CURRENT_TERMS_VERSION) {
+    updates.termsVersion = CURRENT_TERMS_VERSION;
+    updates.termsAcceptedAt = new Date();
+  }
+  if (adultConfirmed === false) {
+    updates.termsVersion = null;
+    updates.termsAcceptedAt = null;
+  }
   if (language && allowed.includes(language)) updates.language = language;
   if (typeof dailyTarotEnabled === "boolean") updates.dailyTarotEnabled = dailyTarotEnabled;
   if (typeof req.telegramPremium === "boolean") updates.isTelegramPremium = req.telegramPremium;

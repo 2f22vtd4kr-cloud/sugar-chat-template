@@ -55,6 +55,33 @@ paths:
                 $ref: "#/components/schemas/User"
         "401":
           description: Unauthorized
+    patch:
+      operationId: updateMe
+      tags: [users]
+      summary: Update current user settings and record current adult terms acceptance
+      parameters:
+        - name: x-telegram-init-data
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserRequest"
+      responses:
+        "200":
+          description: Updated user profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          description: Invalid or missing legal acceptance version
+        "401":
+          description: Unauthorized
 
   /users/me/stats:
     get:
@@ -316,7 +343,7 @@ components:
 
     User:
       type: object
-      required: [id, telegramId, credits, freeImagesSent, createdAt]
+      required: [id, telegramId, username, firstName, credits, freeImagesSent, language, adultConfirmed, termsVersion, termsAcceptedAt, isTelegramPremium, streakDays, createdAt]
       properties:
         id:
           type: string
@@ -324,6 +351,10 @@ components:
           type: string
         username:
           type: ["string", "null"]
+        firstName:
+          type: ["string", "null"]
+        language:
+          type: string
         credits:
           type: integer
         freeImagesSent:
@@ -331,6 +362,30 @@ components:
         createdAt:
           type: string
           format: date-time
+        adultConfirmed:
+          type: boolean
+        termsVersion:
+          type: ["string", "null"]
+        termsAcceptedAt:
+          type: ["string", "null"]
+          format: date-time
+        isTelegramPremium:
+          type: boolean
+        streakDays:
+          type: integer
+
+    UpdateUserRequest:
+      type: object
+      properties:
+        adultConfirmed:
+          type: boolean
+        termsVersion:
+          type: string
+        language:
+          type: string
+          enum: [en, es, ru, de, it, uk]
+        dailyTarotEnabled:
+          type: boolean
 
     UserStats:
       type: object

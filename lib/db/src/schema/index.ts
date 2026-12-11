@@ -12,6 +12,8 @@ export const usersTable = pgTable("users", {
   freeImagesSent: integer("free_images_sent").notNull().default(0),
   language: text("language").notNull().default("en"),
   adultConfirmed: boolean("adult_confirmed").notNull().default(false),
+  termsVersion: text("terms_version"),
+  termsAcceptedAt: timestamp("terms_accepted_at"),
   isTelegramPremium: boolean("is_telegram_premium").notNull().default(false),
   streakDays: integer("streak_days").notNull().default(0),
   lastLoginDate: text("last_login_date"),

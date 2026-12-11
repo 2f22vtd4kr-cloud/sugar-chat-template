@@ -217,10 +217,10 @@ router.post("/:companionId/messages", async (req, res) => {
     if (suggestionCooldownPassed && userMessageCount >= 4) {
       const context = `${content} ${reply.content}`.toLowerCase();
       const suggestions = [
-        { pattern: /\b(rose|roses|flower|flowers|bouquet|romantic|anniversary|date night)\b/i, itemId: "rose_bouquet", itemName: "Rose Bouquet", reason: "A thoughtful little gesture for this moment." },
-        { pattern: /\b(travel|trip|weekend away|holiday|escape|adventure)\b/i, itemId: "plane_ticket", itemName: "Plane Ticket", reason: "Turn the conversation into a little adventure." },
-        { pattern: /\b(dress|outfit|lace|lingerie|corset)\b/i, itemId: "blush_hour_corset", itemName: "Blush Hour Corset", reason: "A style-inspired surprise from the boutique." },
-        { pattern: /\b(relax|massage|self-care|wellness|unwind)\b/i, itemId: "rose_pulse_wand", itemName: "Rose Pulse Wand", reason: "A softer, more indulgent kind of treat." },
+        { pattern: /\b(rose|roses|flower|flowers|bouquet|romantic|anniversary|date night)\b/i, itemId: "blush_satin_chemise", itemName: "Blush Satin Chemise", reason: "A romantic little surprise from the boutique." },
+        { pattern: /\b(travel|trip|weekend away|holiday|escape|adventure)\b/i, itemId: "rose_lace_babydoll", itemName: "Rose Lace Babydoll Set", reason: "A playful boutique surprise for a getaway mood." },
+        { pattern: /\b(dress|outfit|lace|lingerie|corset)\b/i, itemId: "rose_lace_babydoll", itemName: "Rose Lace Babydoll Set", reason: "A style-inspired surprise from the boutique." },
+        { pattern: /\b(relax|massage|self-care|wellness|unwind)\b/i, itemId: "blush_aura_massager", itemName: "Blush Aura Air-Pulse", reason: "A softer, more indulgent kind of treat." },
       ];
       const match = suggestions.find((item) => item.pattern.test(context));
       if (match) {

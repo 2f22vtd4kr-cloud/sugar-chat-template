@@ -4,6 +4,7 @@ import { db, usersTable, messagesTable, conversationsTable, companionsTable, led
 import { eq, sum, count, and, gte } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { CURRENT_TERMS_VERSION } from "../middlewares/adult-terms.js";
+import { ensureDailyCredits, hasPremiumEntitlement, creditWalletView } from "../lib/economy.js";
 
 const router = Router();
 
@@ -74,6 +75,8 @@ function serializeUser(user: typeof usersTable.$inferSelect) {
     username:         user.username,
     firstName:        user.firstName,
     credits:          user.credits,
+    dailyCredits:     user.dailyCredits,
+    purchasedCredits: Math.max(0, user.credits - user.dailyCredits),
     freeImagesSent:   user.freeImagesSent,
     language:         user.language,
     adultConfirmed:   user.adultConfirmed,
@@ -93,9 +96,25 @@ function todayDateString() {
 
 // GET /api/users/me
 router.get("/me", requireTelegramAuth, async (req, res) => {
+  await ensureDailyCredits(req.dbUserId!);
   const user = await db.select().from(usersTable).where(eq(usersTable.id, req.dbUserId!)).limit(1).then((r) => r[0]);
   if (!user) { res.status(404).json({ error: "User not found" }); return; }
   res.json(serializeUser(user));
+});
+
+
+// GET /api/users/me/wallet — spendable balance and fixed daily refresh details.
+router.get("/me/wallet", requireTelegramAuth, async (req, res) => {
+  const userId = req.dbUserId!;
+  await ensureDailyCredits(userId);
+  const user = await db.select().from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
+  if (!user) { res.status(404).json({ error: "User not found" }); return; }
+  const premium = await hasPremiumEntitlement(userId);
+  res.json({
+    ...creditWalletView({ credits: user.credits, dailyCredits: user.dailyCredits, isTelegramPremium: premium }),
+    premium,
+    dailyCreditDate: user.lastDailyCreditDate,
+  });
 });
 
 // PATCH /api/users/me

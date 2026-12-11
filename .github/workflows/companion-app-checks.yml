@@ -1,4 +1,5 @@
 name: Companion app checks
+# API moderation tests and app checks run together for each relevant change.
 
 on:
   pull_request:

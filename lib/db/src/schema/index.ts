@@ -8,7 +8,9 @@ export const usersTable = pgTable("users", {
   telegramId: bigint("telegram_id", { mode: "bigint" }).notNull().unique(),
   username: text("username"),
   firstName: text("first_name"),
-  credits: integer("credits").notNull().default(10),
+  credits: integer("credits").notNull().default(15),
+  dailyCredits: integer("daily_credits").notNull().default(0),
+  lastDailyCreditDate: text("last_daily_credit_date"),
   freeImagesSent: integer("free_images_sent").notNull().default(0),
   language: text("language").notNull().default("en"),
   adultConfirmed: boolean("adult_confirmed").notNull().default(false),
@@ -45,6 +47,7 @@ export const conversationsTable = pgTable("conversations", {
   companionId: text("companion_id").notNull().references(() => companionsTable.id, { onDelete: "cascade" }),
   affinity: integer("affinity").notNull().default(0),
   milestonesReached: text("milestones_reached").default(""),
+  lastShopSuggestionAt: timestamp("last_shop_suggestion_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 }, (t) => ({

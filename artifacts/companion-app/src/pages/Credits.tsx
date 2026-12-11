@@ -9,12 +9,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 const STARS_PACKAGES = [
   { id: "starter", label: "Starter", credits: 50, stars: 50 },
   { id: "popular", label: "Popular", credits: 200, stars: 175, popular: true },
   { id: "premium", label: "Premium", credits: 500, stars: 399 },
 ];
+
+interface WalletSummary { credits: number; dailyCredits: number; purchasedCredits: number; dailyAllowance: number; nextResetAt: string; resetTimezone: string }
 
 export default function Credits() {
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
@@ -23,6 +26,14 @@ export default function Credits() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const [loadingPackage, setLoadingPackage] = useState<string | null>(null);
+  const { data: wallet } = useQuery<WalletSummary>({
+    queryKey: ["wallet"],
+    queryFn: async () => {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`);
+      if (!response.ok) throw new Error("Could not load wallet");
+      return response.json();
+    },
+  });
 
   const isTelegram = typeof window !== "undefined" && !!(window as any).Telegram?.WebApp?.initData;
 
@@ -102,6 +113,19 @@ export default function Credits() {
             Available Credits
           </motion.p>
         </header>
+
+        <section className="grid grid-cols-2 gap-3">
+          <Card className="border-white/10 bg-white/[0.035]"><CardContent className="p-3 space-y-1">
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Daily credits</p>
+            <p className="text-xl font-semibold">{wallet?.dailyCredits ?? 0}<span className="text-xs text-muted-foreground"> / {wallet?.dailyAllowance ?? 5}</span></p>
+            <p className="text-[10px] text-muted-foreground">Refresh at midnight · Kyiv</p>
+          </CardContent></Card>
+          <Card className="border-white/10 bg-white/[0.035]"><CardContent className="p-3 space-y-1">
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Purchased & earned</p>
+            <p className="text-xl font-semibold">{wallet?.purchasedCredits ?? 0}</p>
+            <p className="text-[10px] text-muted-foreground">Never expire</p>
+          </CardContent></Card>
+        </section>
 
         {/* Stars payment section */}
         <section className="space-y-4">

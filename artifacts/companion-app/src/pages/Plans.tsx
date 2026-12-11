@@ -11,6 +11,10 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 
+function telegramAuthHeaders(): Record<string, string> {
+  return { "x-telegram-init-data": (window as any).Telegram?.WebApp?.initData ?? "dev" };
+}
+
 interface Plan { id: string; label: string; stars: number; daysValid: number; description: string; benefits: string[]; bonusCredits: number }
 interface ActiveSub { id: string; planId: string; expiresAt: string; status: string; plan: Plan }
 
@@ -22,12 +26,12 @@ export default function Plans() {
 
   const { data: plans, isLoading: plansLoading } = useQuery<Plan[]>({
     queryKey: ["plans"],
-    queryFn: () => fetch(`${import.meta.env.BASE_URL}api/plans`).then((r) => r.json()),
+    queryFn: () => fetch(`${import.meta.env.BASE_URL}api/plans`, { headers: telegramAuthHeaders() }).then((r) => r.json()),
   });
 
   const { data: activeSub, isLoading: subLoading, refetch } = useQuery<ActiveSub | null>({
     queryKey: ["plans", "active"],
-    queryFn: () => fetch(`${import.meta.env.BASE_URL}api/plans/active`).then((r) => r.json()),
+    queryFn: () => fetch(`${import.meta.env.BASE_URL}api/plans/active`, { headers: telegramAuthHeaders() }).then((r) => r.json()),
   });
 
   const handleSubscribe = async (planId: string) => {
@@ -36,7 +40,7 @@ export default function Plans() {
     try {
       const res = await fetch(`${import.meta.env.BASE_URL}api/plans/invoice`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...telegramAuthHeaders(), "Content-Type": "application/json" },
         body: JSON.stringify({ planId }),
       });
       if (!res.ok) throw new Error("Failed to create invoice");

@@ -74,14 +74,7 @@ export async function fulfillStarsShopPurchase(userId: string, itemId: string, p
   return { item, duplicate: false };
 }
 
-// ── Dynamic Pricing Matrix ───────────────────────────────────────────────────
-// P_dynamic = P_base × (1 + α × S_spend) × (1 − β × A_affinity) × (1 − γ × M_flash)
-// α = 0.15 (whale escalation), β = 0.20 (affinity loyalty), γ = 0.15 (flash discount)
-
-const ALPHA = 0.15;
-const BETA  = 0.20;
-const GAMMA = 0.15;
-
+// ── Fixed, transparent boutique prices ────────────────────────────────────────
 async function computeDynamicPrice(basePrice: number): Promise<{ finalPrice: number; flashActive: boolean; discountPct: number }> {
   // Fixed, published prices: never increase prices based on a user's spending history.
   return { finalPrice: Math.max(1, Math.round(basePrice)), flashActive: false, discountPct: 0 };
@@ -224,11 +217,7 @@ router.post("/purchase", async (req, res) => {
 
 
   // Compute dynamic price
-  const { finalPrice, flashActive, discountPct } = await computeDynamicPrice(
-    item.creditsCost,
-    userId,
-    companionId
-  );
+  const { finalPrice, flashActive, discountPct } = await computeDynamicPrice(item.creditsCost);
 
   // Atomic wallet debit, ledger record and inventory grant.
   const purchaseRefId = randomUUID();
@@ -302,8 +291,7 @@ router.post("/purchase", async (req, res) => {
 
 // ── GET /api/shop/flash-sale ─────────────────────────────────────────────────
 router.get("/flash-sale", async (_req, res) => {
-  const flash = await getActiveFlashSale();
-  res.json(flash);
+  res.json({ active: false, discountPct: 0 });
 });
 
 export default router;

@@ -14,3 +14,8 @@ Strictly prohibited:
 - Illegal activity, rights infringement, and attempts to bypass age, safety or security controls.
 
 The operator must implement an accessible reporting path, moderation/escalation procedures, an appeal route, evidence-retention rules and a monitored safety contact before public launch.
+## Pre-send safety screening
+
+Text messages and image-generation prompts are checked before they are sent to an AI provider. The first-line scanner uses contextual combinations of age/youth indicators and sexual or exploitative language, plus high-confidence abuse terms. Ordinary non-sexual references to a girl, boy, child, family member or age are not automatically blocked. Obfuscation and deliberate attempts to bypass the checks remain prohibited.
+
+A flagged request is rejected before it is persisted, charged, or forwarded to an AI provider. The user receives a concise explanation and can rephrase. This keyword/context layer is a first-line safeguard, not a complete classifier or a guarantee of detection; it must be monitored, tested across supported languages, and supplemented with provider controls and a reporting/escalation process before public launch.

@@ -23,6 +23,12 @@ const COMPANION_NAME = "Vivienne Sterling";
 const COMPANION_AGE = 40;
 const topicMarks: LucideIcon[] = [Heart, Flame, BriefcaseBusiness, Compass, GitBranch, Flower2, Waves, Clock3, MoonStar, House];
 
+function isStaticPreviewHost(): boolean {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname.toLowerCase();
+  return (host.includes("-git-") && host.endsWith(".vercel.app")) || /^deploy-preview-[0-9]+--.+[.]netlify[.]app$/.test(host);
+}
+
 function makeLocalReading(companionId: string, topicId: TarotTopicId, count: 3 | 5, recent: Set<string>): TarotReadingResult {
   let cards = drawCards(count) as DrawnCard[];
   const signature = () => cards.map((card) => card.slug).sort().join("|");
@@ -38,7 +44,7 @@ function makeLocalReading(companionId: string, topicId: TarotTopicId, count: 3 |
 }
 
 function CardBack() {
-  return <img className="tarot-card-back-art" src={tarotCardBackSrc()} alt="SUGAR tarot card back" draggable={false} />;
+  return <img className="tarot-card-back-art" src={tarotCardBackSrc()} alt="Tidewake Arcana card back" draggable={false} />;
 }
 
 function CardFace({ card, position }: { card: DrawnCard; position: string }) {
@@ -71,7 +77,7 @@ function FanCard({ card, cardIndex, index, total, selectedIndex, onSelect }: { c
           ? { x: 0, y: -18, rotate: 0, scale: 1.12, opacity: 1, filter: "blur(0px)" }
           : { x: offset * (total === 5 ? 49 : 62), y: Math.abs(offset) * 12, rotate: offset * (total === 5 ? 7 : 9), scale: 1, opacity: 1, filter: "blur(0px)" }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay: selectedIndex === null ? index * 0.035 : 0 }}
-      style={{ zIndex: total - Math.abs(Math.round(offset)) + index }}
+      style={{ zIndex: total - Math.abs(Math.round(offset)) }}
       onClick={() => onSelect(cardIndex)}
     >
       <CardBack />
@@ -103,7 +109,7 @@ function FocusedCard({ card, onRevealed }: { card: DrawnCard; onRevealed: () => 
       <motion.div
         className="tarot-flip-inner"
         animate={{ rotateY: readyToFlip ? 180 : 0 }}
-        transition={reduceMotion ? { duration: 0.01 } : { duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+        transition={reduceMotion ? { duration: 0.01 } : { duration: 1.05, ease: [0.2, 0.82, 0.2, 1] }}
         onAnimationComplete={() => {
           if (readyToFlip && !didReveal.current) {
             didReveal.current = true;
@@ -154,7 +160,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
   useEffect(() => {
     if (selectedCardIndex === null) { setFocusReady(false); return; }
     setFocusReady(false);
-    const timer = window.setTimeout(() => setFocusReady(true), 440);
+    const timer = window.setTimeout(() => setFocusReady(true), 560);
     return () => window.clearTimeout(timer);
   }, [selectedCardIndex]);
   const allRevealed = Boolean(result && revealedIndices.length >= result.cards.length);
@@ -185,9 +191,17 @@ export default function TarotPage({ companionId }: { companionId: string }) {
       if (!response.ok) throw new Error("The reading service is unavailable");
       const data = await response.json() as TarotReadingResult;
       setResult(data.cards?.length ? data : createPreviewReading(topicId));
-    } catch {
-      setResult(createPreviewReading(topicId));
-      setPreviewReading(true);
+    } catch (requestError) {
+      if (isStaticPreviewHost()) {
+        setResult(createPreviewReading(topicId));
+        setPreviewReading(true);
+        setPhase("reveal");
+        return;
+      }
+      setResult(null);
+      setError(requestError instanceof Error ? requestError.message : "The reading service is unavailable. Please try again.");
+      setPhase("topic");
+      return;
     }
     setPhase("reveal");
   };
@@ -241,16 +255,22 @@ export default function TarotPage({ companionId }: { companionId: string }) {
             {phase === "reveal" && result && <motion.section key="reveal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="tarot-stage tarot-reading-stage">
               {!isFocused && <div className="tarot-reading-title"><p className="tarot-eyebrow">{COMPANION_NAME} · Age {COMPANION_AGE}</p><p className="tarot-topic-title">{result.topicLabel}</p><p>Choose one card from the hand.</p></div>}
               {previewReading && !isFocused && <p className="tarot-preview-note" role="status">Preview reading · no account connection required</p>}
-              <AnimatePresence mode="wait">
-                {selectedCardIndex === null || !focusReady ? (
-                  <motion.div key="fan" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.86, filter: "blur(6px)" }} transition={{ duration: 0.32 }}>
-                    <FanSpread cards={result.cards} selectedIndex={selectedCardIndex} hiddenIndices={revealedIndices.filter((index) => index !== selectedCardIndex)} onSelect={(index) => { haptic("medium"); setSelectedCardIndex(index); }} />
-                    {selectedCardIndex === null && <p className="tarot-reveal-hint">Choose a card to reveal it</p>}
-                  </motion.div>
-                ) : selectedCard ? (
-                  <motion.div key={`focus-${selectedCard.slug}`} className="tarot-focus-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }}>
+              <div className={`tarot-spread-layer ${isFocused ? "is-focused" : ""}`}>
+                <FanSpread
+                  cards={result.cards}
+                  selectedIndex={focusReady ? null : selectedCardIndex}
+                  hiddenIndices={focusReady && selectedCardIndex !== null
+                    ? [...revealedIndices, selectedCardIndex]
+                    : revealedIndices.filter((index) => index !== selectedCardIndex)}
+                  onSelect={(index) => { haptic("medium"); setSelectedCardIndex(index); }}
+                />
+                {selectedCardIndex === null && <p className="tarot-reveal-hint">Choose a card to reveal it</p>}
+              </div>
+              <AnimatePresence>
+                {selectedCardIndex !== null && focusReady && selectedCard ? (
+                  <motion.div key={`focus-${selectedCard.slug}`} className="tarot-focus-overlay" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.99 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
                     <div className="tarot-focus-content">
-                      {isCardRevealed && <p className="tarot-focus-kicker">Sugar tarot · {String(selectedCardIndex + 1).padStart(2, "0")} / {result.cards.length}</p>}
+                      <p className="tarot-focus-kicker">Tidewake Arcana · {String(selectedCardIndex + 1).padStart(2, "0")} / {result.cards.length}</p>
                       <FocusedCard key={selectedCard.slug} card={selectedCard} onRevealed={() => setRevealedIndices((current) => current.includes(selectedCardIndex) ? current : [...current, selectedCardIndex])} />
                       <AnimatePresence mode="wait">
                         {revealedIndices.includes(selectedCardIndex) && <SelectedReading key={`copy-${selectedCard.slug}`} card={selectedCard} onNext={revealNext} isLast={allRevealed} onReset={reset} onChat={() => navigate(`/conversations/${companionId}`)} />}

@@ -1,108 +1,32 @@
 export interface TarotCard {
-  slug: string;
-  name: string;
-  arcana: "major";
-  number: number;
-  keywords: string[];
-  meaningUpright: string;
-  meaningReversed: string;
-  romanticFlavor: string;
-  symbolism: string;
-  reflection: string;
+  slug: string; name: string; arcana: "major"; number: number; keywords: string[];
+  meaningUpright: string; meaningReversed: string; romanticFlavor: string; symbolism: string; reflection: string;
 }
 
-/** The original ten-card SUGAR deck. Each card has its own original scene and reading text. */
+/** Tidewake Arcana — the complete 22-card maritime Major Arcana. */
 export const TAROT_CARDS: TarotCard[] = [
-  {
-    slug: "wanderer", name: "The Wanderer", arcana: "major", number: 0,
-    keywords: ["beginning", "curiosity", "courage"],
-    meaningUpright: "A new path opens when curiosity gets a vote. Take the first step before every detail is settled.",
-    meaningReversed: "Fear of uncertainty can turn a useful risk into hesitation. Separate a real warning from the comfort of staying still.",
-    romanticFlavor: "An unfamiliar connection may invite you to show up as yourself, rather than as the person you think you should be.",
-    symbolism: "A lone traveller follows a pale path between moving water and distant peaks. The scene is not a promise of an easy journey; it is a reminder that a direction begins with a choice.",
-    reflection: "What small, honest first step could you take without demanding a guarantee?",
-  },
-  {
-    slug: "maker", name: "The Maker", arcana: "major", number: 1,
-    keywords: ["agency", "craft", "intention"],
-    meaningUpright: "Your tools, skills and attention are already enough to shape a first draft of what you want.",
-    meaningReversed: "Scattered energy or borrowed confidence can make intention feel like action. Choose one deliberate move and finish it.",
-    romanticFlavor: "Clear intention becomes attractive when it is paired with listening and follow-through.",
-    symbolism: "A maker stands between four useful objects, with a worktable below and a bright disc above. The image connects imagination to practice: an idea becomes real through repeated, chosen action.",
-    reflection: "Which resource do you already have, and how will you put it to use?",
-  },
-  {
-    slug: "listener", name: "The Listener", arcana: "major", number: 2,
-    keywords: ["intuition", "patience", "discernment"],
-    meaningUpright: "Quiet observation reveals what noise conceals. Trust the pattern you notice, then check it against reality.",
-    meaningReversed: "Silence can become avoidance. Ask the question you have been postponing instead of treating uncertainty as an answer.",
-    romanticFlavor: "The pause between two people can hold meaning, but only an honest conversation can confirm what it means.",
-    symbolism: "A seated figure rests inside a sequence of nested arches. The crescent, water and paired pillars describe the space between what is felt and what is known.",
-    reflection: "What do you sense, what do you know, and what still needs to be asked?",
-  },
-  {
-    slug: "gardener", name: "The Gardener", arcana: "major", number: 3,
-    keywords: ["nourishment", "growth", "reciprocity"],
-    meaningUpright: "A good thing grows through attention, time and a healthy environment. Tend what gives something back.",
-    meaningReversed: "Over-caring can become control. Leave room for the other person and for yourself.",
-    romanticFlavor: "Affection deepens when care is freely offered and freely received, without keeping score.",
-    symbolism: "A figure stands among oversized leaves and bright blooms. The growing stem reaches through the composition, showing that abundance is cultivated rather than demanded.",
-    reflection: "Where is your care welcomed, and where does it need a boundary?",
-  },
-  {
-    slug: "crossing", name: "The Crossing", arcana: "major", number: 4,
-    keywords: ["choice", "mutuality", "alignment"],
-    meaningUpright: "Two paths can meet without either person losing their own direction. Choose with mutual clarity.",
-    meaningReversed: "A connection cannot be carried by one side alone. Name the imbalance before it hardens.",
-    romanticFlavor: "Mutual attraction matters most when both people can choose freely and speak plainly.",
-    symbolism: "Two figures face one another across a stream, joined by a fine line beneath a warm disc. The crossing is a meeting point, not a merger of identities.",
-    reflection: "What would a freely chosen, balanced next step look like for both of you?",
-  },
-  {
-    slug: "voyager", name: "The Voyager", arcana: "major", number: 5,
-    keywords: ["momentum", "direction", "adaptability"],
-    meaningUpright: "Momentum returns when you steer by a clear intention rather than every passing current.",
-    meaningReversed: "Moving quickly is not the same as moving forward. Pause, set a destination and check your bearings.",
-    romanticFlavor: "A relationship can move into new territory when excitement is matched by clear communication.",
-    symbolism: "A small vessel crosses broad waves beneath a low sun. Its sail catches the wind, but the navigator still chooses how to meet the water.",
-    reflection: "What are you moving toward, and what are you simply moving away from?",
-  },
-  {
-    slug: "lantern", name: "The Lantern", arcana: "major", number: 6,
-    keywords: ["perspective", "wisdom", "solitude"],
-    meaningUpright: "A smaller, honest light is enough to reveal the next safe step. Let experience guide you.",
-    meaningReversed: "Solitude can become a wall. Let trusted counsel reach you before isolation takes over.",
-    romanticFlavor: "Time alone may clarify what you need from closeness; share that clarity when you are ready.",
-    symbolism: "A lone figure carries a small lantern across high ground. The mountains remain dark, but the next few steps are visible.",
-    reflection: "What have you learned in quiet that you are ready to put into words?",
-  },
-  {
-    slug: "tide", name: "The Tide", arcana: "major", number: 7,
-    keywords: ["renewal", "release", "rhythm"],
-    meaningUpright: "What moves out makes room for what can return in a healthier form. Allow the cycle to change.",
-    meaningReversed: "Holding everything in place may be costing more than letting it move. Notice what has already shifted.",
-    romanticFlavor: "Closeness has rhythms. Give space when it is needed and return with honesty rather than pressure.",
-    symbolism: "Water pours from a vessel into a tidal pool while the moon marks the cycle. The scene asks for balance between giving, receiving and release.",
-    reflection: "What needs to be released so the next exchange can be more balanced?",
-  },
-  {
-    slug: "break", name: "The Break", arcana: "major", number: 8,
-    keywords: ["truth", "disruption", "rebuilding"],
-    meaningUpright: "A structure that no longer serves can fall away. Keep what is true and rebuild from there.",
-    meaningReversed: "Avoiding a necessary change extends the strain. Start with the smallest honest repair.",
-    romanticFlavor: "A difficult truth can clear the way for a more genuine connection when it is handled with care.",
-    symbolism: "A tower splits under a sharp bolt while fragments move outward. The scene is about a reveal: what was hidden becomes visible, and the work of rebuilding begins.",
-    reflection: "Which assumption can no longer support the weight you are placing on it?",
-  },
-  {
-    slug: "constellation", name: "The Constellation", arcana: "major", number: 9,
-    keywords: ["hope", "connection", "long view"],
-    meaningUpright: "Separate moments begin to make sense when you see the connection between them. Keep a long view.",
-    meaningReversed: "A distant ideal can distract from the good that is already within reach. Bring hope back into the present.",
-    romanticFlavor: "A hopeful bond is built from ordinary acts of care, not only from the feeling of possibility.",
-    symbolism: "A single star sits above a chain of smaller points. The lines do not remove the distance between them; they reveal a pattern that was already there.",
-    reflection: "What small signals, over time, show you what is real?",
-  },
+  { slug: "stowaway", name: "The Stowaway", arcana: "major", number: 0, keywords: ["beginnings","risk","curiosity"], meaningUpright: "A threshold opens when you dare to leave the familiar. Trust curiosity, but keep your eyes open and choose your own direction.", meaningReversed: "Impulsiveness can disguise itself as courage. Pause long enough to distinguish a true invitation from an escape.", romanticFlavor: "In love, a new encounter asks for openness without abandoning your boundaries.", symbolism: "A young traveller leaps from the dock toward a waiting ship as a companion animal follows. The bright horizon is possibility; the open water is uncertainty.", reflection: "Where are you ready to begin, and what do you need to bring with you?" },
+  { slug: "lampwright", name: "The Lampwright", arcana: "major", number: 1, keywords: ["craft","agency","resourcefulness"], meaningUpright: "You already hold the tools to shape the next chapter. Bring intention and skill together; a small act of making can change the whole course.", meaningReversed: "Scattered attention or clever excuses can make potential look like progress. Choose one tool and use it well.", romanticFlavor: "Attraction grows when words are matched by thoughtful action and reliable follow-through.", symbolism: "The lampwright raises a flame above a workbench of tools, turning ideas into something useful. Light is not magic without the hands that tend it.", reflection: "Which ability have you been underusing?" },
+  { slug: "tide-reader", name: "The Tide Reader", arcana: "major", number: 2, keywords: ["intuition","discernment","patience"], meaningUpright: "Listen beneath the surface. Your intuition may notice a pattern before you can explain it; test that feeling gently against what is real.", meaningReversed: "Silence can become avoidance, and a hunch can become projection. Ask the question that would bring clarity.", romanticFlavor: "In love, notice what is felt, but let honest conversation tell you what is true.", symbolism: "Between two dark sea stacks, a reader studies a shell beneath the moon. The tide carries knowledge, but not every secret is yours to assume.", reflection: "What do you know, what do you sense, and what still needs to be asked?" },
+  { slug: "orchard-queen", name: "The Orchard Queen", arcana: "major", number: 3, keywords: ["abundance","nourishment","creation"], meaningUpright: "Growth is available where care, patience and good conditions meet. Receive what is flourishing and tend it without trying to control every branch.", meaningReversed: "Overgiving can drain the very thing you are trying to nurture. Make room for reciprocity and rest.", romanticFlavor: "Affection deepens through warmth that is freely given and freely received.", symbolism: "A crowned queen sits beneath a fruiting orchard. The harvest represents abundance cultivated through seasons, not demanded overnight.", reflection: "What deserves your care, and what also needs to care for you?" },
+  { slug: "harbor-master", name: "The Harbor Master", arcana: "major", number: 4, keywords: ["structure","leadership","stability"], meaningUpright: "Take responsibility for the harbor you are building. Clear boundaries and steady decisions can create safety for people and plans.", meaningReversed: "Control can harden into rigidity. Lead without confusing authority with always being right.", romanticFlavor: "A secure connection needs dependable actions as much as affection.", symbolism: "The harbor master holds the keys from a solid seat while ships and cranes work behind him. His strength is stewardship, not possession.", reflection: "Where would a clear boundary make room for greater trust?" },
+  { slug: "bellkeeper", name: "The Bellkeeper", arcana: "major", number: 5, keywords: ["tradition","guidance","community"], meaningUpright: "A trusted practice, mentor or shared value can help you find your bearings. Learn from what has endured, then decide what deserves to continue.", meaningReversed: "Following a rule without understanding it can keep you small. Question inherited beliefs that no longer serve.", romanticFlavor: "Shared values can make intimacy feel grounded; make sure they are chosen together.", symbolism: "A bell rings beneath an old stone arch as people gather. Its sound carries memory, ritual and the responsibility to pass wisdom on.", reflection: "Which belief is truly yours, and which one have you simply inherited?" },
+  { slug: "twin-lanterns", name: "The Twin Lanterns", arcana: "major", number: 6, keywords: ["choice","mutuality","alignment"], meaningUpright: "A meaningful choice asks you to honour both desire and values. Two people can illuminate a shared path without losing their separate selves.", meaningReversed: "Avoiding a choice is still a choice. Do not mistake longing for compatibility or sacrifice for devotion.", romanticFlavor: "Mutual attraction matters most when both people can choose freely and speak plainly.", symbolism: "Two figures hold lanterns across a narrow crossing while a bird passes above. Their lights meet without becoming one.", reflection: "What would a freely chosen and balanced next step look like?" },
+  { slug: "stormrunner", name: "The Stormrunner", arcana: "major", number: 7, keywords: ["momentum","willpower","direction"], meaningUpright: "You can move through difficult conditions when you decide what you are steering toward. Courage is focus in motion, not speed for its own sake.", meaningReversed: "Rushing can become a way to avoid listening. Regain your direction before committing more energy.", romanticFlavor: "A relationship moves forward when enthusiasm is matched by clear communication.", symbolism: "A small vessel cuts between towering waves beneath a flash of lightning. The storm is real, but so is the navigator's agency.", reflection: "What are you moving toward rather than merely away from?" },
+  { slug: "whale-singer", name: "The Whale Singer", arcana: "major", number: 8, keywords: ["compassion","inner strength","presence"], meaningUpright: "Gentleness is not weakness. Your steady presence can meet something larger than fear without needing to dominate it.", meaningReversed: "Trying to prove strength can hide exhaustion or fear. Let patience and honest vulnerability do their work.", romanticFlavor: "Trust grows when both people can be tender without feeling diminished.", symbolism: "A singer reaches toward a whale in deep water. The image honours the strength required to meet the unknown with calm attention.", reflection: "Where could gentleness accomplish more than force?" },
+  { slug: "lighthouse-keeper", name: "The Lighthouse Keeper", arcana: "major", number: 9, keywords: ["solitude","wisdom","guidance"], meaningUpright: "Step back from the noise and let experience become a light. You do not need to see the whole route to recognise the next safe step.", meaningReversed: "Isolation can turn reflection into a wall. Let a trusted person share the weight when the dark feels too wide.", romanticFlavor: "Time alone can clarify what you need; share that clarity when you are ready.", symbolism: "A keeper climbs toward a lighthouse above the clouds. The beam does not erase the night; it makes navigation possible.", reflection: "What has quiet taught you that you are ready to put into words?" },
+  { slug: "compass-rose", name: "The Compass Rose", arcana: "major", number: 10, keywords: ["cycles","turning point","adaptability"], meaningUpright: "A cycle is turning. Stay responsive to changing conditions and recognise the opening that comes with movement.", meaningReversed: "Trying to freeze a changing situation can make you miss its lesson. Adapt without surrendering your values.", romanticFlavor: "A connection may enter a new season; meet the change together rather than clinging to an old rhythm.", symbolism: "A compass rose turns at the centre of sea creatures and curling currents. Direction is found by reading movement, not denying it.", reflection: "What is changing, and how can you move with it consciously?" },
+  { slug: "weigher-of-salt", name: "The Weigher of Salt", arcana: "major", number: 11, keywords: ["fairness","truth","accountability"], meaningUpright: "Look at the exchange honestly. A balanced decision weighs evidence, responsibility and consequence without losing compassion.", meaningReversed: "Bias, avoidance or keeping score can distort the truth. Own your part and ask for the same honesty in return.", romanticFlavor: "Love needs fairness, not perfect symmetry. Name the imbalance before resentment grows.", symbolism: "A seated figure balances two bowls of salt while holding an oar. The scales ask what is fair; the oar asks what action follows.", reflection: "What truth would make this situation more balanced?" },
+  { slug: "drifting-diver", name: "The Drifting Diver", arcana: "major", number: 12, keywords: ["surrender","new perspective","pause"], meaningUpright: "A pause can reveal what effort cannot. Release the need to force an immediate answer and look at the situation from another angle.", meaningReversed: "Waiting without intention can become stagnation. Choose what you are learning while you pause.", romanticFlavor: "Sometimes a relationship needs space to be seen clearly; make the pause explicit rather than disappearing.", symbolism: "A diver hangs upside down beneath a boat, suspended among bubbles and sea plants. The reversal changes perspective rather than declaring defeat.", reflection: "What might become visible if you stopped pushing for a moment?" },
+  { slug: "ebb-tide", name: "The Ebb Tide", arcana: "major", number: 13, keywords: ["release","transition","renewal"], meaningUpright: "An ending or release is making room for a different form of life. Let the old shape pass without treating change as failure.", meaningReversed: "Clinging to what has already shifted prolongs the ache. Name what is over and allow the next chapter to begin.", romanticFlavor: "A bond may need to change form. Honest endings can be kinder than holding on without presence.", symbolism: "A ferryman crosses an empty shore as the water withdraws. The tide reveals what was hidden and carries away what cannot remain.", reflection: "What are you ready to release so something honest can begin?" },
+  { slug: "rain-brewer", name: "The Rain Brewer", arcana: "major", number: 14, keywords: ["balance","integration","healing"], meaningUpright: "Bring different parts of your life into a workable rhythm. Healing happens through small adjustments and patient integration.", meaningReversed: "Extremes, impatience or trying to fix everything at once can unsettle your balance. Return to one manageable step.", romanticFlavor: "Closeness grows when different needs can be held in the same conversation.", symbolism: "A winged figure pours water between two vessels beneath a bright arc. The stream joins opposites without erasing their differences.", reflection: "Which two needs could you help coexist instead of forcing one to win?" },
+  { slug: "kraken", name: "The Kraken", arcana: "major", number: 15, keywords: ["temptation","attachment","shadow"], meaningUpright: "Something powerful has hold of your attention. Name the desire, fear or dependency beneath the pull before it begins steering your choices. The Kraken is not simply a monster to defeat; it is the part of the deep that asks to be understood without being allowed to rule.", meaningReversed: "The grip is loosening, or a hidden pattern is becoming visible. Avoid swinging from surrender into denial; reclaim your agency through one honest boundary and one deliberate choice.", romanticFlavor: "In love, intense chemistry can blur the line between devotion and possession. Notice where longing is mutual, where boundaries are respected, and where attachment is asking you to abandon yourself.", symbolism: "A vast kraken rises from dark water beneath a burning sky, its antlers framing a watchful face. Two sailors struggle among its curling tentacles while a treasure chest glows below. The creature represents desire and fear made enormous by what remains unspoken; the treasure asks what the struggle is really costing.", reflection: "What has such a strong hold on you that you have stopped asking whether it is good for you?" },
+  { slug: "broken-mast", name: "The Broken Mast", arcana: "major", number: 16, keywords: ["upheaval","revelation","rebuilding"], meaningUpright: "A structure that cannot hold the truth may need to fall. Let the reveal happen; keep what is real and rebuild from a more honest foundation.", meaningReversed: "Denial can prolong the damage, while panic can make repair harder. Face the facts one step at a time.", romanticFlavor: "A difficult truth can break an old pattern and make room for a more genuine connection.", symbolism: "A ship's mast breaks beneath a lightning strike as the sea rises around it. The collapse is frightening, but it exposes what was never stable.", reflection: "What assumption can no longer support the weight you place on it?" },
+  { slug: "north-star", name: "The North Star", arcana: "major", number: 17, keywords: ["hope","renewal","orientation"], meaningUpright: "Hope returns as a quiet direction rather than a guarantee. Follow the small signs that help you trust the future again.", meaningReversed: "A distant ideal can distract from the good already within reach. Bring hope back into the present and let it become practical.", romanticFlavor: "A hopeful bond is built from ordinary acts of care, not only the feeling of possibility.", symbolism: "A figure pours water beneath a many-pointed star. The light offers orientation after upheaval, while the water restores what has been depleted.", reflection: "What small sign would help you take the next hopeful step?" },
+  { slug: "fog-moon", name: "The Fog Moon", arcana: "major", number: 18, keywords: ["uncertainty","dreams","discernment"], meaningUpright: "Move gently through uncertainty. Dreams and instincts may reveal emotion, but wait for daylight before treating every fear as fact.", meaningReversed: "Anxiety can fill gaps with stories. Seek evidence, ask directly and avoid making a permanent choice from a temporary fog.", romanticFlavor: "Mixed signals can feel intense; ask for clarity rather than interpreting distance as proof.", symbolism: "Two lighthouses face one another across a moonlit inlet while strange shapes move in the mist. The scene asks you to navigate without pretending you can see everything.", reflection: "What are you imagining, and what can you verify?" },
+  { slug: "dawn-gull", name: "The Dawn Gull", arcana: "major", number: 19, keywords: ["joy","clarity","vitality"], meaningUpright: "A clearer, warmer season is opening. Let yourself be seen, celebrate progress and share what gives you life.", meaningReversed: "Optimism can become denial if you ignore practical limits. Keep the warmth, but look at the whole picture.", romanticFlavor: "Joy and affection thrive when they can be expressed openly and without games.", symbolism: "A winged messenger sounds a call above a brightening fleet. The rising light reveals the way forward and invites honest celebration.", reflection: "What would you allow yourself to enjoy if you stopped waiting for permission?" },
+  { slug: "returning-fleet", name: "The Returning Fleet", arcana: "major", number: 20, keywords: ["reckoning","forgiveness","calling"], meaningUpright: "A chapter is asking to be reviewed with honesty. Recognise what has changed, answer the call and decide what you are ready to carry forward.", meaningReversed: "Judging the past too harshly or refusing to learn from it keeps you anchored. Acknowledge, repair where possible, then move.", romanticFlavor: "A connection may ask for a real conversation about what happened and what both people choose now.", symbolism: "A dancer stands within a rope circle, surrounded by signs of sea and homecoming. The return is not a rewind; it is a chance to meet the past with new understanding.", reflection: "What part of your story is ready to be acknowledged and integrated?" },
+  { slug: "far-shore", name: "The Far Shore", arcana: "major", number: 21, keywords: ["completion","belonging","wholeness"], meaningUpright: "A long passage is reaching its natural completion. Take in how far you have travelled and let the next horizon emerge from a sense of wholeness.", meaningReversed: "An unfinished detail does not erase the progress already made. Avoid delaying your life until every loose end is tied.", romanticFlavor: "A relationship can become more spacious and secure when both people arrive as whole individuals.", symbolism: "A rider crosses above a garden beneath a radiant sun. The far shore is not an escape; it is the wider world made reachable by everything learned along the way.", reflection: "What can you celebrate as complete, even if the next journey is already calling?" }
 ];
 
 export const TAROT_TOPICS = [
@@ -117,29 +41,17 @@ export const TAROT_TOPICS = [
   { id: "spiritual_connection", label: "Deeper connection", description: "Meaning, intuition and the unseen parts of a bond" },
   { id: "family_future", label: "Home & future", description: "Foundations, care and what can last" },
 ] as const;
-
 export type TarotTopicId = typeof TAROT_TOPICS[number]["id"];
-
 export function drawCards(count: number): Array<TarotCard & { reversed: boolean; position: string }> {
-  const positions3 = ["Past", "Present", "Next" ];
+  const positions3 = ["Past", "Present", "Next"];
   const positions5 = ["Foundation", "Challenge", "Hidden influence", "Advice", "Outcome"];
   const positions = count === 5 ? positions5 : positions3;
   const shuffled = [...TAROT_CARDS];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex]!, shuffled[index]!];
-  }
-  return shuffled.slice(0, count).map((card, index) => ({
-    ...card,
-    reversed: Math.random() > 0.72,
-    position: positions[index] ?? `Card ${index + 1}`,
-  }));
+  for (let i = shuffled.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!]; }
+  return shuffled.slice(0, count).map((card, index) => ({ ...card, reversed: Math.random() > 0.72, position: positions[index] ?? `Card ${index + 1}` }));
 }
-
 export function getZodiacSign(birthDateStr: string): string {
-  const date = new Date(birthDateStr);
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
+  const date = new Date(birthDateStr), month = date.getMonth() + 1, day = date.getDate();
   if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "Aries";
   if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "Taurus";
   if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "Gemini";

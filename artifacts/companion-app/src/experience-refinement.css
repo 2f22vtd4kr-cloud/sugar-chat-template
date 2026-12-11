@@ -112,20 +112,59 @@ html body #root .app-root .conversation-footer {
 }
 html body #root .app-root .conversation-header img,
 html body #root .app-root .conversation-messages img.rounded-full {
-  object-position: center 18%;
+  object-position: center 0%;
 }
-html body #root .app-root .companion-profile-wall > img {
+html body #root .app-root .companion-profile-wall > img.is-mirrored {
   transform: scaleX(-1);
   transform-origin: center;
 }
-html body #root .app-root .companion-profile-wall > div {
-  z-index: 2;
+html body #root .app-root .companion-profile-wall > div:not(.companion-profile-avatar) {
+  z-index: 1;
 }
-html body #root .app-root .companion-profile-wall > div img {
-  object-position: center 18% !important;
+html body #root .app-root .companion-profile-wall > .companion-profile-avatar {
+  z-index: 3 !important;
+}
+html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is-vivienne img {
+  object-position: center 0% !important;
 }
 @media (min-width: 768px) {
   html body #root .app-root .conversation-footer {
     border-radius: 0;
   }
+}
+
+
+/* Tidewake selected-card reveal: blur the spread behind a crisp, viewport-level reading. */
+html body #root .app-root .tarot-reading-stage { position: relative; }
+html body #root .app-root .tarot-focus-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 90 !important;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 0 !important;
+  max-height: 100dvh !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+  background: transparent !important;
+  scrollbar-width: none;
+}
+html body #root .app-root .tarot-focus-content {
+  width: min(100%, 520px);
+  gap: 14px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+html body #root .app-root .tarot-focus-card {
+  width: min(60vw, 260px);
+  height: min(80vw, 346px);
+}
+/* Show Vivienne's complete portrait inside the circular frame instead of cropping it. */
+html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is-vivienne img {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #222;
 }

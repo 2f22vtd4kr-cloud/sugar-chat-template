@@ -1,9 +1,10 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
 import { db, conversationsTable, companionsTable, messagesTable, usersTable, ledgerEntriesTable, giftsTable } from "@workspace/db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, gte } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
+import { processTextJob } from "../queues/text-queue.js";
 
 const router = Router();
 const ACTIVE_COMPANION_ID = "vivienne-sterling";
@@ -95,6 +96,114 @@ router.get("/:companionId", requireTelegramAuth, async (req, res) => {
     companion: { id: companion.id, name: companion.name, avatarUrl: companion.avatarUrl, personality: companion.personality, greetingText: companion.greetingText, creditCostText: companion.creditCostText, creditCostImg: companion.creditCostImg },
     messages: messages.map((m) => ({ id: m.id, conversationId: m.conversationId, sender: m.sender, type: m.type, content: m.content, mediaUrl: m.mediaUrl, createdAt: m.createdAt.toISOString() })),
   });
+});
+
+
+ // POST /api/conversations/:companionId/messages — send a text message from the Mini App.
+router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
+  const userId = req.dbUserId!;
+  const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) {
+    res.status(404).json({ error: "Conversation not found" });
+    return;
+  }
+
+  const content = typeof req.body?.content === "string" ? req.body.content.trim() : "";
+  if (!content) {
+    res.status(400).json({ error: "Write a message before sending." });
+    return;
+  }
+  if (content.length > 1000) {
+    res.status(413).json({ error: "Messages must be 1,000 characters or fewer." });
+    return;
+  }
+
+  const [user, conversation, companion] = await Promise.all([
+    db.select().from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]),
+    db.select().from(conversationsTable)
+      .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)))
+      .limit(1).then((rows) => rows[0]),
+    db.select().from(companionsTable).where(eq(companionsTable.id, companionId)).limit(1).then((rows) => rows[0]),
+  ]);
+
+  if (!user || !conversation || !companion) {
+    res.status(404).json({ error: "Conversation not found" });
+    return;
+  }
+  if (!user.adultConfirmed) {
+    res.status(403).json({ error: "Confirm your age before sending a message." });
+    return;
+  }
+
+  const userMessageId = randomUUID();
+  const creditsRemaining = await db.transaction(async (tx) => {
+    const updated = await tx.update(usersTable)
+      .set({ credits: sql`${usersTable.credits} - 1`, updatedAt: new Date() })
+      .where(and(eq(usersTable.id, userId), gte(usersTable.credits, 1)))
+      .returning({ credits: usersTable.credits });
+    if (!updated[0]) return null;
+
+    await tx.insert(messagesTable).values({
+      id: userMessageId,
+      conversationId: conversation.id,
+      sender: "user",
+      type: "text",
+      content,
+    });
+    await tx.insert(ledgerEntriesTable).values({
+      id: randomUUID(),
+      userId,
+      amount: -1,
+      type: "TEXT_COST",
+      referenceId: userMessageId,
+      description: `Chat with ${companion.name}`,
+    });
+    return updated[0].credits;
+  });
+
+  if (creditsRemaining === null) {
+    res.status(402).json({ error: "You're out of credits. Top up to keep chatting." });
+    return;
+  }
+
+  const recentMessages = await db.select().from(messagesTable)
+    .where(eq(messagesTable.conversationId, conversation.id))
+    .orderBy(desc(messagesTable.createdAt))
+    .limit(10);
+  const contextMessages: Array<{ role: "user" | "assistant"; content: string }> = recentMessages
+    .reverse()
+    .filter((message) => message.id !== userMessageId)
+    .map((message) => ({
+      role: message.sender === "user" ? "user" : "assistant",
+      content: message.content,
+    }));
+  contextMessages.push({ role: "user", content });
+
+  try {
+    const reply = await processTextJob({
+      conversationId: conversation.id,
+      userId,
+      companionId,
+      userMessageId,
+      systemPrompt: companion.systemPrompt,
+      messages: contextMessages,
+      affinityLevel: conversation.affinity,
+    });
+    const updatedUser = await db.select({ credits: usersTable.credits })
+      .from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
+    const updatedConversation = await db.select({ affinity: conversationsTable.affinity })
+      .from(conversationsTable).where(eq(conversationsTable.id, conversation.id)).limit(1).then((rows) => rows[0]);
+    res.json({
+      userMessageId,
+      replyMessageId: reply.replyId,
+      reply: reply.content,
+      creditsRemaining: updatedUser?.credits ?? creditsRemaining,
+      affinity: updatedConversation?.affinity ?? conversation.affinity,
+    });
+  } catch (error) {
+    console.error("[Conversations] Mini App message failed:", error);
+    res.status(500).json({ error: "Your message could not be sent. Please try again." });
+  }
 });
 
 // POST /api/conversations/:companionId/reset — restart the user's chat from the greeting.

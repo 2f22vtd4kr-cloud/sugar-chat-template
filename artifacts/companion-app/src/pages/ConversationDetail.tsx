@@ -3,11 +3,11 @@ import type { ConversationWithMessages, Message } from "@workspace/api-client-re
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, X, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, X, RotateCcw, Trash2, Send } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { format } from "date-fns";
 import { useQueryClient } from "@tanstack/react-query";
 import { GiftPanel, type GiftResult } from "@/components/GiftPanel";
@@ -34,7 +34,7 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
     >
       {!isUser && (
         <img src={avatarUrl} alt="companion"
-          className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border object-[center_18%]"
+          className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-1 border object-[center_0%]"
           style={{ borderColor: "#303033" }} />
       )}
       <div
@@ -93,6 +93,10 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const [manageAction, setManageAction] = useState<"restart" | "delete" | null>(null);
   const [manageBusy, setManageBusy] = useState(false);
   const [manageError, setManageError] = useState("");
+  const [draftMessage, setDraftMessage] = useState("");
+  const [sendingMessage, setSendingMessage] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [userCredits, setUserCredits] = useState(99);
 
   const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
     query: { queryKey: getGetConversationQueryKey(companionId) },
@@ -137,6 +141,40 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
     setCelebratingMilestone(null);
   };
 
+  const handleSendMessage = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const content = draftMessage.trim();
+    if (!content || sendingMessage || isPreviewConversation) return;
+
+    setSendingMessage(true);
+    setSendError("");
+    haptic("light");
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/conversations/${companionId}/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content }),
+      });
+      const result = await response.json().catch(() => ({})) as { error?: string; creditsRemaining?: number };
+      if (!response.ok) {
+        throw new Error(result.error || "Your message could not be sent. Please try again.");
+      }
+
+      setDraftMessage("");
+      if (typeof result.creditsRemaining === "number") setUserCredits(result.creditsRemaining);
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: getGetConversationQueryKey(companionId) }),
+        qc.invalidateQueries({ queryKey: getGetMeQueryKey() }),
+        qc.invalidateQueries({ queryKey: getListConversationsQueryKey() }),
+      ]);
+      window.setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 80);
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : "Your message could not be sent. Please try again.");
+    } finally {
+      setSendingMessage(false);
+    }
+  };
+
   const handleBack = () => { haptic("light"); navigate("/conversations"); };
 
   const runManageAction = async () => {
@@ -171,7 +209,6 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
 
   // User credits from conversation data isn't available here, use a fallback
   // We'll re-fetch via the Me query key we already have
-  const [userCredits, setUserCredits] = useState(99);
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}api/users/me`)
       .then((r) => r.json())
@@ -243,11 +280,11 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           <>
             <button type="button" className="relative rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4a4a8]"
               onClick={() => { haptic("light"); setMoodBoardOpen(true); }} aria-label={`Open ${conversation?.companion.name} moodboard`}>
-              <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : ""} alt=""
-                className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033", objectPosition: "center 18%" }} />
+              <img src={conversation ? companionPortraitUrl(conversation.companion.id, conversation.companion.avatarUrl) : companionId === "vivienne-sterling" ? companionPortraitUrl(companionId, "/companions/vivienne-sterling.webp") : ""} alt=""
+                className="w-9 h-9 rounded-full object-cover border" style={{ borderColor: "#303033", objectPosition: "center 0%" }} />
             </button>
             <div className="flex-1 min-w-0">
-              <h2 className="font-sans font-semibold text-sm text-foreground truncate">{conversation?.companion.name}</h2>
+              <h2 className="font-sans font-semibold text-sm text-foreground truncate">{conversation?.companion.name ?? (companionId === "vivienne-sterling" ? "Vivienne Sterling" : "Companion")}</h2>
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-xs text-[#a4a4a8]">Age 40</span>
                 <div className="h-1 w-14 rounded-full overflow-hidden" style={{ background: "#303033" }}>
@@ -267,6 +304,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
       {manageAction && <div className="conversation-manage-confirmation"><p>{manageAction === "restart" ? "Restart this conversation? Its messages and connection progress will be reset." : "Delete this conversation and its entire message history?"}</p>{manageError && <p role="alert" className="mt-2">{manageError}</p>}<div className="mt-3 flex justify-end gap-2"><button type="button" onClick={() => setManageAction(null)} disabled={manageBusy}>Cancel</button><button type="button" onClick={() => void runManageAction()} disabled={manageBusy}>{manageBusy ? "Working…" : manageAction === "restart" ? "Restart" : "Delete chat"}</button></div></div>}
 
       {isPreviewConversation && <p className="mx-4 mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">Preview: replies are disabled.</p>}
+      {!isLoading && !conversation && !isPreviewConversation && <p className="mx-4 mt-2 text-center text-[11px] text-muted-foreground">Messaging is not connected in this static preview. The live Mini App uses the authenticated chat service.</p>}
 
       {/* Messages */}
       <main className="conversation-messages flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 pb-6 space-y-2">
@@ -331,6 +369,36 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             Continue in Telegram
           </Button>
         </div>
+
+        {/* Native Mini App composer — uses the same authenticated AI text worker as Telegram. */}
+        {(!isLoading || isPreviewConversation) && (conversation || !isPreviewConversation) && (
+          <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+            <input
+              type="text"
+              value={draftMessage}
+              onChange={(event) => setDraftMessage(event.target.value)}
+              placeholder={isPreviewConversation ? "Preview — replies disabled" : "Write a message…"}
+              aria-label="Write a message"
+              autoComplete="off"
+              enterKeyHint="send"
+              maxLength={1000}
+              disabled={sendingMessage || isPreviewConversation}
+              className="min-w-0 flex-1 h-12 rounded-2xl px-4 text-sm"
+              style={{ background: "#171719", border: "1px solid #303033", color: "#f5f5f7", outline: "none" }}
+            />
+            <Button
+              type="submit"
+              aria-label="Send message"
+              disabled={isPreviewConversation || !draftMessage.trim() || sendingMessage}
+              className="h-12 w-12 shrink-0 rounded-2xl p-0"
+              style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none", opacity: isPreviewConversation || !draftMessage.trim() || sendingMessage ? 0.45 : 1 }}
+            >
+              {sendingMessage ? <span className="h-4 w-4 rounded-full border-2 border-[#777] border-t-transparent animate-spin" /> : <Send className="h-4 w-4" />}
+            </Button>
+          </form>
+        )}
+        {sendingMessage && <p className="text-[11px] text-muted-foreground text-center" aria-live="polite">Vivienne is typing…</p>}
+        {sendError && <p role="alert" className="text-[11px] text-[#c9c9cd] text-center">{sendError}</p>}
 
         {messages.length > 0 && (
           <p className="text-[10px] text-muted-foreground/40 text-center -mt-1">

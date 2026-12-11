@@ -102,7 +102,7 @@ export default function Credits() {
             animate={{ opacity: 1 }}
             className="text-5xl font-serif font-bold text-white tracking-tight"
           >
-            {userLoading ? <Skeleton className="h-10 w-24 mx-auto" /> : user?.credits}
+            {userLoading ? <Skeleton className="h-10 w-24 mx-auto" /> : (wallet?.credits ?? user?.credits)}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -126,6 +126,8 @@ export default function Credits() {
             <p className="text-[10px] text-muted-foreground">Never expire</p>
           </CardContent></Card>
         </section>
+
+        <p className="text-center text-xs text-muted-foreground">1 Sugar Credit = 1 text message · Images cost {wallet?.imageGenerationCost ?? 8} credits each.</p>
 
         {/* Stars payment section */}
         <section className="space-y-4">

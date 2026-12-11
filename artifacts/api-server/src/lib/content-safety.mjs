@@ -48,7 +48,10 @@ export function inspectCompanionMessage(input) {
   if (typeof input !== "string" || !input.trim()) return null;
   const text = normalizeForSafetyScan(input);
 
-  if (UNDERAGE_SELF_DISCLOSURE.some((pattern) => pattern.test(text))) {\n    return { code: "UNDERAGE_SELF_DISCLOSURE", category: "self_age" };\n  }\n\n  if (HIGH_CONFIDENCE_TERMS.some((pattern) => pattern.test(text))) {
+  if (UNDERAGE_SELF_DISCLOSURE.some((pattern) => pattern.test(text))) {
+    return { code: "UNDERAGE_SELF_DISCLOSURE", category: "self_age" };
+  }
+
     return { code: "RESTRICTED_MINOR_SEXUAL_CONTENT", category: "high_confidence" };
   }
 

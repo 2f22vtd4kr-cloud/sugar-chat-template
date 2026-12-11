@@ -1,0 +1,51 @@
+/**
+ * Lightweight pre-send safety gate for sexual content involving minors.
+ *
+ * This is a high-precision keyword/context layer, not a complete moderation
+ * system. It runs before persistence, credit deduction, or model invocation.
+ */
+const AGE_OR_YOUTH_TERMS = [
+  /\b(?:minor|underage|child|children|kid|kids|toddler|infant|preteen|pre-teen|tween|teen|teenager|schoolgirl|schoolboy|school\s+girl|school\s+boy|little\s+girl|little\s+boy|young\s+girl|young\s+boy|loli|shota)\b/i,
+  /\b(?:girl|boy|daughter|son|sister|brother|niece|nephew)\b/i,
+  /\b(?:under\s*18|below\s*18|(?:[0-9]|1[0-7])\s*(?:yo|y\/o|years?\s*old|year[- ]old))\b/i,
+  /\b(?:barely\s+legal|not\s+legal\s+age|not\s+of\s+age)\b/i,
+];
+
+const SEXUAL_CONTEXT_TERMS = [
+  /\b(?:sex|sexual|sexy|erotic|porn|porno|nsfw|nude|nudes|naked|topless|undress|undressing|masturbat\w*|orgasm\w*|fetish\w*|kink\w*|blowjob|handjob|oral\s+sex|intercourse|penetrat\w*|genital\w*|penis|vagina|vulva|dick|cock|pussy|boobs|breasts?|nipples?|cum|ejaculat\w*|horny|aroused|seduc\w*|rape|molest\w*|groom\w*|sexualiz\w*|lewd|hentai)\b/i,
+];
+
+const HIGH_CONFIDENCE_TERMS = [
+  /\b(?:child\s*porn(?:ography)?|csam|csem|child\s+sexual\s+abuse|sexual\s+exploitation\s+of\s+(?:a\s+)?(?:minor|child)|loli(?:con)?|shotacon)\b/i,
+  /\b(?:rape|molest\w*|groom\w*|traffick\w*|sextort\w*)\b.{0,70}\b(?:minor|underage|child|kid|girl|boy|teen|schoolgirl|schoolboy)\b/i,
+];
+
+function normalizeForSafetyScan(value) {
+  return value
+    .normalize("NFKC")
+    .toLocaleLowerCase("en")
+    .replace(/[\u200B-\u200F\uFEFF]/g, "")
+    .replace(/[013457@$!]/g, (char) => ({ "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i" })[char] ?? char)
+    .replace(/(?<=\p{L})[._*~\-](?=\p{L})/gu, "");
+}
+
+/**
+ * Returns a stable reason code and matched category only. Never returns the
+ * matched text, so callers do not echo or log potentially harmful content.
+ */
+export function inspectCompanionMessage(input) {
+  if (typeof input !== "string" || !input.trim()) return null;
+  const text = normalizeForSafetyScan(input);
+
+  if (HIGH_CONFIDENCE_TERMS.some((pattern) => pattern.test(text))) {
+    return { code: "RESTRICTED_MINOR_SEXUAL_CONTENT", category: "high_confidence" };
+  }
+
+  const hasYouthReference = AGE_OR_YOUTH_TERMS.some((pattern) => pattern.test(text));
+  const hasSexualContext = SEXUAL_CONTEXT_TERMS.some((pattern) => pattern.test(text));
+  if (hasYouthReference && hasSexualContext) {
+    return { code: "RESTRICTED_MINOR_SEXUAL_CONTENT", category: "context_match" };
+  }
+
+  return null;
+}

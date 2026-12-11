@@ -295,3 +295,79 @@ html body #root .app-root .companion-profile-wall > .companion-profile-avatar.is
   transform: scale(1.12);
   transform-origin: center 13%;
 }
+
+
+/* Companion portrait lightbox — match the slow, soft Tarot reveal transition. */
+html body #root .app-root .companion-avatar-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgb(0 0 0 / .72);
+  -webkit-backdrop-filter: blur(0) saturate(.82);
+  backdrop-filter: blur(0) saturate(.82);
+  opacity: 0;
+  transition: opacity 620ms cubic-bezier(.2,.82,.2,1), backdrop-filter 620ms cubic-bezier(.2,.82,.2,1), -webkit-backdrop-filter 620ms cubic-bezier(.2,.82,.2,1);
+}
+html body #root .app-root .companion-avatar-lightbox-overlay[data-state="open"] {
+  opacity: 1;
+  -webkit-backdrop-filter: blur(14px) saturate(.78);
+  backdrop-filter: blur(14px) saturate(.78);
+}
+html body #root .app-root .companion-avatar-lightbox-content {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+  border: 0;
+  outline: none;
+  background: transparent;
+  opacity: 0;
+  transform: scale(.965);
+  transition: opacity 620ms cubic-bezier(.2,.82,.2,1), transform 720ms cubic-bezier(.2,.82,.2,1);
+}
+html body #root .app-root .companion-avatar-lightbox-content[data-state="open"] {
+  opacity: 1;
+  transform: scale(1);
+}
+html body #root .app-root .companion-avatar-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 900px);
+  max-height: 86dvh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / .48), 0 0 0 1px rgb(255 255 255 / .12);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+html body #root .app-root .companion-avatar-lightbox-close {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / .18);
+  border-radius: 50%;
+  background: rgb(24 24 26 / .72);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #root .app-root .companion-avatar-lightbox-overlay,
+  html body #root .app-root .companion-avatar-lightbox-content {
+    transition-duration: 1ms;
+  }
+}

@@ -28,7 +28,7 @@ function normalizeForSafetyScan(value) {
     .normalize("NFKC")
     .toLocaleLowerCase("en")
     .replace(/[\u200B-\u200F\uFEFF]/g, "")
-    .replace(/[013457@$!]/g, (char) => ({ "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i" })[char] ?? char)
+    .replace(/[a-z0-9@$!]+/g, (token) => /[a-z]/i.test(token) ? token.replace(/[013457@$!]/g, (char) => ({ "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i" })[char] ?? char) : token)
     .replace(/(?<=\p{L})[._*~\-](?=\p{L})/gu, "");
 }
 

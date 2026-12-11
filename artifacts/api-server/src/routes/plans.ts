@@ -20,7 +20,7 @@ export const SUBSCRIPTION_PLANS: Record<string, {
     daysValid: 7,
     description: "7 days of Premium, 10 daily Sugar Credits and lower image prices.",
     bonusCredits: 10,
-    benefits: ["double_daily_credits", "discounted_images", "priority_ai", "premium_badge", "welcome_bonus"],
+    benefits: ["double_daily_credits", "discounted_images", "premium_badge", "welcome_bonus"],
   },
   monthly: {
     id: "monthly",
@@ -117,10 +117,11 @@ export async function activateSubscription(userId: string, planId: string, payme
     const startsAt = current && current.expiresAt > now ? current.expiresAt : now;
     const expiresAt = new Date(startsAt.getTime() + plan.daysValid * 24 * 60 * 60 * 1000);
 
-    await tx.insert(subscriptionsTable).values({
+    const insertedSubscription = await tx.insert(subscriptionsTable).values({
       id: randomUUID(), userId, planId, starsPaymentId: paymentId,
       startsAt, expiresAt, status: "active",
-    }).onConflictDoNothing();
+    }).onConflictDoNothing().returning({ id: subscriptionsTable.id });
+    if (!insertedSubscription.length) return;
 
     await tx.update(usersTable)
       .set({ credits: sql`${usersTable.credits} + ${plan.bonusCredits}`, updatedAt: now })

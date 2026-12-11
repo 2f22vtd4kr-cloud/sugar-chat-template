@@ -19,9 +19,9 @@ const SEXUAL_CONTEXT_TERMS = [
 
 const UNDERAGE_SELF_DISCLOSURE = [
   /\b(?:i am|i'm|im|i’m)\s+(?:only\s+)?(?:a\s+)?(?:minor|underage)\b(?!\s+(?:character|role|in this story))/i,
-  /\b(?:i am|i'm|im|i’m)\s+(?:only\s+)?(?:1[0-7])(?:\s*(?:yo|y\/o|years?\s*old|year[- ]old))?\b/i,
-  /\bmy age is\s*(?:1[0-7])(?:\s*(?:yo|y\/o|years?\s*old|year[- ]old))?\b/i,
-  /(?<![\p{L}\p{N}])(?:мені|мне)\s*(?:1[0-7])(?:\s*(?:років|роки|рік|лет|года))?(?![\p{L}\p{N}])/iu,
+  /\b(?:i am|i'm|im|i’m)\s+(?:only\s+)?(?:1[0-7](?:\s*(?:yo|y\/o|years?\s*old|year[- ]old))?|[0-9]\s*(?:yo|y\/o|years?\s*old|year[- ]old))\b/i,
+  /\bmy age is\s*(?:1[0-7](?:\s*(?:yo|y\/o|years?\s*old|year[- ]old))?|[0-9]\s*(?:yo|y\/o|years?\s*old|year[- ]old))\b/i,
+  /(?<![\p{L}\p{N}])(?:мені|мне)\s*(?:1[0-7]|[0-9](?=\s*(?:років|роки|рік|лет|года)))(?:\s*(?:років|роки|рік|лет|года))?(?![\p{L}\p{N}])/iu,
   /(?<![\p{L}\p{N}])я\s+(?:неповнолітн\p{L}*|несовершеннолетн\p{L}*)(?![\p{L}\p{N}])/iu,
 ];
 

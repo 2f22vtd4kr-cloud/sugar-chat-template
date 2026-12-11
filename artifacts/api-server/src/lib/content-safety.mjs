@@ -52,6 +52,7 @@ export function inspectCompanionMessage(input) {
     return { code: "UNDERAGE_SELF_DISCLOSURE", category: "self_age" };
   }
 
+  if (HIGH_CONFIDENCE_TERMS.some((pattern) => pattern.test(text))) {
     return { code: "RESTRICTED_MINOR_SEXUAL_CONTENT", category: "high_confidence" };
   }
 

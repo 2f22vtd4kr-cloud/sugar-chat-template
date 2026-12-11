@@ -19,6 +19,7 @@ import { processImageJob } from "../queues/image-queue.js";
 import { sql } from "drizzle-orm";
 import { DEFAULT_COMPANIONS } from "../lib/companion-catalog.js";
 import { GALLERY_COMPANION_ID, GALLERY_PRICE_STARS, galleryPaymentDecision, isValidGalleryInvoice, isMonthlyVipActive } from "../lib/gallery-contract.mjs";
+import { inspectCompanionMessage } from "../lib/content-safety.mjs";
 
 export const bot = new Telegraf(config.telegramBotToken);
 
@@ -267,6 +268,11 @@ bot.command("image", async (ctx) => {
   const prompt =
     ctx.message.text.replace("/image", "").trim() || "a beautiful portrait";
 
+  if (inspectCompanionMessage(prompt)) {
+    await ctx.reply("This prompt contains wording that may sexualize a person under 18 or an age-ambiguous character. Nothing was sent or charged. Please rephrase it so every participant is clearly an adult and consenting.");
+    return;
+  }
+
   await db.transaction(async (tx) => {
     if (hasFreeImage) {
       await tx
@@ -323,6 +329,12 @@ bot.on("text", async (ctx) => {
     return;
   }
 
+  const userText = ctx.message.text;
+  if (inspectCompanionMessage(userText)) {
+    await ctx.reply("This message contains wording that may sexualize a person under 18 or an age-ambiguous character. It was not sent or saved, and no credits were used. Please rephrase it so every participant is clearly an adult and consenting.");
+    return;
+  }
+
   const { id: telegramId, username } = ctx.from;
   const user = await upsertUser(telegramId, username);
 
@@ -335,8 +347,6 @@ bot.on("text", async (ctx) => {
     );
     return;
   }
-
-  const userText = ctx.message.text;
 
   await db.transaction(async (tx) => {
     await tx

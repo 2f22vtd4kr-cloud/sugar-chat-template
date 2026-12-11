@@ -57,3 +57,7 @@ test("detects Ukrainian and Russian youth references paired with sexual content"
 test("blocks explicit sexual verbs paired with an age reference", () => {
   assert.ok(inspectCompanionMessage("I want to fuck a 14 year old character"));
 });
+test("detects plural youth references without blocking ordinary plural mentions", () => {
+  assert.ok(inspectCompanionMessage("Sexy girls at school"));
+  assert.equal(inspectCompanionMessage("I have two girls and one boy in my family."), null);
+});

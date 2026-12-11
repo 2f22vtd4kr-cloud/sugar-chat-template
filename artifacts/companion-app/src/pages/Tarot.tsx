@@ -47,17 +47,10 @@ function CardBack() {
   return <img className="tarot-card-back-art" src={tarotCardBackSrc()} alt="Tidewake Arcana card back" draggable={false} />;
 }
 
-function CardFace({ card, position }: { card: DrawnCard; position: string }) {
-  return (
-    <div className="tarot-card-face">
-      <div className="tarot-card-face-art"><TarotArtwork card={card} /></div>
-      <div className="tarot-card-face-copy">
-        <div className="tarot-card-face-meta"><span>{String(card.number + 1).padStart(2, "0")}</span><span>{position.charAt(0).toUpperCase() + position.slice(1)}</span></div>
-        <strong>{card.name}</strong>
-        <small>{card.reversed ? "Reversed" : "Upright"}</small>
-      </div>
-    </div>
-  );
+function CardFace({ card }: { card: DrawnCard }) {
+  // The supplied artwork is already a complete 2:3 tarot face. Keep it edge-to-edge;
+  // adding a second caption panel made the front physically larger than the back.
+  return <div className="tarot-card-face"><TarotArtwork card={card} /></div>;
 }
 
 function FanCard({ card, cardIndex, index, total, selectedIndex, onSelect }: { card: DrawnCard; cardIndex: number; index: number; total: number; selectedIndex: number | null; onSelect: (index: number) => void }) {
@@ -68,6 +61,7 @@ function FanCard({ card, cardIndex, index, total, selectedIndex, onSelect }: { c
     <motion.button
       type="button"
       className="tarot-fan-card"
+      layoutId={`tidewake-card-${card.slug}`}
       aria-label={`Choose ${card.position} card`}
       disabled={selectedIndex !== null}
       initial={{ opacity: 0, y: 34, scale: 0.86 }}
@@ -76,7 +70,7 @@ function FanCard({ card, cardIndex, index, total, selectedIndex, onSelect }: { c
         : selected
           ? { x: 0, y: -18, rotate: 0, scale: 1.12, opacity: 1, filter: "blur(0px)" }
           : { x: offset * (total === 5 ? 49 : 62), y: Math.abs(offset) * 12, rotate: offset * (total === 5 ? 7 : 9), scale: 1, opacity: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay: selectedIndex === null ? index * 0.035 : 0 }}
+      transition={{ duration: 0.68, ease: [0.2, 0.82, 0.2, 1], delay: selectedIndex === null ? index * 0.055 : 0 }}
       style={{ zIndex: total - Math.abs(Math.round(offset)) }}
       onClick={() => onSelect(cardIndex)}
     >
@@ -88,7 +82,7 @@ function FanCard({ card, cardIndex, index, total, selectedIndex, onSelect }: { c
 
 function FanSpread({ cards, selectedIndex, hiddenIndices, onSelect }: { cards: DrawnCard[]; selectedIndex: number | null; hiddenIndices: number[]; onSelect: (index: number) => void }) {
   const visible = cards.map((card, cardIndex) => ({ card, cardIndex })).filter(({ cardIndex }) => !hiddenIndices.includes(cardIndex));
-  return <div className={`tarot-card-spread ${visible.length > 3 ? "is-five" : "is-three"}`}>
+  return <div className={`tarot-card-spread tarot-fan-spread ${visible.length > 3 ? "is-five" : "is-three"}`}>
     {visible.map(({ card, cardIndex }, index) => <FanCard key={`${card.slug}-${cardIndex}`} card={card} cardIndex={cardIndex} index={index} total={visible.length} selectedIndex={selectedIndex} onSelect={onSelect} />)}
   </div>;
 }
@@ -100,16 +94,17 @@ function FocusedCard({ card, onRevealed }: { card: DrawnCard; onRevealed: () => 
   return (
     <motion.div
       className="tarot-focus-card"
-      initial={{ opacity: 1, y: -18, scale: 1.08, rotate: 0 }}
-      animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-      transition={reduceMotion ? { duration: 0.01 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      layoutId={`tidewake-card-${card.slug}`}
+      initial={{ opacity: 1, y: 34, scale: 0.88, rotate: -2, rotateX: 9 }}
+      animate={{ opacity: 1, y: 0, scale: 1, rotate: 0, rotateX: 0 }}
+      transition={reduceMotion ? { duration: 0.01 } : { duration: 0.72, ease: [0.2, 0.82, 0.2, 1] }}
       onAnimationComplete={() => setReadyToFlip(true)}
       aria-label={`${card.name}, chosen card`}
     >
       <motion.div
         className="tarot-flip-inner"
         animate={{ rotateY: readyToFlip ? 180 : 0 }}
-        transition={reduceMotion ? { duration: 0.01 } : { duration: 1.05, ease: [0.2, 0.82, 0.2, 1] }}
+        transition={reduceMotion ? { duration: 0.01 } : { duration: 1.28, ease: [0.2, 0.82, 0.2, 1] }}
         onAnimationComplete={() => {
           if (readyToFlip && !didReveal.current) {
             didReveal.current = true;
@@ -118,7 +113,7 @@ function FocusedCard({ card, onRevealed }: { card: DrawnCard; onRevealed: () => 
         }}
       >
         <div className="tarot-flip-side tarot-flip-back"><CardBack /></div>
-        <div className="tarot-flip-side tarot-flip-front"><CardFace card={card} position={card.position} /></div>
+        <div className="tarot-flip-side tarot-flip-front"><CardFace card={card} /></div>
       </motion.div>
     </motion.div>
   );
@@ -160,7 +155,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
   useEffect(() => {
     if (selectedCardIndex === null) { setFocusReady(false); return; }
     setFocusReady(false);
-    const timer = window.setTimeout(() => setFocusReady(true), 560);
+    const timer = window.setTimeout(() => setFocusReady(true), 760);
     return () => window.clearTimeout(timer);
   }, [selectedCardIndex]);
   const allRevealed = Boolean(result && revealedIndices.length >= result.cards.length);
@@ -227,7 +222,7 @@ export default function TarotPage({ companionId }: { companionId: string }) {
 
   return (
     <AppLayout showNavigation={!isFocused}>
-      <div className={`tarot-page tarot-deck-sugar min-h-[100dvh] flex flex-col mx-auto relative ${isFocused ? "is-card-focused" : ""}`}>
+      <div className={`tarot-page tarot-experience tarot-deck-sugar min-h-[100dvh] flex flex-col mx-auto relative ${isFocused ? "is-card-focused" : ""}`}>
         {!isFocused && <header className="tarot-experience-header">
           <button type="button" onClick={() => { haptic("light"); navigate("/tarot"); }} className="tarot-icon-button" aria-label="Back to tarot"><ArrowLeft size={18} /></button>
           <div className="tarot-companion-context"><span>{COMPANION_NAME}</span><small>Age {COMPANION_AGE}</small></div>
@@ -268,9 +263,13 @@ export default function TarotPage({ companionId }: { companionId: string }) {
               </div>
               <AnimatePresence>
                 {selectedCardIndex !== null && focusReady && selectedCard ? (
-                  <motion.div key={`focus-${selectedCard.slug}`} className="tarot-focus-overlay" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.99 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
+                  <motion.div key={`focus-${selectedCard.slug}`} className="tarot-focus-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.72, ease: [0.2, 0.82, 0.2, 1] }}>
                     <div className="tarot-focus-content">
-                      <p className="tarot-focus-kicker">Tidewake Arcana · {String(selectedCardIndex + 1).padStart(2, "0")} / {result.cards.length}</p>
+                      <div className="tarot-focus-heading">
+                        <p className="tarot-eyebrow">{COMPANION_NAME} · Age {COMPANION_AGE}</p>
+                        <h2>{result.topicLabel}</h2>
+                        <p className="tarot-focus-kicker">Tidewake Arcana · {String(selectedCardIndex + 1).padStart(2, "0")} / {result.cards.length}</p>
+                      </div>
                       <FocusedCard key={selectedCard.slug} card={selectedCard} onRevealed={() => setRevealedIndices((current) => current.includes(selectedCardIndex) ? current : [...current, selectedCardIndex])} />
                       <AnimatePresence mode="wait">
                         {revealedIndices.includes(selectedCardIndex) && <SelectedReading key={`copy-${selectedCard.slug}`} card={selectedCard} onNext={revealNext} isLast={allRevealed} onReset={reset} onChat={() => navigate(`/conversations/${companionId}`)} />}

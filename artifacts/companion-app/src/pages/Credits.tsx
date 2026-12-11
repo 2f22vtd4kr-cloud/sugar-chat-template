@@ -17,7 +17,7 @@ const STARS_PACKAGES = [
   { id: "premium", label: "Grand Pouch", credits: 500, stars: 399 },
 ];
 
-interface WalletSummary { credits: number; dailyCredits: number; purchasedCredits: number; dailyAllowance: number; nextResetAt: string; resetTimezone: string }
+interface WalletSummary { credits: number; dailyCredits: number; purchasedCredits: number; dailyAllowance: number; imageGenerationCost: number; nextResetAt: string; resetTimezone: string }
 
 export default function Credits() {
   const { data: user, isLoading: userLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });

@@ -11,17 +11,25 @@ const router = Router();
 
 export const SUBSCRIPTION_PLANS: Record<string, {
   id: string; label: string; stars: number; daysValid: number;
-  description: string; benefits: string[];
+  description: string; benefits: string[]; bonusCredits: number;
 }> = {
   weekly: {
-    id: "weekly", label: "Weekly Pass", stars: 49, daysValid: 7,
-    description: "Unlimited text chats + 5 daily image credits",
-    benefits: ["unlimited_chat", "daily_images", "premium_badge"],
+    id: "weekly",
+    label: "Sugar Premium · Weekly",
+    stars: 99,
+    daysValid: 7,
+    description: "7 days of Premium, 10 daily Sugar Credits and lower image prices.",
+    bonusCredits: 10,
+    benefits: ["double_daily_credits", "discounted_images", "priority_ai", "premium_badge", "welcome_bonus"],
   },
   monthly: {
-    id: "monthly", label: "Monthly VIP", stars: 175, daysValid: 30,
-    description: "Everything in Weekly + priority AI + 50% off images + every companion private gallery",
-    benefits: ["unlimited_chat", "daily_images", "priority_ai", "half_images", "all_companion_galleries", "premium_badge"],
+    id: "monthly",
+    label: "Sugar Premium · Monthly",
+    stars: 299,
+    daysValid: 30,
+    description: "30 days of Premium, 10 daily Sugar Credits, lower image prices and a 50-credit welcome bonus.",
+    bonusCredits: 50,
+    benefits: ["double_daily_credits", "discounted_images", "priority_ai", "premium_badge", "welcome_bonus"],
   },
 };
 
@@ -115,7 +123,7 @@ export async function activateSubscription(userId: string, planId: string, payme
     }).onConflictDoNothing();
 
     await tx.update(usersTable)
-      .set({ isTelegramPremium: true, updatedAt: now })
+      .set({ credits: sql`${usersTable.credits} + ${plan.bonusCredits}`, updatedAt: now })
       .where(eq(usersTable.id, userId));
 
     await tx.insert(ledgerEntriesTable).values({
@@ -123,6 +131,14 @@ export async function activateSubscription(userId: string, planId: string, payme
       referenceId: paymentId,
       description: `${plan.label} activated — expires ${expiresAt.toLocaleDateString()}`,
     }).onConflictDoNothing();
+
+    if (plan.bonusCredits > 0) {
+      await tx.insert(ledgerEntriesTable).values({
+        id: randomUUID(), userId, amount: plan.bonusCredits, type: "PREMIUM_BONUS",
+        referenceId: `premium-bonus:${paymentId}`,
+        description: `${plan.bonusCredits} bonus Sugar Credits with ${plan.label}`,
+      }).onConflictDoNothing();
+    }
   });
 }
 

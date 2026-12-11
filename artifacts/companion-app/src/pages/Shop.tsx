@@ -592,7 +592,7 @@ export default function ShopPage() {
                 </ul>
                 <button onClick={() => navigate("/plans")} className="h-11 w-full rounded-xl text-sm font-semibold" style={{ background: "#e4e4e6", color: "#111" }}>Explore Premium plans</button>
               </div>
-              <p className="text-[10px] leading-relaxed text-muted-foreground/60">Premium is separate from your Sugar Credit balance. Messages and images still show their credit price before use.</p>
+              <p className="text-[10px] leading-relaxed text-muted-foreground/60">Premium is separate from your Sugar Credit balance. Messages and images still show their credit price before use. Plans are one-time Telegram Stars purchases and do not auto-renew.</p>
             </section>
           ) : isLoading ? (
             <div className="grid grid-cols-2 gap-3">{Array(8).fill(0).map((_, i) => <div key={i} className="h-44 rounded-2xl" style={{ background: "rgba(255,255,255,0.04)" }} />)}</div>

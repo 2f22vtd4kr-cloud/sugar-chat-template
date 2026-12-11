@@ -16,5 +16,7 @@ export * from './dashboardSummary';
 export * from './healthStatus';
 export * from './ledgerEntry';
 export * from './message';
+export * from './updateUserRequest';
+export * from './updateUserRequestLanguage';
 export * from './user';
 export * from './userStats';

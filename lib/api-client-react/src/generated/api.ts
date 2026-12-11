@@ -28,6 +28,7 @@ import type {
   HealthStatus,
   LedgerEntry,
   Message,
+  UpdateUserRequest,
   User,
   UserStats
 } from './api.schemas';
@@ -879,9 +880,15 @@ export function useGetDashboardSummary<TData = Awaited<ReturnType<typeof getDash
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
-
-
-
-
-
+/**
+ * @summary Update current user settings and record current adult terms acceptance
+ */
+export const updateMe = async (updateUserRequest: UpdateUserRequest, options?: RequestInit): Promise<User> => {
+  return customFetch<User>('/api/users/me', {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(updateUserRequest),
+  });
+};
 

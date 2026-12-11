@@ -10,8 +10,18 @@ export interface User {
   id: string;
   telegramId: string;
   /** @nullable */
-  username?: string | null;
+  username: string | null;
+  /** @nullable */
+  firstName: string | null;
+  language: string;
   credits: number;
   freeImagesSent: number;
   createdAt: Date;
+  adultConfirmed: boolean;
+  /** @nullable */
+  termsVersion: string | null;
+  /** @nullable */
+  termsAcceptedAt: Date | null;
+  isTelegramPremium: boolean;
+  streakDays: number;
 }

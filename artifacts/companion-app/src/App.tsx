@@ -8,7 +8,7 @@ import {
   type ErrorInfo,
   type ReactNode,
 } from "react";
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import {
   QueryClient,
   QueryClientProvider,
@@ -39,6 +39,7 @@ const ShopPage = lazy(() => import("@/pages/Shop"));
 const InventoryPage = lazy(() => import("@/pages/Inventory"));
 const AdminPage = lazy(() => import("@/pages/Admin"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
+const LegalPage = lazy(() => import("@/pages/Legal"));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -107,67 +108,37 @@ class AppErrorBoundary extends Component<
 }
 
 // ── NSFW Gate ────────────────────────────────────────────────────────────────
-const ADULT_KEY = "sugar_adult_confirmed";
+const LEGAL_TERMS_VERSION = "2026-12-11";
 
 function NsfwGate({ children }: { children: ReactNode }) {
+  const [location] = useLocation();
   const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const qc = useQueryClient();
-  const [localConfirmed, setLocalConfirmed] = useState(() => {
-    try {
-      return localStorage.getItem(ADULT_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
+  // A browser flag must never bypass the server-side age and terms record.
+  // Existing users are asked to accept again when the legal version changes.
+  const confirmed = Boolean(
+    user?.adultConfirmed && user?.termsVersion === LEGAL_TERMS_VERSION && user?.termsAcceptedAt,
+  );
 
-  // Keep the age gate as the first screen while the profile is loading.
-  // A local confirmation is a UI fallback; protected APIs must still enforce
-  // any server-side age policy independently.
-  const confirmed = Boolean(user?.adultConfirmed || localConfirmed);
-
-  // Remember a server-side confirmation so returning users skip the gate
-  // immediately instead of seeing it while their profile loads.
-  useEffect(() => {
-    if (!user?.adultConfirmed) return;
-    try {
-      localStorage.setItem(ADULT_KEY, "1");
-    } catch {
-      /* storage unavailable */
-    }
-  }, [user?.adultConfirmed]);
+  // Legal documents must remain readable before a user accepts the terms.
+  if (!confirmed && location.startsWith("/legal/")) return <>{children}</>;
 
   if (!confirmed) {
     return (
       <NsfwModal
         onConfirm={async () => {
-          try {
-            const response = await fetch(
-              `${import.meta.env.BASE_URL}api/users/me`,
-              {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ adultConfirmed: true }),
-              },
-            );
-            if (!response.ok) {
-              console.warn(
-                "[NsfwGate] server did not persist confirmation",
-                response.status,
-              );
-            }
-          } catch (err) {
-            console.warn("[NsfwGate] could not persist confirmation", err);
+          const response = await fetch(
+            `${import.meta.env.BASE_URL}api/users/me`,
+            {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ adultConfirmed: true, termsVersion: LEGAL_TERMS_VERSION }),
+            },
+          );
+          if (!response.ok) {
+            const result = await response.json().catch(() => ({}));
+            throw new Error(result.error ?? "We couldn't save your acceptance. Please try again.");
           }
-
-          // The user has explicitly confirmed. Keep the UI usable if the
-          // profile API is temporarily unavailable, and retry server sync
-          // through the normal query lifecycle.
-          try {
-            localStorage.setItem(ADULT_KEY, "1");
-          } catch {
-            /* storage unavailable */
-          }
-          setLocalConfirmed(true);
           await qc.invalidateQueries({ queryKey: getGetMeQueryKey() });
         }}
       />
@@ -179,7 +150,9 @@ function NsfwGate({ children }: { children: ReactNode }) {
 
 // ── Onboarding Gate ──────────────────────────────────────────────────────────
 function OnboardingGate({ children }: { children: ReactNode }) {
+  const [location] = useLocation();
   const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
+  if (location.startsWith("/legal/")) return <>{children}</>;
 
   const storageKey = user?.telegramId
     ? `sugar_onboarded_${user.telegramId}`
@@ -244,6 +217,7 @@ function Router() {
             <Route path="/credits" component={Credits} />
             <Route path="/plans" component={Plans} />
             <Route path="/settings" component={Settings} />
+            <Route path="/legal/:document">{(params) => <LegalPage document={params.document} />}</Route>
             <Route path="/admin" component={AdminPage} />
             <Route component={NotFound} />
           </Switch>

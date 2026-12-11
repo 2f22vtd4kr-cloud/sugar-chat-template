@@ -10,6 +10,7 @@ import { SUPPORTED_LANGUAGES } from "@/i18n";
 import { User, Globe, Shield, ExternalLink, Moon } from "lucide-react";
 import { StreakProgressCard } from "@/components/StreakProgressCard";
 import { useState } from "react";
+import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { useQuery, useMutation, useQueryClient as _useQueryClient } from "@tanstack/react-query";
@@ -17,9 +18,8 @@ import { useQuery, useMutation, useQueryClient as _useQueryClient } from "@tanst
 interface BonusSummary {
   hasPremiumAccess: boolean;
   isTelegramPremium: boolean;
-  extraEnergyPerDay: number;
-  priorityMultiplier: number;
-  dailyImageCredits: number;
+  dailyCreditAllowance: number;
+  imageGenerationCost: number;
   badgeLabel: string;
 }
 
@@ -29,7 +29,7 @@ export default function Settings() {
   const { data: user, isLoading } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
   const { data: bonuses } = useQuery<BonusSummary>({
     queryKey: ["users", "bonuses"],
-    queryFn: () => fetch(`${import.meta.env.BASE_URL}api/users/me/bonuses`).then((r) => r.json()),
+    queryFn: () => fetch(`${import.meta.env.BASE_URL}api/users/me/bonuses`, { headers: { "x-telegram-init-data": (window as any).Telegram?.WebApp?.initData ?? "dev" } }).then((r) => r.json()),
   });
   const qc = useQueryClient();
   const { toast } = useToast();
@@ -118,16 +118,16 @@ export default function Settings() {
                     </h2>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs text-muted-foreground">{t("settings.bonus_priority")}</p>
-                    <p className="text-lg font-bold text-foreground">{((bonuses?.priorityMultiplier ?? 1.0)).toFixed(2)}x</p>
+                    <p className="text-xs text-muted-foreground">Image price</p>
+                    <p className="text-lg font-bold text-foreground">{bonuses.imageGenerationCost} credits</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground">
                   <span className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
-                    {t("settings.bonus_energy", { count: bonuses.extraEnergyPerDay })}
+                    {bonuses.dailyCreditAllowance} daily free credits · midnight Kyiv
                   </span>
                   <span className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
-                    {t("settings.bonus_images", { count: bonuses.dailyImageCredits })}
+                    1 image · {bonuses.imageGenerationCost} credits
                   </span>
                 </div>
               </CardContent>
@@ -228,6 +228,25 @@ export default function Settings() {
                   )} />
                 </button>
               </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Legal & safety — available without interrupting the companion experience */}
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.38 }}>
+          <Card className="rounded-2xl overflow-hidden border-0">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center gap-2 text-sm font-medium">
+                <Shield className="w-4 h-4 text-muted-foreground" />
+                Legal & safety
+              </div>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
+                <Link href="/legal/terms" className="text-muted-foreground hover:text-foreground underline underline-offset-4">Terms & Conditions</Link>
+                <Link href="/legal/privacy" className="text-muted-foreground hover:text-foreground underline underline-offset-4">Privacy notice</Link>
+                <Link href="/legal/acceptable-use" className="text-muted-foreground hover:text-foreground underline underline-offset-4">Acceptable use</Link>
+                <Link href="/legal/ai" className="text-muted-foreground hover:text-foreground underline underline-offset-4">AI transparency</Link>
+              </div>
+              <p className="text-[10px] leading-relaxed text-muted-foreground/70">18+ only. Fictional adult roleplay is permitted between consenting adults. Content involving minors, exploitation or non-consensual intimate imagery is prohibited.</p>
             </CardContent>
           </Card>
         </motion.div>

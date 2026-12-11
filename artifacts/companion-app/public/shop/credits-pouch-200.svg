@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+<defs><linearGradient id="bag" x1="104" y1="100" x2="414" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#B65B6B"/><stop offset=".35" stop-color="#6A263D"/><stop offset="1" stop-color="#1B101A"/></linearGradient><linearGradient id="rim" x1="164" y1="102" x2="350" y2="182"><stop stop-color="#F8E0C8"/><stop offset=".5" stop-color="#B68A70"/><stop offset="1" stop-color="#F4D3B6"/></linearGradient><linearGradient id="seal" x1="190" y1="205" x2="326" y2="350"><stop stop-color="#F5E0C7"/><stop offset=".6" stop-color="#C59B7C"/><stop offset="1" stop-color="#8C5E55"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="19"/></filter></defs>
+<ellipse cx="256" cy="438" rx="155" ry="25" fill="#09060A" opacity=".5" filter="url(#shadow)"/>
+<path d="M169 100C188 143 184 165 143 201C110 230 94 267 107 328L128 411C137 448 169 466 211 466H301C343 466 375 448 384 411L405 328C418 267 402 230 369 201C328 165 324 143 343 100C300 132 212 132 169 100Z" fill="url(#bag)" stroke="#C78B83" stroke-width="3"/>
+<path d="M169 104C204 142 308 142 343 104L361 169C322 204 190 204 151 169L169 104Z" fill="#341323" stroke="url(#rim)" stroke-width="6"/>
+<path d="M153 174C194 213 318 213 359 174" stroke="#F2D0B8" stroke-opacity=".65" stroke-width="4"/>
+<path d="M256 197C291 227 324 263 324 293C324 333 293 358 256 358C219 358 188 333 188 293C188 263 221 227 256 197Z" fill="url(#seal)" stroke="#F5E0C9" stroke-width="4"/>
+<path d="M256 235L269 273L309 273L277 297L289 335L256 312L223 335L235 297L203 273L243 273L256 235Z" fill="#682C3C" stroke="#F8E5D2" stroke-width="3"/>
+<text x="256" y="393" fill="#F8E2D0" font-family="Georgia,serif" font-size="29" text-anchor="middle" letter-spacing="5">SUGAR</text>
+<text x="256" y="420" fill="#DAB4A8" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" letter-spacing="4">CREDITS</text>
+<path d="M130 272C137 337 146 387 166 419M382 272C375 337 366 387 346 419" stroke="#F8D6C2" stroke-opacity=".18" stroke-width="8" stroke-linecap="round"/>
+<path d="M103 140L117 158M399 116L386 136M425 209L439 198M83 246L99 244" stroke="#F5D7C2" stroke-width="3" stroke-linecap="round"/>
+<circle cx="105" cy="197" r="3" fill="#F8E0CD"/><circle cx="405" cy="170" r="4" fill="#F8E0CD"/><circle cx="420" cy="267" r="2.5" fill="#F8E0CD"/><circle cx="92" cy="307" r="2.5" fill="#F8E0CD"/>
+</svg>

@@ -3,7 +3,7 @@ import type { ConversationWithMessages, Message } from "@workspace/api-client-re
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, X, RotateCcw, Trash2, Send } from "lucide-react";
+import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, ImagePlus, Coins, X, RotateCcw, Trash2, Send } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
@@ -61,6 +61,10 @@ function ChatBubble({ message, avatarUrl }: { message: Message; avatarUrl: strin
   );
 }
 
+function telegramAuthHeaders(): Record<string, string> {
+  return { "x-telegram-init-data": (window as any).Telegram?.WebApp?.initData ?? "dev" };
+}
+
 function isConversationWithMessages(value: unknown): value is ConversationWithMessages {
   if (!value || typeof value !== "object" || !("companion" in value) || !("messages" in value)) return false;
   return Boolean(value.companion && typeof value.companion === "object" && Array.isArray(value.messages));
@@ -96,7 +100,16 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const [draftMessage, setDraftMessage] = useState("");
   const [sendingMessage, setSendingMessage] = useState(false);
   const [sendError, setSendError] = useState("");
-  const [userCredits, setUserCredits] = useState(99);
+  const [userCredits, setUserCredits] = useState(0);
+  const [dailyCredits, setDailyCredits] = useState(0);
+  const [imageCost, setImageCost] = useState(8);
+  const [imageSheetOpen, setImageSheetOpen] = useState(false);
+  const [imagePrompt, setImagePrompt] = useState("");
+  const [imageGenerating, setImageGenerating] = useState(false);
+  const [imageError, setImageError] = useState("");
+  const [showTopUp, setShowTopUp] = useState(false);
+  const [shopSuggestion, setShopSuggestion] = useState<{ itemId: string; itemName: string; reason: string } | null>(null);
+  const [lowBalanceHint, setLowBalanceHint] = useState(false);
 
   const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
     query: { queryKey: getGetConversationQueryKey(companionId) },
@@ -141,6 +154,18 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
     setCelebratingMilestone(null);
   };
 
+  const refreshWallet = async () => {
+    const response = await fetch(`${import.meta.env.BASE_URL}api/users/me/wallet`, { headers: telegramAuthHeaders() });
+    if (!response.ok) return;
+    const wallet = await response.json() as { credits: number; dailyCredits: number; imageGenerationCost: number };
+    setUserCredits(wallet.credits);
+    setDailyCredits(wallet.dailyCredits);
+    setImageCost(wallet.imageGenerationCost);
+    setLowBalanceHint(wallet.credits > 0 && wallet.credits <= 3);
+  };
+
+  useEffect(() => { void refreshWallet(); }, []);
+
   const handleSendMessage = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const content = draftMessage.trim();
@@ -152,17 +177,26 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}api/conversations/${companionId}/messages`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...telegramAuthHeaders(), "Content-Type": "application/json" },
         body: JSON.stringify({ content }),
       });
-      const result = await response.json().catch(() => ({})) as { error?: string; creditsRemaining?: number };
+      const result = await response.json().catch(() => ({})) as {
+        error?: string; code?: string; creditsRemaining?: number;
+        shopSuggestion?: { itemId: string; itemName: string; reason: string } | null;
+      };
       if (!response.ok) {
+        if (response.status === 402) {
+          setShowTopUp(true);
+          return;
+        }
         throw new Error(result.error || "Your message could not be sent. Please try again.");
       }
 
       setDraftMessage("");
       if (typeof result.creditsRemaining === "number") setUserCredits(result.creditsRemaining);
+      setShopSuggestion(result.shopSuggestion ?? null);
       await Promise.all([
+        refreshWallet(),
         qc.invalidateQueries({ queryKey: getGetConversationQueryKey(companionId) }),
         qc.invalidateQueries({ queryKey: getGetMeQueryKey() }),
         qc.invalidateQueries({ queryKey: getListConversationsQueryKey() }),
@@ -172,6 +206,43 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
       setSendError(error instanceof Error ? error.message : "Your message could not be sent. Please try again.");
     } finally {
       setSendingMessage(false);
+    }
+  };
+
+  const handleGenerateImage = async () => {
+    const prompt = imagePrompt.trim();
+    if (!prompt || imageGenerating || isPreviewConversation) return;
+    setImageGenerating(true);
+    setImageError("");
+    haptic("medium");
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/conversations/${companionId}/images`, {
+        method: "POST",
+        headers: { ...telegramAuthHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt }),
+      });
+      const result = await response.json().catch(() => ({})) as { error?: string; creditsRemaining?: number };
+      if (!response.ok) {
+        if (response.status === 402) {
+          setImageError(result.error || `This image costs ${imageCost} credits. Top up to create it.`);
+          setShowTopUp(true);
+          return;
+        }
+        throw new Error(result.error || "Image generation failed. Please try again.");
+      }
+      setImageSheetOpen(false);
+      setImagePrompt("");
+      if (typeof result.creditsRemaining === "number") setUserCredits(result.creditsRemaining);
+      await Promise.all([
+        refreshWallet(),
+        qc.invalidateQueries({ queryKey: getGetConversationQueryKey(companionId) }),
+        qc.invalidateQueries({ queryKey: getGetMeQueryKey() }),
+      ]);
+      window.setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 120);
+    } catch (error) {
+      setImageError(error instanceof Error ? error.message : "Image generation failed. Please try again.");
+    } finally {
+      setImageGenerating(false);
     }
   };
 
@@ -207,14 +278,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const shouldShowTimestamp = (i: number) =>
     i === 0 || new Date(messages[i].createdAt).getTime() - new Date(messages[i - 1].createdAt).getTime() > 10 * 60 * 1000;
 
-  // User credits from conversation data isn't available here, use a fallback
-  // We'll re-fetch via the Me query key we already have
-  useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}api/users/me`)
-      .then((r) => r.json())
-      .then((u) => setUserCredits(u.credits ?? 0))
-      .catch(() => {});
-  }, []);
+
 
   return (
     <AppLayout showNavigation={false}>
@@ -230,6 +294,37 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         />
       )}
 
+      {imageSheetOpen && <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/75 p-3" role="presentation" onClick={() => !imageGenerating && setImageSheetOpen(false)}>
+        <div className="w-full max-w-md rounded-3xl border p-5 space-y-4" role="dialog" aria-modal="true" aria-label="Generate an image" onClick={(event) => event.stopPropagation()} style={{ background: "#171719", borderColor: "#38383b" }}>
+          <div className="flex items-start justify-between gap-3">
+            <div><p className="text-[10px] uppercase tracking-[.2em] text-muted-foreground">In-chat image studio</p><h2 className="mt-1 font-serif text-xl">Create a moment</h2><p className="mt-1 text-xs text-muted-foreground">Your image will appear in this conversation.</p></div>
+            <button type="button" onClick={() => setImageSheetOpen(false)} disabled={imageGenerating} aria-label="Close image studio" className="grid h-9 w-9 place-items-center rounded-full" style={{ background: "#303033" }}><X size={15}/></button>
+          </div>
+          <textarea value={imagePrompt} onChange={(event) => setImagePrompt(event.target.value)} maxLength={600} rows={3} placeholder="Describe the image you would like to create…" disabled={imageGenerating}
+            className="w-full resize-none rounded-2xl border p-3 text-sm outline-none" style={{ background: "#09090a", borderColor: "#38383b", color: "#f5f5f7" }} />
+          <div className="flex items-center justify-between rounded-xl px-3 py-2" style={{ background: "#242426" }}>
+            <div><p className="text-xs font-semibold">Image generation</p><p className="text-[10px] text-muted-foreground">{userCredits} credits available</p></div>
+            <p className="text-sm font-semibold">{imageCost} credits</p>
+          </div>
+          {imageError && <p role="alert" className="text-xs text-[#e4b2b2]">{imageError}</p>}
+          {userCredits < imageCost && <p className="text-[11px] text-muted-foreground">You need {imageCost - userCredits} more credits to create this image.</p>}
+          {userCredits < imageCost && <button type="button" onClick={() => { setImageSheetOpen(false); navigate("/shop?tab=credits"); }} className="h-10 w-full rounded-xl text-xs font-semibold" style={{ background: "#303033", color: "#e4e4e6" }}>Top up with Telegram Stars</button>}
+          <button type="button" onClick={() => void handleGenerateImage()} disabled={!imagePrompt.trim() || imageGenerating || userCredits < imageCost}
+            className="h-12 w-full rounded-2xl text-sm font-semibold disabled:opacity-40 flex items-center justify-center gap-2" style={{ background: "#e4e4e6", color: "#111" }}>
+            {imageGenerating ? "Creating your image…" : `Generate image · ${imageCost} credits`}
+          </button>
+          <p className="text-[10px] text-center text-muted-foreground/60">The price is shown before generation. Failed generations are refunded.</p>
+        </div>
+      </div>}
+      {showTopUp && <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/80 p-5" role="presentation" onClick={() => setShowTopUp(false)}>
+        <div className="w-full max-w-sm rounded-3xl border p-5 space-y-3" role="dialog" aria-modal="true" aria-label="Top up Sugar Credits" onClick={(event) => event.stopPropagation()} style={{ background: "#171719", borderColor: "#38383b" }}>
+          <div className="flex items-center gap-2"><Coins className="h-5 w-5" style={{ color: "#d8b49d" }}/><p className="font-serif text-xl">You're out of credits</p></div>
+          <p className="text-sm leading-relaxed text-muted-foreground">Top up with Telegram Stars to keep chatting and creating. Your messages and images are charged only when the action succeeds.</p>
+          <p className="text-xs text-muted-foreground">Daily free credits refresh at midnight Kyiv time. Purchased credits never expire.</p>
+          <button type="button" onClick={() => { setShowTopUp(false); navigate("/shop?tab=credits"); }} className="h-11 w-full rounded-xl text-sm font-semibold" style={{ background: "#e4e4e6", color: "#111" }}>Top up Sugar Credits</button>
+          <button type="button" onClick={() => setShowTopUp(false)} className="h-10 w-full rounded-xl text-xs text-muted-foreground">Not now</button>
+        </div>
+      </div>}
       {/* Companion moodboard — reopened from the chat avatar */}
       <AnimatePresence>
         {moodBoardOpen && conversation && (
@@ -295,6 +390,9 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             </div>
           </>
         )}
+        <button type="button" onClick={() => navigate("/shop?tab=credits")} className="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold shrink-0" style={{ background: "#242426", color: "#e4e4e6" }} aria-label={`Sugar Credit balance: ${userCredits}`}>
+          <Coins className="h-3.5 w-3.5" /> {userCredits}
+        </button>
         {!isLoading && <div className="conversation-header-actions">
           <button type="button" title="Restart conversation" aria-label="Restart conversation" disabled={isPreviewConversation || manageBusy} onClick={() => { setManageError(""); setManageAction("restart"); }}><RotateCcw size={17} /></button>
           <button type="button" title="Delete conversation" aria-label="Delete conversation" disabled={isPreviewConversation || manageBusy} onClick={() => { setManageError(""); setManageAction("delete"); }}><Trash2 size={17} /></button>
@@ -370,9 +468,22 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           </Button>
         </div>
 
+        {lowBalanceHint && userCredits > 0 && <div className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-[10px] leading-relaxed text-muted-foreground">You have {userCredits} credits left ({dailyCredits} daily). <button type="button" onClick={() => navigate("/shop?tab=credits")} className="underline underline-offset-2 text-[#e4e4e6]">Top up</button></div>}
+        {shopSuggestion && <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-3 flex items-center gap-3">
+          <div className="min-w-0 flex-1"><p className="text-[10px] uppercase tracking-wider text-muted-foreground">A little something from the boutique</p><p className="text-xs font-semibold mt-1">{shopSuggestion.itemName}</p><p className="text-[10px] text-muted-foreground mt-0.5">{shopSuggestion.reason}</p></div>
+          <button type="button" onClick={() => navigate(`/shop?item=${shopSuggestion.itemId}`)} className="shrink-0 rounded-xl px-3 py-2 text-[10px] font-semibold" style={{ background: "#e4e4e6", color: "#111" }}>Explore</button>
+          <button type="button" onClick={() => setShopSuggestion(null)} aria-label="Dismiss shop suggestion" className="text-muted-foreground"><X size={14}/></button>
+        </div>}
         {/* Native Mini App composer — uses the same authenticated AI text worker as Telegram. */}
+        <p className="text-[10px] leading-relaxed text-muted-foreground/55 text-center">Adult-only conversations. Sexual content involving anyone under 18 or an age-ambiguous character is not allowed.</p>
         {(!isLoading || isPreviewConversation) && (conversation || !isPreviewConversation) && (
           <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+            <button type="button" onClick={() => { setImageError(""); setImageSheetOpen(true); }} disabled={isPreviewConversation || sendingMessage || imageGenerating}
+              aria-label={`Generate image for ${imageCost} credits`} title={`Generate image · ${imageCost} credits`}
+              className="h-12 w-14 shrink-0 rounded-2xl flex flex-col items-center justify-center gap-1 disabled:opacity-40"
+              style={{ background: "#242426", color: "#e4e4e6", border: "1px solid #303033" }}>
+              <ImagePlus className="h-4 w-4" /><span className="text-[9px] leading-none">Image</span>
+            </button>
             <input
               type="text"
               value={draftMessage}
@@ -398,7 +509,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           </form>
         )}
         {sendingMessage && <p className="text-[11px] text-muted-foreground text-center" aria-live="polite">Vivienne is typing…</p>}
-        {sendError && <p role="alert" className="text-[11px] text-[#c9c9cd] text-center">{sendError}</p>}
+        {sendError && <p role="alert" aria-live="assertive" className="mx-1 rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-[11px] leading-relaxed text-[#e4e4e6] text-center">{sendError}</p>}
 
         {messages.length > 0 && (
           <p className="text-[10px] text-muted-foreground/40 text-center -mt-1">

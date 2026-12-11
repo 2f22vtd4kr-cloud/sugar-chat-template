@@ -14,10 +14,11 @@ import {
 import { eq, and, desc, lt, isNull, or, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { processTextJob } from "../queues/text-queue.js";
-import { processImageJob } from "../queues/image-queue.js";
 import { sql } from "drizzle-orm";
 import { DEFAULT_COMPANIONS } from "../lib/companion-catalog.js";
 import { GALLERY_COMPANION_ID, GALLERY_PRICE_STARS, galleryPaymentDecision, isValidGalleryInvoice, isMonthlyVipActive } from "../lib/gallery-contract.mjs";
+import { inspectCompanionMessage } from "../lib/content-safety.mjs";
+import { ensureDailyCredits, ECONOMY } from "../lib/economy.js";
 
 export const bot = new Telegraf(config.telegramBotToken);
 
@@ -56,19 +57,19 @@ export const STARS_PACKAGES: Record<
     credits: 50,
     stars: 50,
     label: "Starter Pack",
-    description: "50 credits to chat and generate images",
+    description: "50 Sugar Credits for messages, images and shop items",
   },
   popular: {
     credits: 200,
     stars: 175,
     label: "Popular Pack",
-    description: "200 credits — save 12% vs Starter",
+    description: "200 Sugar Credits — save 12% vs Starter",
   },
   premium: {
     credits: 500,
     stars: 399,
-    label: "Premium Pack",
-    description: "500 credits — save 20% vs Starter",
+    label: "Grand Pouch",
+    description: "500 Sugar Credits — save 20% vs Starter",
   },
 };
 
@@ -131,7 +132,8 @@ async function upsertUser(telegramId: number, username?: string) {
       id,
       telegramId: telegramIdBigInt,
       username: username ?? null,
-      credits: 10,
+      credits: ECONOMY.welcomeCredits,
+      dailyCredits: 0,
       freeImagesSent: 0,
     });
     user = await db
@@ -143,7 +145,7 @@ async function upsertUser(telegramId: number, username?: string) {
     console.log(`[Bot] New user created: ${telegramId}`);
   }
 
-  return user;
+  return ensureDailyCredits(user.id);
 }
 
 const MINI_APP_BASE = config.miniAppUrl;
@@ -237,7 +239,7 @@ bot.command("help", async (ctx) => {
       `🚫 */cancel* — Exit the current companion session\n\n` +
       `*How credits work:*\n` +
       `• 1 credit per text message\n` +
-      `• 3 credits per AI-generated image\n` +
+      `• Images: 8 credits each (6 for Sugar Premium), created only with the Image button in the app\n` +
       `• Buy more with Telegram Stars\n\n` +
       `Need more help? Tap the button below.`,
     {
@@ -370,70 +372,12 @@ bot.command("checkpoint", async (ctx) => {
 });
 
 // ── /give_me_energy ───────────────────────────────────────────────────────────
-// Passive energy: 1 credit per 10 minutes since last claim, capped at 50 per day
+// Daily credits refresh automatically at midnight in the Europe/Kyiv timezone.
 bot.command("give_me_energy", async (ctx) => {
-  const { id: telegramId, username } = ctx.from;
-  const user = await upsertUser(telegramId, username);
-
-  const now = new Date();
-  const lastClaim = user.lastEnergyClaimAt ?? user.createdAt;
-  const minutesElapsed = Math.floor((now.getTime() - lastClaim.getTime()) / 60_000);
-  const energyEarned = Math.min(Math.floor(minutesElapsed / 10), 50);
-
-  if (energyEarned <= 0) {
-    const nextClaimMinutes = 10 - (minutesElapsed % 10);
-    await ctx.reply(
-      `*Energy not ready yet*\n\n` +
-        `Your energy regenerates 1 credit every 10 minutes.\n` +
-        `⏳ Next energy available in: *${nextClaimMinutes} minute${nextClaimMinutes === 1 ? "" : "s"}*\n\n` +
-        `Current balance: *${user.credits}* credits`,
-      { parse_mode: "Markdown" }
-    );
-    return;
-  }
-
-  await db.transaction(async (tx) => {
-    await tx
-      .update(usersTable)
-      .set({
-        credits: sql`${usersTable.credits} + ${energyEarned}`,
-        lastEnergyClaimAt: now,
-        updatedAt: now,
-      })
-      .where(eq(usersTable.id, user.id));
-
-    await tx.insert(ledgerEntriesTable).values({
-      id: randomUUID(),
-      userId: user.id,
-      amount: energyEarned,
-      type: "ENERGY_REGEN",
-      referenceId: randomUUID(),
-      description: `Passive energy — ${minutesElapsed} min × 0.1 credits per minute`,
-    });
-  });
-
-  const updatedUser = await db
-    .select()
-    .from(usersTable)
-    .where(eq(usersTable.id, user.id))
-    .limit(1)
-    .then((r) => r[0]!);
-
-  const energyBar = buildEnergyBar(updatedUser.credits);
-
+  const user = await upsertUser(ctx.from.id, ctx.from.username);
   await ctx.reply(
-    `*Energy claimed*\n\n` +
-      `You accumulated *+${energyEarned} credits* over ${minutesElapsed} minutes.\n\n` +
-      `${energyBar}\n` +
-      `New balance: *${updatedUser.credits}* credits\n\n` +
-      `Energy regenerates 1 credit per 10 min. Come back soon! 🔋`,
-    {
-      parse_mode: "Markdown",
-      ...Markup.inlineKeyboard([
-        [Markup.button.webApp("Start chatting", MINI_APP_BASE)],
-        [Markup.button.callback("Buy more credits", "buy_menu")],
-      ]),
-    }
+    `Daily credits are refreshed automatically at midnight Kyiv time.\\n\\nCurrent balance: ${user.credits} Sugar Credits\\nDaily credits remaining: ${user.dailyCredits}\\nNext refresh: midnight (Europe/Kyiv).`,
+    Markup.inlineKeyboard([[Markup.button.webApp("Open Sugar Chat", MINI_APP_BASE)], [Markup.button.callback("Buy credits with Stars", "buy_menu")]])
   );
 });
 
@@ -690,6 +634,22 @@ bot.on("pre_checkout_query", async (ctx) => {
     }
   }
 
+  const creditPackage = STARS_PACKAGES[query.invoice_payload];
+  if (creditPackage && query.total_amount !== creditPackage.stars) {
+    await ctx.answerPreCheckoutQuery(false, "This credit pack invoice has an incorrect price.");
+    return;
+  }
+
+  if (query.invoice_payload.startsWith("shop:")) {
+    const itemId = query.invoice_payload.slice("shop:".length);
+    const { getStarsShopItem } = await import("../routes/shop.js");
+    const item = getStarsShopItem(itemId);
+    if (!item?.starsCost || query.total_amount !== item.starsCost) {
+      await ctx.answerPreCheckoutQuery(false, "This boutique invoice is invalid or has an incorrect price.");
+      return;
+    }
+  }
+
   if (query.invoice_payload.startsWith("sub:")) {
     const planId = query.invoice_payload.slice(4);
     const plans = await import("../routes/plans.js");
@@ -848,7 +808,7 @@ bot.on("message", async (ctx, next) => {
           monthly: "Monthly VIP",
         };
         await ctx.reply(
-          `✅ Subscription activated!\n\nYour ${planNames[planId] ?? planId} is now active.\n\nEnjoy unlimited chats! Use /start to continue.`
+          `✅ Subscription activated!\n\nYour ${planNames[planId] ?? planId} is now active.\n\nYou now receive 10 daily credits and a lower 6-credit image price while Premium is active. Your bonus credits have also been added. Use /start to continue.`
         );
       } catch (err) {
         console.error("[Bot] Subscription activation failed:", err);
@@ -875,30 +835,27 @@ bot.on("message", async (ctx, next) => {
       return;
     }
 
-    // Credit pack payment
+    // Credit pack payment — idempotent against Telegram webhook retries.
     const pkg = STARS_PACKAGES[payload];
-
     if (!pkg) {
-      await ctx.reply(
-        "Payment received but package not found. Please contact support."
-      );
+      await ctx.reply("Payment received but package not found. Please contact support with your Telegram receipt.");
       return;
     }
 
     await db.transaction(async (tx) => {
-      await tx
-        .update(usersTable)
-        .set({ credits: sql`${usersTable.credits} + ${pkg.credits}` })
-        .where(eq(usersTable.id, user.id));
-
-      await tx.insert(ledgerEntriesTable).values({
+      const inserted = await tx.insert(ledgerEntriesTable).values({
         id: randomUUID(),
         userId: user.id,
         amount: pkg.credits,
         type: "DEPOSIT",
         referenceId: paymentId,
-        description: `${pkg.label} — ${pkg.credits} credits (${pkg.stars} Stars)`,
-      });
+        description: `${pkg.label} — ${pkg.credits} Sugar Credits (${pkg.stars} Stars)`,
+      }).onConflictDoNothing().returning({ id: ledgerEntriesTable.id });
+      if (inserted.length) {
+        await tx.update(usersTable)
+          .set({ credits: sql`${usersTable.credits} + ${pkg.credits}`, updatedAt: new Date() })
+          .where(eq(usersTable.id, user.id));
+      }
     });
 
     const updatedUser = await db
@@ -985,7 +942,7 @@ async function selectCompanion(ctx: Context, companionId: string): Promise<void>
   });
 
   await ctx.reply(
-    `You're now chatting with *${companion.name}*.\n\nAffinity: ${conversation.affinity}/100\n\nSend a message to chat.\n/image — generate a picture (3 credits)\n/savechat — save context\n/prompt — customize dialogue\n/cancel — exit`,
+    `You're now chatting with *${companion.name}*.\n\nAffinity: ${conversation.affinity}/100\n\nSend a message to chat.\n/savechat — save context\n/prompt — customize dialogue\n/cancel — exit`,
     { parse_mode: "Markdown" }
   );
   await ctx.reply(companion.greetingText);
@@ -1010,81 +967,7 @@ bot.action("credits", async (ctx) => {
   );
 });
 
-// ── /image ───────────────────────────────────────────────────────────────────
-bot.command("image", async (ctx) => {
-  const chatId = ctx.chat.id;
-  const session = activeSessions.get(chatId);
-
-  if (!session) {
-    await ctx.reply(
-      "No active companion session. Use /start to choose a companion."
-    );
-    return;
-  }
-
-  const { id: telegramId, username } = ctx.from;
-  const user = await upsertUser(telegramId, username);
-
-  const hasFreeImage = user.freeImagesSent < 1;
-  if (!hasFreeImage && user.credits < 3) {
-    await ctx.reply(
-      `Not enough credits. You need 3 credits for an image. You have ${user.credits}.`,
-      Markup.inlineKeyboard([
-        [Markup.button.callback("Buy credits", "buy_menu")],
-      ])
-    );
-    return;
-  }
-
-  const prompt =
-    ctx.message.text.replace("/image", "").trim() || "a beautiful portrait";
-
-  await db.transaction(async (tx) => {
-    if (hasFreeImage) {
-      await tx
-        .update(usersTable)
-        .set({ freeImagesSent: sql`${usersTable.freeImagesSent} + 1` })
-        .where(eq(usersTable.id, user.id));
-    } else {
-      await tx
-        .update(usersTable)
-        .set({ credits: sql`${usersTable.credits} - 3` })
-        .where(eq(usersTable.id, user.id));
-      await tx.insert(ledgerEntriesTable).values({
-        id: randomUUID(),
-        userId: user.id,
-        amount: -3,
-        type: "IMAGE_COST",
-        referenceId: randomUUID(),
-        description: `Image from ${session.companionName}`,
-      });
-    }
-  });
-
-  await ctx.reply("Generating your image… this takes a moment. 🎨");
-
-  const ledgerEntryId = randomUUID();
-  // Fire-and-forget — no Redis needed
-  void processImageJob({
-    conversationId: session.conversationId,
-    userId: user.id,
-    companionId: session.companionId,
-    companionName: session.companionName,
-    prompt,
-    ledgerEntryId,
-    telegramChatId: chatId,
-    botToken: config.telegramBotToken,
-  }).catch((err) => console.error("[Bot] processImageJob failed:", err));
-
-  await db.insert(messagesTable).values({
-    id: randomUUID(),
-    conversationId: session.conversationId,
-    sender: "user",
-    type: "text",
-    content: `/image ${prompt}`,
-  });
-});
-
+// Image generation is intentionally available only through the in-app chat button.
 // ── Text message handler ─────────────────────────────────────────────────────
 bot.on("text", async (ctx) => {
   const chatId = ctx.chat.id;
@@ -1092,6 +975,19 @@ bot.on("text", async (ctx) => {
 
   if (!activeSession) {
     await ctx.reply("Open Vivienne's profile first using /start.");
+    return;
+  }
+
+  const userText = ctx.message.text;
+  if (userText.trimStart().toLowerCase().startsWith("/image")) {
+    await ctx.reply("Image generation is available only from the Image button inside the Sugar Chat app. Open the app to create an image and see its credit price.");
+    return;
+  }
+  const messageSafety = inspectCompanionMessage(userText);
+  if (messageSafety) {
+    await ctx.reply(messageSafety.code === "UNDERAGE_SELF_DISCLOSURE"
+      ? "Sugar Chat is for adults only. If you are under 18, you cannot use this service. Your message was not sent or charged."
+      : "This message contains wording that may sexualize a person under 18 or an age-ambiguous character. It was not sent or saved, and no credits were used. Please rephrase it so every participant is clearly an adult and consenting.");
     return;
   }
 
@@ -1108,31 +1004,38 @@ bot.on("text", async (ctx) => {
     return;
   }
 
-  const userText = ctx.message.text;
-
-  await db.transaction(async (tx) => {
-    await tx
-      .update(usersTable)
-      .set({ credits: sql`${usersTable.credits} - 1` })
-      .where(eq(usersTable.id, user.id));
+  const userMsgId = randomUUID();
+  const charge = await db.transaction(async (tx) => {
+    const wallet = await tx.select({ dailyCredits: usersTable.dailyCredits, lastDailyCreditDate: usersTable.lastDailyCreditDate })
+      .from(usersTable).where(eq(usersTable.id, user.id)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) return null;
+    const dailyCreditsSpent = Math.min(Math.max(0, wallet.dailyCredits ?? 0), 1);
+    const debit = await tx.update(usersTable)
+      .set({ credits: sql`${usersTable.credits} - 1`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - 1, 0)`, updatedAt: new Date() })
+      .where(and(eq(usersTable.id, user.id), gte(usersTable.credits, 1)))
+      .returning({ credits: usersTable.credits });
+    if (!debit.length) return null;
     await tx.insert(ledgerEntriesTable).values({
       id: randomUUID(),
       userId: user.id,
       amount: -1,
       type: "TEXT_COST",
-      referenceId: randomUUID(),
+      referenceId: userMsgId,
       description: `Chat with ${activeSession.companionName}`,
     });
+    await tx.insert(messagesTable).values({
+      id: userMsgId,
+      conversationId: activeSession.conversationId,
+      sender: "user",
+      type: "text",
+      content: userText,
+    });
+    return { dailyCreditsSpent, chargedDailyCreditDate: wallet.lastDailyCreditDate };
   });
-
-  const userMsgId = randomUUID();
-  await db.insert(messagesTable).values({
-    id: userMsgId,
-    conversationId: activeSession.conversationId,
-    sender: "user",
-    type: "text",
-    content: userText,
-  });
+  if (!charge) {
+    await ctx.reply("Your credits have run out. Top up with Telegram Stars to continue.", Markup.inlineKeyboard([[Markup.button.callback("Buy credits", "buy_menu")]]));
+    return;
+  }
 
   const recentMessages = await db
     .select()
@@ -1177,6 +1080,8 @@ bot.on("text", async (ctx) => {
     telegramChatId: chatId,
     botToken: config.telegramBotToken,
     affinityLevel: currentConv?.affinity ?? 0,
+    dailyCreditsSpent: charge.dailyCreditsSpent,
+    chargedDailyCreditDate: charge.chargedDailyCreditDate,
   }).catch((err) => console.error("[Bot] processTextJob failed:", err));
 
   await ctx.sendChatAction("typing");
@@ -1210,18 +1115,18 @@ async function sendDailyTarotToUser(
     const card = TAROT_CARDS[Math.floor(Math.random() * TAROT_CARDS.length)]!;
 
     const response = await fetch(
-      `${config.openrouterBaseUrl}/chat/completions`,
+      `${config.llmBaseUrl.replace(/\/$/, "")}/chat/completions`,
       {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${config.openrouterApiKey}`,
+          Authorization: `Bearer ${config.llmApiKey}`,
           "Content-Type": "application/json",
           "HTTP-Referer": "https://sugarchat.app",
           "X-Title": "Sugar Chat Daily Tarot",
         },
         body: JSON.stringify({
-          model: config.openrouterModel,
-          max_tokens: 200,
+          model: config.llmModel,
+          max_tokens: config.llmMaxTokens,
           messages: [
             {
               role: "system",
@@ -1306,7 +1211,6 @@ export function startBot(): void {
       { command: "prompt",         description: "🖼️ Reveal the prompt / customize dialogue" },
       { command: "savechat",       description: "💾 Save current conversation context" },
       { command: "energy",         description: "Check your credit balance" },
-      { command: "image",          description: "🖼️ Generate an AI image (3 credits)" },
       { command: "buy",            description: "Buy credits with Telegram Stars" },
     ])
     .then(() => console.log("[Bot] Commands registered with Telegram"))

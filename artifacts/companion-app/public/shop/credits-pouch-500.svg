@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+<defs><linearGradient id="bag" x1="95" y1="80" x2="423" y2="465" gradientUnits="userSpaceOnUse"><stop stop-color="#D2A68E"/><stop offset=".28" stop-color="#8A4654"/><stop offset=".64" stop-color="#4A1B31"/><stop offset="1" stop-color="#160E19"/></linearGradient><linearGradient id="rim" x1="155" y1="92" x2="359" y2="183"><stop stop-color="#FFF0D9"/><stop offset=".5" stop-color="#D5A88A"/><stop offset="1" stop-color="#F7D8BC"/></linearGradient><linearGradient id="seal" x1="190" y1="195" x2="325" y2="360"><stop stop-color="#FFF1DC"/><stop offset=".48" stop-color="#D7B08E"/><stop offset="1" stop-color="#8E5D59"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="20"/></filter></defs>
+<ellipse cx="256" cy="444" rx="162" ry="25" fill="#09060A" opacity=".52" filter="url(#shadow)"/>
+<path d="M159 92C181 139 180 167 133 207C99 237 88 282 105 344L128 420C140 459 172 475 214 475H298C340 475 372 459 384 420L407 344C424 282 413 237 379 207C332 167 331 139 353 92C306 130 206 130 159 92Z" fill="url(#bag)" stroke="#D2A58F" stroke-width="3"/>
+<path d="M159 96C199 142 313 142 353 96L373 168C331 212 181 212 139 168L159 96Z" fill="#2C1421" stroke="url(#rim)" stroke-width="7"/>
+<path d="M140 173C190 219 322 219 372 173" stroke="#FFE8D2" stroke-opacity=".72" stroke-width="5"/>
+<path d="M256 185C301 223 341 265 341 306C341 353 303 386 256 386C209 386 171 353 171 306C171 265 211 223 256 185Z" fill="url(#seal)" stroke="#FFF0D9" stroke-width="5"/>
+<path d="M256 225L270 270L318 270L279 299L294 345L256 317L218 345L233 299L194 270L242 270L256 225Z" fill="#662D42" stroke="#FFF0D9" stroke-width="3.5"/>
+<text x="256" y="412" fill="#FFF0DD" font-family="Georgia,serif" font-size="31" text-anchor="middle" letter-spacing="5">SUGAR</text>
+<text x="256" y="439" fill="#E2C1AD" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" letter-spacing="4">CREDITS</text>
+<path d="M118 273C126 344 140 397 163 430M394 273C386 344 372 397 349 430" stroke="#FFE6D0" stroke-opacity=".2" stroke-width="9" stroke-linecap="round"/>
+<path d="M104 119L120 142M394 102L379 127M425 190L441 177M82 226L102 227M414 310L434 313" stroke="#FCE4CF" stroke-width="3" stroke-linecap="round"/>
+<circle cx="101" cy="177" r="3.5" fill="#FFE9D5"/><circle cx="408" cy="151" r="4" fill="#FFE9D5"/><circle cx="433" cy="254" r="2.5" fill="#FFE9D5"/><circle cx="86" cy="321" r="2.5" fill="#FFE9D5"/><circle cx="378" cy="386" r="2" fill="#FFE9D5"/>
+</svg>

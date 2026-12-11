@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
+import { requireAdultTerms } from "../middlewares/adult-terms.js";
 import { db, subscriptionsTable, ledgerEntriesTable, usersTable } from "@workspace/db";
 import { eq, and, gte, lte, desc } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -10,27 +11,35 @@ const router = Router();
 
 export const SUBSCRIPTION_PLANS: Record<string, {
   id: string; label: string; stars: number; daysValid: number;
-  description: string; benefits: string[];
+  description: string; benefits: string[]; bonusCredits: number;
 }> = {
   weekly: {
-    id: "weekly", label: "Weekly Pass", stars: 49, daysValid: 7,
-    description: "Unlimited text chats + 5 daily image credits",
-    benefits: ["unlimited_chat", "daily_images", "premium_badge"],
+    id: "weekly",
+    label: "Sugar Premium · Weekly",
+    stars: 99,
+    daysValid: 7,
+    description: "7 days of Premium, 10 daily Sugar Credits and lower image prices.",
+    bonusCredits: 10,
+    benefits: ["double_daily_credits", "discounted_images", "premium_badge", "welcome_bonus"],
   },
   monthly: {
-    id: "monthly", label: "Monthly VIP", stars: 175, daysValid: 30,
-    description: "Everything in Weekly + priority AI + 50% off images + every companion private gallery",
-    benefits: ["unlimited_chat", "daily_images", "priority_ai", "half_images", "all_companion_galleries", "premium_badge"],
+    id: "monthly",
+    label: "Sugar Premium · Monthly",
+    stars: 299,
+    daysValid: 30,
+    description: "30 days of Premium, 10 daily Sugar Credits, lower image prices and a 50-credit welcome bonus.",
+    bonusCredits: 50,
+    benefits: ["double_daily_credits", "discounted_images", "premium_badge", "welcome_bonus"],
   },
 };
 
 // GET /api/plans — list all plans
-router.get("/", requireTelegramAuth, (_req, res) => {
+router.get("/", requireTelegramAuth, requireAdultTerms, (_req, res) => {
   res.json(Object.values(SUBSCRIPTION_PLANS));
 });
 
 // GET /api/plans/active — current user's active subscription
-router.get("/active", requireTelegramAuth, async (req, res) => {
+router.get("/active", requireTelegramAuth, requireAdultTerms, async (req, res) => {
   const sub = await db
     .select()
     .from(subscriptionsTable)
@@ -59,7 +68,7 @@ router.get("/active", requireTelegramAuth, async (req, res) => {
 });
 
 // POST /api/plans/invoice — generate Stars invoice link for a subscription
-router.post("/invoice", requireTelegramAuth, async (req, res) => {
+router.post("/invoice", requireTelegramAuth, requireAdultTerms, async (req, res) => {
   const { planId } = req.body as { planId: string };
   const plan = SUBSCRIPTION_PLANS[planId];
   if (!plan) { res.status(400).json({ error: "Invalid plan" }); return; }
@@ -108,13 +117,21 @@ export async function activateSubscription(userId: string, planId: string, payme
     const startsAt = current && current.expiresAt > now ? current.expiresAt : now;
     const expiresAt = new Date(startsAt.getTime() + plan.daysValid * 24 * 60 * 60 * 1000);
 
-    await tx.insert(subscriptionsTable).values({
+    const insertedSubscription = await tx.insert(subscriptionsTable).values({
       id: randomUUID(), userId, planId, starsPaymentId: paymentId,
       startsAt, expiresAt, status: "active",
-    }).onConflictDoNothing();
+    }).onConflictDoNothing().returning({ id: subscriptionsTable.id });
+    if (!insertedSubscription.length) return;
 
+    const wallet = await tx.select().from(usersTable).where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) throw new Error("User wallet not found");
+    const dailyUpgrade = Math.max(0, 10 - wallet.dailyCredits);
     await tx.update(usersTable)
-      .set({ isTelegramPremium: true, updatedAt: now })
+      .set({
+        credits: sql`${usersTable.credits} + ${plan.bonusCredits + dailyUpgrade}`,
+        dailyCredits: 10,
+        updatedAt: now,
+      })
       .where(eq(usersTable.id, userId));
 
     await tx.insert(ledgerEntriesTable).values({
@@ -122,6 +139,22 @@ export async function activateSubscription(userId: string, planId: string, payme
       referenceId: paymentId,
       description: `${plan.label} activated — expires ${expiresAt.toLocaleDateString()}`,
     }).onConflictDoNothing();
+
+    if (plan.bonusCredits > 0) {
+      await tx.insert(ledgerEntriesTable).values({
+        id: randomUUID(), userId, amount: plan.bonusCredits, type: "PREMIUM_BONUS",
+        referenceId: `premium-bonus:${paymentId}`,
+        description: `${plan.bonusCredits} bonus Sugar Credits with ${plan.label}`,
+      }).onConflictDoNothing();
+    }
+
+    if (dailyUpgrade > 0) {
+      await tx.insert(ledgerEntriesTable).values({
+        id: randomUUID(), userId, amount: dailyUpgrade, type: "PREMIUM_DAILY_UPGRADE",
+        referenceId: `premium-daily-upgrade:${paymentId}`,
+        description: `Daily allowance increased to 10 credits for today with ${plan.label}`,
+      }).onConflictDoNothing();
+    }
   });
 }
 

@@ -1,13 +1,18 @@
 import { Router } from "express";
 import { requireTelegramAuth } from "../middlewares/telegram-auth.js";
+import { requireAdultTerms, CURRENT_TERMS_VERSION } from "../middlewares/adult-terms.js";
 import { db, conversationsTable, companionsTable, messagesTable, usersTable, ledgerEntriesTable, giftsTable } from "@workspace/db";
 import { eq, and, desc, gte } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { processTextJob } from "../queues/text-queue.js";
+import { processImageJob } from "../queues/image-queue.js";
+import { inspectCompanionMessage } from "../lib/content-safety.mjs";
+import { ensureDailyCredits, hasPremiumEntitlement, ECONOMY } from "../lib/economy.js";
 
 const router = Router();
 const ACTIVE_COMPANION_ID = "vivienne-sterling";
+router.use(requireTelegramAuth, requireAdultTerms);
 
 const GIFTS = {
   rose:    { creditsCost: 2,  affinityGain: 3,  emoji: "🌹", reaction: "Oh, a rose for me? You're so thoughtful... 🌹 My heart skips a beat when I look at it." },
@@ -26,7 +31,7 @@ const MILESTONE_REACTIONS: Record<number, string> = {
 };
 
 // GET /api/conversations
-router.get("/", requireTelegramAuth, async (req, res) => {
+router.get("/", async (req, res) => {
   const userId = req.dbUserId!;
 
   const conversations = await db
@@ -67,7 +72,7 @@ router.get("/", requireTelegramAuth, async (req, res) => {
 });
 
 // GET /api/conversations/:companionId
-router.get("/:companionId", requireTelegramAuth, async (req, res) => {
+router.get("/:companionId", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Companion not found" }); return; }
@@ -100,8 +105,9 @@ router.get("/:companionId", requireTelegramAuth, async (req, res) => {
 
 
  // POST /api/conversations/:companionId/messages — send a text message from the Mini App.
-router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
+router.post("/:companionId/messages", async (req, res) => {
   const userId = req.dbUserId!;
+  await ensureDailyCredits(userId);
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) {
     res.status(404).json({ error: "Conversation not found" });
@@ -118,6 +124,17 @@ router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
     return;
   }
 
+  const safetyMatch = inspectCompanionMessage(content);
+  if (safetyMatch) {
+    res.status(422).json({
+      code: safetyMatch.code,
+      error: safetyMatch.code === "UNDERAGE_SELF_DISCLOSURE"
+        ? "Sugar Chat is for adults only. If you are under 18, you cannot use this service. Your message was not sent or charged."
+        : "This message contains wording that may sexualize a person under 18 or an age-ambiguous character. It was not sent or saved, and no credits were used. Please rephrase it so every participant is clearly an adult and consenting.",
+    });
+    return;
+  }
+
   const [user, conversation, companion] = await Promise.all([
     db.select().from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]),
     db.select().from(conversationsTable)
@@ -130,16 +147,20 @@ router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
     res.status(404).json({ error: "Conversation not found" });
     return;
   }
-  if (!user.adultConfirmed) {
+  if (!user.adultConfirmed || user.termsVersion !== CURRENT_TERMS_VERSION || !user.termsAcceptedAt) {
     res.status(403).json({ error: "Confirm your age before sending a message." });
     return;
   }
 
   const userMessageId = randomUUID();
-  const creditsRemaining = await db.transaction(async (tx) => {
+  const charge = await db.transaction(async (tx) => {
+    const wallet = await tx.select({ dailyCredits: usersTable.dailyCredits, lastDailyCreditDate: usersTable.lastDailyCreditDate })
+      .from(usersTable).where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) return null;
+    const dailyCreditsSpent = Math.min(Math.max(0, wallet.dailyCredits ?? 0), ECONOMY.textMessageCost);
     const updated = await tx.update(usersTable)
-      .set({ credits: sql`${usersTable.credits} - 1`, updatedAt: new Date() })
-      .where(and(eq(usersTable.id, userId), gte(usersTable.credits, 1)))
+      .set({ credits: sql`${usersTable.credits} - ${ECONOMY.textMessageCost}`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${ECONOMY.textMessageCost}, 0)`, updatedAt: new Date() })
+      .where(and(eq(usersTable.id, userId), gte(usersTable.credits, ECONOMY.textMessageCost)))
       .returning({ credits: usersTable.credits });
     if (!updated[0]) return null;
 
@@ -153,16 +174,16 @@ router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
     await tx.insert(ledgerEntriesTable).values({
       id: randomUUID(),
       userId,
-      amount: -1,
+      amount: -ECONOMY.textMessageCost,
       type: "TEXT_COST",
       referenceId: userMessageId,
       description: `Chat with ${companion.name}`,
     });
-    return updated[0].credits;
+    return { creditsRemaining: updated[0].credits, dailyCreditsSpent, chargedDailyCreditDate: wallet.lastDailyCreditDate };
   });
 
-  if (creditsRemaining === null) {
-    res.status(402).json({ error: "You're out of credits. Top up to keep chatting." });
+  if (charge === null) {
+    res.status(402).json({ code: "INSUFFICIENT_CREDITS", required: ECONOMY.textMessageCost, error: "You're out of Sugar Credits. Top up to keep chatting." });
     return;
   }
 
@@ -188,17 +209,39 @@ router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
       systemPrompt: companion.systemPrompt,
       messages: contextMessages,
       affinityLevel: conversation.affinity,
+      dailyCreditsSpent: charge.dailyCreditsSpent,
+      chargedDailyCreditDate: charge.chargedDailyCreditDate,
     });
     const updatedUser = await db.select({ credits: usersTable.credits })
       .from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
     const updatedConversation = await db.select({ affinity: conversationsTable.affinity })
       .from(conversationsTable).where(eq(conversationsTable.id, conversation.id)).limit(1).then((rows) => rows[0]);
+    let shopSuggestion: { itemId: string; itemName: string; reason: string } | null = null;
+    const suggestionCooldownPassed = !conversation.lastShopSuggestionAt
+      || Date.now() - conversation.lastShopSuggestionAt.getTime() >= 24 * 60 * 60 * 1000;
+    const userMessageCount = recentMessages.filter((message) => message.sender === "user").length;
+    if (suggestionCooldownPassed && userMessageCount >= 4) {
+      const context = `${content} ${reply.content}`.toLowerCase();
+      const suggestions = [
+        { pattern: /(?:\b(rose|roses|flower|flowers|bouquet|romantic|anniversary|date night)\b|квіт|троянд|романтик|річниц|свидан|цвет|розы|годовщин)/i, itemId: "blush_satin_chemise", itemName: "Blush Satin Chemise", reason: "A romantic little surprise from the boutique." },
+        { pattern: /(?:\b(travel|trip|weekend away|holiday|escape|adventure)\b|подорож|поїздк|відпуст|пригод|путешеств|поездк|отпуск|приключен)/i, itemId: "rose_lace_babydoll", itemName: "Rose Lace Babydoll Set", reason: "A playful boutique surprise for a getaway mood." },
+        { pattern: /(?:\b(dress|outfit|lace|lingerie|corset)\b|сукн|одяг|мережив|білизн|корсет|плать|одежд|кружев|бель[её])/i, itemId: "rose_lace_babydoll", itemName: "Rose Lace Babydoll Set", reason: "A style-inspired surprise from the boutique." },
+        { pattern: /(?:\b(relax|massage|self-care|wellness|unwind)\b|розслаб|масаж|догляд|відпоч|релакс|массаж|отдых|расслаб|уход)/i, itemId: "blush_aura_massager", itemName: "Blush Aura Air-Pulse", reason: "A softer, more indulgent kind of treat." },
+      ];
+      const match = suggestions.find((item) => item.pattern.test(context));
+      if (match) {
+        shopSuggestion = { itemId: match.itemId, itemName: match.itemName, reason: match.reason };
+        await db.update(conversationsTable).set({ lastShopSuggestionAt: new Date() }).where(eq(conversationsTable.id, conversation.id));
+      }
+    }
+
     res.json({
       userMessageId,
       replyMessageId: reply.replyId,
       reply: reply.content,
-      creditsRemaining: updatedUser?.credits ?? creditsRemaining,
+      creditsRemaining: updatedUser?.credits ?? charge.creditsRemaining,
       affinity: updatedConversation?.affinity ?? conversation.affinity,
+      shopSuggestion,
     });
   } catch (error) {
     console.error("[Conversations] Mini App message failed:", error);
@@ -206,8 +249,88 @@ router.post("/:companionId/messages", requireTelegramAuth, async (req, res) => {
   }
 });
 
+
+ // POST /api/conversations/:companionId/images — explicit in-app image generation action.
+router.post("/:companionId/images", async (req, res) => {
+  const userId = req.dbUserId!;
+  const companionId = String(req.params.companionId ?? "");
+  if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
+
+  const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
+  if (!prompt) { res.status(400).json({ error: "Describe the image you would like to create." }); return; }
+  if (prompt.length > 600) { res.status(413).json({ error: "Image prompts must be 600 characters or fewer." }); return; }
+  const safetyMatch = inspectCompanionMessage(prompt);
+  if (safetyMatch) {
+    res.status(422).json({
+      code: safetyMatch.code,
+      error: safetyMatch.code === "UNDERAGE_SELF_DISCLOSURE"
+        ? "Sugar Chat is for adults only. Nothing was sent or charged."
+        : "This prompt contains wording that may sexualize a person under 18 or an age-ambiguous character. Nothing was sent or charged. Please rephrase it so every participant is clearly an adult and consenting.",
+    });
+    return;
+  }
+
+  await ensureDailyCredits(userId);
+  const [conversation, companion, premium] = await Promise.all([
+    db.select().from(conversationsTable).where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId))).limit(1).then((rows) => rows[0]),
+    db.select().from(companionsTable).where(eq(companionsTable.id, companionId)).limit(1).then((rows) => rows[0]),
+    hasPremiumEntitlement(userId),
+  ]);
+  if (!conversation || !companion) { res.status(404).json({ error: "Conversation not found" }); return; }
+
+  const imageCost = premium ? ECONOMY.premiumImageGenerationCost : ECONOMY.imageGenerationCost;
+  const ledgerEntryId = randomUUID();
+  const charged = await db.transaction(async (tx) => {
+    const wallet = await tx.select({ dailyCredits: usersTable.dailyCredits, lastDailyCreditDate: usersTable.lastDailyCreditDate })
+      .from(usersTable).where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) return null;
+    const dailyCreditsSpent = Math.min(Math.max(0, wallet.dailyCredits ?? 0), imageCost);
+    const updated = await tx.update(usersTable)
+      .set({
+        credits: sql`${usersTable.credits} - ${imageCost}`,
+        dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${imageCost}, 0)`,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(usersTable.id, userId), gte(usersTable.credits, imageCost)))
+      .returning({ credits: usersTable.credits });
+    if (!updated[0]) return null;
+    await tx.insert(ledgerEntriesTable).values({
+      id: randomUUID(),
+      userId,
+      amount: -imageCost,
+      type: "IMAGE_COST",
+      referenceId: ledgerEntryId,
+      description: `Image generation with ${companion.name}`,
+    });
+    return { creditsRemaining: updated[0].credits, dailyCreditsSpent, chargedDailyCreditDate: wallet.lastDailyCreditDate };
+  });
+  if (charged === null) {
+    res.status(402).json({ code: "INSUFFICIENT_CREDITS", required: imageCost, error: `This image costs ${imageCost} Sugar Credits. Top up to create it.` });
+    return;
+  }
+
+  try {
+    const result = await processImageJob({
+      conversationId: conversation.id,
+      userId,
+      companionId,
+      companionName: companion.name,
+      prompt,
+      ledgerEntryId,
+      creditsCost: imageCost,
+      dailyCreditsSpent: charged.dailyCreditsSpent,
+      chargedDailyCreditDate: charged.chargedDailyCreditDate,
+    });
+    const updated = await db.select({ credits: usersTable.credits }).from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((rows) => rows[0]);
+    res.json({ ...result, creditsRemaining: updated?.credits ?? charged.creditsRemaining, imageCost });
+  } catch (error) {
+    console.error("[Conversations] In-app image generation failed:", error);
+    res.status(502).json({ error: "The image could not be generated. Your credits have been refunded." });
+  }
+});
+
 // POST /api/conversations/:companionId/reset — restart the user's chat from the greeting.
-router.post("/:companionId/reset", requireTelegramAuth, async (req, res) => {
+router.post("/:companionId/reset", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
@@ -225,7 +348,7 @@ router.post("/:companionId/reset", requireTelegramAuth, async (req, res) => {
 });
 
 // DELETE /api/conversations/:companionId — delete the conversation and its messages.
-router.delete("/:companionId", requireTelegramAuth, async (req, res) => {
+router.delete("/:companionId", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
@@ -234,59 +357,85 @@ router.delete("/:companionId", requireTelegramAuth, async (req, res) => {
   res.json({ ok: true });
 });
 
-// POST /api/conversations/:companionId/gift — send a virtual gift
-router.post("/:companionId/gift", requireTelegramAuth, async (req, res) => {
+// POST /api/conversations/:companionId/gift — send a virtual gift.
+// Lock the conversation and wallet so concurrent gifts cannot lose bond updates or bypass the debit.
+router.post("/:companionId/gift", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }
   const { giftType } = req.body as { giftType: string };
-
   const gift = GIFTS[giftType as keyof typeof GIFTS];
   if (!gift) { res.status(400).json({ error: "Invalid gift type" }); return; }
 
-  const [user, conversation] = await Promise.all([
-    db.select().from(usersTable).where(eq(usersTable.id, userId)).limit(1).then((r) => r[0]),
-    db.select().from(conversationsTable).where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId))).limit(1).then((r) => r[0]),
-  ]);
+  const result = await db.transaction(async (tx) => {
+    const user = await tx.select({ id: usersTable.id }).from(usersTable)
+      .where(eq(usersTable.id, userId)).for("update").limit(1).then((rows) => rows[0]);
+    if (!user) return { status: "user-missing" as const };
 
-  if (!user) { res.status(404).json({ error: "User not found" }); return; }
-  if (!conversation) { res.status(404).json({ error: "Conversation not found — start chatting first" }); return; }
-  if (user.credits < gift.creditsCost) { res.status(400).json({ error: "Insufficient credits" }); return; }
+    const conversation = await tx.select().from(conversationsTable)
+      .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)))
+      .for("update").limit(1).then((rows) => rows[0]);
+    if (!conversation) return { status: "conversation-missing" as const };
 
-  const oldAffinity = conversation.affinity;
-  const newAffinity = Math.min(oldAffinity + gift.affinityGain, 100);
+    const newAffinity = Math.min(conversation.affinity + gift.affinityGain, 100);
+    const alreadyReached = (conversation.milestonesReached ?? "").split(",").filter(Boolean).map(Number);
+    const newlyReached = MILESTONES.filter((milestone) => newAffinity >= milestone && !alreadyReached.includes(milestone));
+    const milestoneRewardCredits = newlyReached.reduce((sum, milestone) => sum + (MILESTONE_REWARDS[milestone] ?? 0), 0);
+    const allReached = [...new Set([...alreadyReached, ...newlyReached])].sort((a, b) => a - b);
 
-  const alreadyReached = (conversation.milestonesReached ?? "").split(",").filter(Boolean).map(Number);
-  const newlyReached = MILESTONES.filter((m) => newAffinity >= m && !alreadyReached.includes(m));
-  const milestoneRewardCredits = newlyReached.reduce((s, m) => s + (MILESTONE_REWARDS[m] ?? 0), 0);
-  const allReached = [...new Set([...alreadyReached, ...newlyReached])].sort((a, b) => a - b);
+    const debit = await tx.update(usersTable).set({
+      credits: sql`${usersTable.credits} - ${gift.creditsCost} + ${milestoneRewardCredits}`,
+      dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${gift.creditsCost}, 0)`,
+      totalSpent: sql`${usersTable.totalSpent} + ${gift.creditsCost}`,
+      updatedAt: new Date(),
+    }).where(and(eq(usersTable.id, userId), gte(usersTable.credits, gift.creditsCost)))
+      .returning({ credits: usersTable.credits });
+    if (!debit.length) return { status: "insufficient" as const };
 
-  const giftRefId = randomUUID();
-  await db.transaction(async (tx) => {
-    await tx.update(usersTable).set({ credits: sql`${usersTable.credits} - ${gift.creditsCost} + ${milestoneRewardCredits}`, updatedAt: new Date() }).where(eq(usersTable.id, userId));
-    await tx.update(conversationsTable).set({ affinity: newAffinity, milestonesReached: allReached.join(","), updatedAt: new Date() }).where(eq(conversationsTable.id, conversation.id));
+    await tx.update(conversationsTable).set({
+      affinity: newAffinity,
+      milestonesReached: allReached.join(","),
+      updatedAt: new Date(),
+    }).where(eq(conversationsTable.id, conversation.id));
 
-    await tx.insert(messagesTable).values({ id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text", content: gift.reaction });
-
+    await tx.insert(messagesTable).values({
+      id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text", content: gift.reaction,
+    });
     if (newlyReached.length > 0) {
       const highestMilestone = Math.max(...newlyReached);
-      await tx.insert(messagesTable).values({ id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text", content: MILESTONE_REACTIONS[highestMilestone] ?? gift.reaction });
+      await tx.insert(messagesTable).values({
+        id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text",
+        content: MILESTONE_REACTIONS[highestMilestone] ?? gift.reaction,
+      });
     }
 
-    await tx.insert(ledgerEntriesTable).values({ id: randomUUID(), userId, amount: -gift.creditsCost, type: "GIFT", referenceId: giftRefId, description: `${gift.emoji} ${giftType} gift → +${gift.affinityGain} bond (${companionId})` });
-
-    await tx.insert(giftsTable).values({ id: randomUUID(), userId, conversationId: conversation.id, giftType, creditsCost: gift.creditsCost, affinityGain: gift.affinityGain });
-
+    await tx.insert(ledgerEntriesTable).values({
+      id: randomUUID(), userId, amount: -gift.creditsCost, type: "GIFT", referenceId: randomUUID(),
+      description: `${gift.emoji} ${giftType} gift → +${gift.affinityGain} bond (${companionId})`,
+    });
+    await tx.insert(giftsTable).values({
+      id: randomUUID(), userId, conversationId: conversation.id, giftType,
+      creditsCost: gift.creditsCost, affinityGain: gift.affinityGain,
+    });
     if (milestoneRewardCredits > 0) {
-      await tx.insert(ledgerEntriesTable).values({ id: randomUUID(), userId, amount: milestoneRewardCredits, type: "MILESTONE_REWARD", referenceId: randomUUID(), description: `Milestone reward — bond level${newlyReached.length > 1 ? "s" : ""} ${newlyReached.join(", ")} reached` });
+      await tx.insert(ledgerEntriesTable).values({
+        id: randomUUID(), userId, amount: milestoneRewardCredits, type: "MILESTONE_REWARD", referenceId: randomUUID(),
+        description: `Milestone reward — bond level${newlyReached.length > 1 ? "s" : ""} ${newlyReached.join(", ")} reached`,
+      });
     }
+
+    return { status: "success" as const, newAffinity, affinityGain: gift.affinityGain, newlyReachedMilestones: newlyReached, milestoneRewardCredits };
   });
 
-  res.json({ newAffinity, affinityGain: gift.affinityGain, newlyReachedMilestones: newlyReached, milestoneRewardCredits });
+  if (result.status === "user-missing") { res.status(404).json({ error: "User not found" }); return; }
+  if (result.status === "conversation-missing") { res.status(404).json({ error: "Conversation not found — start chatting first" }); return; }
+  if (result.status === "insufficient") { res.status(402).json({ code: "INSUFFICIENT_CREDITS", error: "Insufficient Sugar Credits for this gift." }); return; }
+  const { status: _status, ...payload } = result;
+  res.json(payload);
 });
 
 // GET /api/conversations/:companionId/milestones
-router.get("/:companionId/milestones", requireTelegramAuth, async (req, res) => {
+router.get("/:companionId/milestones", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = String(req.params.companionId ?? "");
   if (companionId !== ACTIVE_COMPANION_ID) { res.status(404).json({ error: "Conversation not found" }); return; }

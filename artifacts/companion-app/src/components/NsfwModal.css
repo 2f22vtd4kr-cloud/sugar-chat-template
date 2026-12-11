@@ -212,3 +212,25 @@
   .age-gate__yes { animation: age-gate-fade 0.4s ease forwards; }
   .age-gate__yes { transition: none; }
 }
+
+
+.age-gate__legal {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 86%;
+  margin: 0 auto;
+  max-width: 390px;
+  color: rgba(255, 245, 242, 0.72);
+  font: 400 10px/1.55 Inter, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  text-align: center;
+  pointer-events: auto;
+  text-wrap: balance;
+}
+.age-gate__legal a { color: rgba(255, 255, 255, 0.96); text-decoration: underline; text-underline-offset: 2px; }
+.age-gate__legal a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.age-gate__error {
+  position: absolute; left: 8%; right: 8%; top: 92%; margin: 0 auto;
+  color: #ffd2cc; font: 500 11px/1.4 Inter, system-ui, sans-serif; text-align: center;
+}

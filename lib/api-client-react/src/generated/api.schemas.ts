@@ -13,15 +13,39 @@ export interface User {
   id: string;
   telegramId: string;
   /** @nullable */
-  username?: string | null;
+  username: string | null;
   /** @nullable */
-  firstName?: string | null;
+  firstName: string | null;
+  language: string;
   credits: number;
   freeImagesSent: number;
-  language: string;
-  adultConfirmed: boolean;
-  isTelegramPremium: boolean;
   createdAt: string;
+  adultConfirmed: boolean;
+  /** @nullable */
+  termsVersion: string | null;
+  /** @nullable */
+  termsAcceptedAt: string | null;
+  isTelegramPremium: boolean;
+  streakDays: number;
+}
+
+export type UpdateUserRequestLanguage = typeof UpdateUserRequestLanguage[keyof typeof UpdateUserRequestLanguage];
+
+
+export const UpdateUserRequestLanguage = {
+  en: 'en',
+  es: 'es',
+  ru: 'ru',
+  de: 'de',
+  it: 'it',
+  uk: 'uk',
+} as const;
+
+export interface UpdateUserRequest {
+  adultConfirmed?: boolean;
+  termsVersion?: string;
+  language?: UpdateUserRequestLanguage;
+  dailyTarotEnabled?: boolean;
 }
 
 export interface UserStats {
@@ -95,7 +119,6 @@ export interface CreditPurchaseInput {
 }
 
 export interface ActivityItem {
-  companionId: string;
   companionName: string;
   companionAvatar: string;
   /** @nullable */

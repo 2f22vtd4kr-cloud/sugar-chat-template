@@ -72,6 +72,7 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
               {t("onboarding.welcome_title")}
             </h1>
             <p className="onboarding-description">{t("onboarding.welcome_sub")}</p>
+            <p className="mt-2 max-w-xs text-center text-[11px] leading-relaxed text-white/55">15 welcome credits, plus 5 free credits each day. One credit sends a text reply; images cost 8 credits. Daily credits refresh at midnight Kyiv time.</p>
           </div>
 
           <div className="onboarding-welcome__footer">
@@ -90,6 +91,9 @@ export default function Onboarding({ firstName, credits, onComplete }: Onboardin
               <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
             </motion.button>
             <p className="onboarding-wordmark">Sugar chat · a private world</p>
+            <p className="mx-auto mt-3 max-w-xs text-center text-[10px] leading-relaxed text-white/45">
+              Fictional AI companions — not real people. Conversations are AI-generated. See our <a className="underline underline-offset-2 text-white/65" href={`${import.meta.env.BASE_URL}legal/ai`}>AI notice</a> and <a className="underline underline-offset-2 text-white/65" href={`${import.meta.env.BASE_URL}legal/privacy`}>Privacy notice</a>.
+            </p>
           </div>
         </motion.section>
       </div>

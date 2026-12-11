@@ -78,7 +78,7 @@ export default function Companions() {
             ))}
           </div>
         </div>
-        <div className="companion-discovery-grid grid grid-cols-2 gap-3">
+        <div className={`companion-discovery-grid grid grid-cols-2 gap-3 ${filteredCompanions.length === 1 ? "has-single-result" : ""}`}>
           {isLoading ? (
             Array(1).fill(0).map((_, i) => (
               <div key={i} className="companion-skeleton-card rounded-xl overflow-hidden">

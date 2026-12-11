@@ -1,10 +1,14 @@
 name: Companion app checks
+# API moderation tests and app checks run together for each relevant change.
+# Includes multilingual youth-term and self-age regression coverage.
+# Re-run after scanner syntax fix, shop repair, and complete bot restoration.
 
 on:
   pull_request:
     branches: [main]
     paths:
       - "artifacts/companion-app/**"
+      - "artifacts/api-server/**"
       - "lib/api-client-react/**"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -39,8 +43,8 @@ jobs:
       - name: Protect the approved age-verification experience
         shell: bash
         run: |
-          test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.tsx)" = "fb63f3d0567ad626a247e91adc3361dfa14e310f"
-          test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.css)" = "cf54def8109be5aeac7166e0d921975139550f08"
+          test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.tsx)" = "8d3b8364cfa675ac538163605aa960e815c7787c"
+          test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.css)" = "1a150d85a6f8c4007d9f75fc8174feb290f0b506"
           test "$(git rev-parse HEAD:artifacts/companion-app/public/age-gate/silhouette.jpg)" = "c000296809b9d95360597b8f13572e3924d9c313"
 
       - name: Set up pnpm
@@ -56,6 +60,15 @@ jobs:
 
       - name: Install workspace dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Test API server safety and route logic
+        run: pnpm --filter @workspace/api-server test
+
+      - name: Build API server type dependencies
+        run: pnpm exec tsc -b lib/db lib/tarot lib/api-zod
+
+      - name: Typecheck API server
+        run: pnpm --filter @workspace/api-server typecheck
 
       - name: Typecheck shared libraries
         run: pnpm run typecheck:libs

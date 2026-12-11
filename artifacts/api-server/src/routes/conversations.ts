@@ -6,6 +6,7 @@ import { eq, and, desc, gte } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { processTextJob } from "../queues/text-queue.js";
+import { processImageJob } from "../queues/image-queue.js";
 import { inspectCompanionMessage } from "../lib/content-safety.mjs";
 import { ensureDailyCredits, hasPremiumEntitlement, ECONOMY } from "../lib/economy.js";
 
@@ -212,7 +213,7 @@ router.post("/:companionId/messages", async (req, res) => {
     let shopSuggestion: { itemId: string; itemName: string; reason: string } | null = null;
     const suggestionCooldownPassed = !conversation.lastShopSuggestionAt
       || Date.now() - conversation.lastShopSuggestionAt.getTime() >= 24 * 60 * 60 * 1000;
-    const userMessageCount = recentMessages.filter((message) => message.sender === "user").length + 1;
+    const userMessageCount = recentMessages.filter((message) => message.sender === "user").length;
     if (suggestionCooldownPassed && userMessageCount >= 8) {
       const context = `${content} ${reply.content}`.toLowerCase();
       const suggestions = [

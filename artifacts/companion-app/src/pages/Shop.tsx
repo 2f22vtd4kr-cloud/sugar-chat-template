@@ -153,6 +153,7 @@ function PurchaseModal({
   credits,
   onConfirm,
   onClose,
+  onTopUp,
   isPending,
   checkoutLoading,
 }: {
@@ -160,6 +161,7 @@ function PurchaseModal({
   credits: number;
   onConfirm: () => void;
   onClose: () => void;
+  onTopUp: () => void;
   isPending: boolean;
   checkoutLoading: boolean;
 }) {
@@ -240,6 +242,7 @@ function PurchaseModal({
           </div>
 
           {!canAfford && <p className="text-xs text-red-400 text-center mb-4">{t("shop.not_enough")}</p>}
+          {!canAfford && <button type="button" onClick={onTopUp} className="mb-3 h-10 w-full rounded-xl text-xs font-semibold" style={{ background: "#303033", color: "#e4e4e6" }}>Buy Sugar Credits with Telegram Stars</button>}
 
           <div className="flex gap-3">
             <button
@@ -623,6 +626,7 @@ export default function ShopPage() {
                 setSelected(null);
                 setCheckoutId(undefined);
               }}
+              onTopUp={() => { setSelected(null); setTab("credits"); }}
               isPending={purchaseMutation.isPending || starsPending}
               checkoutLoading={intentMutation.isPending}
             />

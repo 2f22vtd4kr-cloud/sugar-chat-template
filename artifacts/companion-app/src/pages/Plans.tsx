@@ -11,7 +11,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 
-interface Plan { id: string; label: string; stars: number; daysValid: number; description: string; benefits: string[] }
+interface Plan { id: string; label: string; stars: number; daysValid: number; description: string; benefits: string[]; bonusCredits: number }
 interface ActiveSub { id: string; planId: string; expiresAt: string; status: string; plan: Plan }
 
 export default function Plans() {
@@ -66,12 +66,11 @@ export default function Plans() {
   };
 
   const benefitLabel: Record<string, string> = {
-    unlimited_chat: t("plans.benefit_unlimited_chat"),
-    daily_images: t("plans.benefit_daily_images"),
-    priority_ai: t("plans.benefit_priority_ai"),
-    half_images: t("plans.benefit_half_images"),
-    premium_badge: t("plans.benefit_premium_badge"),
-    all_companion_galleries: "All companion private galleries",
+    double_daily_credits: "10 daily Sugar Credits instead of 5",
+    discounted_images: "Image generation costs 6 credits instead of 8",
+    priority_ai: "Priority response queue when available",
+    premium_badge: "Sugar Premium profile badge",
+    welcome_bonus: "One-time bonus credits included with activation",
   };
 
   return (
@@ -112,6 +111,7 @@ export default function Plans() {
                       <div>
                         <h3 className="font-sans text-xl font-semibold">{plan.label}</h3>
                         <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>
+                        <p className="text-xs text-muted-foreground mt-1">Includes +{plan.bonusCredits} bonus Sugar Credits when activated.</p>
                       </div>
                       <div className="flex items-baseline gap-1">
                         <Star className="w-5 h-5 text-[#a4a4a8]" strokeWidth={1.5} />

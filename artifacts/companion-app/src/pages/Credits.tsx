@@ -12,9 +12,9 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 const STARS_PACKAGES = [
-  { id: "starter", label: "Starter", credits: 50, stars: 50 },
-  { id: "popular", label: "Popular", credits: 200, stars: 175, popular: true },
-  { id: "premium", label: "Premium", credits: 500, stars: 399 },
+  { id: "starter", label: "Starter Pouch", credits: 50, stars: 50 },
+  { id: "popular", label: "Popular Pouch", credits: 200, stars: 175, popular: true },
+  { id: "premium", label: "Grand Pouch", credits: 500, stars: 399 },
 ];
 
 interface WalletSummary { credits: number; dailyCredits: number; purchasedCredits: number; dailyAllowance: number; nextResetAt: string; resetTimezone: string }

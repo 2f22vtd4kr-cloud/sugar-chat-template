@@ -14,6 +14,12 @@ The in-app Privacy Notice is maintained in `artifacts/companion-app/src/pages/Le
 - The codebase uses PostgreSQL via `DATABASE_URL`; the actual database host, backups, hosting provider and any queue/Redis provider must be confirmed from production configuration.
 - Telegram Stars payment references, subscription and credit-ledger records are stored by the application; confirm the payment data flow and current Telegram terms.
 
+## Browser storage observed in the current frontend
+- `localStorage` stores onboarding completion, language preference and theme preference. The previous age-gate localStorage bypass has been removed.
+- A small preference cookie stores sidebar open/closed state.
+- `sessionStorage` stores the admin interface token for the admin session.
+- Recheck the production build and all connected scripts for additional cookies, analytics, advertising pixels or third-party storage. Obtain consent for non-essential storage where required.
+
 ## Mandatory details to complete before public launch
 1. Controller legal name, address, country, privacy email and DPO/representative details where applicable.
 2. Purpose-by-purpose legal bases under GDPR/UK GDPR and any applicable special-category condition for sensitive conversation data.

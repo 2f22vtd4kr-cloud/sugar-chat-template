@@ -369,7 +369,7 @@ export function NsfwModal({ onConfirm }: NsfwModalProps) {
           YES
         </button>
         <p className="age-gate__legal">
-          Fictional AI companions, not real people. By entering, you confirm you are 18+ and agree to our <a href={`${import.meta.env.BASE_URL}legal/terms`}>Terms</a> and <a href={`${import.meta.env.BASE_URL}legal/acceptable-use`}>Acceptable Use Policy</a>. <a href={`${import.meta.env.BASE_URL}legal/privacy`}>Privacy</a> · <a href={`${import.meta.env.BASE_URL}legal/ai`}>AI notice</a>.
+          Fictional AI companions, not real people. By entering, you confirm you are 18+ (or meet the higher local age of majority) and agree to our <a href={`${import.meta.env.BASE_URL}legal/terms`}>Terms</a> and <a href={`${import.meta.env.BASE_URL}legal/acceptable-use`}>Acceptable Use Policy</a>. <a href={`${import.meta.env.BASE_URL}legal/privacy`}>Privacy</a> · <a href={`${import.meta.env.BASE_URL}legal/ai`}>AI notice</a>.
         </p>
         {error && <p className="age-gate__error" role="alert">{error}</p>}
       </div>

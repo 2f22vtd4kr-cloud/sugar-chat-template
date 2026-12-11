@@ -1,4 +1,5 @@
 /**
+ * First-line filter only; it supplements, but does not replace, provider moderation.
  * Lightweight pre-send safety gate for sexual content involving minors.
  *
  * This is a high-precision keyword/context layer, not a complete moderation

@@ -153,7 +153,6 @@ function PurchaseModal({
   onConfirmCredits,
   onConfirmStars,
   onClose,
-  onTopUp,
   isPending,
   starsPending,
   checkoutLoading,
@@ -163,7 +162,6 @@ function PurchaseModal({
   onConfirmCredits: () => void;
   onConfirmStars: () => void;
   onClose: () => void;
-  onTopUp: () => void;
   isPending: boolean;
   starsPending: boolean;
   checkoutLoading: boolean;
@@ -669,7 +667,6 @@ export default function ShopPage() {
                 setSelected(null);
                 setCheckoutId(undefined);
               }}
-              onTopUp={() => { setSelected(null); setTab("credits"); }}
               isPending={purchaseMutation.isPending}
               starsPending={starsPending}
               checkoutLoading={intentMutation.isPending}

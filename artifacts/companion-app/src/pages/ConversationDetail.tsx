@@ -480,9 +480,9 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
           <form onSubmit={handleSendMessage} className="flex items-center gap-2">
             <button type="button" onClick={() => { setImageError(""); setImageSheetOpen(true); }} disabled={isPreviewConversation || sendingMessage || imageGenerating}
               aria-label={`Generate image for ${imageCost} credits`} title={`Generate image · ${imageCost} credits`}
-              className="h-12 w-12 shrink-0 rounded-2xl flex items-center justify-center disabled:opacity-40"
+              className="h-12 w-14 shrink-0 rounded-2xl flex flex-col items-center justify-center gap-1 disabled:opacity-40"
               style={{ background: "#242426", color: "#e4e4e6", border: "1px solid #303033" }}>
-              <ImagePlus className="h-4 w-4" />
+              <ImagePlus className="h-4 w-4" /><span className="text-[9px] leading-none">Image</span>
             </button>
             <input
               type="text"

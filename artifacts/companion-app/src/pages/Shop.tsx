@@ -273,7 +273,10 @@ export default function ShopPage() {
   const qc = useQueryClient();
   const { toast } = useToast();
 
-  const [tab, setTab] = useState<Tab>("all");
+  const [tab, setTab] = useState<Tab>(() => {
+    const requested = new URLSearchParams(window.location.search).get("tab");
+    return requested === "credits" || requested === "premium" ? requested : "all";
+  });
   const [selected, setSelected] = useState<ShopItem | null>(null);
   const [checkoutId, setCheckoutId] = useState<string | undefined>();
   const [credits, setCredits] = useState(0);

@@ -470,6 +470,7 @@ export default function ShopPage() {
                 >
                   {wallet?.credits ?? credits}
                 </span>
+                <span className="text-[9px] text-muted-foreground">· {wallet?.dailyCredits ?? 0} daily</span>
               </div>
             </div>
           </div>

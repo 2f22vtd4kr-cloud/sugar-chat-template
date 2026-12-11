@@ -374,7 +374,7 @@ router.post("/:companionId/gift", async (req, res) => {
 
   const giftRefId = randomUUID();
   await db.transaction(async (tx) => {
-    await tx.update(usersTable).set({ credits: sql`${usersTable.credits} - ${gift.creditsCost} + ${milestoneRewardCredits}`, updatedAt: new Date() }).where(eq(usersTable.id, userId));
+    await tx.update(usersTable).set({ credits: sql`${usersTable.credits} - ${gift.creditsCost} + ${milestoneRewardCredits}`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${gift.creditsCost}, 0)`, updatedAt: new Date() }).where(and(eq(usersTable.id, userId), gte(usersTable.credits, gift.creditsCost)));
     await tx.update(conversationsTable).set({ affinity: newAffinity, milestonesReached: allReached.join(","), updatedAt: new Date() }).where(eq(conversationsTable.id, conversation.id));
 
     await tx.insert(messagesTable).values({ id: randomUUID(), conversationId: conversation.id, sender: "companion", type: "text", content: gift.reaction });

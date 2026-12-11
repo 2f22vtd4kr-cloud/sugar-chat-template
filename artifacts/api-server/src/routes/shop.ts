@@ -14,12 +14,13 @@ import {
 import { eq, desc, and, gte, sum } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
-import { scheduleWhaleRecovery, cancelWhaleJob } from "../queues/whale-recovery-queue.js";
+import { cancelWhaleJob } from "../queues/whale-recovery-queue.js";
+import { ensureDailyCredits } from "../lib/economy.js";
 import { bot } from "../bot/engine.js";
 
 const router = Router();
 router.use(requireTelegramAuth, requireAdultTerms);
-const ACTIVE_SHOP_ITEM_IDS = new Set(["blush_aura_massager", "noir_curve_massager", "lavender_duo_trainer", "lavender_cascade_trainer", "crystal_touch_wand", "rose_arc_wearable", "petal_curve_massager", "sculpted_glow_massager", "rose_lace_babydoll", "blush_satin_chemise"]);
+const ACTIVE_SHOP_ITEM_IDS = new Set(["rose_bouquet", "wine_bottle", "plane_ticket", "rose_pulse_wand", "duo_arc_massager", "blush_hour_corset", "afterglow_stockings", "midnight_muse_bodysuit", "blush_aura_massager", "noir_curve_massager", "lavender_duo_trainer", "lavender_cascade_trainer", "crystal_touch_wand", "rose_arc_wearable", "petal_curve_massager", "sculpted_glow_massager", "rose_lace_babydoll", "blush_satin_chemise"]);
 const isActiveShopItem = (id: string) => ACTIVE_SHOP_ITEM_IDS.has(id);
 
 export interface ShopItem {
@@ -37,21 +38,21 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: "rose_bouquet",   name: "Rose Bouquet",    emoji: "🌹", description: "A lush arrangement of crimson roses — nothing says devotion like fresh-cut beauty.",                          creditsCost: 12,  affinityGain: 3,  category: "romantic" },
   { id: "wine_bottle",    name: "Wine Bottle",      emoji: "🍷", description: "A bottle of velvety red wine, perfect for an intimate evening together.",                                    creditsCost: 15,  affinityGain: 3,  category: "romantic" },
   { id: "plane_ticket",   name: "Plane Ticket",     emoji: "✈️", description: "A surprise getaway for two. Where shall we escape to together?", creditsCost: 25, affinityGain: 5, category: "romantic" },
-  { id: "rose_pulse_wand", name: "Rose Pulse Wand", emoji: "🌸", description: "A sculpted blush-pink massager with a soft-touch finish and intuitive controls — a polished addition to a private self-care ritual.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky" },
-  { id: "duo_arc_massager", name: "Duo Arc Massager", emoji: "💗", description: "A sleek dual-ended design in muted rose, finished with a smooth matte surface and a refined metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 14, category: "kinky" },
-  { id: "blush_hour_corset", name: "Blush Hour Corset", emoji: "🎀", description: "A sheer blush corset with structured cups, delicate seams and a softly sculpted silhouette — romantic tailoring with a modern finish.", creditsCost: 0, starsCost: 240, affinityGain: 15, category: "spicy" },
-  { id: "afterglow_stockings", name: "Afterglow Lace Stockings", emoji: "🩰", description: "Translucent rose-taupe stockings topped with intricate floral lace and satin bows — an elegant finishing touch.", creditsCost: 0, starsCost: 120, affinityGain: 8, category: "spicy" },
-  { id: "midnight_muse_bodysuit", name: "Midnight Muse Bodysuit", emoji: "🌹", description: "A delicate lace-and-mesh bodysuit with floral detailing, refined straps and a graceful, sculpted fit.", creditsCost: 0, starsCost: 260, affinityGain: 16, category: "spicy" },
-  { id: "blush_aura_massager", name: "Blush Aura Air-Pulse", emoji: "🌸", description: "A blush-pink air-pulse stimulator with a soft-touch body, sculpted contours and a refined rose-gold detail.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky" },
+  { id: "rose_pulse_wand", name: "Rose Pulse Wand", emoji: "🌸", description: "A sculpted blush-pink massager with a soft-touch finish and intuitive controls — a polished addition to a private self-care ritual.", creditsCost: 180, starsCost: 180, affinityGain: 12, category: "kinky" },
+  { id: "duo_arc_massager", name: "Duo Arc Massager", emoji: "💗", description: "A sleek dual-ended design in muted rose, finished with a smooth matte surface and a refined metallic accent.", creditsCost: 220, starsCost: 220, affinityGain: 14, category: "kinky" },
+  { id: "blush_hour_corset", name: "Blush Hour Corset", emoji: "🎀", description: "A sheer blush corset with structured cups, delicate seams and a softly sculpted silhouette — romantic tailoring with a modern finish.", creditsCost: 240, starsCost: 240, affinityGain: 15, category: "spicy" },
+  { id: "afterglow_stockings", name: "Afterglow Lace Stockings", emoji: "🩰", description: "Translucent rose-taupe stockings topped with intricate floral lace and satin bows — an elegant finishing touch.", creditsCost: 120, starsCost: 120, affinityGain: 8, category: "spicy" },
+  { id: "midnight_muse_bodysuit", name: "Midnight Muse Bodysuit", emoji: "🌹", description: "A delicate lace-and-mesh bodysuit with floral detailing, refined straps and a graceful, sculpted fit.", creditsCost: 260, starsCost: 260, affinityGain: 16, category: "spicy" },
+  { id: "blush_aura_massager", name: "Blush Aura Air-Pulse", emoji: "🌸", description: "A blush-pink air-pulse stimulator with a soft-touch body, sculpted contours and a refined rose-gold detail.", creditsCost: 180, starsCost: 180, affinityGain: 12, category: "kinky" },
   { id: "noir_curve_massager", name: "Noir Curve Dildo", emoji: "🖤", description: "A sleek charcoal silicone dildo with a gently curved profile and a discreet, minimalist finish.", creditsCost: 0, starsCost: 160, affinityGain: 11, category: "kinky" },
-  { id: "lavender_duo_trainer", name: "Lavender Duo Anal Trainer Set", emoji: "💜", description: "A pair of connected, softly ribbed lavender anal training weights with a flexible loop for comfortable handling.", creditsCost: 0, starsCost: 150, affinityGain: 10, category: "kinky" },
-  { id: "lavender_cascade_trainer", name: "Lavender Cascade Anal Trainer Set", emoji: "🪻", description: "A graduated set of four softly textured lavender anal trainers, linked by a flexible handle and finished with a subtle metallic accent.", creditsCost: 0, starsCost: 180, affinityGain: 12, category: "kinky" },
-  { id: "crystal_touch_wand", name: "Crystal Touch Wand", emoji: "✨", description: "A transparent, sculpted glass wand with a polished rounded tip and a faceted handle that catches the light.", creditsCost: 0, starsCost: 190, affinityGain: 13, category: "kinky" },
-  { id: "rose_arc_wearable", name: "Rose Arc Wearable Vibrator", emoji: "💗", description: "A flexible U-shaped wearable vibrator in muted rose, designed with a smooth silicone finish and a discreet metallic accent.", creditsCost: 0, starsCost: 220, affinityGain: 15, category: "kinky" },
-  { id: "petal_curve_massager", name: "Petal Curve Personal Massager", emoji: "🌷", description: "A streamlined blush-pink massager with an ergonomic curved handle, soft-touch finish and understated metallic trim.", creditsCost: 0, starsCost: 190, affinityGain: 13, category: "kinky" },
-  { id: "sculpted_glow_massager", name: "Sculpted Glow Body Massager", emoji: "🩷", description: "A softly sculpted body massager with a contoured central surface, delicate metallic edging and a smooth blush finish.", creditsCost: 0, starsCost: 210, affinityGain: 14, category: "kinky" },
-  { id: "rose_lace_babydoll", name: "Rose Lace Babydoll Set", emoji: "🎀", description: "A romantic rose-toned babydoll set with floral lace cups, delicate adjustable straps, a flowing sheer silhouette and matching briefs.", creditsCost: 0, starsCost: 220, affinityGain: 15, category: "spicy" },
-  { id: "blush_satin_chemise", name: "Blush Satin Chemise", emoji: "🌹", description: "A fluid blush satin chemise with fine shoulder straps, a softly draped silhouette and intricate lace along the neckline and hem.", creditsCost: 0, starsCost: 200, affinityGain: 14, category: "spicy" },
+  { id: "lavender_duo_trainer", name: "Lavender Duo Anal Trainer Set", emoji: "💜", description: "A pair of connected, softly ribbed lavender anal training weights with a flexible loop for comfortable handling.", creditsCost: 150, starsCost: 150, affinityGain: 10, category: "kinky" },
+  { id: "lavender_cascade_trainer", name: "Lavender Cascade Anal Trainer Set", emoji: "🪻", description: "A graduated set of four softly textured lavender anal trainers, linked by a flexible handle and finished with a subtle metallic accent.", creditsCost: 180, starsCost: 180, affinityGain: 12, category: "kinky" },
+  { id: "crystal_touch_wand", name: "Crystal Touch Wand", emoji: "✨", description: "A transparent, sculpted glass wand with a polished rounded tip and a faceted handle that catches the light.", creditsCost: 190, starsCost: 190, affinityGain: 13, category: "kinky" },
+  { id: "rose_arc_wearable", name: "Rose Arc Wearable Vibrator", emoji: "💗", description: "A flexible U-shaped wearable vibrator in muted rose, designed with a smooth silicone finish and a discreet metallic accent.", creditsCost: 220, starsCost: 220, affinityGain: 15, category: "kinky" },
+  { id: "petal_curve_massager", name: "Petal Curve Personal Massager", emoji: "🌷", description: "A streamlined blush-pink massager with an ergonomic curved handle, soft-touch finish and understated metallic trim.", creditsCost: 190, starsCost: 190, affinityGain: 13, category: "kinky" },
+  { id: "sculpted_glow_massager", name: "Sculpted Glow Body Massager", emoji: "🩷", description: "A softly sculpted body massager with a contoured central surface, delicate metallic edging and a smooth blush finish.", creditsCost: 210, starsCost: 210, affinityGain: 14, category: "kinky" },
+  { id: "rose_lace_babydoll", name: "Rose Lace Babydoll Set", emoji: "🎀", description: "A romantic rose-toned babydoll set with floral lace cups, delicate adjustable straps, a flowing sheer silhouette and matching briefs.", creditsCost: 220, starsCost: 220, affinityGain: 15, category: "spicy" },
+  { id: "blush_satin_chemise", name: "Blush Satin Chemise", emoji: "🌹", description: "A fluid blush satin chemise with fine shoulder straps, a softly draped silhouette and intricate lace along the neckline and hem.", creditsCost: 200, starsCost: 200, affinityGain: 14, category: "spicy" },
 ];
 
 // Fulfil Stars-priced shop items after Telegram confirms payment. The unique ledger referenceId makes webhook retries idempotent.
@@ -81,84 +82,30 @@ const ALPHA = 0.15;
 const BETA  = 0.20;
 const GAMMA = 0.15;
 
-async function getActiveFlashSale(): Promise<{ active: boolean; discountPct: number }> {
-  try {
-    const now = new Date();
-    const sale = await db
-      .select()
-      .from(flashSalesTable)
-      .where(and(eq(flashSalesTable.active, true), gte(flashSalesTable.expiresAt, now)))
-      .limit(1)
-      .then((r) => r[0]);
-    return sale ? { active: true, discountPct: sale.discountPct } : { active: false, discountPct: 0 };
-  } catch {
-    return { active: false, discountPct: 0 };
-  }
-}
-
-async function computeDynamicPrice(
-  basePrice: number,
-  userId: string,
-  companionId?: string
-): Promise<{ finalPrice: number; flashActive: boolean; discountPct: number }> {
-  // S_spend: normalized historical spend (0.0 – 1.0)
-  let totalSpentResult = 0;
-  try {
-    const result = await db
-      .select({ total: sum(ledgerEntriesTable.amount) })
-      .from(ledgerEntriesTable)
-      .where(and(eq(ledgerEntriesTable.userId, userId), eq(ledgerEntriesTable.type, "SHOP_PURCHASE")))
-      .then((r) => r[0]);
-    totalSpentResult = Math.abs(Number(result?.total ?? 0));
-  } catch { /* no spend history */ }
-  const S_spend = Math.min(totalSpentResult / 1000, 1.0);
-
-  // A_affinity: normalized companion affinity (0.0 – 1.0)
-  let A_affinity = 0.0;
-  if (companionId) {
-    try {
-      const conv = await db
-        .select({ affinity: conversationsTable.affinity })
-        .from(conversationsTable)
-        .where(and(eq(conversationsTable.userId, userId), eq(conversationsTable.companionId, companionId)))
-        .limit(1)
-        .then((r) => r[0]);
-      A_affinity = (conv?.affinity ?? 0) / 100;
-    } catch { /* no conversation */ }
-  }
-
-  // M_flash: active flash sale
-  const flash = await getActiveFlashSale();
-  const M_flash = flash.active ? flash.discountPct : 0;
-
-  const finalPrice = Math.max(
-    1,
-    Math.round(basePrice * (1 + ALPHA * S_spend) * (1 - BETA * A_affinity) * (1 - M_flash))
-  );
-
-  return { finalPrice, flashActive: flash.active, discountPct: M_flash };
+async function computeDynamicPrice(basePrice: number): Promise<{ finalPrice: number; flashActive: boolean; discountPct: number }> {
+  // Fixed, published prices: never increase prices based on a user's spending history.
+  return { finalPrice: Math.max(1, Math.round(basePrice)), flashActive: false, discountPct: 0 };
 }
 
 // ── GET /api/shop/items ──────────────────────────────────────────────────────
 router.get("/items", async (req, res) => {
   const userId = req.dbUserId!;
   const companionId = req.query["companionId"] as string | undefined;
-  const flash = await getActiveFlashSale();
-
+  await ensureDailyCredits(userId);
   const itemsWithDynamic = await Promise.all(
     SHOP_ITEMS.filter((item) => isActiveShopItem(item.id)).map(async (item) => {
-      const { finalPrice } = item.starsCost ? { finalPrice: 0 } : await computeDynamicPrice(item.creditsCost, userId, companionId);
+      const { finalPrice } = await computeDynamicPrice(item.creditsCost);
       return {
         id: item.id,
         name: item.name,
         description: item.description,
         category: item.category,
-        starsCost: item.starsCost,
+        // Boutique items are purchased with Sugar Credits only; Stars buy credit packs or Premium.\n        starsCost: undefined,
         creditsCost: Number(finalPrice) || item.creditsCost,
         baseCreditsCost: Number(item.creditsCost) || 0,
         affinityGain: Number(item.affinityGain) || 0,
-        flashSaleActive: flash.active ?? false,
-        flashDiscountPct: Number(flash.discountPct) || 0,
+        flashSaleActive: false,
+        flashDiscountPct: 0,
         priorityMultiplier: 1.0,
         spendMultiplier: 1.0,
         affinityDiscount: 0.0,
@@ -170,18 +117,9 @@ router.get("/items", async (req, res) => {
   res.json(itemsWithDynamic);
 });
 
-// ── POST /api/shop/stars-invoice ─────────────────────────────────────────────
-router.post("/stars-invoice", async (req, res) => {
-  const { itemId } = req.body as { itemId: string };
-  const item = SHOP_ITEMS.find((candidate) => isActiveShopItem(candidate.id) && candidate.id === itemId && candidate.starsCost);
-  if (!item?.starsCost) { res.status(404).json({ error: "Stars-priced item not found" }); return; }
-  try {
-    const invoiceLink = await bot.telegram.createInvoiceLink({ title: item.name, description: item.description, payload: "shop:" + item.id, currency: "XTR", prices: [{ label: item.name, amount: item.starsCost }], provider_token: "" });
-    res.json({ invoiceLink, stars: item.starsCost });
-  } catch (err: any) {
-    console.error("[Stars] Failed to create shop invoice:", err?.message);
-    res.status(500).json({ error: "Failed to create Stars invoice" });
-  }
+// Stars are accepted only for Sugar Credit packs and Premium subscriptions.
+router.post("/stars-invoice", async (_req, res) => {
+  res.status(410).json({ error: "Boutique items use Sugar Credits. Buy credits with Telegram Stars in the Credits tab." });
 });
 
 // ── GET /api/shop/inventory ──────────────────────────────────────────────────
@@ -200,50 +138,9 @@ router.get("/inventory", async (req, res) => {
 });
 
 // ── POST /api/shop/checkout-intent ──────────────────────────────────────────
-// Called when user opens item detail — starts 15-min whale recovery timer
-router.post("/checkout-intent", async (req, res) => {
-  const userId = req.dbUserId!;
-  const { itemId, telegramChatId } = req.body as { itemId: string; telegramChatId?: number };
-
-  const item = SHOP_ITEMS.find((i) => isActiveShopItem(i.id) && i.id === itemId);
-  if (!item) { res.status(404).json({ error: "Item not found" }); return; }
-  if (item.starsCost) { res.status(400).json({ error: "This item must be purchased with Telegram Stars" }); return; }
-
-  // Cancel any existing pending timer for this user (they changed item)
-  try {
-    const existing = await db
-      .select()
-      .from(abandonedCheckoutsTable)
-      .where(and(eq(abandonedCheckoutsTable.userId, userId), eq(abandonedCheckoutsTable.convertedAt, null as any)))
-      .orderBy(desc(abandonedCheckoutsTable.createdAt))
-      .limit(1)
-      .then((r) => r[0]);
-
-    if (existing?.id) {
-      cancelWhaleJob(existing.id);
-    }
-  } catch { /* silent */ }
-
-  const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
-  const checkoutId = randomUUID();
-
-  // Persist abandoned checkout record
-  try {
-    await db.insert(abandonedCheckoutsTable).values({
-      id: checkoutId,
-      userId,
-      itemId,
-      itemName: item.name,
-      basePrice: item.creditsCost,
-      bullJobId: null,
-      expiresAt,
-    });
-  } catch { /* silent — non-critical */ }
-
-  // Schedule in-memory recovery timer (15 min) — no Redis needed
-  scheduleWhaleRecovery({ userId, itemId, itemName: item.name, basePrice: item.creditsCost, telegramChatId, checkoutId });
-
-  res.json({ ok: true, checkoutId, expiresAt: expiresAt.toISOString() });
+// Kept as a compatibility endpoint; checkout is transparent and never triggers pressure reminders.
+router.post("/checkout-intent", async (_req, res) => {
+  res.json({ ok: true, checkoutId: null });
 });
 
 // ── POST /api/shop/gift-item ─────────────────────────────────────────────────
@@ -315,6 +212,7 @@ router.post("/gift-item", async (req, res) => {
 // ── POST /api/shop/purchase ──────────────────────────────────────────────────
 router.post("/purchase", async (req, res) => {
   const userId = req.dbUserId!;
+  await ensureDailyCredits(userId);
   const { itemId, companionId, checkoutId } = req.body as {
     itemId: string;
     companionId?: string;
@@ -323,7 +221,7 @@ router.post("/purchase", async (req, res) => {
 
   const item = SHOP_ITEMS.find((i) => isActiveShopItem(i.id) && i.id === itemId);
   if (!item) { res.status(404).json({ error: "Item not found" }); return; }
-  if (item.starsCost) { res.status(400).json({ error: "This item must be purchased with Telegram Stars" }); return; }
+
 
   // Compute dynamic price
   const { finalPrice, flashActive, discountPct } = await computeDynamicPrice(
@@ -332,52 +230,45 @@ router.post("/purchase", async (req, res) => {
     companionId
   );
 
-  // ── Atomic double-spend prevention ──────────────────────────────────────────
-  // Single UPDATE that atomically checks AND deducts credits in one statement.
-  // If credits < finalPrice, the WHERE clause fails → 0 rows updated → we return 400.
+  // Atomic wallet debit, ledger record and inventory grant.
   const purchaseRefId = randomUUID();
-  const purchaseId    = randomUUID();
+  const purchaseId = randomUUID();
+  const updated = await db.transaction(async (tx) => {
+    const debit = await tx.update(usersTable)
+      .set({
+        credits: sql`${usersTable.credits} - ${finalPrice}`,
+        dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - ${finalPrice}, 0)`,
+        totalSpent: sql`${usersTable.totalSpent} + ${finalPrice}`,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(usersTable.id, userId), gte(usersTable.credits, finalPrice)))
+      .returning({ newCredits: usersTable.credits });
+    if (!debit[0]) return null;
 
-  const updated = await db
-    .update(usersTable)
-    .set({
-      credits:    sql`${usersTable.credits} - ${finalPrice}`,
-      totalSpent: sql`${usersTable.totalSpent} + ${finalPrice}`,
-      updatedAt:  new Date(),
-    })
-    .where(
-      and(
-        eq(usersTable.id, userId),
-        gte(usersTable.credits, finalPrice)   // atomic guard — prevents double-spend
-      )
-    )
-    .returning({ newCredits: usersTable.credits });
+    await tx.insert(ledgerEntriesTable).values({
+      id: randomUUID(),
+      userId,
+      amount: -finalPrice,
+      type: "SHOP_PURCHASE",
+      referenceId: purchaseRefId,
+      description: `${item.name} — ${finalPrice} Sugar Credits`,
+      dynamicPriceApplied: finalPrice,
+      basePriceSnapshot: item.creditsCost,
+    });
+    await tx.insert(shopInventoryTable).values({
+      id: purchaseId,
+      userId,
+      itemId: item.id,
+      itemName: item.name,
+      creditsCost: finalPrice,
+    });
+    return debit[0];
+  });
 
-  if (!updated.length) {
-    res.status(400).json({ error: "Insufficient credits", required: finalPrice });
+  if (!updated) {
+    res.status(402).json({ code: "INSUFFICIENT_CREDITS", error: "Not enough Sugar Credits for this item.", required: finalPrice });
     return;
   }
-
-  // Record in ledger with pricing metadata
-  await db.insert(ledgerEntriesTable).values({
-    id: randomUUID(),
-    userId,
-    amount: -finalPrice,
-    type: "SHOP_PURCHASE",
-    referenceId: purchaseRefId,
-    description: `${item.name} — ${finalPrice} credits${flashActive ? " (flash sale)" : ""}`,
-    dynamicPriceApplied: finalPrice,
-    basePriceSnapshot: item.creditsCost,
-  });
-
-  // Add to inventory
-  await db.insert(shopInventoryTable).values({
-    id: purchaseId,
-    userId,
-    itemId: item.id,
-    itemName: item.name,
-    creditsCost: finalPrice,
-  });
 
   // Cancel whale recovery job if present (user converted!)
   if (checkoutId) {
@@ -404,8 +295,8 @@ router.post("/purchase", async (req, res) => {
     item: { ...item, creditsCost: finalPrice },
     newCreditBalance: updated[0]!.newCredits,
     purchaseId,
-    flashSaleApplied: flashActive,
-    discountPct,
+    flashSaleApplied: false,
+    discountPct: 0,
   });
 });
 

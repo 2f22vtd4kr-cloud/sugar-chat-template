@@ -307,7 +307,8 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
             <p className="text-sm font-semibold">{imageCost} credits</p>
           </div>
           {imageError && <p role="alert" className="text-xs text-[#e4b2b2]">{imageError}</p>}
-          {userCredits < imageCost && <p className="text-[11px] text-muted-foreground">You need {imageCost - userCredits} more credits to create this image.</p>}
+          {userCredits < imageCost && <p className="text-[11px] text-muted-foreground">You need {imageCost - userCredits} more credits to create this image.</p>
+          {userCredits < imageCost && <button type="button" onClick={() => { setImageSheetOpen(false); navigate("/shop?tab=credits"); }} className="h-10 w-full rounded-xl text-xs font-semibold" style={{ background: "#303033", color: "#e4e4e6" }}>Top up with Telegram Stars</button>}}
           <button type="button" onClick={() => void handleGenerateImage()} disabled={!imagePrompt.trim() || imageGenerating || userCredits < imageCost}
             className="h-12 w-full rounded-2xl text-sm font-semibold disabled:opacity-40 flex items-center justify-center gap-2" style={{ background: "#e4e4e6", color: "#111" }}>
             {imageGenerating ? "Creating your image…" : `Generate image · ${imageCost} credits`}

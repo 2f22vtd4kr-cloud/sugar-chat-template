@@ -1,17 +1,34 @@
 import { Link, useLocation } from "wouter";
-import { Users, MessageSquare, ShoppingBag, UserRound } from "lucide-react";
+import { Users, ShoppingBag, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
+import "./sugar-navigation.css";
 
-function TarotFanIcon({ className }: { className?: string }) {
-  // Three distinct card silhouettes: their outlines never run over one another.
-  return <svg className={className} viewBox="0 0 28 26" fill="none" aria-hidden="true">
-    <g stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2.1" y="5.1" width="7.1" height="16.4" rx="1.7" transform="rotate(-12 2.1 5.1)" />
-      <rect x="10.4" y="3.5" width="7.1" height="17.1" rx="1.7" />
-      <rect x="18.5" y="5.1" width="7.1" height="16.4" rx="1.7" transform="rotate(12 18.5 5.1)" />
-    </g>
-  </svg>;
+function ChatBubblesIcon({ className }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path
+        d="M13.2 3.1c-5.55 0-9.65 3.77-9.65 8.45 0 2.13.9 4.08 2.47 5.55l-1.1 3.34a.83.83 0 0 0 1.08 1.02l3.83-1.39c1.03.34 2.17.52 3.37.52 5.55 0 9.65-3.77 9.65-8.45S18.75 3.1 13.2 3.1Z"
+        fill="currentColor"
+      />
+      <path
+        d="M18.8 17.2c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5-2 4.5-4.5 4.5c-.55 0-1.08-.1-1.57-.28l-1.77.68.42-1.68a4.46 4.46 0 0 1-1.58-3.22Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function TarotDeckIcon({ className, strokeWidth = 1.8 }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <g stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
+        <rect x="8.1" y="2.9" width="12.1" height="21.1" rx="2.2" transform="rotate(8 14.15 13.45)" />
+        <rect x="5.1" y="4.1" width="12.1" height="21.1" rx="2.2" transform="rotate(-8 11.15 14.65)" />
+        <path d="m11.2 11.2.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7Z" fill="currentColor" stroke="none" />
+      </g>
+    </svg>
+  );
 }
 
 interface AppLayoutProps {
@@ -25,8 +42,8 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
   const { photoUrl, telegramUser } = useTelegram();
   const navItems = [
     { href: "/companions", icon: Users, label: t("nav.explore") },
-    { href: "/conversations", icon: MessageSquare, label: t("nav.chats") },
-    { href: "/tarot", icon: TarotFanIcon, label: "Tarot" },
+    { href: "/conversations", icon: ChatBubblesIcon, label: t("nav.chats") },
+    { href: "/tarot", icon: TarotDeckIcon, label: "Tarot" },
     { href: "/shop", icon: ShoppingBag, label: t("nav.shop") },
     { href: "/settings", icon: UserRound, label: telegramUser?.first_name ? `${telegramUser.first_name} profile` : "Profile", profile: true },
   ];
@@ -41,7 +58,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
             const isActive = (item.href === "/companions" && (location === "/" || location.startsWith("/companions"))) || (item.href !== "/companions" && location.startsWith(item.href));
             const Icon = item.icon;
             return <Link key={item.href} href={item.href} aria-label={item.label} aria-current={isActive ? "page" : undefined} className={`app-tab-item${isActive ? " is-active" : ""}`}>
-              {item.profile ? <span className="profile-avatar" aria-hidden="true">{photoUrl ? <img src={photoUrl} alt="" /> : <Icon size={21} strokeWidth={1.8} />}</span> : <Icon className="app-tab-item__icon" strokeWidth={1.8} />}
+              {item.profile ? <span className="profile-avatar" aria-hidden="true">{photoUrl ? <img src={photoUrl} alt="" /> : <UserRound size={21} strokeWidth={1.8} />}</span> : <Icon className="app-tab-item__icon" strokeWidth={1.8} />}
             </Link>;
           })}
         </div>

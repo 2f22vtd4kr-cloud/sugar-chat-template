@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { useTelegram } from "@/context/TelegramContext";
 import { useLocation } from "wouter";
 import { ChevronRight, X } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import { companionPortraitUrl } from "@/lib/artwork";
 
 interface OnboardingProps {
@@ -61,4 +60,4 @@ export default function Onboarding({ onComplete, onDismiss }: OnboardingProps) {
       </motion.section>
     </motion.div>
   );
-}\n
+}

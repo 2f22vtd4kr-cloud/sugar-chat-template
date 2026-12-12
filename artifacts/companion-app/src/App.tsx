@@ -176,10 +176,10 @@ function OnboardingGate({ children }: { children: ReactNode }) {
     setDone(localStorage.getItem(storageKey) === "1");
   }, [storageKey]);
 
-  const dismissOffer = () => {
+  const dismissOffer = useCallback(() => {
     if (storageKey) localStorage.setItem(storageKey, "1");
     setDone(true);
-  };
+  }, [storageKey]);
 
   return (
     <>

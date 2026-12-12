@@ -1,54 +1,57 @@
 import { Link, useLocation } from "wouter";
-import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "./sugar-navigation.css";
 
-function ChatBubblesIcon({ className }: { className?: string; strokeWidth?: number }) {
+type NavIconProps = { className?: string; strokeWidth?: number };
+
+function CompanionIcon({ className }: NavIconProps) {
   return (
-    <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <path
-        d="M13.2 3.1c-5.55 0-9.65 3.77-9.65 8.45 0 2.13.9 4.08 2.47 5.55l-1.1 3.34a.83.83 0 0 0 1.08 1.02l3.83-1.39c1.03.34 2.17.52 3.37.52 5.55 0 9.65-3.77 9.65-8.45S18.75 3.1 13.2 3.1Z"
-        fill="currentColor"
-      />
-      <path
-        d="M20.9 12.2a6.6 6.6 0 1 1-3.4 12.3l-3.1 1.2.8-3.1a6.6 6.6 0 0 1 5.7-10.4Z"
-        fill="currentColor"
-      />
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M12.1 4.1a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2Z" fill="currentColor" />
+      <path d="M1.8 27.3c.5-5.2 4.6-8.7 10.3-8.7 3.1 0 5.7 1.1 7.5 3.1-1.1 1.4-1.7 3.1-1.7 5.1v.5H1.8Z" fill="currentColor" />
+      <path d="M22.2 7.1a4.9 4.9 0 1 1-2.1 9.3 8.1 8.1 0 0 0 1.2-4.3c0-1.4-.3-2.7-.9-3.8.6-.8 1.2-1.2 1.8-1.2Z" fill="currentColor" opacity=".58" />
+      <path d="M20.5 19.1c4.8-.4 8.1 2.5 8.9 7.1h-9.2c-.1-2.7-.9-4.9-2.4-6.5.8-.3 1.7-.5 2.7-.6Z" fill="currentColor" opacity=".58" />
     </svg>
   );
 }
 
-function TarotDeckIcon({ className, strokeWidth = 1.8 }: { className?: string; strokeWidth?: number }) {
+function ChatBubblesIcon({ className }: NavIconProps) {
   return (
-    <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
-        <rect x="8.1" y="2.9" width="12.1" height="21.1" rx="2.2" transform="rotate(8 14.15 13.45)" />
-        <rect x="5.1" y="4.1" width="12.1" height="21.1" rx="2.2" transform="rotate(-8 11.15 14.65)" />
-        <path d="m11.2 11.2.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7Z" fill="currentColor" stroke="none" />
-      </g>
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M4 5.1h14.2a6 6 0 0 1 6 6v4.1a6 6 0 0 1-6 6h-5.1l-5.7 4.1.9-4.3A6 6 0 0 1 4 15.3V11a6 6 0 0 1 0-5.9Z" fill="currentColor" opacity=".72" />
+      <path d="M15.2 12.1h12.7a3.9 3.9 0 0 1 3.9 3.9v4.1a3.9 3.9 0 0 1-3.9 3.9h-1.6l.7 3.1-4.5-3.1h-7.3a3.9 3.9 0 0 1-3.9-3.9V16a3.9 3.9 0 0 1 3.9-3.9Z" fill="currentColor" />
     </svg>
   );
 }
 
-function PersonalPageIcon({ className }: { className?: string; strokeWidth?: number }) {
+function TarotDeckIcon({ className }: NavIconProps) {
   return (
-    <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="10.5" cy="8.2" r="4.2" />
-        <path d="M2.8 24.6c.6-4.7 3.7-7.6 7.7-7.6s7.1 2.9 7.7 7.6" />
+        <rect x="12.1" y="3.2" width="14.1" height="23.1" rx="2.8" transform="rotate(7 19.15 14.75)" opacity=".62" />
+        <rect x="5.4" y="5.1" width="14.1" height="23.1" rx="2.8" transform="rotate(-7 12.45 16.65)" />
       </g>
-      <text x="17.6" y="16.8" fill="currentColor" fontSize="7.6" fontWeight="700" letterSpacing="-.2">me</text>
+      <path d="m12.1 11.1 1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2 1.2-2.6Z" fill="currentColor" />
     </svg>
   );
 }
 
-function ShopBagIcon({ className }: { className?: string; strokeWidth?: number }) {
+function ShopJarIcon({ className }: NavIconProps) {
   return (
-    <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4.2" y="7.4" width="19.6" height="17.4" rx="3.6" />
-        <path d="M10.2 13.6c.9 2.1 6.7 2.1 7.6 0" />
-      </g>
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M8.1 4.5h15.8M10.2 8.2h11.6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" opacity=".82" />
+      <path d="M6.2 12.2h19.6l-1.4 14.2a3.1 3.1 0 0 1-3.1 2.8H10.7a3.1 3.1 0 0 1-3.1-2.8L6.2 12.2Z" fill="currentColor" />
+      <path d="M9.2 16.1h13.6" stroke="#171719" strokeWidth="1.2" strokeLinecap="round" opacity=".28" />
+    </svg>
+  );
+}
+
+function PersonalPageIcon({ className }: NavIconProps) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="11.4" cy="8.4" r="5.2" fill="currentColor" />
+      <path d="M2.1 27.5c.5-5.7 4.1-9.3 9.3-9.3s8.8 3.6 9.3 9.3H2.1Z" fill="currentColor" />
+      <text x="20.1" y="17.2" fill="currentColor" fontSize="7.3" fontWeight="700" letterSpacing="-.25">me</text>
     </svg>
   );
 }
@@ -63,10 +66,10 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
   const { t } = useTranslation();
 
   const navItems = [
-    { href: "/companions", icon: Users, label: t("nav.explore") },
+    { href: "/companions", icon: CompanionIcon, label: t("nav.explore") },
     { href: "/conversations", icon: ChatBubblesIcon, label: t("nav.chats") },
     { href: "/tarot", icon: TarotDeckIcon, label: "Tarot" },
-    { href: "/shop", icon: ShopBagIcon, label: t("nav.shop") },
+    { href: "/shop", icon: ShopJarIcon, label: t("nav.shop") },
     { href: "/settings", icon: PersonalPageIcon, label: "Me" },
   ];
 
@@ -80,7 +83,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
             const isActive = (item.href === "/companions" && (location === "/" || location.startsWith("/companions"))) || (item.href !== "/companions" && location.startsWith(item.href));
             const Icon = item.icon;
             return <Link key={item.href} href={item.href} aria-label={item.label} aria-current={isActive ? "page" : undefined} className={`app-tab-item${isActive ? " is-active" : ""}`}>
-              <Icon className="app-tab-item__icon" strokeWidth={1.8} />
+              <Icon className="app-tab-item__icon" />
             </Link>;
           })}
         </div>

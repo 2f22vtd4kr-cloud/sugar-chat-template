@@ -1,72 +1,70 @@
-/* Sugar's bottom navigation: quiet graphite glass with a confident active pill. */
+/* Five icon-only destinations: clean black rail and a quiet active pill. */
 html body #root .app-root .app-tab-bar {
-  z-index: 60;
-  min-height: 0;
-  padding: 0 0 max(7px, env(safe-area-inset-bottom));
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  z-index: 60 !important;
+  min-height: 0 !important;
+  padding: 0 0 max(7px, env(safe-area-inset-bottom)) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 html body #root .app-root .app-tab-bar__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: min(calc(100% - 32px), 360px) !important;
-  max-width: 360px !important;
-  min-height: 68px;
-  margin-inline: auto;
-  padding: 6px 9px;
-  border: 1px solid rgb(255 255 255 / 0.055);
-  border-radius: 28px;
-  background: rgb(21 21 22 / 0.98);
-  box-shadow: 0 10px 34px rgb(0 0 0 / 0.28);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: min(calc(100% - 20px), 448px) !important;
+  max-width: 448px !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  margin-inline: auto !important;
+  padding: 7px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
-html body #root .app-root .app-tab-item {
-  display: grid;
-  flex: 0 0 44px !important;
-  place-items: center;
-  width: 44px !important;
-  height: 54px;
-  min-width: 44px;
-  border: 1px solid transparent;
-  border-radius: 26px;
-  color: #858589;
+html body #root .app-root .app-tab-bar .app-tab-item {
+  display: grid !important;
+  flex: 1 1 0 !important;
+  place-items: center !important;
+  width: auto !important;
+  height: 44px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #77777a !important;
+  background: transparent !important;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    flex-basis 220ms cubic-bezier(.2,.8,.2,1),
-    width 220ms cubic-bezier(.2,.8,.2,1),
-    color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
-html body #root .app-root .app-tab-item.is-active {
-  flex: 0 0 76px !important;
-  width: 76px !important;
-  color: #f7f7f8;
-  border-color: rgb(255 255 255 / 0.025);
-  background: #29292b;
+html body #root .app-root .app-tab-bar .app-tab-item.is-active {
+  color: #f7f7f8 !important;
+  background: #29292b !important;
+  border-color: transparent !important;
 }
-html body #root .app-root .app-tab-item:active {
+html body #root .app-root .app-tab-bar .app-tab-item.is-active svg,
+html body #root .app-root .app-tab-bar .app-tab-item.is-active svg * {
+  color: currentColor !important;
+  fill: currentColor !important;
+  stroke: none !important;
+}
+html body #root .app-root .app-tab-bar .app-tab-item:active {
   transform: scale(.94);
 }
-html body #root .app-root .app-tab-item:focus-visible {
-  outline: 2px solid #f3e34d;
+html body #root .app-root .app-tab-bar .app-tab-item:focus-visible {
+  outline: 2px solid #a4a4a8 !important;
   outline-offset: 3px;
 }
-html body #root .app-root .app-tab-item__icon {
-  display: block;
-  width: 27px;
-  height: 27px;
-  stroke-width: 1.8;
-}
-html body #root .app-root .app-tab-item[aria-current="page"] .app-tab-item__icon {
-  stroke-width: 2;
+html body #root .app-root .app-tab-bar .app-tab-item__icon {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  fill: currentColor !important;
 }
 html body #root .app-root .profile-avatar {
   display: grid;
@@ -94,24 +92,8 @@ html body #root .app-root .home-wordmark-row img {
   object-fit: contain;
   object-position: left center;
 }
-@media (max-width: 360px) {
-  html body #root .app-root .app-tab-bar__inner {
-    width: calc(100% - 24px) !important;
-    gap: 5px;
-    padding-inline: 7px;
-  }
-  html body #root .app-root .app-tab-item {
-    flex-basis: 42px !important;
-    width: 42px !important;
-    min-width: 42px;
-  }
-  html body #root .app-root .app-tab-item.is-active {
-    flex-basis: 68px !important;
-    width: 68px !important;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  html body #root .app-root .app-tab-item {
+  html body #root .app-root .app-tab-bar .app-tab-item {
     transition: none;
   }
 }

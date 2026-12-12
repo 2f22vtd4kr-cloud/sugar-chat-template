@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.tsx)" = "8d3b8364cfa675ac538163605aa960e815c7787c"
-          test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.css)" = "1a150d85a6f8c4007d9f75fc8174feb290f0b506"
+          test "$(git rev-parse HEAD:artifacts/companion-app/src/components/NsfwModal.css)" = "82e89e7c7479e3e40649f170f8d57f6b0d01c8d8"
           test "$(git rev-parse HEAD:artifacts/companion-app/public/age-gate/silhouette.jpg)" = "c000296809b9d95360597b8f13572e3924d9c313"
 
       - name: Set up pnpm

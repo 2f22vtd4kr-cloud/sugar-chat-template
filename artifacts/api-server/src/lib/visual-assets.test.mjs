@@ -49,15 +49,15 @@ test("gallery manifest maps the four exact supplied originals to matching teaser
   }
 });
 
-test("the second companion uses Unknown 10 as its free portrait and keeps the other four images private", () => {
+test("the second companion uses Unknown 10 as its free portrait and keeps all six paid images private", () => {
   const manifest = JSON.parse(readFileSync(path.join(secondGalleryPrivate, "assets-manifest.json"), "utf8"));
   assert.equal(manifest.companion_id, "companion-02");
   assert.equal(manifest.key_environment_variable, "GALLERY_ASSET_ENCRYPTION_KEY_COMPANION_02");
   assert.equal(manifest.free_portrait.source_filename, "Unknown 10.jpeg");
   assert.equal(manifest.free_portrait.public_filename, "companion-02.webp");
   assert.ok(existsSync(path.join(companionPublic, "companion-02.webp")), "free portrait must be public");
-  assert.equal(manifest.originals.length, 4);
-  const expected = ["Unknown 11.jpeg", "Unknown 8.jpeg", "Unknown 9.jpeg", "Unknown 12.jpeg"];
+  assert.equal(manifest.originals.length, 6);
+  const expected = ["Unknown 11.jpeg", "Unknown 8.jpeg", "Unknown 9.jpeg", "Unknown 12.jpeg", "Unknown 23.jpeg", "Unknown 24.jpeg"];
   for (const [index, source] of expected.entries()) {
     const item = manifest.originals[index];
     assert.equal(item.source_filename, source);

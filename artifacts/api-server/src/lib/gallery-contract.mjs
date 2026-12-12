@@ -2,7 +2,7 @@ export const GALLERY_COMPANION_ID = "vivienne-sterling";
 export const GALLERY_IMAGE_IDS = Object.freeze(["portrait-01", "portrait-02", "portrait-03", "portrait-04"]);
 export const GALLERY_CATALOG = Object.freeze({
   "vivienne-sterling": GALLERY_IMAGE_IDS,
-  "companion-02": Object.freeze(["portrait-01", "portrait-02", "portrait-03", "portrait-04"]),
+  "companion-02": Object.freeze(["portrait-01", "portrait-02", "portrait-03", "portrait-04", "portrait-05", "portrait-06"]),
 });
 export const GALLERY_PRICE_STARS = 49;
 

@@ -15,10 +15,10 @@ import {
 
 const now = new Date("2026-12-09T12:00:00.000Z");
 
-test("both active companions have four stable, isolated gallery image IDs", () => {
+test("both active companions have stable, isolated gallery image IDs", () => {
   assert.equal(GALLERY_COMPANION_ID, "vivienne-sterling");
   assert.deepEqual([...GALLERY_IMAGE_IDS], ["portrait-01", "portrait-02", "portrait-03", "portrait-04"]);
-  assert.deepEqual([...galleryImageIdsFor("companion-02")], ["portrait-01", "portrait-02", "portrait-03", "portrait-04"]);
+  assert.deepEqual([...galleryImageIdsFor("companion-02")], ["portrait-01", "portrait-02", "portrait-03", "portrait-04", "portrait-05", "portrait-06"]);
   assert.equal(galleryImageIdsFor("unknown-companion"), null);
   assert.equal(GALLERY_PRICE_STARS, 49);
 });
@@ -32,7 +32,9 @@ test("only valid 49-XTR invoices for registered companion galleries pass validat
   assert.equal(isValidGalleryInvoice("gallery:v1:companion-02:portrait-01", 48, "XTR"), false);
   assert.equal(isValidGalleryInvoice("gallery:v1:companion-02:portrait-01", 49, "USD"), false);
   assert.equal(isGalleryImageId("companion-02", "portrait-04"), true);
-  assert.equal(isGalleryImageId("companion-02", "portrait-05"), false);
+  assert.equal(isGalleryImageId("companion-02", "portrait-05"), true);
+  assert.equal(isGalleryImageId("companion-02", "portrait-06"), true);
+  assert.equal(isGalleryImageId("companion-02", "portrait-07"), false);
   assert.equal(isGalleryImageId("vivienne-sterling", "portrait-04"), true);
   assert.equal(isGalleryImageId("unknown", "portrait-04"), false);
 });

@@ -61,6 +61,30 @@
       "preview_bytes": 2360,
       "content_type": "image/webp",
       "encrypted_bytes": 38564
+    },
+    {
+      "image_id": "portrait-05",
+      "source_filename": "Unknown 23.jpeg",
+      "source_sha256": "29b3e73f9d24cf56403c1fb77ce0834edadd91558341b6a25e2bdd9837da6d3f",
+      "encrypted_filename": "portrait-05.webp.enc",
+      "source_bytes": 312868,
+      "preview_filename": "companion-02-gallery-05-preview.webp",
+      "preview_url": "/companions/companion-02-gallery-05-preview.webp",
+      "preview_bytes": 2838,
+      "content_type": "image/webp",
+      "encrypted_bytes": 116690
+    },
+    {
+      "image_id": "portrait-06",
+      "source_filename": "Unknown 24.jpeg",
+      "source_sha256": "66602e7c3c0367ec04f6a3d14eda8706800ef24eb4fe12528c17232de70fd469",
+      "encrypted_filename": "portrait-06.webp.enc",
+      "source_bytes": 289975,
+      "preview_filename": "companion-02-gallery-06-preview.webp",
+      "preview_url": "/companions/companion-02-gallery-06-preview.webp",
+      "preview_bytes": 2818,
+      "content_type": "image/webp",
+      "encrypted_bytes": 101652
     }
   ]
 }

@@ -3,7 +3,7 @@ import type { ConversationWithMessages, Message } from "@workspace/api-client-re
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, ImagePlus, Coins, X, RotateCcw, Trash2, Send } from "lucide-react";
+import { ArrowLeft, MessageSquare, ExternalLink, Image as ImageIcon, ImagePlus, Coins, X, RotateCcw, Trash2, Send, Menu, ChevronUp } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
@@ -110,6 +110,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
   const [showTopUp, setShowTopUp] = useState(false);
   const [shopSuggestion, setShopSuggestion] = useState<{ itemId: string; itemName: string; reason: string } | null>(null);
   const [lowBalanceHint, setLowBalanceHint] = useState(false);
+  const [chatMenuOpen, setChatMenuOpen] = useState(false);
 
   const { data: fetchedConversation, isLoading } = useGetConversation(companionId, {
     query: { queryKey: getGetConversationQueryKey(companionId) },
@@ -439,40 +440,40 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
       <div className="conversation-footer fixed bottom-0 left-0 right-0 max-w-md mx-auto px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3"
         style={{ background: "#000", borderTop: "1px solid #303033" }}>
 
-        {/* Gift panel */}
-        {!isLoading && conversation && !isPreviewConversation && (
-          <GiftPanel
-            companionId={companionId}
-            userCredits={userCredits}
-            onGiftSent={handleGiftSent}
-          />
-        )}
-
-        {/* Tarot + Continue buttons */}
-        <div className="flex gap-2">
-          <button
-            onClick={() => { haptic("medium"); navigate(`/tarot/${companionId}`); }}
-            className="flex items-center gap-1.5 px-3 h-11 rounded-2xl font-semibold text-sm shrink-0"
-            style={{ background: "#242426", border: "0", color: "#c9c9cd", boxShadow: "none" }}
-          >
-            <ImageIcon className="w-3.5 h-3.5" />
-            Tarot
-          </button>
-          <Button
-            onClick={handleContinueInBot}
-            className="morph-press flex-1 h-11 rounded-2xl font-semibold text-sm gap-2"
-            style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none" }}
-          >
-            <ExternalLink className="w-4 h-4" />
-            Continue in Telegram
-          </Button>
-        </div>
-
-        {lowBalanceHint && userCredits > 0 && <div className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-[10px] leading-relaxed text-muted-foreground">You have {userCredits} credits left ({dailyCredits} daily). <button type="button" onClick={() => navigate("/shop?tab=credits")} className="underline underline-offset-2 text-[#e4e4e6]">Top up</button></div>}
-        {shopSuggestion && <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-3 flex items-center gap-3">
-          <div className="min-w-0 flex-1"><p className="text-[10px] uppercase tracking-wider text-muted-foreground">A little something from the boutique</p><p className="text-xs font-semibold mt-1">{shopSuggestion.itemName}</p><p className="text-[10px] text-muted-foreground mt-0.5">{shopSuggestion.reason}</p></div>
-          <button type="button" onClick={() => navigate(`/shop?item=${shopSuggestion.itemId}`)} className="shrink-0 rounded-xl px-3 py-2 text-[10px] font-semibold" style={{ background: "#e4e4e6", color: "#111" }}>Explore</button>
-          <button type="button" onClick={() => setShopSuggestion(null)} aria-label="Dismiss shop suggestion" className="text-muted-foreground"><X size={14}/></button>
+        <button
+          type="button"
+          aria-expanded={chatMenuOpen}
+          aria-controls="chat-quick-menu"
+          onClick={() => setChatMenuOpen((open) => !open)}
+          className="flex h-10 w-full items-center justify-center gap-2 rounded-xl text-xs font-semibold"
+          style={{ background: "#242426", color: "#e4e4e6", border: "1px solid #303033" }}
+        >
+          <Menu className="h-4 w-4" />
+          {chatMenuOpen ? "Close chat menu" : "Chat menu"}
+          <ChevronUp className={`h-3.5 w-3.5 transition-transform ${chatMenuOpen ? "rotate-180" : ""}`} />
+        </button>
+        {chatMenuOpen && <div id="chat-quick-menu" className="space-y-3">
+          {!isLoading && conversation && !isPreviewConversation && (
+            <GiftPanel companionId={companionId} userCredits={userCredits} onGiftSent={handleGiftSent} />
+          )}
+          <div className="flex gap-2">
+            <button
+              onClick={() => { haptic("medium"); navigate(`/tarot/${companionId}`); }}
+              className="flex items-center gap-1.5 px-3 h-11 rounded-2xl font-semibold text-sm shrink-0"
+              style={{ background: "#242426", border: "0", color: "#c9c9cd", boxShadow: "none" }}
+            >
+              <ImageIcon className="w-3.5 h-3.5" /> Tarot
+            </button>
+            <Button onClick={handleContinueInBot} className="morph-press flex-1 h-11 rounded-2xl font-semibold text-sm gap-2" style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none" }}>
+              <ExternalLink className="w-4 h-4" /> Continue in Telegram
+            </Button>
+          </div>
+          {lowBalanceHint && userCredits > 0 && <div className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-[10px] leading-relaxed text-muted-foreground">You have {userCredits} credits left ({dailyCredits} daily). <button type="button" onClick={() => navigate("/shop?tab=credits")} className="underline underline-offset-2 text-[#e4e4e6]">Top up</button></div>}
+          {shopSuggestion && <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-3 flex items-center gap-3">
+            <div className="min-w-0 flex-1"><p className="text-[10px] uppercase tracking-wider text-muted-foreground">A little something from the boutique</p><p className="text-xs font-semibold mt-1">{shopSuggestion.itemName}</p><p className="text-[10px] text-muted-foreground mt-0.5">{shopSuggestion.reason}</p></div>
+            <button type="button" onClick={() => navigate(`/shop?item=${shopSuggestion.itemId}`)} className="shrink-0 rounded-xl px-3 py-2 text-[10px] font-semibold" style={{ background: "#e4e4e6", color: "#111" }}>Explore</button>
+            <button type="button" onClick={() => setShopSuggestion(null)} aria-label="Dismiss shop suggestion" className="text-muted-foreground"><X size={14}/></button>
+          </div>}
         </div>}
         {/* Native Mini App composer — uses the same authenticated AI text worker as Telegram. */}
         <p className="text-[10px] leading-relaxed text-muted-foreground/55 text-center">Adult-only conversations. Sexual content involving anyone under 18 or an age-ambiguous character is not allowed.</p>

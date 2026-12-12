@@ -321,7 +321,7 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
         <div className="w-full max-w-sm rounded-3xl border p-5 space-y-3" role="dialog" aria-modal="true" aria-label="Top up Sugar Credits" onClick={(event) => event.stopPropagation()} style={{ background: "#171719", borderColor: "#38383b" }}>
           <div className="flex items-center gap-2"><Coins className="h-5 w-5" style={{ color: "#d8b49d" }}/><p className="font-serif text-xl">You're out of credits</p></div>
           <p className="text-sm leading-relaxed text-muted-foreground">Top up with Telegram Stars to keep chatting and creating. Your messages and images are charged only when the action succeeds.</p>
-          <p className="text-xs text-muted-foreground">Daily free credits refresh at midnight Kyiv time. Purchased credits never expire.</p>
+          <p className="text-xs text-muted-foreground">Daily free credits refresh at midnight. Purchased credits never expire.</p>
           <button type="button" onClick={() => { setShowTopUp(false); navigate("/shop?tab=credits"); }} className="h-11 w-full rounded-xl text-sm font-semibold" style={{ background: "#e4e4e6", color: "#111" }}>Top up Sugar Credits</button>
           <button type="button" onClick={() => setShowTopUp(false)} className="h-10 w-full rounded-xl text-xs text-muted-foreground">Not now</button>
         </div>

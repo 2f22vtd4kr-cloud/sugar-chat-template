@@ -124,7 +124,7 @@ export default function Settings() {
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground">
                   <span className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
-                    {bonuses.dailyCreditAllowance} daily free credits · midnight Kyiv
+                    {bonuses.dailyCreditAllowance} daily free credits · midnight
                   </span>
                   <span className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
                     1 image · {bonuses.imageGenerationCost} credits

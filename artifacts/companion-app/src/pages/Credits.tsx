@@ -118,7 +118,7 @@ export default function Credits() {
           <Card className="border-white/10 bg-white/[0.035]"><CardContent className="p-3 space-y-1">
             <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Daily credits</p>
             <p className="text-xl font-semibold">{wallet?.dailyCredits ?? 0}<span className="text-xs text-muted-foreground"> / {wallet?.dailyAllowance ?? 5}</span></p>
-            <p className="text-[10px] text-muted-foreground">Refresh at midnight · Kyiv</p>
+            <p className="text-[10px] text-muted-foreground">Refresh at midnight</p>
           </CardContent></Card>
           <Card className="border-white/10 bg-white/[0.035]"><CardContent className="p-3 space-y-1">
             <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Purchased & earned</p>

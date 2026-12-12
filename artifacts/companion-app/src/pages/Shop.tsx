@@ -620,7 +620,7 @@ export default function ShopPage() {
                   );
                 })}
               </div>
-              <p className="text-center text-[10px] leading-relaxed text-muted-foreground/60">Purchased credits do not expire. Daily free credits refresh separately at midnight Kyiv time.</p>
+              <p className="text-center text-[10px] leading-relaxed text-muted-foreground/60">Purchased credits do not expire. Daily free credits refresh separately at midnight.</p>
             </section>
           ) : tab === "premium" ? (
             <section className="space-y-4">
@@ -629,7 +629,7 @@ export default function ShopPage() {
                 <h2 className="font-serif text-2xl">A little more room to stay close.</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">Get 10 daily credits instead of 5, pay 6 credits per image instead of 8, and receive a one-time bonus of 10 or 50 credits, depending on your plan.</p>
                 <ul className="space-y-2 text-xs text-foreground/80">
-                  <li>• 10 free daily credits, refreshed at midnight Kyiv time</li>
+                  <li>• 10 free daily credits, refreshed at midnight</li>
                   <li>• 6-credit image generation price</li>
                   <li>• Bonus credits when Premium activates</li>
                 </ul>

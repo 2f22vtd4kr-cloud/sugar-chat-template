@@ -376,7 +376,7 @@ bot.command("checkpoint", async (ctx) => {
 bot.command("give_me_energy", async (ctx) => {
   const user = await upsertUser(ctx.from.id, ctx.from.username);
   await ctx.reply(
-    `Daily credits are refreshed automatically at midnight Kyiv time.\\n\\nCurrent balance: ${user.credits} Sugar Credits\\nDaily credits remaining: ${user.dailyCredits}\\nNext refresh: midnight (Europe/Kyiv).`,
+    `Daily credits are refreshed automatically at midnight.\\n\\nCurrent balance: ${user.credits} Sugar Credits\\nDaily credits remaining: ${user.dailyCredits}\\nNext refresh: midnight.`,
     Markup.inlineKeyboard([[Markup.button.webApp("Open Sugar Chat", MINI_APP_BASE)], [Markup.button.callback("Buy credits with Stars", "buy_menu")]])
   );
 });

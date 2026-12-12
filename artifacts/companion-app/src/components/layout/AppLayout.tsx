@@ -11,7 +11,7 @@ function ChatBubblesIcon({ className }: { className?: string; strokeWidth?: numb
         fill="currentColor"
       />
       <path
-        d="M16.2 17.2c0-3.25 2.63-5.9 5.9-5.9s5.9 2.65 5.9 5.9-2.63 5.9-5.9 5.9c-.72 0-1.41-.13-2.04-.37l-2.29.88.55-2.17a5.83 5.83 0 0 1-2.12-4.24Z"
+        d="M20.9 12.2a6.6 6.6 0 1 1-3.4 12.3l-3.1 1.2.8-3.1a6.6 6.6 0 0 1 5.7-10.4Z"
         fill="currentColor"
       />
     </svg>

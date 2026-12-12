@@ -2,7 +2,7 @@
 html body #root .app-root .home-wordmark-row { justify-content: flex-start !important; align-items: center !important; min-height: 28px; }
 html body #root .app-root .home-wordmark-row img { width: 88px !important; height: auto !important; }
 html body #root .app-root .companion-discovery-grid { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; align-items: start; }
-html body #root .app-root .companion-discovery-grid.has-single-result > * { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
+html body #root .app-root .companion-discovery-grid.has-single-result > * { grid-column: 1; justify-self: start; width: calc(50% - 6px); }
 html body #root .app-root .companion-matte-card { display: flex !important; flex-direction: column !important; width: 100%; min-height: 0 !important; overflow: hidden; border-radius: 14px !important; background: #1c1c1e !important; text-align: left; }
 html body #root .app-root .companion-matte-card__portrait { width: 100%; height: auto !important; min-height: 0 !important; aspect-ratio: 1.24 / 1 !important; overflow: hidden; }
 html body #root .app-root .companion-matte-card__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 16% !important; }
@@ -13,7 +13,7 @@ html body #root .app-root .companion-matte-card__meta span { display: block; mar
 html body #root .app-root .companion-matte-card__meta p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0 !important; color: #b8b8bc !important; font-size: 11px !important; line-height: 1.4 !important; }
 html body #root .app-root .companion-matte-card__copy .mt-2 { display: none !important; }
 html body #root .app-root .app-tab-bar__inner { width: min(calc(100% - 40px), 340px) !important; max-width: 340px !important; margin-inline: auto !important; justify-content: space-between !important; gap: 12px !important; }
-html body #root .app-root .app-tab-item { flex: 0 0 42px !important; width: 42px !important; }
+html body #root .app-root .app-tab-item { flex: 1 1 0 !important; width: auto !important; min-width: 0; }
 html body #root .app-root .companion-profile-wall { width: 100%; aspect-ratio: 8 / 3 !important; }
 html body #root .app-root .companion-profile-wall > img { object-fit: contain !important; object-position: center !important; }
 html body #root .app-root .companion-profile-quick-actions, html body #root .app-root .companion-profile-quick-action, html body #root .app-root .vivienne-lore-preview { background: transparent !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
@@ -382,12 +382,12 @@ html body #root .vivienne-offer-overlay {
   -webkit-backdrop-filter: blur(12px) saturate(.72); backdrop-filter: blur(12px) saturate(.72);
 }
 html body #root .vivienne-offer-card {
-  position: relative; width: min(100%, 410px); max-height: min(690px, calc(100dvh - 76px));
+  position: relative; width: min(100%, 332px); max-height: min(560px, calc(100dvh - 96px));
   overflow: hidden; border: 1px solid rgb(255 255 255 / .14); border-radius: 22px;
   background: #171719; color: #f5f5f6; box-shadow: 0 28px 90px rgb(0 0 0 / .62);
 }
 html body #root .vivienne-offer-portrait {
-  position: relative; width: 100%; height: clamp(190px, 33dvh, 310px); overflow: hidden; background: #202022;
+  position: relative; width: 100%; height: clamp(150px, 27dvh, 220px); overflow: hidden; background: #202022;
 }
 html body #root .vivienne-offer-portrait::after {
   content: ""; position: absolute; inset: 35% 0 0; pointer-events: none;
@@ -398,23 +398,19 @@ html body #root .vivienne-offer-portrait > img {
 }
 html body #root .vivienne-offer-close {
   position: absolute; z-index: 2; top: 13px; right: 13px; display: grid; place-items: center;
-  width: 43px; height: 43px; border: 1px solid rgb(255 255 255 / .26); border-radius: 50%;
+  width: 40px; height: 40px; border: 1px solid rgb(255 255 255 / .36); border-radius: 50%;
   background: rgb(15 15 16 / .78); color: #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
-html body #root .vivienne-offer-kicker {
-  position: absolute; z-index: 1; left: 21px; bottom: 17px; color: #fff;
-  font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-}
-html body #root .vivienne-offer-copy { padding: 20px 21px 22px; }
+html body #root .vivienne-offer-copy { padding: 16px 18px 18px; }
 html body #root .vivienne-offer-copy h1 { margin: 0; color: #f7f7f8; font-size: clamp(21px, 5.6vw, 27px); font-weight: 600; letter-spacing: -.035em; line-height: 1.14; }
-html body #root .vivienne-offer-copy p { margin: 9px 0 18px; color: #b9b9bd; font-size: 13px; line-height: 1.55; }
+html body #root .vivienne-offer-copy p { margin: 7px 0 14px; color: #b9b9bd; font-size: 13px; line-height: 1.55; }
 html body #root .vivienne-offer-cta {
   display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 8px;
   border: 1px solid rgb(255 255 255 / .12); border-radius: 999px; background: #f0f0f1; color: #111;
   font-size: 13px; font-weight: 650; transition: transform 160ms ease, background-color 160ms ease;
 }
 html body #root .vivienne-offer-cta:active { transform: scale(.985); background: #d9d9dc; }
-html body #root .app-root .companion-discovery-grid.has-single-result > * { grid-column: 1 !important; justify-self: stretch !important; width: 100% !important; }
+html body #root .app-root .companion-discovery-grid.has-single-result > * { grid-column: 1 !important; justify-self: start !important; width: calc(50% - 6px) !important; }
 @media (max-height: 650px) {
   html body #root .vivienne-offer-portrait { height: 30dvh; min-height: 150px; }
   html body #root .vivienne-offer-copy { padding-top: 16px; padding-bottom: 17px; }

@@ -48,11 +48,10 @@ export default function Onboarding({ onComplete, onDismiss }: OnboardingProps) {
         <div className="vivienne-offer-portrait">
           <img src={companionPortraitUrl("vivienne-sterling")} alt="Vivienne Sterling" />
           <button type="button" className="vivienne-offer-close" onClick={onDismiss} aria-label="Close Vivienne introduction"><X size={21} strokeWidth={1.8} /></button>
-          <span className="vivienne-offer-kicker">A private invitation</span>
         </div>
         <div className="vivienne-offer-copy">
           <h1 id="vivienne-offer-title">Meet Vivienne Sterling</h1>
-          <p>An art patron, a guarded private collection, and a story waiting for the right person to uncover it. Your first conversation begins at Sterling House.</p>
+          <p>A forged provenance record has surfaced in her collection, and she has chosen you to help uncover the truth.</p>
           <button type="button" onClick={startConversation} className="vivienne-offer-cta">
             <span>Meet Vivienne</span><ChevronRight size={18} strokeWidth={1.7} />
           </button>

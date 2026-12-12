@@ -168,7 +168,7 @@ function NsfwGate({ children }: { children: ReactNode }) {
 function OnboardingGate({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
-  const storageKey = user?.telegramId ? `sugar_onboarded_${user.telegramId}` : null;
+  const storageKey = user?.telegramId ? `sugar_vivienne_offer_dismissed_20261212_${user.telegramId}` : null;
   const [done, setDone] = useState<boolean | null>(null);
 
   useEffect(() => {

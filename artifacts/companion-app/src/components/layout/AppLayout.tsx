@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
+import "./sugar-navigation.css";
 
 type SugarNavIconName = "archive" | "chat" | "tarot" | "shop" | "profile";
 

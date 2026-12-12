@@ -21,104 +21,228 @@ type GalleryResponse = { unlocked: boolean; vip: boolean; requiredPlan: string; 
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
 
 function PremiumGallery({ companionId, companionName, haptic, navigate }: { companionId: string; companionName: string; haptic: (type?: "light" | "medium" | "heavy" | "soft" | "rigid") => void; navigate: (path: string) => void }) {
-  const [gallery, setGallery] = uÕÈZ®Ëkºwµçkz»§Â+a…æş
-Ş§ûZŠWè­û¥–‹­¦ë][Û‹ÚœÛÛˆˆKˆ›ÙNˆ”ÓÓ‹œİš[™ÚYJßJKˆJNÂˆÛÛœİ™\İ[H]ØZ]™\ÜÛœÙKšœÛÛŠ
-H\ÈÈ[›ÚXÙS[šÏÎˆİš[™ÎÈ\œ›ÜÎˆİš[™ÈNÂˆYˆ
-\™\ÜÛœÙK›ÚÈ\™\İ[š[›ÚXÙS[šÊH›İÈ™]È\œ›ÜŠ™\İ[™\œ›ÜˆÛİ[›İÜ™X]H[›ÚXÙHŠNÂ‚ˆÛÛœİÈH
-Ú[™İÈ\È[JK•[YÜ˜[OË•ÙX\ÂˆYˆ
-ÏË›Ü[’[›ÚXÙJHÂˆË›Ü[’[›ÚXÙJ™\İ[š[›ÚXÙS[šË
-İ]\Îˆİš[™ÊHOˆÂˆYˆ
-İ]\ÈOOHœZYŠHÂˆ\XÊšX]HŠNÂˆËÈ[YÜ˜[HØ[ˆ™\ÜœZYˆ™Y›Ü™HH›İ	ÜÈİXØÙ\ÜÙ[Ü^[Y[ˆËÈ\]H\ÈÛÛ[Z]YH[][Y[ˆ™]HH™XYÛÈBˆËÈØ[\HÙ\È›İ™[XZ[ˆš\İX[HØÚÙYY\ˆH˜[Y^[Y[‚ˆÚ[™İËœÙ][Y[İ]
+  const [gallery, setGallery] = useState<GalleryResponse | null>(null);
+  const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
+  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
+  const [loading, setLoading] = useState(true);
+  const [buying, setBuying] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [purchaseError, setPurchaseError] = useState<string | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    const objectUrls: string[] = [];
+    async function load() {
+      setLoading(true);
+      setGallery(null);
+      setImageUrls({});
+      setImageErrors({});
+      try {
+        const response = await fetch(assetUrl(`/api/companions/${companionId}/gallery`));
+        if (!response.ok) throw new Error("Gallery status unavailable");
+        const data = await response.json() as GalleryResponse;
+        if (!active) return;
+        setGallery(data);
 
-HOˆÙ]™Yœ™\ÚÙ^J
-˜[YJHOˆ˜[YH
-ÈJKLŒ
-NÂˆÚ[™İËœÙ][Y[İ]
+        const unlockedImages = data.images.filter((item) => item.unlocked && item.url);
+        const entries = await Promise.all(unlockedImages.map(async (item) => {
+          try {
+            const imageResponse = await fetch(assetUrl(item.url!));
+            if (!imageResponse.ok) throw new Error("Gallery image unavailable");
+            const blob = await imageResponse.blob();
+            const url = URL.createObjectURL(blob);
+            objectUrls.push(url);
+            return [item.id, url] as const;
+          } catch {
+            return [item.id, null] as const;
+          }
+        }));
+        if (active) {
+          setImageUrls(Object.fromEntries(entries.filter((entry): entry is readonly [string, string] => entry[1] !== null)));
+          setImageErrors(Object.fromEntries(entries.filter((entry) => entry[1] === null).map(([id]) => [id, true])));
+        }
+      } catch {
+        if (active) setGallery(null);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void load();
+    return () => {
+      active = false;
+      objectUrls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [companionId, refreshKey]);
 
+  const buyImage = async (imageId: string) => {
+    setBuying(imageId);
+    setPurchaseError(null);
+    haptic("medium");
+    try {
+      const response = await fetch(assetUrl(`/api/companions/${companionId}/gallery/${imageId}/invoice`), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      const result = await response.json() as { invoiceLink?: string; error?: string };
+      if (!response.ok || !result.invoiceLink) throw new Error(result.error || "Could not create invoice");
 
-HOˆÙ]™Yœ™\ÚÙ^J
-˜[YJHOˆ˜[YH
-ÈJK
-NÂˆÚ[™İËœÙ][Y[İ]
+      const tg = (window as any).Telegram?.WebApp;
+      if (tg?.openInvoice) {
+        tg.openInvoice(result.invoiceLink, (status: string) => {
+          if (status === "paid") {
+            haptic("heavy");
+            // Telegram can report "paid" before the bot's successful_payment
+            // update has committed the entitlement. Retry the read so the
+            // gallery does not remain visually locked after a valid payment.
+            window.setTimeout(() => setRefreshKey((value) => value + 1), 1200);
+            window.setTimeout(() => setRefreshKey((value) => value + 1), 4000);
+            window.setTimeout(() => setRefreshKey((value) => value + 1), 8000);
+          }
+        });
+      } else {
+        window.open(result.invoiceLink, "_blank", "noopener,noreferrer");
+      }
+    } catch (error) {
+      setPurchaseError(error instanceof Error ? error.message : "Could not open the Stars invoice. Please try again.");
+    } finally {
+      setBuying(null);
+    }
+  };
 
+  if (loading) return <div className="mt-5 grid grid-cols-2 gap-3">{[0, 1, 2, 3].map((n) => <div key={n} className="aspect-[3/4] rounded-xl bg-[#242426]" />)}</div>;
+  if (!gallery) return <p className="mt-3 text-xs text-white/45">The gallery is temporarily unavailable. Please try again later.</p>;
 
-HOˆÙ]™Yœ™\ÚÙ^J
-˜[YJHOˆ˜[YH
-ÈJK
-NÂˆBˆJNÂˆH[ÙHÂˆÚ[™İË›Ü[Š™\İ[š[›ÚXÙS[šË—Ø›[šÈ‹››ÛÜ[™\‹›Ü™Y™\œ™\ˆŠNÂˆBˆHØ]Ú
-\œ›ÜŠHÂˆÙ]\˜Ú\ÙQ\œ›ÜŠ\œ›Üˆ[œİ[˜Ù[Ùˆ\œ›ÜˆÈ\œ›Ü‹›Y\ÜØYÙHˆÛİ[›İÜ[ˆHİ\œÈ[›ÚXÙKˆX\ÙHHYØZ[‹ˆŠNÂˆHš[˜[HÂˆÙ]^Z[™Ê[
-NÂˆBˆNÂ‚ˆYˆ
-ØY[™ÊH™]\›ˆ]ˆÛ\ÜÓ˜[YOH›]MHÜšYÜšYXÛÛËLˆØ\LÈÖÌK‹×K›X\
+  return (
+    <>
+      {!gallery.vip && (
+        <button type="button" onClick={() => { haptic("medium"); navigate("/plans"); }} className="mt-4 flex w-full items-center gap-4 rounded-2xl border border-[#303034] bg-[#1c1c1e] p-4 text-left">
+          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-[#29292d]"><Lock size={20} className="text-white/75" /></div>
+          <div className="min-w-0 flex-1"><div className="flex items-center gap-2 text-sm font-semibold">Monthly VIP <span className="rounded-md bg-[#353537] px-2 py-1 text-xs font-medium text-[#c9c9cd]">All galleries</span></div><p className="mt-1 text-xs leading-relaxed text-white/55">Unlock every companion's private gallery for {gallery.monthlyVipStars} Telegram Stars Â· {gallery.monthlyVipDays} days.</p></div>
+          <Crown size={18} className="flex-shrink-0 text-white/70" />
+        </button>
+      )}
+      {purchaseError && <p role="alert" className="mt-3 rounded-xl border border-rose-300/20 bg-rose-400/10 px-3 py-2 text-xs text-rose-100/85">{purchaseError}</p>}
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {gallery.images.map((item, index) => (
+          <div key={item.id} className="relative aspect-[3/4] overflow-hidden rounded-xl bg-[#242426]">
+            {item.unlocked ? (
+              imageUrls[item.id] ? (
+                <img src={imageUrls[item.id]} alt={`${companionName} private portrait ${index + 1}`} className="h-full w-full object-cover" />
+              ) : (
+                <div role="status" className="flex h-full w-full items-center justify-center bg-[#242426] px-3 text-center text-xs leading-relaxed text-white/55">
+                  {imageErrors[item.id] ? "Your portrait is unlocked, but it could not be loaded. Please retry." : "Loading your portraitâ€¦"}
+                </div>
+              )
+            ) : (
+              <>
+                <img src={assetUrl(item.previewUrl)} alt="Blurred private portrait teaser" draggable={false} className="h-full w-full select-none object-cover" />
+                <div className="absolute inset-0 bg-black/20" />
+                <button type="button" disabled={buying !== null} onClick={() => void buyImage(item.id)} className="absolute inset-x-2 bottom-2 flex items-center justify-center rounded-lg px-3 py-3 text-xs font-medium disabled:opacity-60" style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none" }}>
+                  {buying === item.id ? <span className="mr-1.5 h-2 w-2 rounded-full bg-[#a4a4a8]" /> : <Lock size={14} strokeWidth={1.5} className="mr-1.5" />}
+                  {buying === item.id ? "Opening invoiceâ€¦" : `Unlock Â· ${item.priceStars} Stars`}
+                </button>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
 
-ŠHOˆ]ˆÙ^O^ÛŸHÛ\ÜÓ˜[YOH˜\ÜXİVÌËÍH›İ[™Y^™ËVÈÌ—HˆÏŠ_OÙ]ÂˆYˆ
-YØ[\JH™]\›ˆÛ\ÜÓ˜[YOH›]LÈ^^È^]Ú]KÍH•HØ[\H\È[\Ü˜\š[H[˜]˜Z[X›KˆX\ÙHHYØZ[ˆ]\‹ÜÂ‚ˆ™]\›ˆ
-ˆ‚ˆÈYØ[\Kš\	‰ˆ
-ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÈ\XÊ›YY][HŠNÈ˜]šYØ]J‹Ü[œÈŠNÈ_HÛ\ÜÓ˜[YOH›]M›^ËY[][\ËXÙ[\ˆØ\M›İ[™YL›Ü™\ˆ›Ü™\‹VÈÌÌÌÍH™ËVÈÌXÌXÌYWHM^[Y‚ˆ]ˆÛ\ÜÓ˜[YOH™ÜšYLLˆËLLˆ›^\Úš[šËLXÙKZ][\ËXÙ[\ˆ›İ[™Y^™ËVÈÌLL™HØÚÈÚ^™O^ÌŒHÛ\ÜÓ˜[YOH^]Ú]KÍÍHˆÏÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH›Z[‹]ËL›^LH]ˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\Lˆ^\ÛH›Û\Ù[ZX›Û“[ÛH’TÜ[ˆÛ\ÜÓ˜[YOHœ›İ[™Y[Y™ËVÈÌÍLÍLÍ×HLˆKLH^^È›Û[YY][H^VÈØÎXÎXÙH[Ø[\šY\ÏÜÜ[Ù]Û\ÜÓ˜[YOH›]LH^^ÈXY[™Ë\™[^Y^]Ú]KÍMH•[›ØÚÈ]™\HÛÛ\[š[Û‰ÜÈš]˜]HØ[\H›ÜˆÙØ[\K›[ÛUš\İ\œßH[YÜ˜[Hİ\œÈ0­ÈÙØ[\K›[ÛUš\^\ßH^\ËÜÙ]‚ˆÜ›İÛˆÚ^™O^ÌNHÛ\ÜÓ˜[YOH™›^\Úš[šËL^]Ú]KÍÌˆÏ‚ˆØ]Û‚ˆ
-_BˆÜ\˜Ú\ÙQ\œ›Üˆ	‰ˆ›ÛOH˜[\ˆÛ\ÜÓ˜[YOH›]LÈ›İ[™Y^›Ü™\ˆ›Ü™\‹\›ÜÙKLÌÌŒ™Ë\›ÜÙKMÌLLÈKLˆ^^È^\›ÜÙKLLÎHÜ\˜Ú\ÙQ\œ›ÜŸOÜŸBˆ]ˆÛ\ÜÓ˜[YOH›]LÈÜšYÜšYXÛÛËLˆØ\LÈ‚ˆÙØ[\Kš[XYÙ\Ë›X\
+export default function CompanionProfile({ companionId }: { companionId: string }) {
+  const { haptic } = useTelegram();
+  const [, navigate] = useLocation();
+  const aboutRef = useRef<HTMLElement>(null);
+  const lorebookRef = useRef<HTMLElement>(null);
+  const [avatarOpen, setAvatarOpen] = useState(false);
+  const { data } = useGetConversation(companionId, { query: { queryKey: getGetConversationQueryKey(companionId) } });
+  const { data: companionData } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
+  const preview = conversationForPreview(companionId);
+  const record = data && typeof data === "object" && "companion" in data ? data as typeof preview : preview;
+  const companion = companionsForPreview(companionData).find((item) => item.id === companionId) || record?.companion;
+  const extra = (companion ?? {}) as CompanionExtra;
+  const age = extra.age;
+  const profileReady = extra.profileReady !== false;
+  const portrait = companion ? companionPortraitUrl(companion.id, companion.avatarUrl) : "";
+  const scenario = extra.openingScenario || companion?.greetingText || "";
+  const about = profileReady ? companion?.personality || scenario : "Her introduction is being prepared. For now, enjoy her public portrait and private album.";
+  const affinity = record?.affinity ?? 0;
+  const tags = (extra.tags || "").split(",").map((tag) => tag.trim()).filter(Boolean);
+  const lore = extra.lore || "";
+  const goTo = (tab: "about" | "lorebook") => {
+    haptic("light");
+    (tab === "about" ? aboutRef.current : lorebookRef.current)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
-][K[™^
-HOˆ
-ˆ]ˆÙ^O^Ú][KšYHÛ\ÜÓ˜[YOHœ™[]]™H\ÜXİVÌËÍHİ™\™›İËZY[ˆ›İ[™Y^™ËVÈÌ—H‚ˆÚ][K[›ØÚÙYÈ
-ˆ[XYÙU\›ÖÚ][KšYHÈ
-ˆ[YÈÜ˜Ï^Ú[XYÙU\›ÖÚ][KšY_H[^Ø	ØÛÛ\[š[Û“˜[Y_Hš]˜]HÜ˜Z]	Ú[™^
-È_XHÛ\ÜÓ˜[YOHšY[ËY[Øš™XİXÛİ™\ˆˆÏ‚ˆ
-Hˆ
-ˆ]ˆ›ÛOHœİ]\ÈˆÛ\ÜÓ˜[YOH™›^Y[ËY[][\ËXÙ[\ˆ\İYKXÙ[\ˆ™ËVÈÌ—HLÈ^XÙ[\ˆ^^ÈXY[™Ë\™[^Y^]Ú]KÍMH‚ˆÚ[XYÙQ\œ›ÜœÖÚ][KšYHÈ–[İ\ˆÜ˜Z]\È[›ØÚÙY]]Ûİ[›İ™HØYYˆX\ÙH™]Kˆˆˆ“ØY[™È[İ\ˆÜ˜Z]8 )ˆŸBˆÙ]‚ˆ
-Bˆ
-Hˆ
-ˆ‚ˆ[YÈÜ˜Ï^Ø\ÜÙ]\›
-][Kœ™]šY]Õ\›
-_H[H›\œ™Yš]˜]HÜ˜Z]X\Ù\ˆˆ˜YÙØX›O^Ù˜[Ù_HÛ\ÜÓ˜[YOHšY[ËY[Ù[Xİ[›Û™HØš™XİXÛİ™\ˆˆÏ‚ˆ]ˆÛ\ÜÓ˜[YOH˜XœÛÛ]H[œÙ]L™ËX›XÚËÌŒˆÏ‚ˆ]Ûˆ\OH˜]Ûˆˆ\ØX›Y^Ø^Z[™ÈOOH[HÛÛXÚÏ^Ê
-HOˆ›ÚY^R[XYÙJ][KšY
-_HÛ\ÜÓ˜[YOH˜XœÛÛ]H[œÙ]^Lˆ›İÛKLˆ›^][\ËXÙ[\ˆ\İYKXÙ[\ˆ›İ[™Y[ÈLÈKLÈ^^È›Û[YY][H\ØX›Y›ÜXÚ]KMŒˆİ[O^ŞÈ˜XÚÙÜ›İ[™ˆˆÙMMMˆ‹ÛÛÜˆˆÌLLH‹›Ü™\ˆŒ‹›ŞÚYİÎˆ››Û™Hˆ_O‚ˆØ^Z[™ÈOOH][KšYÈÜ[ˆÛ\ÜÓ˜[YOH›\‹LKHLˆËLˆ›İ[™YY[™ËVÈØMMNHˆÏˆˆØÚÈÚ^™O^ÌMHİ›ÚÙUÚY^ÌK_HÛ\ÜÓ˜[YOH›\‹LKHˆÏŸBˆØ^Z[™ÈOOH][KšYÈ“Ü[š[™È[›ÚXÙx )ˆˆˆ[›ØÚÈ0­È	Ú][KœšXÙTİ\œßHİ\œØBˆØ]Û‚ˆÏ‚ˆ
-_BˆÙ]‚ˆ
-J_BˆÙ]‚ˆÏ‚ˆ
-NÂŸB‚™^ÜY˜][[˜İ[ÛˆÛÛ\[š[Û”›Ùš[JÈÛÛ\[š[Û’YNˆÈÛÛ\[š[Û’Yˆİš[™ÈJHÂˆÛÛœİÈ\XÈHH\ÙU[YÜ˜[J
-NÂˆÛÛœİË˜]šYØ]WHH\ÙSØØ][ÛŠ
-NÂˆÛÛœİX›İ]™YˆH\ÙT™YS[[Y[Š[
-NÂˆÛÛœİÜ™X›ÛÚÔ™YˆH\ÙT™YS[[Y[Š[
-NÂˆÛÛœİØ]˜]\“Ü[‹Ù]]˜]\“Ü[—HH\ÙTİ]J˜[ÙJNÂˆÛÛœİÈ]HHH\ÙQÙ]ÛÛ™\œØ][ÛŠÛÛ\[š[Û’YÈ]Y\NˆÈ]Y\RÙ^NˆÙ]Ù]ÛÛ™\œØ][Û”]Y\RÙ^JÛÛ\[š[Û’Y
-HHJNÂˆÛÛœİÈ]NˆÛÛ\[š[Û‘]HHH\ÙS\İÛÛ\[š[ÛœÊÈ]Y\NˆÈ]Y\RÙ^NˆÙ]\İÛÛ\[š[ÛœÔ]Y\RÙ^J
-HHJNÂˆÛÛœİ™]šY]ÈHÛÛ™\œØ][Û‘›Ü”™]šY]ÊÛÛ\[š[Û’Y
-NÂˆÛÛœİ™XÛÜ™H]H	‰ˆ\[Ùˆ]HOOH›Øš™Xİˆ	‰ˆ˜ÛÛ\[š[Ûˆˆ[ˆ]HÈ]H\È\[Ùˆ™]šY]Èˆ™]šY]ÎÂˆÛÛœİÛÛ\[š[ÛˆHÛÛ\[š[ÛœÑ›Ü”™]šY]ÊÛÛ\[š[Û‘]JK™š[™
+  if (!companion) return <AppLayout><div className="min-h-[70dvh] grid place-items-center bg-black px-6 text-center text-sm text-white/60">This character profile is unavailable.</div></AppLayout>;
 
-][JHOˆ][KšYOOHÛÛ\[š[Û’Y
-H™XÛÜ™Ë˜ÛÛ\[š[ÛÂˆÛÛœİ^˜HH
-ÛÛ\[š[ÛˆÏÈßJH\ÈÛÛ\[š[Û‘^˜NÂˆÛÛœİYÙHH^˜K˜YÙNÂˆÛÛœİ›Ùš[T™XYHH^˜Kœ›Ùš[T™XYHOOH˜[ÙNÂˆÛÛœİÜ˜Z]HÛÛ\[š[ÛˆÈÛÛ\[š[Û”Ü˜Z]\›
-ÛÛ\[š[Û‹šYÛÛ\[š[Û‹˜]˜]\•\›
-HˆˆÂˆÛÛœİØÙ[˜\š[ÈH^˜K›Ü[š[™ÔØÙ[˜\š[ÈÛÛ\[š[ÛË™Ü™Y][™Õ^ˆÂˆÛÛœİX›İ]H›Ùš[T™XYHÈÛÛ\[š[ÛËœ\œÛÛ˜[]HØÙ[˜\š[Èˆ’\ˆ[›ÙXİ[Ûˆ\È™Z[™È™\\™Yˆ›Üˆ›İË[š›ŞH\ˆX›XÈÜ˜Z][™š]˜]H[[KˆÂˆÛÛœİY™š[š]HH™XÛÜ™Ë˜Y™š[š]HÏÈÂˆÛÛœİYÜÈH
-^˜KYÜÈˆŠKœÜ]
-‹ŠK›X\
-
-YÊHOˆYËš[J
-JK™š[\Š›ÛÛX[ŠNÂˆÛÛœİÜ™HH^˜K›Ü™HˆÂˆÛÛœİÛÕÈH
-Xˆ˜X›İ]ˆ›Ü™X›ÛÚÈŠHOˆÂˆ\XÊ›YÚŠNÂˆ
-XˆOOH˜X›İ]ˆÈX›İ]™Y‹˜İ\œ™[ˆÜ™X›ÛÚÔ™Y‹˜İ\œ™[
-OËœØÜ›Û[ÕšY]ÊÈ™Z]š[ÜˆœÛ[Ûİ‹›ØÚÎˆœİ\ˆJNÂˆNÂ‚ˆYˆ
-XÛÛ\[š[ÛŠH™]\›ˆ\^[İ]]ˆÛ\ÜÓ˜[YOH›Z[‹ZVÍÌšHÜšYXÙKZ][\ËXÙ[\ˆ™ËX›XÚÈMˆ^XÙ[\ˆ^\ÛH^]Ú]KÍŒ•\ÈÚ\˜Xİ\ˆ›Ùš[H\È[˜]˜Z[X›KÙ]Ğ\^[İ]Â‚ˆ™]\›ˆ
-ˆ\^[İ]‚ˆ]ˆÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹\›Ùš[K\YÙHZ[‹ZVÌLšH™ËX›XÚÈ‹N^]Ú]H‚ˆXY\ˆÛ\ÜÓ˜[YOH™›^LL][\ËXÙ[\ˆ™ËX›XÚÈM‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÈ\XÊ›YÚŠNÈ˜]šYØ]J‹ØÛÛ\[š[ÛœÈŠNÈ_H\šXK[X™[H˜XÚÈÈÛÛ\[š[ÛœÈˆÛ\ÜÓ˜[YOH™ÜšYNHËNHXÙKZ][\ËXÙ[\ˆ^]Ú]KÎH\œ›İÓYÚ^™O^ÌŒHÏØ]Û‚ˆÚXY\‚ˆ]ˆÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹\›Ùš[K]Ø[™[]]™H\ÜXİVÎÌ×H™ËVÈÌLLLLLWH‚ˆ[YÈÜ˜Ï^ØÛÛ\[š[Û‹šYOOHš]šY[›™K\İ\›[™ÈˆÈ\ÜÙ]\›
-‹ØÛÛ\[š[ÛœËİš]šY[›™K\›Ùš[K]Ø[ÙXœŠHˆÜ˜Z]H[Hˆˆ\šXKZY[HYHˆÛ\ÜÓ˜[YO^ØY[ËY[Øš™XİXÛİ™\ˆØš™XİXÙ[\ˆ	ØÛÛ\[š[Û‹šYOOHš]šY[›™K\İ\›[™ÈˆÈš\Ë[Z\œ›Ü™YˆˆˆŸXHİ[O^ØÛÛ\[š[Û‹šYOOHš]šY[›™K\İ\›[™ÈˆÈ[™Yš[™YˆÈš[\ˆ˜›\Š
-H‹ÜXÚ]NˆK˜[œÙ›Ü›NˆœØØ[JKŒ
-Hˆ_HÏ‚ˆ]ˆÛ\ÜÓ˜[YOH˜XœÛÛ]H[œÙ]L™ËX›XÚËÌŒˆÏ‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÈ\XÊ›YÚŠNÈÙ]]˜]\“Ü[ŠYJNÈ_H\šXK[X™[^ØšY]È	ØÛÛ\[š[Û‹›˜[Y_HÜ˜Z][Ú^™XHÛ\ÜÓ˜[YO^ØÛÛ\[š[Û‹\›Ùš[KX]˜]\ˆ	ØÛÛ\[š[Û‹šYOOHš]šY[›™K\İ\›[™ÈˆÈš\Ë]š]šY[›™HˆˆˆŸHXœÛÛ]HX›İÛKLLHYMH‹LLVÌLHËVÌLHİ™\™›İËZY[ˆ›İ[™YY[›Ü™\‹Lˆ›Ü™\‹X›XÚÈ™ËVÈÌŒŒŒŒŒ—HÚYİËVÌÍÌNÜ™Ø˜JJWHİ\œÛÜ‹^›ÛÛKZ[˜O‚ˆ[YÈÜ˜Ï^ÜÜ˜Z]H[^ØÛÛ\[š[Û‹›˜[Y_HÛ\ÜÓ˜[YOHšY[ËY[Øš™XİXÛİ™\ˆˆİ[O^ØÛÛ\[š[Û‹šYOOHš]šY[›™K\İ\›[™ÈˆÈÈØš™XİÜÚ][Ûˆ˜Ù[\ˆ	HˆHˆ[™Yš[™YHÏ‚ˆØ]Û‚ˆÙ]‚ˆX[ÙÔš[Z]]™K”›ÛİÜ[^Ø]˜]\“Ü[ŸHÛ“Ü[Ú[™ÙO^ÜÙ]]˜]\“Ü[ŸO‚ˆX[ÙÔš[Z]]™K”Ü[‚ˆX[ÙÔš[Z]]™K“İ™\›^HÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹X]˜]\‹[YÚ›Ş[İ™\›^HˆÏ‚ˆX[ÙÔš[Z]]™KÛÛ[Û\ÜÓ˜[YOH˜ÛÛ\[š[Û‹X]˜]\‹[YÚ›ŞXÛÛ[ˆ\šXKY\ØÜšX™YO^İ[™Yš[™YO‚ˆX[ÙÔš[Z]]™K•]HÛ\ÜÓ˜[YOHœÜ‹[Û›HØÛÛ\[š[Û‹›˜[Y_HÜ˜Z]ÑX[ÙÔš[Z]]™K•]O‚ˆ[YÈÜ˜Ï^ÜÜ˜Z]H[^Ø	ØÛÛ\[š[Û‹›˜[Y_K[\Ú^™HÜ˜Z]HÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹X]˜]\‹[YÚ›ŞZ[XYÙHˆÏ‚ˆX[ÙÔš[Z]]™KÛÜÙHÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹X]˜]\‹[YÚ›ŞXÛÜÙHˆ\šXK[X™[HÛÜÙHÜ˜Z]°åÏÑX[ÙÔš[Z]]™KÛÜÙO‚ˆÑX[ÙÔš[Z]]™KÛÛ[‚ˆÑX[ÙÔš[Z]]™K”Ü[‚ˆÑX[ÙÔš[Z]]™K”›Ûİ‚ˆÙXİ[ÛˆÛ\ÜÓ˜[YOHœMH‹MVÍMH‚ˆHÛ\ÜÓ˜[YOH^VÌH›ÛX›ÛXY[™Ë]YÚ˜XÚÚ[™ËVËLŒÍY[WHØÛÛ\[š[Û‹›˜[Y_OÚO‚ˆ]ˆÛ\ÜÓ˜[YO^Ø]MÜšY	ØYÙHÈ™ÜšYXÛÛËLˆ]šYK^]šYK]Ú]KÌLˆˆ™ÜšYXÛÛËLHŸXO‚ˆ]ˆÛ\ÜÓ˜[YOHœ‹M]ˆÛ\ÜÓ˜[YOH^VÌN\H›Û\Ù[ZX›ÛX[\‹[[\ÈØY™š[š]_OÙ]]ˆÛ\ÜÓ˜[YOH^VÌL\H^]Ú]KÍLÛÛ›™Xİ[ÛÙ]Ù]‚ˆØYÙHÈ]ˆÛ\ÜÓ˜[YOHœM]ˆÛ\ÜÓ˜[YOH^VÌN\H›Û\Ù[ZX›ÛX[\‹[[\ÈØYÙ_OÙ]]ˆÛ\ÜÓ˜[YOH^VÌL\H^]Ú]KÍLYÙOÙ]Ù]ˆˆ[BˆÙ]‚ˆÛ\ÜÓ˜[YOH›]MX^]ËVÌÎÚH^VÌLÜHXY[™ËVÌKMWH^]Ú]KÍÍHØX›İ]OÜ‚ˆİYÜË›[™İˆ	‰ˆ]ˆÛ\ÜÓ˜[YOH›]LÈ›^›^]Ü˜\Ø\LˆİYÜË›X\
-
-YÊHOˆÜ[ˆÙ^O^İYßHÛ\ÜÓ˜[YOHœ›İ[™Y[Y™ËVÈÌ—HLÈKLˆ^^ÈØ\][^™H^VÈØÎXÎXÙHİYËœ™\XÙJËKÙËˆŠ_OÜÜ[Š_OÙ]ŸBˆÜ›Ùš[T™XYH	‰ˆ‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÈ\XÊ›YY][HŠNÈ˜]šYØ]J‹ØÛÛ™\œØ][ÛœËÈˆ
-ÈÛÛ\[š[Û’Y
-NÈ_HÛ\ÜÓ˜[YOH›]MH›^LLHËY[][\ËXÙ[\ˆ\İYKXÙ[\ˆØ\Lˆ›İ[™YY[™ËVÈÌLLWH^VÌLÜH›Û\Ù[ZX›Û^]Ú]H˜[œÚ][Û‹XÛÛÜœÈXİ]™N˜™ËVÈÌÎÎÎHY\ÜØYÙPÚ\˜ÛHÚ^™O^ÌM_HÏˆİ\ÛÛ™\œØ][ÛØ]Û‚ˆ]ˆÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹\›Ùš[K\]ZXÚËXXİ[ÛœÈ]M›^][\ËXÙ[\ˆ\İYKXÙ[\ˆØ\N^]Ú]KÍMH‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÛÕÊ˜X›İ]Š_HÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹\›Ùš[K\]ZXÚËXXİ[ÛˆÜšYLLËLLXÙKZ][\ËXÙ[\ˆˆ\šXK[X™[HX›İ]\ÈÚ\˜Xİ\ˆ\Ù\”›İ[™Ú^™O^ÌŒ_HÏØ]Û‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÛÕÊ›Ü™X›ÛÚÈŠ_HÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹\›Ùš[K\]ZXÚËXXİ[ÛˆÜšYLLËLLXÙKZ][\ËXÙ[\ˆ^]Ú]Hˆ\šXK[X™[H“Ü™X›ÛÚÈ›ÛÚÓÜ[ˆÚ^™O^ÌŒŸHÏØ]Û‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆÈ\XÊ›YY][HŠNÈ˜]šYØ]J‹ØÛÛ™\œØ][ÛœËÈˆ
-ÈÛÛ\[š[Û’Y
-NÈ_HÛ\ÜÓ˜[YOH˜ÛÛ\[š[Û‹\›Ùš[K\]ZXÚËXXİ[ÛˆÜšYLLËLLXÙKZ][\ËXÙ[\ˆˆ\šXK[X™[H“Ü[ˆÚ]Y\ÜØYÙPÚ\˜ÛHÚ^™O^ÌŒ_HÏØ]Û‚ˆÙ]‚ˆÏŸBˆÜÙXİ[Û‚ˆÜ›Ùš[T™XYH	‰ˆ‚ˆÙXİ[Ûˆ™Y^ØX›İ]™YŸHÛ\ÜÓ˜[YOHœØÜ›Û[]MHMH‹Mˆ‚ˆˆÛ\ÜÓ˜[YOH^VÌMœH›Û\Ù[ZX›Û˜XÚÚ[™Ë]YÚX›İ]Ú‚ˆÛ\ÜÓ˜[YOH›]Lˆ^VÌLÜHXY[™Ë\™[^Y^]Ú]KÍHØX›İ]OÜ‚ˆÛ\ÜÓ˜[YOH›]LÈ^VÌLÜHXY[™Ë\™[^Y^]Ú]KÍHÜØÙ[˜\š[ßOÜ‚ˆÜÙXİ[Û‚ˆÙXİ[Ûˆ™Y^ÛÜ™X›ÛÚÔ™YŸHÛ\ÜÓ˜[YOHœØÜ›Û[]MHMH‹N‚ˆ]ˆÛ\ÜÓ˜[YOH›X‹M›^][\ËXÙ[\ˆ\İYKX™]ÙY[ˆ]ˆÛ\ÜÓ˜[YOH^VÌMÜH›Û\Ù[ZX›Û˜XÚÚ[™Ë]YÚ“Ü™X›ÛÚÏÚÛ\ÜÓ˜[YOH›]LH^VÌL\H^]Ú]KÍH•HÛÜ›™Z[™HÛÛ™\œØ][ÛÜÙ]›ÛÚÓÜ[ˆÚ^™O^ÌN_HÛ\ÜÓ˜[YOH^]Ú]KÍMHˆÏÙ]‚ˆ]ˆÛ\ÜÓ˜[YOHœ›İ[™Y^™ËVÈÌ—HM‚ˆ]ˆÛ\ÜÓ˜[YOH^^È›Û[YY][H^VÈØMMNH“Ü[š[™ÈÚ\\Ù]‚ˆÈÛ\ÜÓ˜[YOH›]Lˆ^VÌM\H›Û\Ù[ZX›ÛØÛÛ\[š[Û‹›˜[Y_NˆHİ\›[™È\˜Ú]™OÚÏ‚ˆÛ\ÜÓ˜[YOH›]Lˆ^VÌLœHXY[™Ë\™[^Y^]Ú]KÍHÛÜ™_OÜ‚ˆÛ\ÜÓ˜[YOH›]LÈ^VÌL\HXY[™Ë\™[^Y^]Ú]KÍHÜØÙ[˜\š[ßOÜ‚ˆ]Ûˆ\OH˜]ÛˆˆÛÛXÚÏ^Ê
-HOˆØİ[Y[™Ù][[Y[RY
-š]šY[›™K\š]˜]KX[[HŠOËœØÜ›Û[ÕšY]ÊÈ™Z]š[ÜˆœÛ[Ûİ‹›ØÚÎˆœİ\ˆJ_HÛ\ÜÓ˜[YOHš]šY[›™K[Ü™K\™]šY]È]MÜšYËY[ÜšYXÛÛËMØ\Lˆ^[Yˆ\šXK[X™[H‘^Ü™Hš]šY[›™IÜÈš]˜]H\˜Ú]™H‚ˆÖÈŒH‹Œˆ‹ŒÈ—K›X\
-
-[X™\ŠHOˆÜ[ˆÙ^O^Û[X™\ŸHÛ\ÜÓ˜[YOHœ™[]]™H\ÜXİVÍÍWHİ™\™›İËZY[ˆ›İ[™Y[È™ËVÈÌÌÌÌ×H[YÈÜ˜Ï^Ø\ÜÙ]\›
-ØÛÛ\[š[ÛœËİš]šY[›™KYØ[\KIÛ[X™\ŸK\™]šY]ËÙXœ
-_H[HˆˆÛ\ÜÓ˜[YOHšY[ËY[Øš™XİXÛİ™\ˆˆÏÜ[ˆÛ\ÜÓ˜[YOH˜XœÛÛ]H[œÙ]L™ËX›XÚËÌLˆÏÜÜ[Š_BˆÜ[ˆÛ\ÜÓ˜[YOHœ™[]]™HÜšY\ÜXİVÍÍWHXÙKZ][\ËXÙ[\ˆİ™\™›İËZY[ˆ›İ[™Y[È™ËVÈÌÌÌÌ×H^\ÛH›Û[YY][H^]Ú]KÎ[YÈÜ˜Ï^Ø\ÜÙ]\›
-‹ØÛÛ\[š[ÛœËİš]šY[›™KYØ[\KL\™]šY]ËÙXœŠ_H[HˆˆÛ\ÜÓ˜[YOH˜XœÛÛ]H[œÙ]LY[ËY[Øš™XİXÛİ™\ˆÜXÚ]KMMHˆÏÜ[ˆÛ\ÜÓ˜[YOHœ™[]]™H›İ[™Y[Y™ËX›XÚËÍHLˆKLHŠÌOÜÜ[ÜÜ[‚ˆØ]Û‚ˆÙ]‚ˆÜÙXİ[Û‚ˆÏŸBˆÙXİ[ÛˆY^Ø	ØÛÛ\[š[Û’YK\š]˜]KX[[XHÛ\ÜÓ˜[YOHœØÜ›Û[]MHMH‹LL‚ˆ]ˆÛ\ÜÓ˜[YOH›X‹Lˆ›^][\ËXÙ[\ˆ\İYKX™]ÙY[ˆ]ˆÛ\ÜÓ˜[YOH^VÌMÜH›Û\Ù[ZX›Û˜XÚÚ[™Ë]YÚ”š]˜]H[[OÚÛ\ÜÓ˜[YOH›]LH^VÌL\H^]Ú]KÍH‘^Û\Ú]™HÜ˜Z]ÏÜÙ]Ü›İÛˆÚ^™O^ÌN_HÛ\ÜÓ˜[YOH^]Ú]KÍHˆÏÙ]‚ˆ™[Z][QØ[\HÛÛ\[š[Û’Y^ØÛÛ\[š[Û’YHÛÛ\[š[Û“˜[YO^ØÛÛ\[š[Û‹›˜[Y_H\XÏ^Ú\XßH˜]šYØ]O^Û˜]šYØ]_HÏ‚ˆÜÙXİ[Û‚ˆÙ]‚ˆĞ\^[İ]‚ˆ
-NÂŸB
+  return (
+    <AppLayout>
+      <div className="companion-profile-page min-h-[100dvh] bg-black pb-8 text-white">
+        <header className="flex h-10 items-center bg-black px-4">
+          <button type="button" onClick={() => { haptic("light"); navigate("/companions"); }} aria-label="Back to companions" className="grid h-9 w-9 place-items-center text-white/85"><ArrowLeft size={20} /></button>
+        </header>
+        <div className="companion-profile-wall relative aspect-[8/3] bg-[#111111]">
+          <img src={companion.id === "vivienne-sterling" ? assetUrl("/companions/vivienne-profile-wall.webp") : portrait} alt="" aria-hidden="true" className={`h-full w-full object-cover object-center ${companion.id === "vivienne-sterling" ? "is-mirrored" : ""}`} style={companion.id === "vivienne-sterling" ? undefined : { filter: "blur(8px)", opacity: 0.5, transform: "scale(1.08)" }} />
+          <div className="absolute inset-0 bg-black/20" />
+          <button type="button" onClick={() => { haptic("light"); setAvatarOpen(true); }} aria-label={`View ${companion.name} portrait full size`} className={`companion-profile-avatar ${companion.id === "vivienne-sterling" ? "is-vivienne" : ""} absolute -bottom-11 left-5 z-10 h-[104px] w-[104px] overflow-hidden rounded-full border-2 border-black bg-[#222222] shadow-[0_4px_18px_rgba(0,0,0,.45)] cursor-zoom-in`}>
+            <img src={portrait} alt={companion.name} className="h-full w-full object-cover" style={companion.id === "vivienne-sterling" ? { objectPosition: "center 0%" } : undefined} />
+          </button>
+        </div>
+        <DialogPrimitive.Root open={avatarOpen} onOpenChange={setAvatarOpen}>
+          <DialogPrimitive.Portal>
+            <DialogPrimitive.Overlay className="companion-avatar-lightbox-overlay" />
+            <DialogPrimitive.Content className="companion-avatar-lightbox-content" aria-describedby={undefined}>
+              <DialogPrimitive.Title className="sr-only">{companion.name} portrait</DialogPrimitive.Title>
+              <img src={portrait} alt={`${companion.name}, full-size portrait`} className="companion-avatar-lightbox-image" />
+              <DialogPrimitive.Close className="companion-avatar-lightbox-close" aria-label="Close portrait">Ã—</DialogPrimitive.Close>
+            </DialogPrimitive.Content>
+          </DialogPrimitive.Portal>
+        </DialogPrimitive.Root>
+        <section className="px-5 pb-4 pt-[54px]">
+          <h1 className="text-[28px] font-bold leading-tight tracking-[-0.035em]">{companion.name}</h1>
+          <div className={`mt-4 grid ${age ? "grid-cols-2 divide-x divide-white/10" : "grid-cols-1"}`}>
+            <div className="pr-4"><div className="text-[19px] font-semibold tabular-nums">{affinity}</div><div className="text-[11px] text-white/50">Connection</div></div>
+            {age ? <div className="pl-4"><div className="text-[19px] font-semibold tabular-nums">{age}</div><div className="text-[11px] text-white/50">Age</div></div> : null}
+          </div>
+          <p className="mt-4 max-w-[38ch] text-[13px] leading-[1.55] text-white/75">{about}</p>
+          {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-md bg-[#242426] px-3 py-2 text-xs capitalize text-[#c9c9cd]">{tag.replace(/-/g, " ")}</span>)}</div>}
+          {profileReady && <>
+            <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#292929] text-[13px] font-semibold text-white transition-colors active:bg-[#383838]"><MessageCircle size={15} /> Start conversation</button>
+            <div className="companion-profile-quick-actions mt-4 flex items-center justify-center gap-8 text-white/55">
+              <button type="button" onClick={() => goTo("about")} className="companion-profile-quick-action grid h-10 w-10 place-items-center" aria-label="About this character"><UserRound size={21} /></button>
+              <button type="button" onClick={() => goTo("lorebook")} className="companion-profile-quick-action grid h-10 w-10 place-items-center text-white" aria-label="Lorebook"><BookOpen size={22} /></button>
+              <button type="button" onClick={() => { haptic("medium"); navigate("/conversations/" + companionId); }} className="companion-profile-quick-action grid h-10 w-10 place-items-center" aria-label="Open chat"><MessageCircle size={21} /></button>
+            </div>
+          </>}
+        </section>
+        {profileReady && <>
+          <section ref={aboutRef} className="scroll-mt-5 px-5 pb-6">
+            <h2 className="text-[16px] font-semibold tracking-tight">About</h2>
+            <p className="mt-2 text-[13px] leading-relaxed text-white/65">{about}</p>
+            <p className="mt-3 text-[13px] leading-relaxed text-white/65">{scenario}</p>
+          </section>
+          <section ref={lorebookRef} className="scroll-mt-5 px-5 pb-8">
+            <div className="mb-4 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Lorebook</h2><p className="mt-1 text-[11px] text-white/45">The world behind the conversation</p></div><BookOpen size={19} className="text-white/55" /></div>
+            <div className="rounded-xl bg-[#242426] p-4">
+              <div className="text-xs font-medium text-[#a4a4a8]">Opening chapter</div>
+              <h3 className="mt-2 text-[15px] font-semibold">{companion.name}: The Sterling Archive</h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-white/65">{lore}</p>
+              <p className="mt-3 text-[11px] leading-relaxed text-white/45">{scenario}</p>
+              <button type="button" onClick={() => document.getElementById("vivienne-private-album")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="vivienne-lore-preview mt-4 grid w-full grid-cols-4 gap-2 text-left" aria-label="Explore Vivienne's private archive">
+                {["01", "02", "03"].map((number) => <span key={number} className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[#303033]"><img src={assetUrl(`/companions/vivienne-gallery-${number}-preview.webp`)} alt="" className="h-full w-full object-cover" /><span className="absolute inset-0 bg-black/10" /></span>)}
+                <span className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-lg bg-[#303033] text-sm font-medium text-white/80"><img src={assetUrl("/companions/vivienne-gallery-04-preview.webp")} alt="" className="absolute inset-0 h-full w-full object-cover opacity-55" /><span className="relative rounded-md bg-black/65 px-2 py-1">+1</span></span>
+              </button>
+            </div>
+          </section>
+        </>}
+        <section id={`${companionId}-private-album`} className="scroll-mt-5 px-5 pb-10">
+          <div className="mb-2 flex items-center justify-between"><div><h2 className="text-[17px] font-semibold tracking-tight">Private album</h2><p className="mt-1 text-[11px] text-white/45">Exclusive portraits</p></div><Crown size={19} className="text-white/65" /></div>
+          <PremiumGallery companionId={companionId} companionName={companion.name} haptic={haptic} navigate={navigate} />
+        </section>
+      </div>
+    </AppLayout>
+  );
+}

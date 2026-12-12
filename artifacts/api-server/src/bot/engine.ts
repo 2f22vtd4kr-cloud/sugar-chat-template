@@ -31,212 +31,1228 @@ async function hasActiveMonthlyVip(userId: string, now = new Date()): Promise<bo
       eq(subscriptionsTable.status, "active"),
       lte(subscriptionsTable.startsAt, now),
       gte(subscriptionsTable.expiresAt, now),
-    )).orderBy(desc(subscriptionsTable.expiresAt)).limit(1).then((rowsÕÈZ®Ëkºwµçkz»§Â+a…æş
-Ş§ûZŠWè­û¥–‹­¦ë[İ›İ[™ˆ\ÙHÜİ\È™Yœ™\ÚHÛÛ\[š[Ûˆ\İˆ‚ˆ
-NÂˆ™]\›ÂˆB‚ˆ]ÛÛ™\œØ][ÛˆH]ØZ]‚ˆœÙ[Xİ
+    )).orderBy(desc(subscriptionsTable.expiresAt)).limit(1).then((rows) => rows[0]);
+  return isMonthlyVipActive(active, now);
+}
 
-Bˆ™œ›ÛJÛÛ™\œØ][ÛœÕX›JBˆÚ\™Jˆ[™
-ˆ\JÛÛ™\œØ][ÛœÕX›K\Ù\’Y\Ù\‹šY
-Kˆ\JÛÛ™\œØ][ÛœÕX›K˜ÛÛ\[š[Û’YÛÛ\[š[Û’Y
-Bˆ
-Bˆ
-Bˆ›[Z]
-JBˆ[Š
-ŠHOˆ–ÌJNÂ‚ˆYˆ
-XÛÛ™\œØ][ÛŠHÂˆÛÛœİÛÛ’YH˜[™ÛUURQ
+async function refundTelegramStars(ctx: Context, telegramUserId: number, chargeId: string): Promise<boolean> {
+  try {
+    await (ctx.telegram as any).callApi("refundStarPayment", {
+      user_id: telegramUserId,
+      telegram_payment_charge_id: chargeId,
+    });
+    return true;
+  } catch (error) {
+    console.error("[Gallery] Telegram Stars refund failed:", error instanceof Error ? error.message : "unknown error");
+    return false;
+  }
+}
 
-NÂˆ]ØZ]‹š[œÙ\
-ÛÛ™\œØ][ÛœÕX›JK˜[Y\ÊÂˆYˆÛÛ’Yˆ\Ù\’Yˆ\Ù\‹šYˆÛÛ\[š[Û’YˆY™š[š]NˆˆJNÂˆ]ØZ]‹š[œÙ\
-Y\ÜØYÙ\ÕX›JK˜[Y\ÊÂˆYˆ˜[™ÛUURQ
+// â”€â”€ Telegram Stars credit packages â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+export const STARS_PACKAGES: Record<
+  string,
+  { credits: number; stars: number; label: string; description: string }
+> = {
+  starter: {
+    credits: 50,
+    stars: 50,
+    label: "Starter Pack",
+    description: "50 Sugar Credits for messages, images and shop items",
+  },
+  popular: {
+    credits: 200,
+    stars: 175,
+    label: "Popular Pack",
+    description: "200 Sugar Credits â€” save 12% vs Starter",
+  },
+  premium: {
+    credits: 500,
+    stars: 399,
+    label: "Grand Pouch",
+    description: "500 Sugar Credits â€” save 20% vs Starter",
+  },
+};
 
-KˆÛÛ™\œØ][Û’YˆÛÛ’YˆÙ[™\ˆ˜ÛÛ\[š[Ûˆ‹ˆ\Nˆ^‹ˆÛÛ[ˆÛÛ\[š[Û‹™Ü™Y][™Õ^ˆJNÂˆÛÛ™\œØ][ÛˆH]ØZ]‚ˆœÙ[Xİ
+// â”€â”€ Session state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+const activeSessions = new Map<
+  number,
+  { companionId: string; conversationId: string; companionName: string }
+>();
+const companionOrder = new Map(
+  DEFAULT_COMPANIONS.map((c, i) => [c.id, i])
+);
 
-Bˆ™œ›ÛJÛÛ™\œØ][ÛœÕX›JBˆÚ\™J\JÛÛ™\œØ][ÛœÕX›KšYÛÛ’Y
-JBˆ›[Z]
-JBˆ[Š
-ŠHOˆ–ÌHJNÂˆB‚ˆXİ]™TÙ\ÜÚ[ÛœËœÙ]
-Ú]YÂˆÛÛ\[š[Û’YˆÛÛ™\œØ][Û’YˆÛÛ™\œØ][Û‹šYˆÛÛ\[š[Û“˜[YNˆÛÛ\[š[Û‹›˜[YKˆJNÂ‚ˆ]ØZ]İœ™\Jˆ[İIÜ™H›İÈÚ][™ÈÚ]
-‰ØÛÛ\[š[Û‹›˜[Y_J‹——Y™š[š]Nˆ	ØÛÛ™\œØ][Û‹˜Y™š[š]_KÌL—”Ù[™HY\ÜØYÙHÈÚ]—‹ÜØ]™XÚ]8 %Ø]™HÛÛ^‹Ü›Û\8 %İ\İÛZ^™HX[ÙİYW‹ØØ[˜Ù[8 %^]ˆÈ\œÙWÛ[ÙNˆ“X\šÙİÛˆˆBˆ
-NÂˆ]ØZ]İœ™\JÛÛ\[š[Û‹™Ü™Y][™Õ^
-NÂŸB‚˜›İ˜Xİ[ÛŠ×˜ÛÛ\[š[ÛŠŠÊIË\Ş[˜È
-İ
-HOˆÂˆ]ØZ]İ˜[œİÙ\Ø”]Y\J
-NÂˆ]ØZ]Ù[XİÛÛ\[š[ÛŠİİ›X]ÚÌWJNÂŸJNÂ‚‹ËÈÜ™Y]˜][Xİ[Û‚˜›İ˜Xİ[ÛŠ˜Ü™Y]È‹\Ş[˜È
-İ
-HOˆÂˆÛÛœİÈYˆ[YÜ˜[RY\Ù\›˜[YHHHİ™œ›ÛNÂˆÛÛœİ\Ù\ˆH]ØZ]\Ù\\Ù\Š[YÜ˜[RY\Ù\›˜[YJNÂˆ]ØZ]İ˜[œİÙ\Ø”]Y\J
-NÂˆ]ØZ]İœ™\JˆÜ™Y]˜[[˜ÙW—İ\œ™[˜[[˜ÙNˆ	İ\Ù\‹˜Ü™Y]ßHÜ™Y]ØˆX\šİ\š[›[™RÙ^X›Ø\™
-ÂˆÓX\šİ\˜]Û‹˜Ø[˜XÚÊ^HÚ]İ\œÈ‹˜^WÛY[HŠWKˆÓX\šİ\˜]Û‹ÙX\
-“Ü[ˆÜ™Y]İÜ™H‹RS’WĞTĞTÑJWKˆJBˆ
-NÂŸJNÂ‚‹ËÈ[XYÙHÙ[™\˜][Ûˆ\È[[[Û˜[H]˜Z[X›HÛ›H›İYÚH[‹X\Ú]]Û‹‚‹ËÈ8¥ 8¥ ^Y\ÜØYÙH[™\ˆ8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˜›İ›ÛŠ^‹\Ş[˜È
-İ
-HOˆÂˆÛÛœİÚ]YHİ˜Ú]šYÂˆÛÛœİXİ]™TÙ\ÜÚ[ÛˆHXİ]™TÙ\ÜÚ[ÛœË™Ù]
-Ú]Y
-NÂ‚ˆYˆ
-XXİ]™TÙ\ÜÚ[ÛŠHÂˆ]ØZ]İœ™\J“Ü[ˆHÛÛ\[š[Ûˆ›Ùš[Hš\œİ\Ú[™ÈÜİ\ˆŠNÂˆ™]\›ÂˆB‚ˆÛÛœİ\Ù\•^Hİ›Y\ÜØYÙK^ÂˆYˆ
-\Ù\•^š[Tİ\
+function sortCompanions<T extends { id: string }>(companions: T[]): T[] {
+  return companions.sort((a, b) => {
+    const aO = companionOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+    const bO = companionOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+    return aO - bO;
+  });
+}
 
-KÓİÙ\Ø\ÙJ
-Kœİ\ÕÚ]
-‹Ú[XYÙHŠJHÂˆ]ØZ]İœ™\J’[XYÙHÙ[™\˜][Ûˆ\È]˜Z[X›HÛ›Hœ›ÛHH[XYÙH]Ûˆ[œÚYHHİYØ\ˆÚ]\ˆÜ[ˆH\ÈÜ™X]H[ˆ[XYÙH[™ÙYH]ÈÜ™Y]šXÙKˆŠNÂˆ™]\›ÂˆBˆÛÛœİY\ÜØYÙTØY™]HH[œÜXİÛÛ\[š[Û“Y\ÜØYÙJ\Ù\•^
-NÂˆYˆ
-Y\ÜØYÙTØY™]JHÂˆ]ØZ]İœ™\JY\ÜØYÙTØY™]K˜ÛÙHOOH•S‘TQÑWÔÑS—ÑTĞÓÔÕT‘H‚ˆÈ”İYØ\ˆÚ]\È›ÜˆY[ÈÛ›KˆYˆ[İH\™H[™\ˆN[İHØ[››İ\ÙH\ÈÙ\šXÙKˆ[İ\ˆY\ÜØYÙHØ\È›İÙ[ÜˆÚ\™ÙYˆ‚ˆˆ•\ÈY\ÜØYÙHÛÛZ[œÈÛÜ™[™È]X^HÙ^X[^™HH\œÛÛˆ[™\ˆNÜˆ[ˆYÙKX[XšYİ[İ\ÈÚ\˜Xİ\‹ˆ]Ø\È›İÙ[ÜˆØ]™Y[™›ÈÜ™Y]ÈÙ\™H\ÙYˆX\ÙH™\˜\ÙH]ÛÈ]™\H\XÚ\[\ÈÛX\›H[ˆY[[™ÛÛœÙ[[™ËˆŠNÂˆ™]\›ÂˆB‚ˆÛÛœİÈYˆ[YÜ˜[RY\Ù\›˜[YHHHİ™œ›ÛNÂˆÛÛœİ\Ù\ˆH]ØZ]\Ù\\Ù\Š[YÜ˜[RY\Ù\›˜[YJNÂ‚ˆYˆ
-\Ù\‹˜Ü™Y]ÈJHÂˆ]ØZ]İœ™\Jˆİ]ÙˆÜ™Y]Ë——•Ü\ÈÙY\Ú][™Î˜ˆX\šİ\š[›[™RÙ^X›Ø\™
-ÂˆÓX\šİ\˜]Û‹˜Ø[˜XÚÊ^HÜ™Y]ÈÚ]İ\œÈ‹˜^WÛY[HŠWKˆJBˆ
-NÂˆ™]\›ÂˆB‚ˆÛÛœİ\Ù\“\ÙÒYH˜[™ÛUURQ
+// â”€â”€ i18n welcome strings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+const WELCOME_MESSAGES: Record<string, (name: string, credits: number) => string> = {
+  en: (name, credits) =>
+    `Welcome back, ${name}.\n\nYour companion is ready to continue your conversation.\n\nEnergy: ${credits} credits\n\nOpen your companion's profile to begin.`,
+  es: (name, credits) =>
+    `Bienvenido de vuelta, ${name}.\n\nTu compaÃ±era estÃ¡ lista para continuar la conversaciÃ³n.\n\nEnergÃ­a: ${credits} crÃ©ditos\n\nAbre el perfil de tu compaÃ±era para comenzar.`,
+  uk: (name, credits) =>
+    `Ğ— Ğ¿Ğ¾Ğ²ĞµÑ€Ğ½ĞµĞ½Ğ½ÑĞ¼, ${name}.\n\nĞ’Ğ°ÑˆĞ° ÑĞ¿Ñ–Ğ²Ñ€Ğ¾Ğ·Ğ¼Ğ¾Ğ²Ğ½Ğ¸Ñ†Ñ Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ğ° Ğ¿Ñ€Ğ¾Ğ´Ğ¾Ğ²Ğ¶Ğ¸Ñ‚Ğ¸ Ñ€Ğ¾Ğ·Ğ¼Ğ¾Ğ²Ñƒ.\n\nĞ•Ğ½ĞµÑ€Ğ³Ñ–Ñ: ${credits} ĞºÑ€ĞµĞ´Ğ¸Ñ‚Ñ–Ğ²\n\nĞ’Ñ–Ğ´ĞºÑ€Ğ¸Ğ¹ Ğ¿Ñ€Ğ¾Ñ„Ñ–Ğ»ÑŒ ÑĞ²Ğ¾Ñ”Ñ— ÑĞ¿Ñ–Ğ²Ñ€Ğ¾Ğ·Ğ¼Ğ¾Ğ²Ğ½Ğ¸Ñ†Ñ–, Ñ‰Ğ¾Ğ± Ğ¿Ğ¾Ñ‡Ğ°Ñ‚Ğ¸.`,
+  de: (name, credits) =>
+    `Willkommen zurÃ¼ck, ${name}.\n\nDeine Begleiterin ist bereit, euer GesprÃ¤ch fortzusetzen.\n\nEnergie: ${credits} Credits\n\nÃ–ffne das Profil deiner Begleiterin, um zu beginnen.`,
+  it: (name, credits) =>
+    `Bentornato, ${name}.\n\nLa tua compagna Ã¨ pronta a continuare la conversazione.\n\nEnergia: ${credits} crediti\n\nApri il profilo della tua compagna per iniziare.`,
+  ru: (name, credits) =>
+    `Ğ¡ Ğ²Ğ¾Ğ·Ğ²Ñ€Ğ°Ñ‰ĞµĞ½Ğ¸ĞµĞ¼, ${name}.\n\nĞ’Ğ°ÑˆĞ° ÑĞ¾Ğ±ĞµÑĞµĞ´Ğ½Ğ¸Ñ†Ğ° Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ğ° Ğ¿Ñ€Ğ¾Ğ´Ğ¾Ğ»Ğ¶Ğ¸Ñ‚ÑŒ Ñ€Ğ°Ğ·Ğ³Ğ¾Ğ²Ğ¾Ñ€.\n\nĞ­Ğ½ĞµÑ€Ğ³Ğ¸Ñ: ${credits} ĞºÑ€ĞµĞ´Ğ¸Ñ‚Ğ¾Ğ²\n\nĞÑ‚ĞºÑ€Ğ¾Ğ¹ Ğ¿Ñ€Ğ¾Ñ„Ğ¸Ğ»ÑŒ ÑĞ²Ğ¾ĞµĞ¹ ÑĞ¾Ğ±ĞµÑĞµĞ´Ğ½Ğ¸Ñ†Ñ‹, Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ½Ğ°Ñ‡Ğ°Ñ‚ÑŒ.`,
+};
 
-NÂˆÛÛœİÚ\™ÙHH]ØZ]‹˜[œØXİ[ÛŠ\Ş[˜È
-
-HOˆÂˆÛÛœİØ[]H]ØZ]œÙ[Xİ
-ÈZ[PÜ™Y]Îˆ\Ù\œÕX›K™Z[PÜ™Y]Ë\İZ[PÜ™Y]]Nˆ\Ù\œÕX›K›\İZ[PÜ™Y]]HJBˆ™œ›ÛJ\Ù\œÕX›JKÚ\™J\J\Ù\œÕX›KšY\Ù\‹šY
-JK™›ÜŠ\]HŠK›[Z]
-JK[Š
-›İÜÊHOˆ›İÜÖÌJNÂˆYˆ
-]Ø[]
-H™]\›ˆ[ÂˆÛÛœİZ[PÜ™Y]ÔÜ[HX]›Z[ŠX]›X^
-Ø[]™Z[PÜ™Y]ÈÏÈ
-KJNÂˆÛÛœİXš]H]ØZ]\]J\Ù\œÕX›JBˆœÙ]
-ÈÜ™Y]ÎˆÜ[	İ\Ù\œÕX›K˜Ü™Y]ßHHXZ[PÜ™Y]ÎˆÜ[Ô‘PUTÕ
-	İ\Ù\œÕX›K™Z[PÜ™Y]ßHHK
-X\]Y]ˆ™]È]J
-HJBˆÚ\™J[™
-\J\Ù\œÕX›KšY\Ù\‹šY
-KİJ\Ù\œÕX›K˜Ü™Y]ËJJJBˆœ™]\›š[™ÊÈÜ™Y]Îˆ\Ù\œÕX›K˜Ü™Y]ÈJNÂˆYˆ
-YXš]›[™İ
-H™]\›ˆ[Âˆ]ØZ]š[œÙ\
-YÙ\‘[šY\ÕX›JK˜[Y\ÊÂˆYˆ˜[™ÛUURQ
+function getWelcomeMessage(
+  langCode: string | undefined,
+  name: string,
+  credits: number
+): string {
+  const lang = langCode?.slice(0, 2).toLowerCase() ?? "en";
+  const fn = WELCOME_MESSAGES[lang] ?? WELCOME_MESSAGES["en"]!;
+  return fn(name, credits);
+}
 
-Kˆ\Ù\’Yˆ\Ù\‹šYˆ[[İ[ˆLKˆ\Nˆ•VĞÓÔÕ‹ˆ™Y™\™[˜ÙRYˆ\Ù\“\ÙÒYˆ\ØÜš\[ÛˆÚ]Ú]	ØXİ]™TÙ\ÜÚ[Û‹˜ÛÛ\[š[Û“˜[Y_XˆJNÂˆ]ØZ]š[œÙ\
-Y\ÜØYÙ\ÕX›JK˜[Y\ÊÂˆYˆ\Ù\“\ÙÒYˆÛÛ™\œØ][Û’YˆXİ]™TÙ\ÜÚ[Û‹˜ÛÛ™\œØ][Û’YˆÙ[™\ˆ\Ù\ˆ‹ˆ\Nˆ^‹ˆÛÛ[ˆ\Ù\•^ˆJNÂˆ™]\›ˆÈZ[PÜ™Y]ÔÜ[Ú\™ÙYZ[PÜ™Y]]NˆØ[]›\İZ[PÜ™Y]]HNÂˆJNÂˆYˆ
-XÚ\™ÙJHÂˆ]ØZ]İœ™\J–[İ\ˆÜ™Y]È]™H[ˆİ]ˆÜ\Ú][YÜ˜[Hİ\œÈÈÛÛ[YKˆ‹X\šİ\š[›[™RÙ^X›Ø\™
-ÖÓX\šİ\˜]Û‹˜Ø[˜XÚÊ^HÜ™Y]È‹˜^WÛY[HŠWWJJNÂˆ™]\›ÂˆB‚ˆÛÛœİ™XÙ[Y\ÜØYÙ\ÈH]ØZ]‚ˆœÙ[Xİ
+// â”€â”€ User upsert â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+async function upsertUser(telegramId: number, username?: string) {
+  const telegramIdBigInt = BigInt(telegramId);
+  let user = await db
+    .select()
+    .from(usersTable)
+    .where(eq(usersTable.telegramId, telegramIdBigInt))
+    .limit(1)
+    .then((r) => r[0]);
 
-Bˆ™œ›ÛJY\ÜØYÙ\ÕX›JBˆÚ\™J\JY\ÜØYÙ\ÕX›K˜ÛÛ™\œØ][Û’YXİ]™TÙ\ÜÚ[Û‹˜ÛÛ™\œØ][Û’Y
-JBˆ›Ü™\JÜ[Ü™X]YØ]TĞØ
-Bˆ›[Z]
-L
-NÂ‚ˆÛÛœİÛÛ\[š[ÛˆH]ØZ]‚ˆœÙ[Xİ
+  if (!user) {
+    const id = randomUUID();
+    await db.insert(usersTable).values({
+      id,
+      telegramId: telegramIdBigInt,
+      username: username ?? null,
+      credits: ECONOMY.welcomeCredits,
+      dailyCredits: 0,
+      freeImagesSent: 0,
+    });
+    user = await db
+      .select()
+      .from(usersTable)
+      .where(eq(usersTable.id, id))
+      .limit(1)
+      .then((r) => r[0]!);
+    console.log(`[Bot] New user created: ${telegramId}`);
+  }
 
-Bˆ™œ›ÛJÛÛ\[š[ÛœÕX›JBˆÚ\™J\JÛÛ\[š[ÛœÕX›KšYXİ]™TÙ\ÜÚ[Û‹˜ÛÛ\[š[Û’Y
-JBˆ›[Z]
-JBˆ[Š
-ŠHOˆ–ÌHJNÂ‚ˆÛÛœİÛÛ^Y\ÜØYÙ\ÈH™XÙ[Y\ÜØYÙ\Âˆœ™]™\œÙJ
-Bˆ™š[\Š
-JHOˆKšYOOH\Ù\“\ÙÒY
-Bˆ›X\
+  return ensureDailyCredits(user.id);
+}
 
-JHOˆ
-Âˆ›ÛNˆ
-KœÙ[™\ˆOOH\Ù\ˆˆÈ\Ù\ˆˆˆ˜\ÜÚ\İ[ŠH\È\Ù\ˆˆ˜\ÜÚ\İ[‹ˆÛÛ[ˆK˜ÛÛ[ˆJJNÂ‚ˆÛÛ^Y\ÜØYÙ\Ëœ\Ú
-È›ÛNˆ\Ù\ˆ‹ÛÛ[ˆ\Ù\•^JNÂ‚ˆËÈ™]Úİ\œ™[Y™š[š]HÛÈHÛÜšÙ\ˆØ[ˆ[š™XİHÛÜœ™Xİ[[XXŞHY\ˆ™Yš^ˆÛÛœİİ\œ™[ÛÛˆH]ØZ]‚ˆœÙ[Xİ
-ÈY™š[š]NˆÛÛ™\œØ][ÛœÕX›K˜Y™š[š]HJBˆ™œ›ÛJÛÛ™\œØ][ÛœÕX›JBˆÚ\™J\JÛÛ™\œØ][ÛœÕX›KšYXİ]™TÙ\ÜÚ[Û‹˜ÛÛ™\œØ][Û’Y
-JBˆ›[Z]
-JBˆ[Š
-ŠHOˆ–ÌJNÂ‚ˆËÈš\™KX[™Y›Ü™Ù]8 %›È™Y\È™YYYˆ›ÚY›ØÙ\ÜÕ^›ØŠÂˆÛÛ™\œØ][Û’YˆXİ]™TÙ\ÜÚ[Û‹˜ÛÛ™\œØ][Û’Yˆ\Ù\’Yˆ\Ù\‹šYˆÛÛ\[š[Û’YˆXİ]™TÙ\ÜÚ[Û‹˜ÛÛ\[š[Û’Yˆ\Ù\“Y\ÜØYÙRYˆ\Ù\“\ÙÒYˆŞ\İ[T›Û\ˆÛÛ\[š[Û‹œŞ\İ[T›Û\ˆY\ÜØYÙ\ÎˆÛÛ^Y\ÜØYÙ\Ëˆ[YÜ˜[PÚ]YˆÚ]Yˆ›İÚÙ[ˆÛÛ™šYË[YÜ˜[P›İÚÙ[‹ˆY™š[š]S]™[ˆİ\œ™[ÛÛË˜Y™š[š]HÏÈˆZ[PÜ™Y]ÔÜ[ˆÚ\™ÙK™Z[PÜ™Y]ÔÜ[ˆÚ\™ÙYZ[PÜ™Y]]NˆÚ\™ÙK˜Ú\™ÙYZ[PÜ™Y]]KˆJK˜Ø]Ú
+const MINI_APP_BASE = config.miniAppUrl;
 
-\œŠHOˆÛÛœÛÛK™\œ›ÜŠ–Ğ›İH›ØÙ\ÜÕ^›Øˆ˜Z[Yˆ‹\œŠJNÂ‚ˆ]ØZ]İœÙ[™Ú]Xİ[ÛŠ\[™ÈŠNÂŸJNÂ‚‹ËÈ8¥ 8¥ Z[H\›İ8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˜\Ş[˜È[˜İ[ÛˆÙ[™Z[U\›İÕ\Ù\Šˆ\Ù\ˆ\[Ùˆ\Ù\œÕX›K‰[™™\”Ù[XİŠNˆ›ÛZ\ÙO›ÚYˆÂˆHÂˆÛÛœİÜÛÛˆH]ØZ]‚ˆœÙ[Xİ
-ÈÛÛ\[š[Û’YˆÛÛ™\œØ][ÛœÕX›K˜ÛÛ\[š[Û’YJBˆ™œ›ÛJÛÛ™\œØ][ÛœÕX›JBˆÚ\™J\JÛÛ™\œØ][ÛœÕX›K\Ù\’Y\Ù\‹šY
-JBˆ›Ü™\J\ØÊÛÛ™\œØ][ÛœÕX›K˜Y™š[š]JJBˆ›[Z]
-JBˆ[Š
-ŠHOˆ–ÌJNÂ‚ˆYˆ
-]ÜÛÛŠH™]\›Â‚ˆÛÛœİÛÛ\[š[ÛˆH]ØZ]‚ˆœÙ[Xİ
+// â”€â”€ /start â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.start(async (ctx) => {
+  const { id, username, language_code } = ctx.from;
+  const user = await upsertUser(id, username);
+  const payload = ctx.payload ?? "";
 
-Bˆ™œ›ÛJÛÛ\[š[ÛœÕX›JBˆÚ\™J\JÛÛ\[š[ÛœÕX›KšYÜÛÛ‹˜ÛÛ\[š[Û’Y
-JBˆ›[Z]
-JBˆ[Š
-ŠHOˆ–ÌJNÂ‚ˆYˆ
-XÛÛ\[š[ÛŠH™]\›Â‚ˆÛÛœİT“ÕĞĞT‘ÈHÈ•HØ[™\™\ˆ‹•HXZÙ\ˆ‹•H\İ[™\ˆ‹•HØ\™[™\ˆ‹•HÜ›ÜÜÚ[™È‹•H›ŞXYÙ\ˆ‹•H[\›ˆ‹•HYH‹•Hœ™XZÈ‹•HÛÛœİ[][Ûˆ—NÂˆÛÛœİØ\™HT“ÕĞĞT‘ÖÓX]™›ÛÜŠX]œ˜[™ÛJ
-H
-ˆT“ÕĞĞT‘Ë›[™İ
-WHNÂ‚ˆÛÛœİ™\ÜÛœÙHH]ØZ]™]Ú
-ˆ	ØÛÛ™šYË›P˜\ÙU\›œ™\XÙJ×ÉËˆŠ_KØÚ]ØÛÛ\][ÛœØˆÂˆY]Ùˆ”ÔÕ‹ˆXY\œÎˆÂˆ]]Üš^˜][Ûˆ™X\™\ˆ	ØÛÛ™šYË›P\RÙ^_XˆÛÛ[U\Hˆ˜\XØ][Û‹ÚœÛÛˆ‹ˆ’T™Y™\™\ˆˆšÎ‹ËÜİYØ\˜Ú]˜\‹ˆ–U]Hˆ”İYØ\ˆÚ]Z[H\›İ‹ˆKˆ›ÙNˆ”ÓÓ‹œİš[™ÚYJÂˆ[Ù[ˆÛÛ™šYË›S[Ù[ˆX^İÚÙ[œÎˆÛÛ™šYË›SX^ÚÙ[œËˆY\ÜØYÙ\ÎˆÂˆÂˆ›ÛNˆœŞ\İ[H‹ˆÛÛ[ˆ[İH\™H	ØÛÛ\[š[Û‹›˜[Y_Kˆ	ØÛÛ\[š[Û‹œŞ\İ[T›Û\XˆKˆÂˆ›ÛNˆ\Ù\ˆ‹ˆÛÛ[ˆÙ[™\˜]HHÚÜ^\İXØ[[™Y\H›ÛX[XÈ[Ü›š[™È\›İ™XY[™ËˆHØ\™˜]Ûˆ\È‰ØØ\™H‹ˆÜXZÈ[ˆ[İ\ˆÚ\˜Xİ\š\İXÈÛ™KÙX]™H[ˆHØ\™	ÜÈ[[X]HYX[š[™Ë[™[™Ú]Û™H[\š[™È]Y\İ[Û‹ˆÙY\][™\ˆNÛÜ™Ë˜ˆKˆKˆJKˆBˆ
-NÂ‚ˆYˆ
-\™\ÜÛœÙK›ÚÊH™]\›ÂˆÛÛœİ]HH
-]ØZ]™\ÜÛœÙKšœÛÛŠ
-JH\ÈÂˆÚÚXÙ\ÏÎˆ\œ˜^OÈY\ÜØYÙOÎˆÈÛÛ[Îˆİš[™ÈHOÂˆNÂˆÛÛœİ™XY[™ÈH]K˜ÚÚXÙ\ÏË–ÌOË›Y\ÜØYÙOË˜ÛÛ[ÏÈˆÂˆYˆ
-\™XY[™ÊH™]\›Â‚ˆÛÛœİY\ÜØYÙHH<'å+ˆ
-‘ÛÛÙ[Ü›š[™Ë\›[™Ë‹‹Š——Š‰ØÛÛ\[š[Û‹›˜[Y_Jˆ™]È
-Š‰ØØ\™JŠˆ›Üˆ[İHÙ^N——‰Ü™XY[™ßXÂˆ]ØZ]›İ[YÜ˜[KœÙ[™Y\ÜØYÙJ[X™\Š\Ù\‹[YÜ˜[RY
-KY\ÜØYÙKÂˆ\œÙWÛ[ÙNˆ“X\šÙİÛˆ‹ˆJNÂ‚ˆ]ØZ]‚ˆ\]J\Ù\œÕX›JBˆœÙ]
-È\İ\›İÙ[]ˆ™]È]J
-HJBˆÚ\™J\J\Ù\œÕX›KšY\Ù\‹šY
-JNÂ‚ˆÛÛœÛÛK›ÙÊˆÑZ[U\›İHÙ[È\Ù\ˆ	İ\Ù\‹šYH
-	İ\Ù\‹\Ù\›˜[Y_JHØ\™ˆ	ØØ\™Xˆ
-NÂˆHØ]Ú
-\œŠHÂˆÛÛœÛÛK™\œ›ÜŠÑZ[U\›İH˜Z[Y›Üˆ\Ù\ˆ	İ\Ù\‹šYN˜\œŠNÂˆBŸB‚˜\Ş[˜È[˜İ[Ûˆ[‘Z[U\›İ›ØŠ
-Nˆ›ÛZ\ÙO›ÚYˆÂˆHÂˆÛÛœİİ]Ù™ˆH™]È]J]K››İÊ
-HH
-ˆŒ
-ˆŒ
-ˆL
-NÂˆÛÛœİ[YÚX›HH]ØZ]‚ˆœÙ[Xİ
+  // Deep-link: companion_<id>
+  if (payload.startsWith("companion_")) {
+    await selectCompanion(ctx, payload.slice("companion_".length));
+    return;
+  }
 
-Bˆ™œ›ÛJ\Ù\œÕX›JBˆÚ\™Jˆ[™
-ˆ\J\Ù\œÕX›K™Z[U\›İ[˜X›YYJKˆÜŠ\Ó[
-\Ù\œÕX›K›\İ\›İÙ[]
-K
-\Ù\œÕX›K›\İ\›İÙ[]İ]Ù™ŠJBˆ
-Bˆ
-Bˆ›[Z]
-L
-NÂ‚ˆYˆ
-[YÚX›K›[™İˆ
-HÂˆÛÛœÛÛK›ÙÊÑZ[U\›İH›ØÙ\ÜÚ[™È	Ù[YÚX›K›[™İH\Ù\œØ
-NÂˆ›Üˆ
-ÛÛœİ\Ù\ˆÙˆ[YÚX›JHÂˆ]ØZ]Ù[™Z[U\›İÕ\Ù\Š\Ù\ŠNÂˆ]ØZ]™]È›ÛZ\ÙJ
-ŠHOˆÙ][Y[İ]
-‹Ì
-JNÂˆBˆBˆHØ]Ú
-\œŠHÂˆÛÛœÛÛK™\œ›ÜŠ–ÑZ[U\›İH›Øˆ\œ›Üˆ‹\œŠNÂˆBŸB‚‹ËÈ8¥ 8¥ ÛØ˜[\œ›Üˆ[™\ˆ8 %™]™[ÈHÚ[™ÛH[™\ˆÜ˜\Úœ›ÛHÚ[[™ÈÛ[™Â˜›İ˜Ø]Ú
+  // Deep-link: resume_<conversationId> â€” restore session from Mini App handoff
+  if (payload.startsWith("resume_")) {
+    const conversationId = payload.slice("resume_".length);
+    const conv = await db
+      .select()
+      .from(conversationsTable)
+      .where(
+        and(
+          eq(conversationsTable.id, conversationId),
+          eq(conversationsTable.userId, user.id)
+        )
+      )
+      .limit(1)
+      .then((r) => r[0]);
 
-\œ‹İ
-HOˆÂˆÛÛœÛÛK™\œ›ÜŠ–Ğ›İH[™\ˆ\œ›ÜˆÛˆ\]H‹İË\]OË\]WÚY\œŠNÂˆËÈİØ[İÈH\œ›Üˆ8 %›İÙY\È[›š[™ÂŸJNÂ‚‹ËÈ8¥ 8¥ ›İİ\\8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ™^Ü[˜İ[Ûˆİ\›İ
+    if (conv) {
+      const companion = await db
+        .select()
+        .from(companionsTable)
+        .where(eq(companionsTable.id, conv.companionId))
+        .limit(1)
+        .then((r) => r[0]);
 
-Nˆ›ÚYÂˆËÈ™YÚ\İ\ˆÛÛ[X[™ÈÚ][YÜ˜[HÛÈ^H\X\ˆ[ˆHÛÛ[X[™Y[Bˆ›İ[YÜ˜[BˆœÙ]^PÛÛ[X[™ÊÂˆÈÛÛ[X[™ˆœİ\‹\ØÜš\[Ûˆ¸¦nûî#Èİ\HX[ÙİYHˆKˆÈÛÛ[X[™ˆš[‹\ØÜš\[Ûˆ¼'æçÈ›İ\ØÜš\[Ûˆ	ˆ[˜İ[Û˜[]HˆKˆÈÛÛ[X[™ˆ˜ÚXÚÜÚ[‹\ØÜš\[Ûˆ¼'ä¯ˆXZÙHÚXÚÜÚ[È™\İÜ™HÛÛ™\œØ][Ûˆ]\ˆˆKˆÈÛÛ[X[™ˆ™Ú]™WÛYWÙ[™\™ŞH‹\ØÜš\[Ûˆ‘Ù]XØİ[][]Y[™\™ŞHˆKˆÈÛÛ[X[™ˆ˜Y™š[X]H‹\ØÜš\[Ûˆ¼'é'H™XÛÛYH[ˆY™š[X]H\™\ˆˆKˆÈÛÛ[X[™ˆœ›Û\‹\ØÜš\[Ûˆ¼'å¯;î#È™]™X[H›Û\Èİ\İÛZ^™HX[ÙİYHˆKˆÈÛÛ[X[™ˆœØ]™XÚ]‹\ØÜš\[Ûˆ¼'ä¯ˆØ]™Hİ\œ™[ÛÛ™\œØ][ÛˆÛÛ^ˆKˆÈÛÛ[X[™ˆ™[™\™ŞH‹\ØÜš\[ÛˆÚXÚÈ[İ\ˆÜ™Y]˜[[˜ÙHˆKˆÈÛÛ[X[™ˆ˜^H‹\ØÜš\[Ûˆ^HÜ™Y]ÈÚ][YÜ˜[Hİ\œÈˆKˆJBˆ[Š
+      if (companion && ctx.chat) {
+        activeSessions.set(ctx.chat.id, {
+          companionId: companion.id,
+          conversationId: conv.id,
+          companionName: companion.name,
+        });
 
-HOˆÛÛœÛÛK›ÙÊ–Ğ›İHÛÛ[X[™È™YÚ\İ\™YÚ][YÜ˜[HŠJBˆ˜Ø]Ú
+        await ctx.reply(
+          `Conversation resumed with ${companion.name}.\n\nAffinity: ${conv.affinity}/100\n\nSend a message to continue. Use /cancel to exit.`
+        );
+        return;
+      }
+    }
 
-\œŠHOˆÛÛœÛÛK™\œ›ÜŠ–Ğ›İH˜Z[YÈ™YÚ\İ\ˆÛÛ[X[™Îˆ‹\œŠJNÂ‚ˆËÈ][˜ÚÚ]™]H8 %[™\ÈH
-[›İ\ˆ[œİ[˜ÙH[™XYHÛ[™ÊHÜ˜XÙY[BˆÛÛœİ][˜Ú›İH
-][\HJNˆ›ÚYOˆÂˆ›İˆ›][˜Ú
-È›Ü[™[™Õ\]\ÎˆYHJBˆ[Š
+    // Fallback if conversation not found
+    await ctx.reply("Could not resume that conversation. Starting freshâ€¦");
+  }
 
-HOˆÛÛœÛÛK›ÙÊ–Ğ›İH[YÜ˜[H›İİ\YŠJBˆ˜Ø]Ú
+  // ref_<userId> â€” affiliate referral tracking (log, then show normal start)
+  if (payload.startsWith("ref_")) {
+    const referrerId = payload.slice("ref_".length);
+    console.log(
+      `[Affiliate] User ${user.id} joined via referral from ${referrerId}`
+    );
+  }
 
-\œˆ\œ›Üˆ	ˆÈ™\ÜÛœÙOÎˆÈ\œ›Ü—ØÛÙOÎˆ[X™\ˆHJHOˆÂˆÛÛœİ\ÍHH\œËœ™\ÜÛœÙOË™\œ›Ü—ØÛÙHOOHH\œË›Y\ÜØYÙOËš[˜ÛY\ÊHŠNÂˆYˆ
-\ÍJHÂˆËÈ[›İ\ˆ[œİ[˜ÙH
-K™Ëˆ›ÙXİ[Ûˆ\Ş[Y[
-H[™XYHÛÈÛ[™Ë‚ˆËÈ˜XÚÈÙ™ˆ[™™]H8 %›ÙXİ[ÛˆÚ[]™[X[H™[X\ÙHÜˆÙIÛZÙHİ™\‹‚ˆÛÛœİ[^HHX]›Z[ŠÌÌ][\
-ˆWÌ
-NÂˆÛÛœÛÛKØ\›ŠĞ›İHHÛÛ™›Xİ8 %™]Z[™È[ˆ	Ù[^HÈL\È
-][\	Ø][\JX
-NÂˆÙ][Y[İ]
+  const name = user.username ? `@${user.username}` : "there";
+  const welcomeText = getWelcomeMessage(language_code, name, user.credits);
 
+  await ctx.reply(
+    welcomeText,
+    Markup.inlineKeyboard([
+      [Markup.button.webApp("Open app", MINI_APP_BASE)],
+      [
+        Markup.button.webApp("Premium", MINI_APP_BASE),
+        Markup.button.webApp("âš™ï¸ Settings", MINI_APP_BASE),
+      ],
+    ])
+  );
+});
 
-HOˆ][˜Ú›İ
-][\
-ÈJK[^JNÂˆH[ÙHÂˆÛÛœÛÛK™\œ›ÜŠ–Ğ›İH˜Z[YÈİ\ˆ‹\œŠNÂˆBˆJNÂˆNÂˆ][˜Ú›İ
+// â”€â”€ /help â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.command("help", async (ctx) => {
+  await ctx.reply(
+    `ğŸ†˜ *Sugar Chat â€” Help Guide*\n\n` +
+      `Here's everything you can do:\n\n` +
+      `ğŸ”® */start* â€” Open the main menu & choose a companion\n` +
+      `*/energy* â€” Check your current credit balance\n` +
+      `ğŸ’¾ */savechat* â€” Save your current conversation context\n` +
+      `ğŸ¤ */affiliate* â€” Get your referral link & earn free credits\n` +
+      `ğŸ–¼ï¸ */prompt* â€” Customize your dialogue settings\n` +
+      `ğŸš« */cancel* â€” Exit the current companion session\n\n` +
+      `*How credits work:*\n` +
+      `â€¢ 1 credit per text message\n` +
+      `â€¢ Images: 8 credits each (6 for Sugar Premium), created only with the Image button in the app\n` +
+      `â€¢ Buy more with Telegram Stars\n\n` +
+      `Need more help? Tap the button below.`,
+    {
+      parse_mode: "Markdown",
+      ...Markup.inlineKeyboard([
+        [
+          Markup.button.webApp("ğŸ“± Open Mini App", MINI_APP_BASE),
+          Markup.button.callback("Buy credits", "buy_menu"),
+        ],
+        [Markup.button.webApp("Get subscription", MINI_APP_BASE)],
+      ]),
+    }
+  );
+});
 
-NÂ‚ˆËÈ8¥ 8¥ ÙY\X[]™HX[[™È
-]™\HZ[]\ÊH8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ 8¥ ˆËÈ™]™[È™\]ÛÛZ[™\ˆœ›ÛHÛY\[™È\š[™ÈXİ]™HÙ\ÜÚ[ÛœÂˆÛÛœİPSÕT“H‹ËÌŒŒŒ‰Ü›ØÙ\ÜË™[–È”Ô•—HÏÈÌKÚX[ÂˆÙ][\˜[
-\Ş[˜È
+// â”€â”€ /savechat â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.command("savechat", async (ctx) => {
+  const chatId = ctx.chat.id;
+  const session = activeSessions.get(chatId);
 
-HOˆÂˆHÂˆ]ØZ]™]Ú
-PSÕT“
-NÂˆÛÛœÛÛK›ÙÊ–ÒÙY\[]™WHX[[™ÈÒÈŠNÂˆHØ]ÚÂˆËÈÚ[[8 %Ù\™\ˆX^H›İ™H™XYHY]Ûˆš\œİXÚÂˆBˆK
-ˆŒ
-ˆL
-NÂ‚ˆËÈZ[H\›İ›Øˆ8 %[œÈ]™\Hİ\‹Ù[™ÈÈ[YÚX›H\Ù\œÈÛ˜ÙH\ˆˆÙ][\˜[
-[‘Z[U\›İ›Ø‹Œ
-ˆŒ
-ˆL
-NÂˆÙ][Y[İ]
-[‘Z[U\›İ›Ø‹ˆ
-ˆŒ
-ˆL
-NÂ‚ˆ›ØÙ\ÜË›Û˜ÙJ”ÒQÒS•‹
+  if (!session) {
+    await ctx.reply(
+      "No active session to save. Use /start to choose a companion first."
+    );
+    return;
+  }
 
-HOˆ›İœİÜ
-”ÒQÒS•ŠJNÂˆ›ØÙ\ÜË›Û˜ÙJ”ÒQÕT“H‹
+  try {
+    // Fetch recent messages as checkpoint
+    const recentMessages = await db
+      .select()
+      .from(messagesTable)
+      .where(eq(messagesTable.conversationId, session.conversationId))
+      .orderBy(desc(messagesTable.createdAt))
+      .limit(20);
 
-HOˆ›İœİÜ
-”ÒQÕT“HŠJNÂŸB
+    const messageCount = recentMessages.length;
+    const lastMessage = recentMessages[0];
+
+    // Update conversation timestamp to mark it as recently checkpointed
+    await db
+      .update(conversationsTable)
+      .set({ updatedAt: new Date() })
+      .where(eq(conversationsTable.id, session.conversationId));
+
+    const preview = lastMessage
+      ? lastMessage.content.slice(0, 60) + (lastMessage.content.length > 60 ? "â€¦" : "")
+      : "No messages yet";
+
+    await ctx.reply(
+      `ğŸ’¾ *Conversation saved!*\n\n` +
+        `Companion: ${session.companionName}\n` +
+        `Messages in memory: ${messageCount}\n` +
+        `Last message: _${preview}_\n\n` +
+        `Your conversation is saved. Continue anytime.`,
+      { parse_mode: "Markdown" }
+    );
+  } catch (err) {
+    console.error("[Bot] /savechat error:", err);
+    await ctx.reply("Failed to save conversation. Please try again.");
+  }
+});
+
+// â”€â”€ /checkpoint â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.command("checkpoint", async (ctx) => {
+  const chatId = ctx.chat.id;
+  const session = activeSessions.get(chatId);
+
+  if (!session) {
+    await ctx.reply(
+      "No active session to checkpoint. Use /start to choose a companion first."
+    );
+    return;
+  }
+
+  try {
+    const recentMessages = await db
+      .select()
+      .from(messagesTable)
+      .where(eq(messagesTable.conversationId, session.conversationId))
+      .orderBy(desc(messagesTable.createdAt))
+      .limit(30);
+
+    const conv = await db
+      .select()
+      .from(conversationsTable)
+      .where(eq(conversationsTable.id, session.conversationId))
+      .limit(1)
+      .then((r) => r[0]);
+
+    const { id: telegramId, username } = ctx.from;
+    const user = await upsertUser(telegramId, username);
+
+    const messageCount = recentMessages.length;
+    const lastMessage = recentMessages[0];
+    const lastMessagePreview = lastMessage
+      ? lastMessage.content.slice(0, 120) + (lastMessage.content.length > 120 ? "â€¦" : "")
+      : null;
+
+    const contextSummary = `Checkpoint saved with ${messageCount} messages. Affinity: ${conv?.affinity ?? 0}/100. Companion: ${session.companionName}.`;
+
+    await db.insert(conversationCheckpointsTable).values({
+      id: randomUUID(),
+      userId: user.id,
+      conversationId: session.conversationId,
+      companionId: session.companionId,
+      affinitySnapshot: conv?.affinity ?? 0,
+      messageCount,
+      contextSummary,
+      lastMessagePreview,
+    });
+
+    await db
+      .update(conversationsTable)
+      .set({ updatedAt: new Date() })
+      .where(eq(conversationsTable.id, session.conversationId));
+
+    await ctx.reply(
+      `ğŸ’¾ *Checkpoint created!*\n\n` +
+        `Companion: *${session.companionName}*\n` +
+        `Bond level: ${conv?.affinity ?? 0}/100\n` +
+        `Messages backed up: ${messageCount}\n\n` +
+        `Your relationship context is saved. Switch devices or clear history anytime; your bond will be restored.`,
+      { parse_mode: "Markdown" }
+    );
+  } catch (err) {
+    console.error("[Bot] /checkpoint error:", err);
+    await ctx.reply("Failed to create checkpoint. Please try again.");
+  }
+});
+
+// â”€â”€ /give_me_energy â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Daily credits refresh automatically at midnight in the Europe/Kyiv timezone.
+bot.command("give_me_energy", async (ctx) => {
+  const user = await upsertUser(ctx.from.id, ctx.from.username);
+  await ctx.reply(
+    `Daily credits are refreshed automatically at midnight.\\n\\nCurrent balance: ${user.credits} Sugar Credits\\nDaily credits remaining: ${user.dailyCredits}\\nNext refresh: midnight.`,
+    Markup.inlineKeyboard([[Markup.button.webApp("Open Sugar Chat", MINI_APP_BASE)], [Markup.button.callback("Buy credits with Stars", "buy_menu")]])
+  );
+});
+
+// â”€â”€ /energy â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.command("energy", async (ctx) => {
+  const { id: telegramId, username } = ctx.from;
+  const user = await upsertUser(telegramId, username);
+
+  // Get last 5 ledger entries for context
+  const recentEntries = await db
+    .select()
+    .from(ledgerEntriesTable)
+    .where(eq(ledgerEntriesTable.userId, user.id))
+    .orderBy(desc(ledgerEntriesTable.createdAt))
+    .limit(5);
+
+  const activityLines = recentEntries
+    .map((e) => {
+      const sign = e.amount >= 0 ? "+" : "";
+      return `  ${sign}${e.amount} â€” ${e.description ?? e.type}`;
+    })
+    .join("\n");
+
+  const energyBar = buildEnergyBar(user.credits);
+
+  await ctx.reply(
+    `*Energy balance*\n\n` +
+      `${energyBar}\n` +
+      `Current credits: *${user.credits}*\n\n` +
+      (activityLines ? `*Recent activity:*\n${activityLines}\n\n` : "") +
+      `Top up to continue the conversation`,
+    {
+      parse_mode: "Markdown",
+      ...Markup.inlineKeyboard([
+        [Markup.button.callback("Buy credits with Stars", "buy_menu")],
+        [Markup.button.webApp("Full ledger", MINI_APP_BASE)],
+      ]),
+    }
+  );
+});
+
+function buildEnergyBar(credits: number): string {
+  const max = 200;
+  const filled = Math.min(Math.round((credits / max) * 10), 10);
+  const empty = 10 - filled;
+  return `[${"â–ˆ".repeat(filled)}${"â–‘".repeat(empty)}] ${credits}`;
+}
+
+// â”€â”€ /affiliate â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.command("affiliate", async (ctx) => {
+  const { id: telegramId, username } = ctx.from;
+  const user = await upsertUser(telegramId, username);
+
+  // Generate referral deep-link using user's DB id (base64-encoded for URL safety)
+  const refCode = Buffer.from(user.id).toString("base64url").slice(0, 16);
+  const botUsername = config.telegramBotUsername ?? (await bot.telegram.getMe()).username;
+  if (!botUsername) throw new Error("Telegram did not return a bot username");
+  const referralLink = `https://t.me/${botUsername}?start=ref_${user.id}`;
+
+  await ctx.reply(
+    `ğŸ¤ *Your Affiliate Link*\n\n` +
+      `Share this link and earn *10 free credits* for every friend who joins!\n\n` +
+      `\`${referralLink}\`\n\n` +
+      `ğŸ”‘ Your referral code: \`${refCode}\`\n\n` +
+      `Every new user who signs up through your link grants both of you bonus credits. Start sharing now.`,
+    {
+      parse_mode: "Markdown",
+      ...Markup.inlineKeyboard([
+        [
+          Markup.button.switchToChat("ğŸ“¤ Share with a friend", referralLink),
+        ],
+      ]),
+    }
+  );
+});
+
+// â”€â”€ /prompt â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.command("prompt", async (ctx) => {
+  const chatId = ctx.chat.id;
+  const session = activeSessions.get(chatId);
+
+  if (!session) {
+    await ctx.reply(
+      "Start a companion session first with /start, then use /prompt to customize."
+    );
+    return;
+  }
+
+  await ctx.reply(
+    `ğŸ¨ *Dialogue Customization â€” ${session.companionName}*\n\n` +
+      `Adjust the conversational style of your companion:\n\n` +
+      `Choose a mode:`,
+    {
+      parse_mode: "Markdown",
+      ...Markup.inlineKeyboard([
+        [
+          Markup.button.callback("ğŸ’¬ Playful & Teasing", `prompt:playful:${session.conversationId}`),
+          Markup.button.callback("Intense & bold", `prompt:intense:${session.conversationId}`),
+        ],
+        [
+          Markup.button.callback("Romantic & deep", `prompt:romantic:${session.conversationId}`),
+          Markup.button.callback("Dark & dominant", `prompt:dark:${session.conversationId}`),
+        ],
+        [
+          Markup.button.callback("Sweet & gentle", `prompt:sweet:${session.conversationId}`),
+          Markup.button.callback("Wild & spontaneous", `prompt:wild:${session.conversationId}`),
+        ],
+      ]),
+    }
+  );
+});
+
+// Prompt mode selection handler
+bot.action(/^prompt:([^:]+):(.+)$/, async (ctx) => {
+  await ctx.answerCbQuery();
+
+  const mode = ctx.match[1] as string;
+  const conversationId = ctx.match[2] as string;
+
+  const PROMPT_INJECTIONS: Record<string, string> = {
+    playful:  "Be extra playful, teasing, and lighthearted. Use humor and witty banter.",
+    intense:  "Be bold, direct, and intensely passionate. Raise the heat with every message.",
+    romantic: "Focus on deep emotional connection, tender words, and slow-burn romance.",
+    dark:     "Lean into your dark, dominant side. Be commanding, mysterious, and possessive.",
+    sweet:    "Be soft, gentle, and nurturing. Express genuine warmth and affection.",
+    wild:     "Be spontaneous, unpredictable, and electrifying. Keep the user on their toes.",
+  };
+
+  const injection = PROMPT_INJECTIONS[mode] ?? "";
+  // Store mode injection as a system message in the conversation
+  await db.insert(messagesTable).values({
+    id: randomUUID(),
+    conversationId,
+    sender: "companion",
+    type: "text",
+    content: `[System: Dialogue mode updated â€” ${mode}. ${injection}]`,
+  });
+
+  const modeLabels: Record<string, string> = {
+    playful: "Playful & Teasing",
+    intense: "Intense & Bold",
+    romantic: "Romantic & Deep",
+    dark: "Dark & Dominant",
+    sweet: "Sweet & Gentle",
+    wild: "Wild & Spontaneous",
+  };
+
+  await ctx.reply(
+    `Mode set: ${modeLabels[mode] ?? mode}\n\n${injection}\n\nYour companion will adapt from the next message onwards.`,
+    { parse_mode: "Markdown" }
+  );
+});
+
+// â”€â”€ /cancel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.command("cancel", async (ctx) => {
+  const chatId = ctx.chat.id;
+  if (activeSessions.has(chatId)) {
+    activeSessions.delete(chatId);
+    await ctx.reply(
+      "Session ended. Use /start to begin again.",
+      Markup.removeKeyboard()
+    );
+  } else {
+    await ctx.reply("No active session. Use /start to choose a companion.");
+  }
+});
+
+// â”€â”€ /buy â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.command("buy", async (ctx) => {
+  await ctx.reply(
+    "Buy credits with Telegram Stars\n\nChoose a credit pack:",
+    Markup.inlineKeyboard([
+      [Markup.button.callback("Starter â€” 50 credits (50 Stars)", "stars_buy:starter")],
+      [Markup.button.callback("Popular â€” 200 credits (175 Stars)", "stars_buy:popular")],
+      [Markup.button.callback("Premium â€” 500 credits (399 Stars)", "stars_buy:premium")],
+    ])
+  );
+});
+
+// Stars package selection â†’ send invoice
+bot.action(/^stars_buy:(.+)$/, async (ctx) => {
+  const packageId = ctx.match[1] as keyof typeof STARS_PACKAGES;
+  const pkg = STARS_PACKAGES[packageId];
+
+  if (!pkg) {
+    await ctx.answerCbQuery("Invalid package.");
+    return;
+  }
+
+  await ctx.answerCbQuery();
+
+  try {
+    await ctx.replyWithInvoice({
+      title: pkg.label,
+      description: pkg.description,
+      payload: packageId,
+      currency: "XTR",
+      prices: [{ label: pkg.label, amount: pkg.stars }],
+      provider_token: "",
+    });
+  } catch (err) {
+    console.error("[Bot] Failed to send invoice:", err);
+    await ctx.reply("Could not create invoice. Please try again.");
+  }
+});
+
+// Buy menu action from inline buttons
+bot.action("buy_menu", async (ctx) => {
+  await ctx.answerCbQuery();
+  await ctx.reply(
+    "Buy credits with Telegram Stars\n\nChoose a credit pack:",
+    Markup.inlineKeyboard([
+      [Markup.button.callback("Starter â€” 50 credits (50 Stars)", "stars_buy:starter")],
+      [Markup.button.callback("Popular â€” 200 credits (175 Stars)", "stars_buy:popular")],
+      [Markup.button.callback("Premium â€” 500 credits (399 Stars)", "stars_buy:premium")],
+    ])
+  );
+});
+
+// â”€â”€ Pre-checkout & Payment â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.on("pre_checkout_query", async (ctx) => {
+  const query = ctx.preCheckoutQuery;
+  if (query.currency !== "XTR") {
+    await ctx.answerPreCheckoutQuery(false, "Only Telegram Stars payments are supported.");
+    return;
+  }
+
+  if (query.invoice_payload.startsWith("gallery:")) {
+    const [, , companionId, imageId] = query.invoice_payload.split(":");
+    if (!isValidGalleryInvoice(query.invoice_payload, query.total_amount, query.currency)) {
+      await ctx.answerPreCheckoutQuery(false, "This gallery invoice is invalid or has an incorrect price.");
+      return;
+    }
+
+    try {
+      const user = await upsertUser(ctx.from.id, ctx.from.username);
+      if (await hasActiveMonthlyVip(user.id)) {
+        await ctx.answerPreCheckoutQuery(false, "Your Monthly VIP already unlocks every private gallery.");
+        return;
+      }
+      const existing = await db.select({ id: galleryEntitlementsTable.id })
+        .from(galleryEntitlementsTable)
+        .where(and(
+          eq(galleryEntitlementsTable.userId, user.id),
+          eq(galleryEntitlementsTable.companionId, companionId!),
+          eq(galleryEntitlementsTable.imageId, imageId!),
+          isNull(galleryEntitlementsTable.revokedAt),
+        )).limit(1).then((rows) => rows[0]);
+      if (existing) {
+        await ctx.answerPreCheckoutQuery(false, "You already own this portrait.");
+        return;
+      }
+    } catch {
+      await ctx.answerPreCheckoutQuery(false, "We could not verify your gallery purchase. Please try again.");
+      return;
+    }
+  }
+
+  const creditPackage = STARS_PACKAGES[query.invoice_payload];
+  if (creditPackage && query.total_amount !== creditPackage.stars) {
+    await ctx.answerPreCheckoutQuery(false, "This credit pack invoice has an incorrect price.");
+    return;
+  }
+
+  if (query.invoice_payload.startsWith("shop:")) {
+    const itemId = query.invoice_payload.slice("shop:".length);
+    const { getStarsShopItem } = await import("../routes/shop.js");
+    const item = getStarsShopItem(itemId);
+    if (!item?.starsCost || query.total_amount !== item.starsCost) {
+      await ctx.answerPreCheckoutQuery(false, "This boutique invoice is invalid or has an incorrect price.");
+      return;
+    }
+  }
+
+  if (query.invoice_payload.startsWith("sub:")) {
+    const planId = query.invoice_payload.slice(4);
+    const plans = await import("../routes/plans.js");
+    const plan = plans.SUBSCRIPTION_PLANS[planId];
+    if (!plan || query.total_amount !== plan.stars) {
+      await ctx.answerPreCheckoutQuery(false, "This subscription invoice is invalid or has an incorrect price.");
+      return;
+    }
+  }
+
+  await ctx.answerPreCheckoutQuery(true);
+});
+
+bot.on("message", async (ctx, next) => {
+  const refund = (ctx.message as any).refunded_payment as { currency?: string; telegram_payment_charge_id?: string } | undefined;
+  if (refund) {
+    const chargeId = refund.telegram_payment_charge_id;
+    if (refund.currency !== "XTR" || !chargeId) return;
+    const now = new Date();
+    const result = await db.transaction(async (tx) => {
+      const revoked = await tx.update(galleryEntitlementsTable)
+        .set({ revokedAt: now })
+        .where(and(eq(galleryEntitlementsTable.starsPaymentId, chargeId), isNull(galleryEntitlementsTable.revokedAt)))
+        .returning({ id: galleryEntitlementsTable.id });
+      const refundedSubscriptions = await tx.update(subscriptionsTable)
+        .set({ status: "refunded", expiresAt: now })
+        .where(and(eq(subscriptionsTable.starsPaymentId, chargeId), eq(subscriptionsTable.status, "active")))
+        .returning({ id: subscriptionsTable.id });
+      return { revoked: revoked.length, refundedSubscriptions: refundedSubscriptions.length };
+    });
+    await ctx.reply(result.revoked || result.refundedSubscriptions
+      ? "Refund recorded. Access associated with this payment has been revoked."
+      : "This refund was already recorded or did not match an active gallery or VIP purchase.");
+    return;
+  }
+
+  if (!("successful_payment" in ctx.message)) return next();
+
+  const payment = ctx.message.successful_payment;
+
+    if (payment.currency !== "XTR") return next();
+
+    const payload = payment.invoice_payload;
+    const paymentId = payment.telegram_payment_charge_id ?? randomUUID();
+    const { id: telegramId, username } = ctx.from!;
+    const user = await upsertUser(telegramId, username);
+
+    // Individual companion gallery purchase â€” permanent per-image entitlement.
+    if (payload.startsWith("gallery:")) {
+      const [, , companionId, imageId] = payload.split(":");
+      const chargeId = payment.telegram_payment_charge_id;
+      const validImage = isValidGalleryInvoice(payload, payment.total_amount, payment.currency);
+
+      if (!chargeId) {
+        console.error("[Gallery] Successful Stars payment arrived without a Telegram charge id");
+        await ctx.reply("Your payment was received, but the gallery receipt could not be verified. Please contact support.");
+        return;
+      }
+
+      if (!validImage) {
+        console.error("[Gallery] Rejected successful payment with invalid payload or amount", { currency: payment.currency, amount: payment.total_amount });
+        const refunded = await refundTelegramStars(ctx, telegramId, chargeId);
+        await ctx.reply(refunded
+          ? `This gallery invoice was invalid. The ${GALLERY_PRICE_STARS}-Star charge has been refunded.`
+          : "This gallery payment could not be verified or automatically refunded. Please contact support with your Telegram receipt.");
+        return;
+      }
+
+      try {
+        const paymentAlreadyProcessed = await db.select({ id: galleryEntitlementsTable.id, revokedAt: galleryEntitlementsTable.revokedAt })
+          .from(galleryEntitlementsTable)
+          .where(eq(galleryEntitlementsTable.starsPaymentId, chargeId))
+          .limit(1).then((rows) => rows[0]);
+        if (paymentAlreadyProcessed) {
+          await ctx.reply(paymentAlreadyProcessed.revokedAt
+            ? "This payment was already refunded. It cannot restore gallery access."
+            : "This gallery payment was already processed. The portrait is in your gallery.");
+          return;
+        }
+
+        if (await hasActiveMonthlyVip(user.id)) {
+          const refunded = await refundTelegramStars(ctx, telegramId, chargeId);
+          await ctx.reply(refunded
+            ? "Your Monthly VIP already unlocks this portrait. The duplicate 49-Star charge has been refunded."
+            : "Your Monthly VIP already unlocks this portrait, but the duplicate charge could not be refunded automatically. Please contact support.");
+          return;
+        }
+
+        const existingEntitlement = await db.select({ starsPaymentId: galleryEntitlementsTable.starsPaymentId })
+          .from(galleryEntitlementsTable)
+          .where(and(
+            eq(galleryEntitlementsTable.userId, user.id),
+            eq(galleryEntitlementsTable.companionId, companionId!),
+            eq(galleryEntitlementsTable.imageId, imageId!),
+            isNull(galleryEntitlementsTable.revokedAt),
+          )).limit(1).then((rows) => rows[0]);
+        if (existingEntitlement && galleryPaymentDecision(existingEntitlement.starsPaymentId, chargeId) === "refund-duplicate") {
+          const refunded = await refundTelegramStars(ctx, telegramId, chargeId);
+          await ctx.reply(refunded
+            ? "You already own this portrait. The duplicate 49-Star charge has been refunded."
+            : "You already own this portrait, but the duplicate charge could not be refunded automatically. Please contact support.");
+          return;
+        }
+
+        const inserted = await db.insert(galleryEntitlementsTable).values({
+          id: randomUUID(),
+          userId: user.id,
+          companionId: companionId!,
+          imageId: imageId!,
+          starsPaymentId: chargeId,
+        }).onConflictDoNothing().returning({ id: galleryEntitlementsTable.id });
+
+        if (!inserted.length) {
+          const currentOwner = await db.select({ starsPaymentId: galleryEntitlementsTable.starsPaymentId })
+            .from(galleryEntitlementsTable)
+            .where(and(
+              eq(galleryEntitlementsTable.userId, user.id),
+              eq(galleryEntitlementsTable.companionId, companionId!),
+              eq(galleryEntitlementsTable.imageId, imageId!),
+              isNull(galleryEntitlementsTable.revokedAt),
+            )).limit(1).then((rows) => rows[0]);
+          if (currentOwner && galleryPaymentDecision(currentOwner.starsPaymentId, chargeId) === "refund-duplicate") {
+            const refunded = await refundTelegramStars(ctx, telegramId, chargeId);
+            await ctx.reply(refunded
+              ? "You already own this portrait. The duplicate 49-Star charge has been refunded."
+              : "You already own this portrait, but the duplicate charge could not be refunded automatically. Please contact support.");
+            return;
+          }
+          await ctx.reply("This gallery payment was already processed. Reopen the companion profile to refresh access.");
+          return;
+        }
+
+        await ctx.reply("Private portrait unlocked permanently. Return to the companion profile to view it.");
+      } catch (err) {
+        console.error("[Gallery] Entitlement fulfilment failed:", err instanceof Error ? err.message : "unknown error");
+        await ctx.reply("Payment received. Your portrait is being unlocked. Please reopen the profile in a moment.");
+      }
+      return;
+    }
+
+    // Subscription payment
+    if (payload.startsWith("sub:")) {
+      const planId = payload.slice(4);
+      try {
+        const { activateSubscription, SUBSCRIPTION_PLANS } = await import("../routes/plans.js");
+        const plan = SUBSCRIPTION_PLANS[planId];
+        if (!plan || payment.total_amount !== plan.stars) {
+          console.error("[Bot] Rejected subscription payment with invalid payload or amount", { amount: payment.total_amount });
+          await ctx.reply("Your payment was received, but the subscription could not be verified. Please contact support with your Telegram receipt.");
+          return;
+        }
+        await activateSubscription(user.id, planId, paymentId);
+        const planNames: Record<string, string> = {
+          weekly: "Weekly Pass",
+          monthly: "Monthly VIP",
+        };
+        await ctx.reply(
+          `âœ… Subscription activated!\n\nYour ${planNames[planId] ?? planId} is now active.\n\nYou now receive 10 daily credits and a lower 6-credit image price while Premium is active. Your bonus credits have also been added. Use /start to continue.`
+        );
+      } catch (err) {
+        console.error("[Bot] Subscription activation failed:", err);
+        await ctx.reply(
+          "Payment received. Your subscription is being activated. Please wait a moment."
+        );
+      }
+      return;
+    }
+
+    // Stars-priced boutique item payment.
+    if (payload.startsWith("shop:")) {
+      const itemId = payload.slice("shop:".length);
+      try {
+        const { fulfillStarsShopPurchase } = await import("../routes/shop.js");
+        const result = await fulfillStarsShopPurchase(user.id, itemId, paymentId, payment.total_amount);
+        await ctx.reply(result.duplicate
+          ? "Your payment for " + result.item.name + " was already processed. The item is in your inventory."
+          : result.item.name + " added to your inventory.\n\nPaid: " + result.item.starsCost + " Telegram Stars\n\nOpen your inventory to send it to your companion.");
+      } catch (err) {
+        console.error("[Bot] Shop Stars purchase fulfilment failed:", err);
+        await ctx.reply("Your Stars payment was received, but the boutique item could not be added automatically. Please contact support with your Telegram payment receipt.");
+      }
+      return;
+    }
+
+    // Credit pack payment â€” idempotent against Telegram webhook retries.
+    const pkg = STARS_PACKAGES[payload];
+    if (!pkg) {
+      await ctx.reply("Payment received but package not found. Please contact support with your Telegram receipt.");
+      return;
+    }
+
+    await db.transaction(async (tx) => {
+      const inserted = await tx.insert(ledgerEntriesTable).values({
+        id: randomUUID(),
+        userId: user.id,
+        amount: pkg.credits,
+        type: "DEPOSIT",
+        referenceId: paymentId,
+        description: `${pkg.label} â€” ${pkg.credits} Sugar Credits (${pkg.stars} Stars)`,
+      }).onConflictDoNothing().returning({ id: ledgerEntriesTable.id });
+      if (inserted.length) {
+        await tx.update(usersTable)
+          .set({ credits: sql`${usersTable.credits} + ${pkg.credits}`, updatedAt: new Date() })
+          .where(eq(usersTable.id, user.id));
+      }
+    });
+
+    const updatedUser = await db
+      .select()
+      .from(usersTable)
+      .where(eq(usersTable.id, user.id))
+      .limit(1)
+      .then((r) => r[0]!);
+
+  await ctx.reply(
+    `Payment confirmed.\n\n+${pkg.credits} credits added.\nNew balance: ${updatedUser.credits} credits\n\nEnjoy chatting.`
+  );
+});
+
+// â”€â”€ Companion selection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+async function selectCompanion(ctx: Context, companionId: string): Promise<void> {
+  if (!ctx.from) {
+    await ctx.reply("Open this in a Telegram chat to select a companion.");
+    return;
+  }
+
+  const { id: telegramId, username } = ctx.from;
+  const user = await upsertUser(telegramId, username);
+  const chatId = ctx.chat?.id;
+
+  if (!chatId) {
+    await ctx.reply("Open this in a Telegram chat to select a companion.");
+    return;
+  }
+
+  const companion = await db
+    .select()
+    .from(companionsTable)
+    .where(eq(companionsTable.id, companionId))
+    .limit(1)
+    .then((r) => r[0]);
+
+  if (!companion) {
+    await ctx.reply(
+      "Companion not found. Use /start to refresh the companion list."
+    );
+    return;
+  }
+
+  let conversation = await db
+    .select()
+    .from(conversationsTable)
+    .where(
+      and(
+        eq(conversationsTable.userId, user.id),
+        eq(conversationsTable.companionId, companionId)
+      )
+    )
+    .limit(1)
+    .then((r) => r[0]);
+
+  if (!conversation) {
+    const convId = randomUUID();
+    await db.insert(conversationsTable).values({
+      id: convId,
+      userId: user.id,
+      companionId,
+      affinity: 0,
+    });
+    await db.insert(messagesTable).values({
+      id: randomUUID(),
+      conversationId: convId,
+      sender: "companion",
+      type: "text",
+      content: companion.greetingText,
+    });
+    conversation = await db
+      .select()
+      .from(conversationsTable)
+      .where(eq(conversationsTable.id, convId))
+      .limit(1)
+      .then((r) => r[0]!);
+  }
+
+  activeSessions.set(chatId, {
+    companionId,
+    conversationId: conversation.id,
+    companionName: companion.name,
+  });
+
+  await ctx.reply(
+    `You're now chatting with *${companion.name}*.\n\nAffinity: ${conversation.affinity}/100\n\nSend a message to chat.\n/savechat â€” save context\n/prompt â€” customize dialogue\n/cancel â€” exit`,
+    { parse_mode: "Markdown" }
+  );
+  await ctx.reply(companion.greetingText);
+}
+
+bot.action(/^companion:(.+)$/, async (ctx) => {
+  await ctx.answerCbQuery();
+  await selectCompanion(ctx, ctx.match[1]);
+});
+
+// Credit vault action
+bot.action("credits", async (ctx) => {
+  const { id: telegramId, username } = ctx.from;
+  const user = await upsertUser(telegramId, username);
+  await ctx.answerCbQuery();
+  await ctx.reply(
+    `Credit balance\n\nCurrent balance: ${user.credits} credits`,
+    Markup.inlineKeyboard([
+      [Markup.button.callback("Buy with Stars", "buy_menu")],
+      [Markup.button.webApp("Open Credit Store", MINI_APP_BASE)],
+    ])
+  );
+});
+
+// Image generation is intentionally available only through the in-app chat button.
+// â”€â”€ Text message handler â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+bot.on("text", async (ctx) => {
+  const chatId = ctx.chat.id;
+  const activeSession = activeSessions.get(chatId);
+
+  if (!activeSession) {
+    await ctx.reply("Open a companion profile first using /start.");
+    return;
+  }
+
+  const userText = ctx.message.text;
+  if (userText.trimStart().toLowerCase().startsWith("/image")) {
+    await ctx.reply("Image generation is available only from the Image button inside the Sugar Chat app. Open the app to create an image and see its credit price.");
+    return;
+  }
+  const messageSafety = inspectCompanionMessage(userText);
+  if (messageSafety) {
+    await ctx.reply(messageSafety.code === "UNDERAGE_SELF_DISCLOSURE"
+      ? "Sugar Chat is for adults only. If you are under 18, you cannot use this service. Your message was not sent or charged."
+      : "This message contains wording that may sexualize a person under 18 or an age-ambiguous character. It was not sent or saved, and no credits were used. Please rephrase it so every participant is clearly an adult and consenting.");
+    return;
+  }
+
+  const { id: telegramId, username } = ctx.from;
+  const user = await upsertUser(telegramId, username);
+
+  if (user.credits < 1) {
+    await ctx.reply(
+      `Out of credits.\n\nTop up to keep chatting:`,
+      Markup.inlineKeyboard([
+        [Markup.button.callback("Buy credits with Stars", "buy_menu")],
+      ])
+    );
+    return;
+  }
+
+  const userMsgId = randomUUID();
+  const charge = await db.transaction(async (tx) => {
+    const wallet = await tx.select({ dailyCredits: usersTable.dailyCredits, lastDailyCreditDate: usersTable.lastDailyCreditDate })
+      .from(usersTable).where(eq(usersTable.id, user.id)).for("update").limit(1).then((rows) => rows[0]);
+    if (!wallet) return null;
+    const dailyCreditsSpent = Math.min(Math.max(0, wallet.dailyCredits ?? 0), 1);
+    const debit = await tx.update(usersTable)
+      .set({ credits: sql`${usersTable.credits} - 1`, dailyCredits: sql`GREATEST(${usersTable.dailyCredits} - 1, 0)`, updatedAt: new Date() })
+      .where(and(eq(usersTable.id, user.id), gte(usersTable.credits, 1)))
+      .returning({ credits: usersTable.credits });
+    if (!debit.length) return null;
+    await tx.insert(ledgerEntriesTable).values({
+      id: randomUUID(),
+      userId: user.id,
+      amount: -1,
+      type: "TEXT_COST",
+      referenceId: userMsgId,
+      description: `Chat with ${activeSession.companionName}`,
+    });
+    await tx.insert(messagesTable).values({
+      id: userMsgId,
+      conversationId: activeSession.conversationId,
+      sender: "user",
+      type: "text",
+      content: userText,
+    });
+    return { dailyCreditsSpent, chargedDailyCreditDate: wallet.lastDailyCreditDate };
+  });
+  if (!charge) {
+    await ctx.reply("Your credits have run out. Top up with Telegram Stars to continue.", Markup.inlineKeyboard([[Markup.button.callback("Buy credits", "buy_menu")]]));
+    return;
+  }
+
+  const recentMessages = await db
+    .select()
+    .from(messagesTable)
+    .where(eq(messagesTable.conversationId, activeSession.conversationId))
+    .orderBy(sql`created_at DESC`)
+    .limit(10);
+
+  const companion = await db
+    .select()
+    .from(companionsTable)
+    .where(eq(companionsTable.id, activeSession.companionId))
+    .limit(1)
+    .then((r) => r[0]!);
+
+  const contextMessages = recentMessages
+    .reverse()
+    .filter((m) => m.id !== userMsgId)
+    .map((m) => ({
+      role: (m.sender === "user" ? "user" : "assistant") as "user" | "assistant",
+      content: m.content,
+    }));
+
+  contextMessages.push({ role: "user", content: userText });
+
+  // Fetch current affinity so the worker can inject the correct intimacy tier prefix
+  const currentConv = await db
+    .select({ affinity: conversationsTable.affinity })
+    .from(conversationsTable)
+    .where(eq(conversationsTable.id, activeSession.conversationId))
+    .limit(1)
+    .then((r) => r[0]);
+
+  // Fire-and-forget â€” no Redis needed
+  void processTextJob({
+    conversationId: activeSession.conversationId,
+    userId: user.id,
+    companionId: activeSession.companionId,
+    userMessageId: userMsgId,
+    systemPrompt: companion.systemPrompt,
+    messages: contextMessages,
+    telegramChatId: chatId,
+    botToken: config.telegramBotToken,
+    affinityLevel: currentConv?.affinity ?? 0,
+    dailyCreditsSpent: charge.dailyCreditsSpent,
+    chargedDailyCreditDate: charge.chargedDailyCreditDate,
+  }).catch((err) => console.error("[Bot] processTextJob failed:", err));
+
+  await ctx.sendChatAction("typing");
+});
+
+// â”€â”€ Daily Tarot â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+async function sendDailyTarotToUser(
+  user: typeof usersTable.$inferSelect
+): Promise<void> {
+  try {
+    const topConv = await db
+      .select({ companionId: conversationsTable.companionId })
+      .from(conversationsTable)
+      .where(eq(conversationsTable.userId, user.id))
+      .orderBy(desc(conversationsTable.affinity))
+      .limit(1)
+      .then((r) => r[0]);
+
+    if (!topConv) return;
+
+    const companion = await db
+      .select()
+      .from(companionsTable)
+      .where(eq(companionsTable.id, topConv.companionId))
+      .limit(1)
+      .then((r) => r[0]);
+
+    if (!companion) return;
+
+    const TAROT_CARDS = ["The Wanderer", "The Maker", "The Listener", "The Gardener", "The Crossing", "The Voyager", "The Lantern", "The Tide", "The Break", "The Constellation"];
+    const card = TAROT_CARDS[Math.floor(Math.random() * TAROT_CARDS.length)]!;
+
+    const response = await fetch(
+      `${config.llmBaseUrl.replace(/\/$/, "")}/chat/completions`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${config.llmApiKey}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://sugarchat.app",
+          "X-Title": "Sugar Chat Daily Tarot",
+        },
+        body: JSON.stringify({
+          model: config.llmModel,
+          max_tokens: config.llmMaxTokens,
+          messages: [
+            {
+              role: "system",
+              content: `You are ${companion.name}. ${companion.systemPrompt}`,
+            },
+            {
+              role: "user",
+              content: `Generate a short, mystical and deeply romantic morning tarot reading. The card drawn is "${card}". Speak in your characteristic tone, weave in the card's intimate meaning, and end with one alluring question. Keep it under 180 words.`,
+            },
+          ],
+        }),
+      }
+    );
+
+    if (!response.ok) return;
+    const data = (await response.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const reading = data.choices?.[0]?.message?.content ?? "";
+    if (!reading) return;
+
+    const message = `ğŸ”® *Good morning, darling...*\n\n*${companion.name}* drew **${card}** for you today:\n\n${reading}`;
+    await bot.telegram.sendMessage(Number(user.telegramId), message, {
+      parse_mode: "Markdown",
+    });
+
+    await db
+      .update(usersTable)
+      .set({ lastTarotSentAt: new Date() })
+      .where(eq(usersTable.id, user.id));
+
+    console.log(
+      `[DailyTarot] Sent to user ${user.id} (${user.username}) card: ${card}`
+    );
+  } catch (err) {
+    console.error(`[DailyTarot] Failed for user ${user.id}:`, err);
+  }
+}
+
+async function runDailyTarotJob(): Promise<void> {
+  try {
+    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const eligible = await db
+      .select()
+      .from(usersTable)
+      .where(
+        and(
+          eq(usersTable.dailyTarotEnabled, true),
+          or(isNull(usersTable.lastTarotSentAt), lt(usersTable.lastTarotSentAt, cutoff))
+        )
+      )
+      .limit(50);
+
+    if (eligible.length > 0) {
+      console.log(`[DailyTarot] Processing ${eligible.length} users`);
+      for (const user of eligible) {
+        await sendDailyTarotToUser(user);
+        await new Promise((r) => setTimeout(r, 300));
+      }
+    }
+  } catch (err) {
+    console.error("[DailyTarot] Job error:", err);
+  }
+}
+
+// â”€â”€ Global error handler â€” prevents a single handler crash from killing polling
+bot.catch((err, ctx) => {
+  console.error("[Bot] Handler error on update", ctx?.update?.update_id, err);
+  // Swallow the error â€” bot keeps running
+});
+
+// â”€â”€ Bot startup â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+export function startBot(): void {
+  // Register commands with Telegram so they appear in the command menu
+  bot.telegram
+    .setMyCommands([
+      { command: "start",          description: "â™»ï¸ Start the dialogue" },
+      { command: "help",           description: "ğŸ›Ÿ Bot description & functionality" },
+      { command: "checkpoint",     description: "ğŸ’¾ Make checkpoint to restore conversation later" },
+      { command: "give_me_energy", description: "Get accumulated energy" },
+      { command: "affiliate",      description: "ğŸ¤ Become an affiliate partner" },
+      { command: "prompt",         description: "ğŸ–¼ï¸ Reveal the prompt / customize dialogue" },
+      { command: "savechat",       description: "ğŸ’¾ Save current conversation context" },
+      { command: "energy",         description: "Check your credit balance" },
+      { command: "buy",            description: "Buy credits with Telegram Stars" },
+    ])
+    .then(() => console.log("[Bot] Commands registered with Telegram"))
+    .catch((err) => console.error("[Bot] Failed to register commands:", err));
+
+  // Launch with retry â€” handles 409 (another instance already polling) gracefully
+  const launchBot = (attempt = 1): void => {
+    bot
+      .launch({ dropPendingUpdates: true })
+      .then(() => console.log("[Bot] Telegram bot started"))
+      .catch((err: Error & { response?: { error_code?: number } }) => {
+        const is409 = err?.response?.error_code === 409 || err?.message?.includes("409");
+        if (is409) {
+          // Another instance (e.g. production deployment) already holds polling.
+          // Back off and retry â€” production will eventually release or we'll take over.
+          const delay = Math.min(30_000, attempt * 5_000);
+          console.warn(`[Bot] 409 conflict â€” retrying in ${delay / 1000}s (attempt ${attempt})`);
+          setTimeout(() => launchBot(attempt + 1), delay);
+        } else {
+          console.error("[Bot] Failed to start:", err);
+        }
+      });
+  };
+  launchBot();
+
+  // â”€â”€ Keep-alive health ping (every 4 minutes) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // Prevents Replit container from sleeping during active sessions
+  const HEALTH_URL = `http://0.0.0.0:${process.env["PORT"] ?? 3000}/health`;
+  setInterval(async () => {
+    try {
+      await fetch(HEALTH_URL);
+      console.log("[KeepAlive] Health ping OK");
+    } catch {
+      // Silent â€” server may not be ready yet on first tick
+    }
+  }, 4 * 60 * 1000);
+
+  // Daily tarot job â€” runs every hour, sends to eligible users once per 24h
+  setInterval(runDailyTarotJob, 60 * 60 * 1000);
+  setTimeout(runDailyTarotJob, 2 * 60 * 1000);
+
+  process.once("SIGINT", () => bot.stop("SIGINT"));
+  process.once("SIGTERM", () => bot.stop("SIGTERM"));
+}

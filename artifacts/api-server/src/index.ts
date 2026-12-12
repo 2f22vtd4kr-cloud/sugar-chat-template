@@ -20,8 +20,12 @@ seedCompanions().catch((err) => {
   logger.error({ err }, "Failed to seed companions");
 });
 
-// Start Telegram bot
-startBot();
+// Keep the local API available without starting a competing Telegram long poller.
+if (process.env["DISABLE_TELEGRAM_BOT"] === "true") {
+  logger.info("Telegram bot startup disabled by DISABLE_TELEGRAM_BOT");
+} else {
+  startBot();
+}
 
 app.listen(port, "0.0.0.0", (err?: Error) => {
   if (err) {

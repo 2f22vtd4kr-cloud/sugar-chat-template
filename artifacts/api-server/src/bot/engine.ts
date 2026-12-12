@@ -433,7 +433,9 @@ bot.command("affiliate", async (ctx) => {
 
   // Generate referral deep-link using user's DB id (base64-encoded for URL safety)
   const refCode = Buffer.from(user.id).toString("base64url").slice(0, 16);
-  const referralLink = `https://t.me/${config.telegramBotUsername}?start=ref_${user.id}`;
+  const botUsername = config.telegramBotUsername ?? (await bot.telegram.getMe()).username;
+  if (!botUsername) throw new Error("Telegram did not return a bot username");
+  const referralLink = `https://t.me/${botUsername}?start=ref_${user.id}`;
 
   await ctx.reply(
     `🤝 *Your Affiliate Link*\n\n` +

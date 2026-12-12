@@ -84,22 +84,6 @@ html body #root .app-root .home-wordmark-row img {
   object-fit: contain;
   object-position: left center;
 }
-@media (max-width: 360px) {
-  html body #root .app-root .app-tab-bar__inner {
-    width: calc(100% - 24px) !important;
-    gap: 5px;
-    padding-inline: 7px;
-  }
-  html body #root .app-root .app-tab-item {
-    flex-basis: 42px !important;
-    width: 42px !important;
-    min-width: 42px;
-  }
-  html body #root .app-root .app-tab-item.is-active {
-    flex-basis: 68px !important;
-    width: 68px !important;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html body #root .app-root .app-tab-item {
     transition: none;

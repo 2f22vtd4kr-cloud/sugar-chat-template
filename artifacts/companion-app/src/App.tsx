@@ -168,31 +168,27 @@ function NsfwGate({ children }: { children: ReactNode }) {
 function OnboardingGate({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey() } });
-  if (location.startsWith("/legal/")) return <>{children}</>;
+  const storageKey = user?.telegramId ? `sugar_onboarded_${user.telegramId}` : null;
+  const [done, setDone] = useState<boolean | null>(null);
 
-  const storageKey = user?.telegramId
-    ? `sugar_onboarded_${user.telegramId}`
-    : null;
-  const alreadyOnboarded = storageKey
-    ? localStorage.getItem(storageKey) === "1"
-    : true;
+  useEffect(() => {
+    if (!storageKey) return;
+    setDone(localStorage.getItem(storageKey) === "1");
+  }, [storageKey]);
 
-  const [done, setDone] = useState(alreadyOnboarded);
+  const dismissOffer = () => {
+    if (storageKey) localStorage.setItem(storageKey, "1");
+    setDone(true);
+  };
 
-  if (!done && user) {
-    return (
-      <Onboarding
-        firstName={user.firstName ?? "there"}
-        credits={user.credits}
-        onComplete={() => {
-          if (storageKey) localStorage.setItem(storageKey, "1");
-          setDone(true);
-        }}
-      />
-    );
-  }
-
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      {!location.startsWith("/legal/") && done === false && user && (
+        <Onboarding onComplete={dismissOffer} onDismiss={dismissOffer} />
+      )}
+    </>
+  );
 }
 
 function RouteLoading() {

@@ -17,7 +17,7 @@ html body #root .app-root .app-tab-bar__inner {
   gap: 10px !important;
   width: min(calc(100% - 20px), 448px) !important;
   max-width: 448px !important;
-  height: 44px !important;
+  height: 58px !important;
   min-height: 58px !important;
   margin-inline: auto !important;
   padding: 7px 0 !important;
@@ -31,7 +31,7 @@ html body #root .app-root .app-tab-bar .app-tab-item {
   flex: 1 1 0 !important;
   place-items: center !important;
   width: auto !important;
-  height: 58px !important;
+  height: 44px !important;
   min-width: 0 !important;
   padding: 0 !important;
   border: 0 !important;

@@ -4,13 +4,11 @@ import "./sugar-navigation.css";
 
 type NavIconProps = { className?: string; strokeWidth?: number };
 
-function CompanionIcon({ className }: NavIconProps) {
+function ArchiveIcon({ className }: NavIconProps) {
   return (
     <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M12.1 4.1a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2Z" fill="currentColor" />
-      <path d="M1.8 27.3c.5-5.2 4.6-8.7 10.3-8.7 3.1 0 5.7 1.1 7.5 3.1-1.1 1.4-1.7 3.1-1.7 5.1v.5H1.8Z" fill="currentColor" />
-      <path d="M22.2 7.1a4.9 4.9 0 1 1-2.1 9.3 8.1 8.1 0 0 0 1.2-4.3c0-1.4-.3-2.7-.9-3.8.6-.8 1.2-1.2 1.8-1.2Z" fill="currentColor" opacity=".58" />
-      <path d="M20.5 19.1c4.8-.4 8.1 2.5 8.9 7.1h-9.2c-.1-2.7-.9-4.9-2.4-6.5.8-.3 1.7-.5 2.7-.6Z" fill="currentColor" opacity=".58" />
+      <path d="M7.5 4.5h17M9.5 8.5h13" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M5.5 12h21l-1.3 14.1a3.2 3.2 0 0 1-3.2 2.9H10a3.2 3.2 0 0 1-3.2-2.9L5.5 12Z" fill="currentColor" />
     </svg>
   );
 }
@@ -49,9 +47,8 @@ function ShopJarIcon({ className }: NavIconProps) {
 function PersonalPageIcon({ className }: NavIconProps) {
   return (
     <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="11.4" cy="8.4" r="5.2" fill="currentColor" />
-      <path d="M2.1 27.5c.5-5.7 4.1-9.3 9.3-9.3s8.8 3.6 9.3 9.3H2.1Z" fill="currentColor" />
-      <text x="20.1" y="17.2" fill="currentColor" fontSize="7.3" fontWeight="700" letterSpacing="-.25">me</text>
+      <circle cx="16" cy="9.2" r="6.1" fill="currentColor" />
+      <path d="M4.2 28.2c.5-6.6 5-10.5 11.8-10.5s11.3 3.9 11.8 10.5H4.2Z" fill="currentColor" />
     </svg>
   );
 }
@@ -66,7 +63,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
   const { t } = useTranslation();
 
   const navItems = [
-    { href: "/companions", icon: CompanionIcon, label: t("nav.explore") },
+    { href: "/companions", icon: ArchiveIcon, label: t("nav.explore") },
     { href: "/conversations", icon: ChatBubblesIcon, label: t("nav.chats") },
     { href: "/tarot", icon: TarotDeckIcon, label: "Tarot" },
     { href: "/shop", icon: ShopJarIcon, label: t("nav.shop") },

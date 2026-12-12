@@ -1,7 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Users, ShoppingBag } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useTelegram } from "@/context/TelegramContext";
 import "./sugar-navigation.css";
 
 function ChatBubblesIcon({ className }: { className?: string; strokeWidth?: number }) {

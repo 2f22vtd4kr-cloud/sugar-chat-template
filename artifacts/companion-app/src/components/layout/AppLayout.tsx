@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import "./sugar-navigation.css";
 
-function ChatBubblesIcon({ className }: { className?: string }) {
+function ChatBubblesIcon({ className, strokeWidth = 1.8 }: { className?: string; strokeWidth?: number }) {
   return (
     <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <path
@@ -20,10 +20,10 @@ function ChatBubblesIcon({ className }: { className?: string }) {
   );
 }
 
-function TarotDeckIcon({ className }: { className?: string }) {
+function TarotDeckIcon({ className, strokeWidth = 1.8 }: { className?: string; strokeWidth?: number }) {
   return (
     <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <g stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
         <rect x="8.1" y="2.9" width="12.1" height="21.1" rx="2.2" transform="rotate(8 14.15 13.45)" />
         <rect x="5.1" y="4.1" width="12.1" height="21.1" rx="2.2" transform="rotate(-8 11.15 14.65)" />
         <path d="m11.2 11.2.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7Z" fill="currentColor" stroke="none" />
@@ -59,7 +59,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
             const isActive = (item.href === "/companions" && (location === "/" || location.startsWith("/companions"))) || (item.href !== "/companions" && location.startsWith(item.href));
             const Icon = item.icon;
             return <Link key={item.href} href={item.href} aria-label={item.label} aria-current={isActive ? "page" : undefined} className={`app-tab-item${isActive ? " is-active" : ""}`}>
-              {item.profile ? <span className="profile-avatar" aria-hidden="true">{photoUrl ? <img src={photoUrl} alt="" /> : <Icon size={21} strokeWidth={1.8} />}</span> : <Icon className="app-tab-item__icon" strokeWidth={1.8} />}
+              {item.profile ? <span className="profile-avatar" aria-hidden="true">{photoUrl ? <img src={photoUrl} alt="" /> : <UserRound size={21} strokeWidth={1.8} />}</span> : <Icon className="app-tab-item__icon" strokeWidth={1.8} />}
             </Link>;
           })}
         </div>

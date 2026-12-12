@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const companionPublic = path.join(repoRoot, "artifacts/companion-app/public/companions");
 const galleryPrivate = path.join(repoRoot, "artifacts/api-server/private/companions/vivienne-sterling");
+const secondGalleryPrivate = path.join(repoRoot, "artifacts/api-server/private/companions/companion-02");
 const shopPublic = path.join(repoRoot, "artifacts/companion-app/public/shop");
 const tarotPublic = path.join(repoRoot, "artifacts/companion-app/public/tarot/sugar");
 
@@ -46,6 +47,32 @@ test("gallery manifest maps the four exact supplied originals to matching teaser
     assert.ok(existsSync(previewPath), `missing blurred preview ${preview}`);
     assert.ok(statSync(previewPath).size > 1000, `preview ${preview} is unexpectedly small`);
   }
+});
+
+test("the second companion uses Unknown 10 as its free portrait and keeps the other four images private", () => {
+  const manifest = JSON.parse(readFileSync(path.join(secondGalleryPrivate, "assets-manifest.json"), "utf8"));
+  assert.equal(manifest.companion_id, "companion-02");
+  assert.equal(manifest.key_environment_variable, "GALLERY_ASSET_ENCRYPTION_KEY_COMPANION_02");
+  assert.equal(manifest.free_portrait.source_filename, "Unknown 10.jpeg");
+  assert.equal(manifest.free_portrait.public_filename, "companion-02.webp");
+  assert.ok(existsSync(path.join(companionPublic, "companion-02.webp")), "free portrait must be public");
+  assert.equal(manifest.originals.length, 4);
+  const expected = ["Unknown 11.jpeg", "Unknown 8.jpeg", "Unknown 9.jpeg", "Unknown 12.jpeg"];
+  for (const [index, source] of expected.entries()) {
+    const item = manifest.originals[index];
+    assert.equal(item.source_filename, source);
+    assert.equal(item.image_id, `portrait-0${index + 1}`);
+    assert.equal(item.preview_url, `/companions/companion-02-gallery-0${index + 1}-preview.webp`);
+    const encryptedPath = path.join(secondGalleryPrivate, item.encrypted_filename);
+    assert.ok(existsSync(encryptedPath), `missing encrypted original for ${source}`);
+    assert.equal(statSync(encryptedPath).size, item.encrypted_bytes);
+    assert.ok(item.encrypted_bytes > 28, "AES-GCM nonce and tag must be retained");
+    const previewPath = path.join(companionPublic, `companion-02-gallery-0${index + 1}-preview.webp`);
+    assert.ok(existsSync(previewPath), `missing blurred teaser for ${source}`);
+    assert.ok(statSync(previewPath).size > 1000);
+    assert.ok(!existsSync(path.join(repoRoot, source)), `raw paid source ${source} must not remain in the public repository tree`);
+  }
+  assert.ok(!existsSync(path.join(repoRoot, "Unknown 10.jpeg")), "raw free source should be replaced by its optimized public derivative");
 });
 
 test("the public companion artwork maps the exact Unknown 5 source portrait and full-ratio wall banner", () => {

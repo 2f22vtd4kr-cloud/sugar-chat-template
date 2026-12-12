@@ -1,8 +1,9 @@
-/** Stable, local artwork for the single active companion and the ten-item boutique. */
+/** Stable, local artwork for active companions and the ten-item boutique. */
 const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
 
-export function companionPortraitUrl(_companionId: string, _fallbackUrl?: string | null): string {
-  return withBase("companions/vivienne-sterling.webp");
+export function companionPortraitUrl(_companionId: string, fallbackUrl?: string | null): string {
+  const fallback = fallbackUrl?.trim();
+  return withBase(fallback || "companions/vivienne-sterling.webp");
 }
 
 const activeShopArtwork = new Set([

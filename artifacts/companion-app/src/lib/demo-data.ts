@@ -2,6 +2,7 @@ import type { Companion, ConversationWithMessages } from "@workspace/api-client-
 
 export const PREVIEW_COMPANIONS: Array<Companion & { tags?: string; age?: number }> = [
   { id: "vivienne-sterling", name: "Vivienne Sterling", avatarUrl: "/companions/vivienne-sterling.webp", personality: "A 40-year-old art patron with exacting standards, dry wit and a long memory.", greetingText: "You're the archivist? Hm. I expected someone older. Don't mistake that for a compliment.", creditCostText: 1, creditCostImg: 3, tags: "mature,art,aristocratic,romantic,high-standards,thoughtful,dominant", age: 40 },
+  { id: "companion-02", name: "New Companion", avatarUrl: "/companions/companion-02.webp", personality: "Her introduction is being prepared.", greetingText: "Her story is coming soon.", creditCostText: 1, creditCostImg: 3, tags: "" },
 ];
 
 function canUsePreviewData(): boolean {

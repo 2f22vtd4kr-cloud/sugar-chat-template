@@ -10,12 +10,13 @@ import { requireAdultTerms } from "../middlewares/adult-terms.js";
 import { DEFAULT_COMPANIONS } from "../lib/companion-catalog.js";
 import { bot } from "../bot/engine.js";
 import { SUBSCRIPTION_PLANS } from "./plans.js";
-import { GALLERY_COMPANION_ID, GALLERY_IMAGE_IDS, GALLERY_PRICE_STARS, canDeliverGalleryOriginal, isGalleryImageId, isMonthlyVipActive } from "../lib/gallery-contract.mjs";
+import { GALLERY_PRICE_STARS, galleryImageIdsFor, isGalleryImageId, isMonthlyVipActive } from "../lib/gallery-contract.mjs";
 
 const router = Router();
 const companionOrder = new Map(DEFAULT_COMPANIONS.map((companion, index) => [companion.id, index]));
-const galleryImages: Record<string, string[]> = {
-  [GALLERY_COMPANION_ID]: [...GALLERY_IMAGE_IDS],
+const galleryImages: Record<string, { imageIds: readonly string[]; previewPrefix: string }> = {
+  "vivienne-sterling": { imageIds: galleryImageIdsFor("vivienne-sterling")!, previewPrefix: "vivienne-gallery" },
+  "companion-02": { imageIds: galleryImageIdsFor("companion-02")!, previewPrefix: "companion-02-gallery" },
 };
 
 function sortCompanions<T extends { id: string }>(companions: T[]): T[] {
@@ -48,7 +49,8 @@ async function hasImageEntitlement(userId: string, companionId: string, imageId:
   return entitlement !== null;
 }
 
-async function serializeGallery(userId: string, companionId: string, imageIds: string[]) {
+async function serializeGallery(userId: string, companionId: string, gallery: { imageIds: readonly string[]; previewPrefix: string }) {
+  const { imageIds, previewPrefix } = gallery;
   const vip = await hasVipGalleryEntitlement(userId);
   const entitlements = await db.select({ imageId: galleryEntitlementsTable.imageId })
     .from(galleryEntitlementsTable)
@@ -70,7 +72,7 @@ async function serializeGallery(userId: string, companionId: string, imageIds: s
       const unlocked = vip || owned.has(id);
       return {
         id,
-        previewUrl: `/companions/vivienne-gallery-0${index + 1}-preview.webp`,
+        previewUrl: `/companions/${previewPrefix}-0${index + 1}-preview.webp`,
         priceStars: GALLERY_PRICE_STARS,
         unlocked,
         ...(unlocked ? { url: `/api/companions/${companionId}/gallery/${id}` } : {}),
@@ -85,29 +87,30 @@ function serializeCompanion(c: typeof companionsTable.$inferSelect) {
     id: c.id, name: c.name, avatarUrl: c.avatarUrl, personality: c.personality,
     greetingText: c.greetingText, creditCostText: c.creditCostText, creditCostImg: c.creditCostImg,
     tags: c.tags, age: profile?.age ?? null,
-    openingScenario: profile?.openingScenario ?? c.greetingText, lore: profile?.lore ?? null,
+    openingScenario: profile?.openingScenario ?? null, lore: profile?.lore ?? null,
+    profileReady: profile?.profileReady !== false,
   };
 }
 
 // GET /api/companions
 router.get("/", requireTelegramAuth, requireAdultTerms, async (_req, res) => {
   const companions = sortCompanions(await db.select().from(companionsTable));
-  res.json(companions.filter((companion) => companion.id === "vivienne-sterling").map(serializeCompanion));
+  res.json(companions.filter((companion) => companionOrder.has(companion.id)).map(serializeCompanion));
 });
 
 // GET /api/companions/:id/gallery — previews are public; entitlement state is user-specific.
 router.get("/:id/gallery", requireTelegramAuth, requireAdultTerms, async (req, res) => {
   const companionId = String(req.params.id ?? "");
-  const imageIds = galleryImages[companionId];
-  if (!imageIds) { res.status(404).json({ error: "Gallery not found" }); return; }
-  res.json(await serializeGallery(req.dbUserId!, companionId, imageIds));
+  const gallery = galleryImages[companionId];
+  if (!gallery) { res.status(404).json({ error: "Gallery not found" }); return; }
+  res.json(await serializeGallery(req.dbUserId!, companionId, gallery));
 });
 
 // POST /api/companions/:id/gallery/:imageId/invoice — create an individual 49-Star invoice.
 router.post("/:id/gallery/:imageId/invoice", requireTelegramAuth, requireAdultTerms, async (req, res) => {
   const companionId = String(req.params.id ?? "");
   const imageId = String(req.params.imageId ?? "");
-  if (companionId !== GALLERY_COMPANION_ID || !isGalleryImageId(imageId)) { res.status(404).json({ error: "Image not found" }); return; }
+  if (!isGalleryImageId(companionId, imageId)) { res.status(404).json({ error: "Image not found" }); return; }
 
   const hasVip = await hasVipGalleryEntitlement(req.dbUserId!);
   const alreadyOwned = await hasImageEntitlement(req.dbUserId!, companionId, imageId);
@@ -133,7 +136,7 @@ router.post("/:id/gallery/:imageId/invoice", requireTelegramAuth, requireAdultTe
 router.get("/:id/gallery/:imageId", requireTelegramAuth, requireAdultTerms, async (req, res) => {
   const companionId = String(req.params.id ?? "");
   const imageId = String(req.params.imageId ?? "");
-  if (!galleryImages[companionId]?.includes(imageId)) { res.status(404).json({ error: "Image not found" }); return; }
+  if (!galleryImages[companionId]?.imageIds.includes(imageId)) { res.status(404).json({ error: "Image not found" }); return; }
 
   const vip = await hasVipGalleryEntitlement(req.dbUserId!);
   const owned = vip || await hasImageEntitlement(req.dbUserId!, companionId, imageId);
@@ -141,9 +144,12 @@ router.get("/:id/gallery/:imageId", requireTelegramAuth, requireAdultTerms, asyn
 
   // Originals are encrypted in the repository. The decryption key must only exist
   // in the API runtime's secret environment and is never sent to the client.
-  const encryptionKeyHex = process.env.GALLERY_ASSET_ENCRYPTION_KEY ?? "";
+  const companionKeyName = `GALLERY_ASSET_ENCRYPTION_KEY_${companionId.replace(/[^a-z0-9]/gi, "_").toUpperCase()}`;
+  const encryptionKeyHex = process.env[companionKeyName]
+    ?? (companionId === "vivienne-sterling" ? process.env.GALLERY_ASSET_ENCRYPTION_KEY : undefined)
+    ?? "";
   if (!/^[a-f0-9]{64}$/i.test(encryptionKeyHex)) {
-    console.error("[Gallery] GALLERY_ASSET_ENCRYPTION_KEY is missing or invalid");
+    console.error(`[Gallery] ${companionKeyName} is missing or invalid`);
     res.status(503).json({ error: "Private gallery is temporarily unavailable" });
     return;
   }
@@ -175,7 +181,7 @@ router.get("/:id/gallery/:imageId", requireTelegramAuth, requireAdultTerms, asyn
 
 // GET /api/companions/:id
 router.get("/:id", requireTelegramAuth, requireAdultTerms, async (req, res) => {
-  if (String(req.params.id ?? "") !== "vivienne-sterling") { res.status(404).json({ error: "Companion not found" }); return; }
+  if (!companionOrder.has(String(req.params.id ?? ""))) { res.status(404).json({ error: "Companion not found" }); return; }
   const companion = await db.select().from(companionsTable)
     .where(eq(companionsTable.id, String(req.params.id ?? ""))).limit(1).then((rows) => rows[0]);
   if (!companion) { res.status(404).json({ error: "Companion not found" }); return; }

@@ -30,7 +30,7 @@ html body #root .app-root .app-tab-item {
   flex: 1 1 0 !important;
   place-items: center;
   width: auto !important;
-  height: 64px;
+  height: 58px;
   min-width: 0;
   border: 0;
   border-radius: 999px;
@@ -54,8 +54,8 @@ html body #root .app-root .app-tab-item:focus-visible {
 }
 html body #root .app-root .app-tab-item__icon {
   display: block;
-  width: 29px;
-  height: 29px;
+  width: 24px;
+  height: 24px;
   fill: currentColor;
 }
 html body #root .app-root .profile-avatar {

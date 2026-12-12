@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Users, ShoppingBag } from "lucide-react";
+import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "./sugar-navigation.css";
 
@@ -33,9 +33,22 @@ function TarotDeckIcon({ className, strokeWidth = 1.8 }: { className?: string; s
 function PersonalPageIcon({ className }: { className?: string; strokeWidth?: number }) {
   return (
     <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <circle cx="10.2" cy="7.8" r="4.3" fill="currentColor" />
-      <path d="M1.8 24.4c.55-5.2 3.85-8.3 8.4-8.3s7.85 3.1 8.4 8.3v.8H1.8v-.8Z" fill="currentColor" />
-      <text x="18.1" y="17.1" fill="currentColor" fontSize="5.4" fontWeight="700" letterSpacing="-.25">me</text>
+      <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="10.5" cy="8.2" r="4.2" />
+        <path d="M2.8 24.6c.6-4.7 3.7-7.6 7.7-7.6s7.1 2.9 7.7 7.6" />
+      </g>
+      <text x="17.6" y="16.8" fill="currentColor" fontSize="7.6" fontWeight="700" letterSpacing="-.2">me</text>
+    </svg>
+  );
+}
+
+function ShopBagIcon({ className }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="4.2" y="7.4" width="19.6" height="17.4" rx="3.6" />
+        <path d="M10.2 13.6c.9 2.1 6.7 2.1 7.6 0" />
+      </g>
     </svg>
   );
 }
@@ -53,7 +66,7 @@ export function AppLayout({ children, showNavigation = true }: AppLayoutProps) {
     { href: "/companions", icon: Users, label: t("nav.explore") },
     { href: "/conversations", icon: ChatBubblesIcon, label: t("nav.chats") },
     { href: "/tarot", icon: TarotDeckIcon, label: "Tarot" },
-    { href: "/shop", icon: ShoppingBag, label: t("nav.shop") },
+    { href: "/shop", icon: ShopBagIcon, label: t("nav.shop") },
     { href: "/settings", icon: PersonalPageIcon, label: "Me" },
   ];
 

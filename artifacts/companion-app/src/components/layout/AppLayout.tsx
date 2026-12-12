@@ -31,7 +31,7 @@ function TarotDeckIcon({ className, strokeWidth = 1.8 }: { className?: string; s
   );
 }
 
-function PersonalPageIcon({ className }: { className?: string }) {
+function PersonalPageIcon({ className }: { className?: string; strokeWidth?: number }) {
   return (
     <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <circle cx="10.2" cy="7.8" r="4.3" fill="currentColor" />

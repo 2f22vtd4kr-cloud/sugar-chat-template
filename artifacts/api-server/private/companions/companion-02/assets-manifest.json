@@ -1,0 +1,90 @@
+{
+  "companion_id": "companion-02",
+  "key_environment_variable": "GALLERY_ASSET_ENCRYPTION_KEY_COMPANION_02",
+  "encryption": "AES-256-GCM; 12-byte nonce | 16-byte auth tag | ciphertext",
+  "free_portrait": {
+    "source_filename": "Unknown 10.jpeg",
+    "source_sha256": "3cc84b6a90e83dc15cedd9462f3f11060da85819f611ddadd030e401dd12c087",
+    "source_bytes": 328187,
+    "public_filename": "companion-02.webp",
+    "public_dimensions": [
+      912,
+      1216
+    ],
+    "public_bytes": 128838
+  },
+  "originals": [
+    {
+      "image_id": "portrait-01",
+      "source_filename": "Unknown 11.jpeg",
+      "source_sha256": "519bfeb47a0d3deb7559e7d406c621a31866a3b5649a7d5742b65ad70bc5bfeb",
+      "encrypted_filename": "portrait-01.webp.enc",
+      "source_bytes": 287267,
+      "preview_filename": "companion-02-gallery-01-preview.webp",
+      "preview_url": "/companions/companion-02-gallery-01-preview.webp",
+      "preview_bytes": 2546,
+      "content_type": "image/webp",
+      "encrypted_bytes": 45672
+    },
+    {
+      "image_id": "portrait-02",
+      "source_filename": "Unknown 8.jpeg",
+      "source_sha256": "e37c300a5ce69ad0225f7ac22387c01c7a42549c8b9fc7f7ccc908194e9e1d02",
+      "encrypted_filename": "portrait-02.webp.enc",
+      "source_bytes": 302897,
+      "preview_filename": "companion-02-gallery-02-preview.webp",
+      "preview_url": "/companions/companion-02-gallery-02-preview.webp",
+      "preview_bytes": 2660,
+      "content_type": "image/webp",
+      "encrypted_bytes": 50396
+    },
+    {
+      "image_id": "portrait-03",
+      "source_filename": "Unknown 9.jpeg",
+      "source_sha256": "f2dbbea1045a78b405602921b34fb321aa78c2dd1bb616a283c6c99c2748182d",
+      "encrypted_filename": "portrait-03.webp.enc",
+      "source_bytes": 283942,
+      "preview_filename": "companion-02-gallery-03-preview.webp",
+      "preview_url": "/companions/companion-02-gallery-03-preview.webp",
+      "preview_bytes": 2442,
+      "content_type": "image/webp",
+      "encrypted_bytes": 45524
+    },
+    {
+      "image_id": "portrait-04",
+      "source_filename": "Unknown 12.jpeg",
+      "source_sha256": "e4bb7b56e8fcb95c7da02bd884a54ef486bfbe2ccf1ed03ce00d940aa57641f1",
+      "encrypted_filename": "portrait-04.webp.enc",
+      "source_bytes": 267727,
+      "preview_filename": "companion-02-gallery-04-preview.webp",
+      "preview_url": "/companions/companion-02-gallery-04-preview.webp",
+      "preview_bytes": 2360,
+      "content_type": "image/webp",
+      "encrypted_bytes": 38564
+    },
+    {
+      "image_id": "portrait-05",
+      "source_filename": "Unknown 23.jpeg",
+      "source_sha256": "29b3e73f9d24cf56403c1fb77ce0834edadd91558341b6a25e2bdd9837da6d3f",
+      "encrypted_filename": "portrait-05.webp.enc",
+      "source_bytes": 312868,
+      "preview_filename": "companion-02-gallery-05-preview.webp",
+      "preview_url": "/companions/companion-02-gallery-05-preview.webp",
+      "preview_bytes": 2838,
+      "content_type": "image/webp",
+      "encrypted_bytes": 116690
+    },
+    {
+      "image_id": "portrait-06",
+      "source_filename": "Unknown 24.jpeg",
+      "source_sha256": "66602e7c3c0367ec04f6a3d14eda8706800ef24eb4fe12528c17232de70fd469",
+      "encrypted_filename": "portrait-06.webp.enc",
+      "source_bytes": 289975,
+      "preview_filename": "companion-02-gallery-06-preview.webp",
+      "preview_url": "/companions/companion-02-gallery-06-preview.webp",
+      "preview_bytes": 2818,
+      "content_type": "image/webp",
+      "encrypted_bytes": 101652
+    }
+  ]
+}

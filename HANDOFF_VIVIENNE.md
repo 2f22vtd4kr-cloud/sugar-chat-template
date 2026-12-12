@@ -1,3 +1,16 @@
+# Current status update — 2026-12-12
+
+The SUGAR catalogue now has a second, intentionally provisional entry (`companion-02`, displayed as “New Companion”) in addition to Vivienne Sterling. The user has not authored her name, age, personality, or lore yet; do not invent them. Her conversation and lore controls remain hidden until `profileReady` is enabled after the lore session.
+
+- `Unknown 10.jpeg` is the free public portrait, optimized to `artifacts/companion-app/public/companions/companion-02.webp`.
+- Paid gallery order follows the user's supplied order: `Unknown 11.jpeg`, `Unknown 8.jpeg`, `Unknown 9.jpeg`, `Unknown 12.jpeg`. Their public teasers are heavily blurred WebP derivatives; their paid originals are AES-256-GCM encrypted under `artifacts/api-server/private/companions/companion-02/`.
+- The new gallery uses a separate API-only secret named `GALLERY_ASSET_ENCRYPTION_KEY_COMPANION_02`; it must be configured on the Replit API runtime and must not replace or rotate Vivienne's existing `GALLERY_ASSET_ENCRYPTION_KEY`. The key is not committed.
+- Do not merge or claim paid-original delivery is ready until that secret is provisioned on the actual API runtime. The local build, API tests, asset integrity tests, and browser checks pass; Telegram Stars live fulfilment remains unverified.
+
+The historical Vivienne-only handoff below is retained for her original lore and asset context; where it conflicts with this update about catalogue membership and current branch state, this update takes precedence.
+
+---
+
 # Current handoff — Vivienne Sterling + SUGAR redesign
 
 Repository: https://github.com/2f22vtd4kr-cloud/sugar-chat-template

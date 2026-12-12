@@ -39,3 +39,17 @@ The main public profile portrait is the optimized `vivienne-sterling.webp`, deri
 - The Vercel frontend Preview project must never receive the key through a `VITE_`-prefixed variable.
 
 Before launch, move the originals to private object storage with authenticated delivery, set the key in the actual API runtime, make the repository private, and assess any exposure that occurred while it was public. Changing repository visibility does not erase previously public Git history or copies.
+
+
+## Second companion gallery
+
+The second companion is provisionally identified as `companion-02` until the user authors her name and lore. `Unknown 10.jpeg` is the free public profile portrait, optimized as `artifacts/companion-app/public/companions/companion-02.webp`. Four paid originals are encrypted in `artifacts/api-server/private/companions/companion-02/`:
+
+| Image ID | Supplied original | Public teaser |
+| --- | --- | --- |
+| `portrait-01` | `Unknown 11.jpeg` | `/companions/companion-02-gallery-01-preview.webp` |
+| `portrait-02` | `Unknown 8.jpeg` | `/companions/companion-02-gallery-02-preview.webp` |
+| `portrait-03` | `Unknown 9.jpeg` | `/companions/companion-02-gallery-03-preview.webp` |
+| `portrait-04` | `Unknown 12.jpeg` | `/companions/companion-02-gallery-04-preview.webp` |
+
+The four paid originals use a dedicated AES-256-GCM key named `GALLERY_ASSET_ENCRYPTION_KEY_COMPANION_02`. It is intentionally separate from `GALLERY_ASSET_ENCRYPTION_KEY`, so adding this gallery does not rotate Vivienne's key. Configure the new key in the API runtime's secret manager before enabling paid original delivery. Never put it in Vite/Vercel frontend variables or the repository. The free portrait and blurred teasers are the only new public image derivatives. The raw source JPEGs are removed from the current repository tree; existing public Git history may still contain them.

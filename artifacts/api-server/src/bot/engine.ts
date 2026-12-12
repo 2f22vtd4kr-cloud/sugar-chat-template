@@ -16,7 +16,7 @@ import { randomUUID } from "crypto";
 import { processTextJob } from "../queues/text-queue.js";
 import { sql } from "drizzle-orm";
 import { DEFAULT_COMPANIONS } from "../lib/companion-catalog.js";
-import { GALLERY_COMPANION_ID, GALLERY_PRICE_STARS, galleryPaymentDecision, isValidGalleryInvoice, isMonthlyVipActive } from "../lib/gallery-contract.mjs";
+import { GALLERY_PRICE_STARS, galleryPaymentDecision, isValidGalleryInvoice, isMonthlyVipActive } from "../lib/gallery-contract.mjs";
 import { inspectCompanionMessage } from "../lib/content-safety.mjs";
 import { ensureDailyCredits, ECONOMY } from "../lib/economy.js";
 
@@ -93,17 +93,17 @@ function sortCompanions<T extends { id: string }>(companions: T[]): T[] {
 // ── i18n welcome strings ─────────────────────────────────────────────────────
 const WELCOME_MESSAGES: Record<string, (name: string, credits: number) => string> = {
   en: (name, credits) =>
-    `Welcome back, ${name}.\n\nVivienne is ready to continue your conversation.\n\nEnergy: ${credits} credits\n\nOpen Vivienne's profile to begin.`,
+    `Welcome back, ${name}.\n\nYour companion is ready to continue your conversation.\n\nEnergy: ${credits} credits\n\nOpen your companion's profile to begin.`,
   es: (name, credits) =>
-    `Bienvenido de vuelta, ${name}.\n\nVivienne está lista para continuar la conversación.\n\nEnergía: ${credits} créditos\n\nAbre el perfil de Vivienne para comenzar.`,
+    `Bienvenido de vuelta, ${name}.\n\nTu compañera está lista para continuar la conversación.\n\nEnergía: ${credits} créditos\n\nAbre el perfil de tu compañera para comenzar.`,
   uk: (name, credits) =>
-    `З поверненням, ${name}.\n\nВів'єн готова продовжити вашу розмову.\n\nЕнергія: ${credits} кредитів\n\nВідкрий профіль Вів'єн, щоб почати.`,
+    `З поверненням, ${name}.\n\nВаша співрозмовниця готова продовжити розмову.\n\nЕнергія: ${credits} кредитів\n\nВідкрий профіль своєї співрозмовниці, щоб почати.`,
   de: (name, credits) =>
-    `Willkommen zurück, ${name}.\n\nVivienne ist bereit, euer Gespräch fortzusetzen.\n\nEnergie: ${credits} Credits\n\nÖffne Viviennes Profil, um zu beginnen.`,
+    `Willkommen zurück, ${name}.\n\nDeine Begleiterin ist bereit, euer Gespräch fortzusetzen.\n\nEnergie: ${credits} Credits\n\nÖffne das Profil deiner Begleiterin, um zu beginnen.`,
   it: (name, credits) =>
-    `Bentornato, ${name}.\n\nVivienne è pronta a continuare la conversazione.\n\nEnergia: ${credits} crediti\n\nApri il profilo di Vivienne per iniziare.`,
+    `Bentornato, ${name}.\n\nLa tua compagna è pronta a continuare la conversazione.\n\nEnergia: ${credits} crediti\n\nApri il profilo della tua compagna per iniziare.`,
   ru: (name, credits) =>
-    `С возвращением, ${name}.\n\nВивьен готова продолжить разговор.\n\nЭнергия: ${credits} кредитов\n\nОткрой профиль Вивьен, чтобы начать.`,
+    `С возвращением, ${name}.\n\nВаша собеседница готова продолжить разговор.\n\nЭнергия: ${credits} кредитов\n\nОткрой профиль своей собеседницы, чтобы начать.`,
 };
 
 function getWelcomeMessage(
@@ -526,7 +526,7 @@ bot.action(/^prompt:([^:]+):(.+)$/, async (ctx) => {
   };
 
   await ctx.reply(
-    `Mode set: ${modeLabels[mode] ?? mode}\n\n${injection}\n\nVivienne will adapt from the next message onwards.`,
+    `Mode set: ${modeLabels[mode] ?? mode}\n\n${injection}\n\nYour companion will adapt from the next message onwards.`,
     { parse_mode: "Markdown" }
   );
 });
@@ -703,8 +703,7 @@ bot.on("message", async (ctx, next) => {
     if (payload.startsWith("gallery:")) {
       const [, , companionId, imageId] = payload.split(":");
       const chargeId = payment.telegram_payment_charge_id;
-      const validImage = isValidGalleryInvoice(payload, payment.total_amount, payment.currency)
-        && companionId === GALLERY_COMPANION_ID;
+      const validImage = isValidGalleryInvoice(payload, payment.total_amount, payment.currency);
 
       if (!chargeId) {
         console.error("[Gallery] Successful Stars payment arrived without a Telegram charge id");
@@ -781,11 +780,11 @@ bot.on("message", async (ctx, next) => {
               : "You already own this portrait, but the duplicate charge could not be refunded automatically. Please contact support.");
             return;
           }
-          await ctx.reply("This gallery payment was already processed. Reopen Vivienne's profile to refresh access.");
+          await ctx.reply("This gallery payment was already processed. Reopen the companion profile to refresh access.");
           return;
         }
 
-        await ctx.reply("Private portrait unlocked permanently. Return to Vivienne's profile to view it.");
+        await ctx.reply("Private portrait unlocked permanently. Return to the companion profile to view it.");
       } catch (err) {
         console.error("[Gallery] Entitlement fulfilment failed:", err instanceof Error ? err.message : "unknown error");
         await ctx.reply("Payment received. Your portrait is being unlocked. Please reopen the profile in a moment.");
@@ -829,7 +828,7 @@ bot.on("message", async (ctx, next) => {
         const result = await fulfillStarsShopPurchase(user.id, itemId, paymentId, payment.total_amount);
         await ctx.reply(result.duplicate
           ? "Your payment for " + result.item.name + " was already processed. The item is in your inventory."
-          : result.item.name + " added to your inventory.\n\nPaid: " + result.item.starsCost + " Telegram Stars\n\nOpen your inventory to send it to Vivienne.");
+          : result.item.name + " added to your inventory.\n\nPaid: " + result.item.starsCost + " Telegram Stars\n\nOpen your inventory to send it to your companion.");
       } catch (err) {
         console.error("[Bot] Shop Stars purchase fulfilment failed:", err);
         await ctx.reply("Your Stars payment was received, but the boutique item could not be added automatically. Please contact support with your Telegram payment receipt.");
@@ -976,7 +975,7 @@ bot.on("text", async (ctx) => {
   const activeSession = activeSessions.get(chatId);
 
   if (!activeSession) {
-    await ctx.reply("Open Vivienne's profile first using /start.");
+    await ctx.reply("Open a companion profile first using /start.");
     return;
   }
 

@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import {
   GALLERY_COMPANION_ID,
   GALLERY_IMAGE_IDS,
+  GALLERY_CATALOG,
   GALLERY_PRICE_STARS,
+  galleryImageIdsFor,
   isGalleryImageId,
   isValidGalleryInvoice,
   canDeliverGalleryOriginal,
@@ -13,21 +15,28 @@ import {
 
 const now = new Date("2026-12-09T12:00:00.000Z");
 
-test("Vivienne has exactly four stable gallery image IDs", () => {
+test("both active companions have stable, isolated gallery image IDs", () => {
   assert.equal(GALLERY_COMPANION_ID, "vivienne-sterling");
   assert.deepEqual([...GALLERY_IMAGE_IDS], ["portrait-01", "portrait-02", "portrait-03", "portrait-04"]);
+  assert.deepEqual([...galleryImageIdsFor("companion-02")], ["portrait-01", "portrait-02", "portrait-03", "portrait-04", "portrait-05", "portrait-06"]);
+  assert.equal(galleryImageIdsFor("unknown-companion"), null);
   assert.equal(GALLERY_PRICE_STARS, 49);
 });
 
-test("only a valid 49-XTR Vivienne gallery invoice passes validation", () => {
+test("only valid 49-XTR invoices for registered companion galleries pass validation", () => {
   assert.equal(isValidGalleryInvoice("gallery:v1:vivienne-sterling:portrait-01", 49, "XTR"), true);
+  assert.equal(isValidGalleryInvoice("gallery:v1:companion-02:portrait-01", 49, "XTR"), true);
   assert.equal(isValidGalleryInvoice("gallery:v1:other:portrait-01", 49, "XTR"), false);
-  assert.equal(isValidGalleryInvoice("gallery:v1:vivienne-sterling:portrait-99", 49, "XTR"), false);
-  assert.equal(isValidGalleryInvoice("gallery:v2:vivienne-sterling:portrait-01", 49, "XTR"), false);
-  assert.equal(isValidGalleryInvoice("gallery:v1:vivienne-sterling:portrait-01", 48, "XTR"), false);
-  assert.equal(isValidGalleryInvoice("gallery:v1:vivienne-sterling:portrait-01", 49, "USD"), false);
-  assert.equal(isGalleryImageId("portrait-04"), true);
-  assert.equal(isGalleryImageId("portrait-05"), false);
+  assert.equal(isValidGalleryInvoice("gallery:v1:companion-02:portrait-99", 49, "XTR"), false);
+  assert.equal(isValidGalleryInvoice("gallery:v2:companion-02:portrait-01", 49, "XTR"), false);
+  assert.equal(isValidGalleryInvoice("gallery:v1:companion-02:portrait-01", 48, "XTR"), false);
+  assert.equal(isValidGalleryInvoice("gallery:v1:companion-02:portrait-01", 49, "USD"), false);
+  assert.equal(isGalleryImageId("companion-02", "portrait-04"), true);
+  assert.equal(isGalleryImageId("companion-02", "portrait-05"), true);
+  assert.equal(isGalleryImageId("companion-02", "portrait-06"), true);
+  assert.equal(isGalleryImageId("companion-02", "portrait-07"), false);
+  assert.equal(isGalleryImageId("vivienne-sterling", "portrait-04"), true);
+  assert.equal(isGalleryImageId("unknown", "portrait-04"), false);
 });
 
 test("anonymous and unpaid users cannot retrieve originals", () => {

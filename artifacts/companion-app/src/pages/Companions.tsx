@@ -45,7 +45,7 @@ export default function Companions() {
   const { data: companions, isLoading } = useListCompanions({ query: { queryKey: getListCompanionsQueryKey() } });
   const [search, setSearch] = useState("");
   const [activeTag, setActiveTag] = useState("all");
-  const companionList = companionsForPreview(companions).filter((item) => item.id === "vivienne-sterling");
+  const companionList = companionsForPreview(companions);
   const tagsFor = (item: (typeof companionList)[number]) => ((item as typeof item & { tags?: string }).tags || "").split(",").map((tag) => tag.trim().toLowerCase()).filter(Boolean);
   const availableTags = Array.from(new Set(companionList.flatMap(tagsFor)));
   const query = search.trim().toLowerCase();
@@ -80,7 +80,7 @@ export default function Companions() {
         </div>
         <div className={`companion-discovery-grid grid grid-cols-2 gap-3 ${filteredCompanions.length === 1 ? "has-single-result" : ""}`}>
           {isLoading ? (
-            Array(1).fill(0).map((_, i) => (
+            Array(2).fill(0).map((_, i) => (
               <div key={i} className="companion-skeleton-card rounded-xl overflow-hidden">
                 <Skeleton className="h-44 w-full rounded-none bg-white/5" />
                 <div className="p-3 space-y-1.5">

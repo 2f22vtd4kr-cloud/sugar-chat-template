@@ -485,27 +485,28 @@ export default function ConversationDetail({ companionId }: ConversationDetailPr
               style={{ background: "#242426", color: "#e4e4e6", border: "1px solid #303033" }}>
               <ImagePlus className="h-4 w-4" /><span className="text-[9px] leading-none">Image</span>
             </button>
-            <input
-              type="text"
+            <textarea
               value={draftMessage}
               onChange={(event) => setDraftMessage(event.target.value)}
               placeholder={isPreviewConversation ? "Preview — replies disabled" : "Write a message…"}
               aria-label="Write a message"
               autoComplete="off"
-              enterKeyHint="send"
+              enterKeyHint="enter"
               maxLength={1000}
+              rows={Math.min(4, 1 + (draftMessage.match(/\n/g)?.length ?? 0))}
               disabled={sendingMessage || isPreviewConversation}
-              className="min-w-0 flex-1 h-12 rounded-2xl px-4 text-sm"
-              style={{ background: "#171719", border: "1px solid #303033", color: "#f5f5f7", outline: "none" }}
+              className="min-h-12 max-h-24 min-w-0 flex-1 resize-none rounded-2xl px-4 py-3 text-sm leading-6"
+              style={{ background: "#171719", border: "1px solid #303033", color: "#f5f5f7", outline: "none", overflowY: "auto" }}
             />
             <Button
               type="submit"
               aria-label="Send message"
-              disabled={isPreviewConversation || !draftMessage.trim() || sendingMessage}
+              title="Send message"
+              disabled={isPreviewConversation || sendingMessage || !draftMessage.trim()}
               className="h-12 w-12 shrink-0 rounded-2xl p-0"
-              style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none", opacity: isPreviewConversation || !draftMessage.trim() || sendingMessage ? 0.45 : 1 }}
+              style={{ background: "#e4e4e6", color: "#111", border: "0", boxShadow: "none", opacity: isPreviewConversation || sendingMessage || !draftMessage.trim() ? 0.45 : 1 }}
             >
-              {sendingMessage ? <span className="h-4 w-4 rounded-full border-2 border-[#777] border-t-transparent animate-spin" /> : <Send className="h-4 w-4" />}
+              <Send className="h-4 w-4" />
             </Button>
           </form>
         )}

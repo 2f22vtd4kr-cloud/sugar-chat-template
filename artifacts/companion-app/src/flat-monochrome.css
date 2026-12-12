@@ -158,7 +158,7 @@
 .app-root .page-companions + * { background-image: none !important; }
 .app-root .app-tab-bar,
 .app-root .app-tab-bar__inner { background: #000 !important; background-image: none !important; border: 0 !important; }
-.app-root .app-tab-item { color: #a1a1a6 !important; background: transparent !important; }
+.app-root .app-tab-item { color: #a1a1a6 !important; }
 .app-root .app-tab-item.is-active { color: #fff !important; }
 
 /* Override the legacy page-specific gradient selectors with a higher-specificity flat-surface rule. */
@@ -823,12 +823,12 @@ html body #root .app-root {
   accent-color: #FAE74D !important;
 }
 
-/* Active navigation: yellow icon only; inactive icons remain neutral grey. */
+/* Active navigation: white icon on the graphite pill; inactive icons stay grey. */
 html body #root .app-root .app-tab-item.is-active,
 html body #root .app-root .app-tab-item.is-active svg,
 html body #root .app-root .app-tab-item.is-active svg * {
-  color: #FAE74D !important;
-  stroke: #FAE74D !important;
+  color: #fff !important;
+  stroke: #fff !important;
 }
 
 /* Selected controls use the brand accent, not the former off-white fill. */

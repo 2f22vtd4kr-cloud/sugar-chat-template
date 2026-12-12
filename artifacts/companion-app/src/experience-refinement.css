@@ -12,8 +12,6 @@ html body #root .app-root .companion-matte-card__meta { display: block; }
 html body #root .app-root .companion-matte-card__meta span { display: block; margin: 0 0 4px; color: #a6a6aa !important; font-size: 11px !important; line-height: 1.3 !important; }
 html body #root .app-root .companion-matte-card__meta p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0 !important; color: #b8b8bc !important; font-size: 11px !important; line-height: 1.4 !important; }
 html body #root .app-root .companion-matte-card__copy .mt-2 { display: none !important; }
-html body #root .app-root .app-tab-bar__inner { width: min(calc(100% - 40px), 340px) !important; max-width: 340px !important; margin-inline: auto !important; justify-content: space-between !important; gap: 12px !important; }
-html body #root .app-root .app-tab-item { flex: 0 0 42px !important; width: 42px !important; }
 html body #root .app-root .companion-profile-wall { width: 100%; aspect-ratio: 8 / 3 !important; }
 html body #root .app-root .companion-profile-wall > img { object-fit: contain !important; object-position: center !important; }
 html body #root .app-root .companion-profile-quick-actions, html body #root .app-root .companion-profile-quick-action, html body #root .app-root .vivienne-lore-preview { background: transparent !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }

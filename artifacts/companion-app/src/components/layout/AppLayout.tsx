@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useTelegram } from "@/context/TelegramContext";
 import "./sugar-navigation.css";
 
-function ChatBubblesIcon({ className, strokeWidth = 1.8 }: { className?: string; strokeWidth?: number }) {
+function ChatBubblesIcon({ className }: { className?: string; strokeWidth?: number }) {
   return (
     <svg className={className} viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <path
